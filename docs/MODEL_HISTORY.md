@@ -777,3 +777,537 @@ robustness across market conditions
 transparent decision making
 
 The objective is to build machine learning models that continue to perform under realistic market conditions rather than models that only achieve impressive offline metrics.
+
+
+---
+## 2026-11-25 - Isolated Random Forest Research Candidate
+
+Checkpoint: RESEARCH-EXPERIMENT-20261125_203041_213632_682fde0e
+
+- Experiment: 20261125_203041_213632_682fde0e
+- Model family: Random Forest
+- Status: RESEARCH CANDIDATE ONLY
+- Validation F1: 0.509750
+- Validation ROC-AUC: 0.643363
+- Independent test F1: 0.479442
+- Independent test ROC-AUC: 0.584295
+- Independent test precision: 0.346863
+- Independent test recall: 0.776080
+- Artifact acceptance: PASS
+- Production champion: model_v33
+- Production champion historical hash comparison: PASS
+- Promotion: NOT APPROVED
+- Production deployment: NOT APPROVED
+
+The research candidate has no assigned production model
+version. Historical model_v33 metrics are not directly
+comparable because the evaluation datasets differ.
+
+Further probability ranking, calibration, generalization
+and trading performance evaluation is required.
+
+
+---
+
+## 2026-11-25 - Research Model Economic Evaluation
+
+Checkpoint: PORTFOLIO-RESEARCH-20261125_203041_213632_682fde0e
+
+Research run:
+20261125_203041_213632_682fde0e
+
+The selected Random Forest research model was evaluated
+using saved ranking scores and historical portfolio execution.
+
+Original unrestricted portfolio:
+
+- 65 completed trades.
+- Return: +27.3989 percent.
+- Maximum drawdown: -9.2010 percent.
+- Dollar profit factor: 1.6584.
+- GETY contributed more than total net portfolio profit.
+
+Liquidity-aware portfolio:
+
+- 44 completed trades.
+- Return: +4.6350 percent.
+- Maximum drawdown: -8.3890 percent.
+- Dollar profit factor: 1.1994.
+- Win rate: 50 percent.
+- Assumed transaction costs: $317.35.
+
+Both portfolio experiments passed technical execution
+and accounting checks.
+
+These results do not establish independent profitability
+or superiority over the production champion.
+
+The research model remains a non-production candidate.
+Ranking scores are not accepted as calibrated probabilities.
+
+No model version promotion, champion replacement,
+additional fitting or live deployment occurred.
+
+Next evaluation: benchmark comparison and subsequent
+independent chronological validation.
+
+
+---
+
+## Research model baseline assessment
+
+Checkpoint: `BASELINE-RESEARCH-20261125_203041_213632_682fde0e`
+
+Date: 2026-11-25
+
+Research experiment: `20261125_203041_213632_682fde0e`
+
+The isolated research Random Forest remains separate
+from production champion model_v33.
+
+### Economic assessment
+
+- Liquidity-aware portfolio return: +4.6350%.
+- Final portfolio equity: $7,324.45.
+- Net portfolio profit: $324.45.
+- Maximum drawdown:
+  -8.3890%.
+- Sharpe ratio:
+  1.4605.
+- Random mean return:
+  +0.7736%.
+- Random median return:
+  +1.1345%.
+- Random portfolios outperformed: 15/20.
+- Random portfolios outperforming ML:
+  5/20.
+- Highest-liquidity return:
+  -10.2302%.
+- SPY return: +0.8593%.
+- QQQ return: +1.8237%.
+
+Evaluation horizon: 31 trading sessions,
+2026-05-18 through 2026-07-01.
+
+### Previously completed probability assessment
+
+Research Random Forest independent test predictions:
+98,034 observations across 27 signal dates and
+3,899 symbols.
+
+- ROC-AUC: 0.584295.
+- Average precision: 0.362223.
+- Observed positive prevalence: 0.309678.
+- Mean predicted score: 0.509364.
+- Expected calibration error: 0.199686.
+- Brier score: 0.249094.
+- Constant observed-prevalence reference Brier: 0.213778.
+- Brier skill relative to descriptive reference: -0.165201.
+- Log loss: 0.687299.
+- Constant observed-prevalence reference log loss: 0.618843.
+- Threshold 0.50: coverage 69.29%, precision 34.69%.
+- Global top 1%: success rate 41.08%.
+- Global top 5%: success rate 39.35%.
+- Daily top 1: success rate 48.15%, 13 of 27 observations.
+- Daily top 5: success rate 38.52%.
+
+The model demonstrates modest ranking discrimination,
+but poor absolute probability calibration.
+
+These are previously verified retrospective findings.
+The probability assessment is not rerun by this
+documentation action.
+
+The observed-prevalence reference is descriptive and
+does not represent an independently fitted baseline.
+
+Absolute probabilities and probability-based capital
+allocation are not accepted. No threshold is selected
+for production use from the observed test period.
+
+### Governance decision
+
+The exploratory portfolio evaluation stage is technically
+complete.
+
+The research model remains eligible for controlled
+ranking-based research only.
+
+The original portfolio result is not accepted as evidence
+of robust profitability because GETY accounted for more
+than the entire net portfolio profit.
+
+The liquidity-aware strategy is the retained exploratory
+configuration for subsequent validation. Its parameters
+are frozen pending a predefined validation protocol.
+
+The observed test period has already influenced strategy
+assessment and liquidity filtering. It must not be reused
+as an untouched strategy acceptance period.
+
+The 20 random trials are descriptive comparisons, not a
+formal statistical significance test. They do not
+establish persistent alpha.
+
+Remaining limitations include historical universe
+survivorship bias, unreconciled corporate actions,
+daily OHLC execution assumptions, approximate transaction
+costs, possible market impact, and limited sample duration.
+
+Benchmark and stock strategy costs and price-adjustment
+methods are not identical.
+
+Professional backtesting is not yet fully accepted.
+Independent chronological validation remains required.
+
+No production training, model promotion, champion
+replacement, production dataset replacement, or live
+trading is authorized by this checkpoint.
+
+Next model evaluation objective:
+predefined chronological walk-forward validation.
+
+No additional model fitting is authorized by this
+documentation update.
+
+## Forward economic evaluation - provisional checkpoint
+
+<!-- FORWARD-ECONOMIC-RESEARCH-20261125_203041_213632_682fde0e -->
+
+- Research experiment: 20261125_203041_213632_682fde0e
+- Roadmap position: Phase 4 professional backtesting.
+- Evaluation: frozen Random Forest, F1-F3, July-September 2026.
+- Frozen candidate assignments: 6,930.
+- Strategy-window evaluations: 66.
+- Complete provisional windows: 64.
+- Blocked windows: 2.
+- ML completed trades: 118.
+- Independent monthly allocated capital: $21,000 total.
+- ML ending capital: $20,177.09.
+- ML net profit: $-822.91.
+- ML aggregate return: -3.918616%.
+- ML profitable windows: 1/3.
+- ML win rate: 37.288136%.
+- ML dollar profit factor: 0.826785.
+- Worst monthly drawdown: -14.217532%.
+- Modeled costs: $742.19.
+- Profit before modeled costs: $-80.72.
+- Profit excluding largest winner: $-1,023.02.
+- Highest-liquidity return: -0.685904%.
+- Random trials complete: 18/20.
+- Random median lower bound: -4.610397%.
+- Random median upper bound: -4.147982%.
+- Random median comparison: PASS_WITHIN_PROVISIONAL_RESULTS.
+- Blocked random trials: Random_16/BZH and Random_17/AVNS.
+- Required missing date: 2026-07-22.
+- Supplemental Yahoo acquisition: 0/18 missing bars recovered.
+- No missing prices or returns fabricated.
+- Corporate action flagged completed trades: 102, including 4 ML trades.
+- Corporate action accounting remains incomplete.
+- Scheduler independent acceptance remains pending.
+- The chronological missing-data policy was introduced after
+  discovering execution coverage defects; confirmatory interpretation
+  is qualified accordingly.
+- October-originated signals and outcomes remain reserved.
+- Classification and market benchmark evaluations remain pending.
+- Economic acceptance: NOT GRANTED.
+- Production promotion and controlled paper trading: NOT APPROVED.
+- Additional fitting and threshold optimization: NOT AUTHORIZED.
+- Research summary: data/research/forward_validation/f1_f3_economic_summary.json
+- Research summary SHA256: 837aaa57ef2bf6543d2e5b039285b759e4502f33882aa78e436930dfb074f38e
+
+### Governance decision
+
+The observed F1-F3 results do not meet the frozen economic gates.
+The research candidate remains isolated. No strategy parameters
+will be adjusted using the observed forward outcomes.
+
+This checkpoint supersedes earlier descriptions that imply the
+research candidate has demonstrated sufficient economic performance.
+
+Next: complete forward classification assessment, targeted execution
+and corporate action validation, and matched market benchmarks.
+Keep the reserved October evaluation locked until the F1-F3
+evaluation has been recorded with its remaining limitations.
+
+## Frozen forward classification and market benchmark checkpoint
+
+<!-- FORWARD-CLASSIFICATION-BENCHMARK-20261125_203041_213632_682fde0e -->
+
+### Research scope
+
+- Research experiment: 20261125_203041_213632_682fde0e.
+- Roadmap position: Phase 4 professional backtesting.
+- Evaluation windows: F1-F3, July-September 2026.
+- Frozen Random Forest model; no additional fitting.
+- Source observations: 241,234.
+- Complete classification outcomes: 240,784.
+- Incomplete classification outcomes: 450.
+- Liquidity-eligible observations: 162,934.
+- Eligible incomplete outcomes: 245.
+- Frozen ML candidates: 315.
+- Complete ML candidate outcomes: 315.
+- Successful ML candidate outcomes: 101.
+
+### Forward classification findings
+
+- Overall ROC-AUC: 0.629495.
+- Liquidity-eligible ROC-AUC: 0.646331.
+- Overall average precision: 0.275244.
+- Overall positive rate: 0.208004.
+- Overall mean predicted score: 0.501600.
+- Overall average precision lift: 1.323266.
+- Eligible average precision lift: 1.381465.
+- Overall Brier score: 0.246740.
+- Overall Brier skill score: -0.497770.
+- Overall calibration error: 0.293596.
+- Overall log loss: 0.682325.
+- Frozen top-five success rate: 0.320635.
+- Matched daily eligible baseline: 0.204538.
+- Frozen top-five ranking lift: 1.567603.
+
+| Month | Overall ROC-AUC | Eligible ROC-AUC | Top-five success | Matched baseline | Ranking lift |
+|---|---:|---:|---:|---:|---:|
+| 2026-07 | 0.582002 | 0.586728 | 0.333333 | 0.267303 | 1.247024 |
+| 2026-08 | 0.639909 | 0.657531 | 0.285714 | 0.193751 | 1.474646 |
+| 2026-09 | 0.673646 | 0.706050 | 0.342857 | 0.152561 | 2.247348 |
+
+### Matched market benchmarks
+
+| Window | Start | End | ML return | SPY return | QQQ return |
+|---|---|---|---:|---:|---:|
+| F1 | 2026-07-06 | 2026-08-07 | 0.960465% | 3.068495% | 0.229938% |
+| F2 | 2026-08-04 | 2026-09-08 | -6.310954% | 0.499537% | 1.237679% |
+| F3 | 2026-09-02 | 2026-10-07 | -6.405358% | 1.986123% | 7.057568% |
+
+| Strategy | Allocated capital | Ending equity | Net P/L | Return | Worst monthly drawdown |
+|---|---:|---:|---:|---:|---:|
+| ML | $21,000.00 | $20,177.09 | $-822.91 | -3.918616% | -14.217532% |
+| SPY | $21,000.00 | $21,388.79 | $388.79 | 1.851385% | -3.376377% |
+| QQQ | $21,000.00 | $21,596.76 | $596.76 | 2.841729% | -8.791067% |
+| Cash | $21,000.00 | $21,000.00 | $0.00 | 0.000000% | 0.000000% |
+
+- Independent starting capital: $7,000 per window.
+- Benchmark prices: Yahoo Finance adjusted daily OHLC.
+- Benchmark transaction costs: 0.1% at entry and 0.1% at exit.
+- Benchmark fractional shares permitted.
+- Cash reference earns zero interest.
+- ML excess return versus SPY: -5.770001 percentage points.
+- ML excess return versus QQQ: -6.760344 percentage points.
+- Random baseline median lower bound: -4.610397%.
+- Random baseline median upper bound: -4.147982%.
+
+### Consolidated economic gates
+
+- positive_aggregate_return: FAIL
+- minimum_two_profitable_windows: FAIL
+- dollar_profit_factor_above_one: FAIL
+- monthly_drawdown_within_15_pct: PASS
+- outperform_highest_liquidity: FAIL
+- outperform_cash: FAIL
+- positive_profit_excluding_largest_winner: FAIL
+- outperform_random_median: PASS_WITHIN_PROVISIONAL_RESULTS
+- outperform_spy: PROVISIONAL_FAIL
+- outperform_qqq: PROVISIONAL_FAIL
+- reserved_october_return: NOT_EVALUATED
+- all_execution_constraints: PENDING_INDEPENDENT_VALIDATION
+
+### Interpretation
+
+The frozen model retained descriptive predictive ranking ability
+during F1-F3. Its ROC-AUC improved relative to the initial
+May-June test, and frozen top-five candidate success exceeded
+the matched eligible-universe baseline in all three windows.
+
+Absolute probability calibration remains unacceptable.
+Model scores are restricted to isolated research ranking.
+
+Positive classification discrimination did not translate into
+positive portfolio returns. The frozen ML strategy lost money
+and underperformed both passive market benchmarks and the
+highest-liquidity strategy.
+
+The evidence indicates a disconnect between classification
+success and realized economic performance. It does not yet
+establish the primary causal mechanism.
+
+### Governance decision
+
+- Classification evaluation: COMPLETE.
+- Matched market benchmark evaluation: COMPLETE.
+- Probability calibration approval: NOT GRANTED.
+- Economic acceptance: NOT GRANTED.
+- Production promotion: NOT APPROVED.
+- Controlled paper trading: NOT APPROVED.
+- Additional model fitting: NOT AUTHORIZED.
+- Strategy parameter optimization: NOT AUTHORIZED.
+- October reserved model evaluation: NOT PERFORMED.
+
+### Outstanding limitations
+
+- Portfolio results remain provisional raw-price simulations.
+- Corporate action accounting remains incomplete.
+- Two random strategy-window simulations remain blocked.
+- Random median bounds are conditional on provisional results.
+- Independent scheduler validation remains pending.
+- Classification targets and realized trading profits differ.
+- Missing classification outcomes may not be random.
+- Overlapping five-session outcomes are statistically dependent.
+- Independent monthly allocations are not compounded returns.
+- Benchmark and active strategy execution costs differ.
+- Historical data are not certified point-in-time.
+- No statistical significance or production readiness established.
+- October remains reserved pending completion of F1-F3 recording.
+
+### Artifact references
+
+- Classification summary: data/research/forward_validation/f1_f3_classification_summary.json
+- Classification SHA256: 8b56ac7671427dacc377cbb3ccdd19f151ac688fc8954adce42f2d8c72d0f780
+- Economic summary: data/research/forward_validation/f1_f3_economic_summary.json
+- Economic SHA256: 837aaa57ef2bf6543d2e5b039285b759e4502f33882aa78e436930dfb074f38e
+- Benchmark manifest: data/research/forward_validation/f1_f3_market_benchmarks/benchmark_manifest.json
+- Benchmark manifest SHA256: a553bf45b260e71ef07f32abab31b0ce6eb6c26ed5cda099ae801adc6cb4a102
+
+### Next development action
+
+Resolve the remaining material execution-validation requirements
+without repeating completed classification or benchmark evaluations.
+Do not optimize the frozen strategy using observed F1-F3 results.
+
+
+## FINAL-RESEARCH-DISPOSITION-20261125_203041_213632_682fde0e
+
+Recorded UTC: 2026-11-26T00:29:08.471675+00:00
+
+Research experiment: `20261125_203041_213632_682fde0e`
+
+Final disposition: CLOSED - ECONOMIC ACCEPTANCE NOT GRANTED.
+
+- Independent ledger validation: PASS.
+- Independent price validation: PASS.
+- Trade accounting and execution prices verified: 1,873.
+- Complete portfolio windows verified: 64.
+- Blocked windows retained: 2.
+- Complete-window reconstructed trades: 1,848.
+- Daily equity records independently repriced: 1,600.
+- Individual position marks verified: 5,430.
+- Maximum numerical errors within the declared 1e-6 tolerance.
+- Outcome label correspondence independently reconciled.
+- Comprehensive corporate action accounting: NOT ACCEPTED.
+- Full reusable scheduler acceptance: NOT GRANTED.
+- October reserved evaluation: NOT PERFORMED.
+- Additional model fitting: NOT AUTHORIZED.
+- Paper trading: NOT APPROVED.
+- Research model promotion: REJECTED.
+- Production champion v33 remains unchanged.
+- Production champion v33 has not been revalidated by this experiment.
+- Live trading: NOT AUTHORIZED.
+
+Final disposition artifact:
+
+`data/research/forward_validation/f1_f3_final_research_disposition.json`
+
+SHA256: `90396a011209aacc806c53f0fd45df468c6eec27efba008f8306827e644e0848`
+
+### Final economic results
+
+| Metric | Result |
+|---|---:|
+| Allocated capital across independent windows | $21,000 |
+| Completed ML trades | 118 |
+| Profitable ML windows | 1 of 3 |
+| ML net profit | $-822.909318 |
+| ML return | -3.918616% |
+| Dollar profit factor | 0.826785 |
+| Modeled transaction costs | $742.192387 |
+| Worst monthly drawdown | -14.217532% |
+| Highest-liquidity return | -0.685904% |
+| SPY return | 1.851385% |
+| QQQ return | 2.841729% |
+| Cash return | 0.000000% |
+| Estimated reported dividend entitlement | $13.94 |
+| Illustrative dividend-inclusive profit | $-808.969318 |
+
+The dividend-inclusive result is an arithmetic sensitivity,
+not a corrected portfolio simulation or a bound on all
+corporate action effects.
+
+The frozen strategy failed the required economic gates.
+Exploratory ranking evidence does not justify promotion.
+
+
+### Model governance disposition
+
+The isolated RandomForest research artifact is retained
+for reproducibility and historical research.
+
+It is not a production model version and is not eligible
+for automatic promotion.
+
+Absolute probability calibration and probability-based
+position sizing remain unaccepted.
+
+No additional fitting is authorized. Future training
+requires a separately defined research objective,
+appropriate validation data and explicit authorization.
+
+
+
+---
+
+Checkpoint: MODEL-GOVERNANCE-ACCEPTANCE-12579fa30b1a
+
+Recorded UTC: 2026-11-26T01:36:55.330958+00:00
+## Accepted governance disposition for model_v33
+
+The registered champion identity was verified through
+the accepted read-only governance checkpoint.
+
+Champion: model_v33.
+
+Predictive revalidation: not performed.
+
+Historical recommendation: model_v33.
+
+Recommendation status: HISTORICAL_UNVERIFIED.
+
+Registry records: 16.
+Unique model identities: 15.
+Archived model_v28 registrations: 2.
+
+Retired model_v27 remains excluded.
+
+Three historical trade records attributed to model_v33
+were quarantined because their execution and model
+attribution provenance could not be established.
+
+No performance statistics were regenerated from these
+records.
+
+The isolated research experiment remains closed with
+economic acceptance not granted and promotion rejected.
+
+No champion replacement or production training occurred.
+
+See `docs/MODEL_GOVERNANCE_ACCEPTANCE.md`.
+
+
+---
+
+# OPERATIONAL-STATUS-2026-12-02
+
+## Champion preservation checkpoint
+
+The existing production champion remains protected.
+
+SHA256:
+85ce7c1d09b856cef35d014094e4be1af1354ed371d2d124fce52117f28250ce
+
+No new model fitting, promotion or replacement.
+
+Historical performance claims are not newly revalidated.
+The approved prospective reference strategy is
+model-independent.
+
+Future AI/ML revalidation requires separate authorization
+and independently acceptable evaluation evidence.

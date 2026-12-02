@@ -1241,3 +1241,66 @@ If the answer is no, the change should not be accepted until the issue is resolv
 The objective is not to build the model with the highest historical metric.
 
 The objective is to build a **reliable, measurable, explainable, and continuously improving quantitative research platform.**
+
+
+---
+
+Checkpoint: MODEL-GOVERNANCE-ACCEPTANCE-12579fa30b1a
+
+Recorded UTC: 2026-11-26T01:36:55.330958+00:00
+## Accepted governance checkpoint restrictions
+
+The previous unfinished model governance integration
+task is complete within the controlled read-only scope.
+
+Do not treat this checkpoint as production approval.
+
+Maintain the default production pipeline lock,
+training restrictions, promotion restrictions and
+feedback protection.
+
+Do not convert quarantined historical records into
+completed trades without validated execution evidence.
+
+Do not regenerate feedback from uncertified records.
+
+Do not reopen the closed research experiment or evaluate
+its reserved October window.
+
+Do not repeat accepted governance test suites or create
+additional governance modules without a material reason.
+
+Changes to fingerprint-bound checkpoint artifacts require
+reviewed checkpoint updates.
+
+The next development action must follow the remaining
+roadmap dependencies rather than historical unfinished-task
+statements superseded by this checkpoint.
+
+See `docs/MODEL_GOVERNANCE_ACCEPTANCE.md`.
+
+
+---
+
+# OPERATIONAL-STATUS-2026-12-02
+
+## Operational development controls
+
+Continue the Development Control Protocol.
+
+Do not reopen accepted engineering milestones without
+material evidence of a defect.
+
+Distinguish policy approval, technical acceptance,
+provider certification, economic acceptance and
+trading authorization.
+
+Maintain the USD 0 market-data budget.
+Preserve reserved October 2026 evaluation data.
+Protect the production champion.
+
+Do not stage the complete working tree indiscriminately.
+Review publication scope for credentials, proprietary
+market data and generated artifacts.
+
+See OPERATIONAL_RESEARCH_CONTRACT.md.
