@@ -1,0 +1,76 @@
+# O7-A offline data contract review
+
+Reviewed the 35 exported files from 44462bdcdb90c1f7961b09890a6ab82c370f23d6.
+Scope is limited to the supplied archive. Section 12 of the operational
+research contract governs the review. O6 remains frozen. O7-A launch is blocked.
+
+| Requirement | Evidence in the export | Remaining work |
+|---|---|---|
+| USD 0 per month | providers/alpaca.py defines zero budget and disables network and collection. | Check actual entitlement before any authorized acquisition. |
+| Automated personal use | ALPACA_PROVIDER_QUALIFICATION.md records conditional acceptance. | Retain account-specific evidence for automated use and retention. The export contains no subsequent support reply. |
+| Contemporaneous membership | research_universe.py checks membership date, availability and verification flag. | Establish a complete dated source including exclusions. |
+| Canonical identity and ticker | research_universe.py checks duplicates and matches bars to IDs within a snapshot. | Verify dated ticker changes, reuse and identity continuity across sessions. |
+| Adjusted signals | research_prospective_signals.py consumes adjusted closes. Alpaca history is raw. | Reconstruct or independently validate adjustment factors and the information available at each decision. |
+| Raw execution | research_execution_integration.py checks the price basis. Alpaca declares raw SIP. | Reconcile actual fills' reference bars to source evidence if authorized. |
+| Corporate actions | research_corporate_actions.py handles verified cash dividends and splits and blocks unsupported cases. | Establish event completeness, publication times and reverse-split coverage. |
+| Sector | research_universe.py relies on supplied sector and flag. sector_provider.py lacks an as-of lookup and can return Unknown. | Require a dated, attributable classification source. Do not invoke the live helper. |
+| Availability | research_signal_integration.py checks close, decision and next open. Alpaca separately sets a 20-minute safety delay. | Verify actual receipt times and revisions. A delay alone cannot establish receipt. |
+| Fingerprints and provenance | research_evidence_integration.py captures request and result artifacts. SQLite verifies their integrity. | Match normalized fields to retained source content and establish provider authenticity. |
+| Delisted records | Eligibility excludes delisted securities. Stored request includes declared securities. | Demonstrate preservation of past identities and records after removal from later rosters. |
+| No retrospective replacement | SQLite reconstruction and caller-anchored head checks detect changes. | Establish independent timely anchoring for actual sessions. A local test signature does not establish timing. |
+
+## New synthetic preflight
+
+Call research_data_contract_preflight.preflight_signals with O5-D inputs,
+fixture_mode=True and source_artifacts mapping lowercase SHA-256 digests to
+nonempty bytes. The supplied source inventory must exactly cover the referenced
+digests. These are additional checks on this opt-in path only. The original
+capture and replay functions remain unchanged.
+
+The wrapper checks typed flags, identity formatting, placeholder sectors,
+approved exchanges, the Alpaca decision delay and the source byte inventory.
+It fingerprints all supplied rows, including excluded securities, then calls
+the existing O5-D signal generator. A digest match does not demonstrate that a
+specific field was parsed from those bytes. The report grants no permissions.
+
+The Git archive version of the contract has CRLF endings. LF normalization
+reproduces the pinned SHA-256. Preserve the existing raw-byte binding check.
+No production files, existing pins, historical data or reserved observations
+are changed by this patch. Local acceptance results belong in a later checkpoint.
+
+## 2026-12-19 - Synthetic preflight acceptance
+
+Parent Git checkpoint: 44462bd.
+
+Windows acceptance: 15/15 PASS.
+Runtime: 1.52 seconds.
+Warnings: one non-blocking anyio deprecation warning.
+
+Combined O7-A targeted acceptance:
+- Timestamp verification adapter: 10/10 PASS.
+- Timestamp evidence binding: 12/12 PASS.
+- Data-contract preflight: 15/15 PASS.
+- Total: 37/37 PASS.
+
+Accepted controls:
+- Strict boolean verification flags.
+- Rejection of placeholder verified sectors.
+- Canonical identity and exchange-policy validation.
+- Alpaca SIP 20-minute decision safety delay.
+- Source byte fingerprint and inventory validation.
+- Fingerprinting of excluded securities.
+- Exchange calendar and early-close integration.
+
+Remaining requirements:
+- Preflight integration into evidence capture and replay.
+- Point-in-time adjustment provenance.
+- Cross-session security identity continuity.
+- Contemporaneous sector provenance.
+- Operational provider permissions evidence.
+- Independent operational evidence timing and trust.
+- Empirical execution-cost calibration.
+
+Operational data-contract verification remains incomplete.
+O6 frozen configuration remains protected.
+Operational authorization remains closed.
+Observation clock has NOT STARTED.
