@@ -5170,3 +5170,33 @@ No historical backtest, economic evaluation, model
 training, operational collection or trading performed.
 
 Trusted external anchoring remains unestablished.
+
+## 2026-12-19 - O5-G synthetic acceptance
+
+Objective: comparable synthetic benchmark integration.
+
+Results:
+- Tests: 18/18 PASS.
+- Runtime: 73.12 seconds.
+- Failures: zero.
+- Warnings: one non-blocking dependency warning.
+- Selected protected files: 11/11 unchanged.
+
+Verified all six portfolios, common universe, aligned
+evaluation windows, market reference costs, cash
+accounting, portfolio capital limits, snapshot random
+seed, deterministic results and excess-return calculations.
+
+Verified anchored strategy prices, missing-data safeguards,
+corporate-action consistency, original evidence preservation
+and closed authorization gates.
+
+Synthetic market references use modeled transaction costs,
+whole-share buy-and-hold and zero-interest cash.
+
+The complete common-bar panel is a conservative fixture
+requirement. Final economic and benchmark policies
+remain subject to configuration approval.
+
+No empirical profitability claims established.
+No historical backtest or operational execution performed.

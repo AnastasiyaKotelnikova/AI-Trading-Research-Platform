@@ -4150,3 +4150,15 @@ research universe eligibility and existing infrastructure.
 - Acceptance: 17/17 PASS.
 - Selected protected files: 10/10 unchanged.
 - Next segment: O5-G.
+
+## 2026-12-19 - O5-G acceptance
+
+- Added comparable synthetic benchmark integration.
+- Integrated SPY, QQQ, cash, liquidity and random.
+- Preserved existing benchmark and execution modules.
+- Added common-universe and calendar verification.
+- Preserved transaction costs and capital protection.
+- Added deterministic comparison fingerprints.
+- Acceptance: 18/18 PASS.
+- Selected protected files: 11/11 unchanged.
+- Next segment: O5-H.

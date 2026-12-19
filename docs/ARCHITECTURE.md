@@ -4625,3 +4625,34 @@ anchors are required for relevant verification stages.
 Local storage remains mutable. Independently trusted
 external anchoring, trusted timestamps and provider
 certification have not been established.
+
+## O5-G - Synthetic benchmark integration
+
+Added app/research_benchmark_integration.py.
+
+Integrates the verified O5-F execution report with
+SPY, QQQ, cash, liquidity and seeded random benchmarks.
+
+Liquidity and random selection reuse existing benchmark
+ranking, execution configuration, portfolio scheduling
+and capital protection infrastructure.
+
+All six portfolios share the same execution-session
+calendar and starting capital.
+
+SPY and QQQ use synthetic whole-share buy-and-hold
+accounting with modeled transaction costs. Cash uses
+a zero-interest synthetic reference.
+
+A complete common-universe bar panel is required.
+Strategy prices must match the anchored O5-F report.
+
+Results include aligned equity curves, portfolio returns,
+benchmark excess returns and deterministic fingerprints.
+
+The market-reference first equity observation includes
+entry costs. Subsequent economic assessment must use
+declared starting capital as its initial baseline.
+
+Benchmark methods remain synthetic and are not
+operationally approved.

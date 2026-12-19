@@ -6,32 +6,35 @@ Date: 2026-12-19.
 
 Phase O5 - Operational research integration.
 
-O5-A through O5-F: COMPLETE.
+O5-A through O5-G: COMPLETE.
 
-Latest acceptance: O5-F, 17/17 PASS.
-Selected protected files: 10/10 unchanged.
-Parent checkpoint: b97b112.
+Latest acceptance: O5-G, 18/18 PASS.
+Selected protected files: 11/11 unchanged.
+Parent checkpoint: 4620283.
 Obtain current checkpoint with git log -1.
 
 ## Next segment
 
-O5-G - SPY, QQQ, cash, liquidity and random benchmarks.
+O5-H - Bootstrap confidence intervals and economic assessment.
 
-Reuse accepted benchmark, prospective benchmark
-execution, portfolio execution and evidence modules.
+Reuse existing statistical uncertainty, prospective economic
+assessment, performance reporting and benchmark integration.
 
-Inspect existing benchmark interfaces before implementing
-the smallest necessary operational research integration.
+Inspect existing interfaces before implementing the smallest
+necessary synthetic economic-assessment integration.
 
-Benchmark execution must remain synthetic, reproducible
-and subject to equivalent evaluation boundaries.
+Use the aligned O5-G equity curves and verified starting
+capital. Preserve entry transaction costs when deriving
+returns from market-reference equity curves.
 
-Do not introduce empirical profitability claims,
-unapproved benchmark assumptions or real market data.
+Maintain chronological alignment and paired benchmark
+comparisons. Preserve sample-size limitations and prevent
+synthetic results from establishing economic acceptance.
+
+Statistical configuration remains subject to O6 approval.
 
 ## Remaining O5 segments
 
-O5-G: SPY, QQQ, cash, liquidity and random benchmarks.
 O5-H: Bootstrap confidence intervals and economic assessment.
 O5-I: Operational research dashboard and charts.
 O5-J: Final integration acceptance.

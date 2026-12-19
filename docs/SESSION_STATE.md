@@ -12,39 +12,42 @@ O5-C: COMPLETE.
 O5-D: COMPLETE.
 O5-E: COMPLETE.
 O5-F: COMPLETE.
+O5-G: COMPLETE.
 
-Next segment: O5-G - SPY, QQQ, cash, liquidity and random benchmarks.
+Next segment: O5-H - Bootstrap confidence intervals and economic assessment.
 
 ## Latest acceptance
 
-O5-F: 17/17 targeted synthetic tests passed.
-Runtime: 31.38 seconds.
+O5-G: 18/18 targeted synthetic tests passed.
+Runtime: 73.12 seconds.
 Failures: zero.
 Warnings: one non-blocking dependency warning.
-Selected protected files: 10/10 unchanged.
+Selected protected files: 11/11 unchanged.
 
-Parent Git checkpoint: b97b112.
+Parent Git checkpoint: 4620283.
 Current checkpoint: obtain using git log -1.
 
 ## Accepted files
 
-app/research_evidence_integration.py
-tests/test_research_evidence_integration.py
+app/research_benchmark_integration.py
+tests/test_research_benchmark_integration.py
 
-Existing evidence storage, signal integration,
-simulated execution and capital protection preserved.
+Existing benchmark, evidence, signal and portfolio
+execution infrastructure preserved.
 
 ## Remaining limitations
 
 Synthetic evidence only.
 Local mutable storage.
-Caller-retained fingerprint anchors.
 Independent external anchor trust not established.
 Trusted timestamps not established.
 Immutable storage not established.
 Independent provider certification not established.
 Transaction costs not empirically calibrated.
 Final evaluation tail policy not approved.
+Benchmark policies not operationally frozen.
+Single snapshot random seed.
+Complete common-bar panel required for fixtures.
 
 ## Restrictions
 

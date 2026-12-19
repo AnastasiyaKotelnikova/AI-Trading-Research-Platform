@@ -5314,3 +5314,22 @@ Economic acceptance and operational authorization
 remain unestablished.
 
 This checkpoint supersedes previous O5 segment status.
+
+## O5-G checkpoint - 2026-12-19
+
+O5-A through O5-G: COMPLETE.
+
+O5-G acceptance: 18/18 PASS.
+Selected protected files: 11/11 unchanged.
+
+Next segment: O5-H - Bootstrap confidence intervals
+and economic assessment.
+
+All five required benchmarks are integrated for
+synthetic engineering evaluation.
+
+Benchmark policies are not operationally frozen.
+Independent external anchor trust is unestablished.
+Economic acceptance is not established.
+
+This checkpoint supersedes previous O5 segment status.
