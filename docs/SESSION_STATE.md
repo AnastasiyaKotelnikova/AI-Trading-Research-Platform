@@ -14,35 +14,31 @@ O5-E: COMPLETE.
 O5-F: COMPLETE.
 O5-G: COMPLETE.
 O5-H: COMPLETE.
+O5-I: COMPLETE.
 
-Next segment: O5-I - Operational research dashboard and charts.
+Next segment: O5-J - Final integration acceptance.
 
 ## Latest acceptance
 
-O5-H: 27/27 targeted synthetic tests passed.
-Runtime: 36.26 seconds.
+O5-I: 25/25 targeted synthetic tests passed.
+Runtime: 98.45 seconds.
 Failures: zero.
 Warnings: one non-blocking dependency deprecation warning.
-Selected protected files: 14/14 unchanged.
+Selected protected files: 17/17 unchanged.
 
-Parent Git checkpoint: dd7dd2f.
+Local synthetic dashboard preview viewed by user.
+Detailed screenshot inspection not performed.
+
+Parent Git checkpoint: 1a7c83e.
 Current checkpoint: obtain using git log -1.
 
 ## Accepted files
 
-app/research_economic_integration.py
-tests/test_research_economic_integration.py
+app/research_dashboard_integration.py
+tests/test_research_dashboard_integration.py
 
-Existing benchmark, execution, evidence, signal,
-performance and economic assessment modules preserved.
-
-## Statistical limitations
-
-Two-complete-block minimum remains provisional.
-Multiple-comparison treatment is not approved.
-Final sample requirements remain pending.
-Synthetic confidence intervals do not establish
-empirical profitability.
+Existing research dashboard, benchmark, execution,
+signal, evidence and economic assessment modules preserved.
 
 ## Restrictions
 
@@ -59,6 +55,8 @@ No paper or live trading.
 
 Provider licensing restrictions remain active.
 Independent external anchor trust remains unestablished.
+Statistical minimum sample rule remains provisional.
+Multiple-comparison treatment remains pending.
 Configuration is not frozen.
 Economic acceptance is not established.
 

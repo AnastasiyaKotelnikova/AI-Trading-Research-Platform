@@ -6,41 +6,43 @@ Date: 2026-12-19.
 
 Phase O5 - Operational research integration.
 
-O5-A through O5-H: COMPLETE.
+O5-A through O5-I: COMPLETE.
 
-Latest acceptance: O5-H, 27/27 PASS.
-Selected protected files: 14/14 unchanged.
-Parent checkpoint: dd7dd2f.
+Latest acceptance: O5-I, 25/25 PASS.
+Selected protected files: 17/17 unchanged.
+Local synthetic dashboard preview viewed by user.
+Parent checkpoint: 1a7c83e.
 Obtain current checkpoint with git log -1.
 
 ## Next segment
 
-O5-I - Operational research dashboard and charts.
+O5-J - Final integration acceptance.
 
-Inspect existing research dashboard, HTML rendering,
-portfolio reporting and visualization interfaces.
+Verify the complete O5 integration chain:
 
-Reuse accepted dashboard infrastructure and the
-consolidated O5-H economic assessment output.
+- O5-A: Offline provider integration.
+- O5-B: Operational data-integrity gates.
+- O5-C: Point-in-time research universe.
+- O5-D: Operational strategy signals.
+- O5-E: Realistic simulated trade execution.
+- O5-F: Persistent synthetic evidence and fingerprint anchors.
+- O5-G: Comparable benchmark portfolios.
+- O5-H: Statistical uncertainty and economic assessment.
+- O5-I: Operational research dashboard and charts.
 
-Integrate:
-- Six-portfolio equity curves.
-- Comparative net returns and drawdowns.
-- Benchmark excess returns.
-- Bootstrap confidence intervals and sensitivity results.
-- Trade accounting, costs and observation coverage.
-- Numerical threshold assessments.
-- Evidence fingerprints and authorization status.
-- Explicit insufficient-evidence and synthetic-only labels.
+Perform consolidated synthetic regression and integration
+acceptance using the existing accepted modules and tests.
 
-Do not rebuild accepted infrastructure unnecessarily.
-Do not represent fixture results as empirical profitability.
-Unavailable statistical results must remain unavailable.
+Review integration boundaries, reproducibility,
+evidence integrity, protected files and authorization gates.
 
-## Remaining O5 segments
+Do not rebuild previously accepted infrastructure.
+Do not interpret synthetic engineering acceptance as
+economic profitability or independent evidence certification.
 
-O5-I: Operational research dashboard and charts.
-O5-J: Final integration acceptance.
+After successful O5-J acceptance, close Phase O5 and
+proceed to Phase O6 - Research Configuration Freeze,
+subject to the approved segmented development plan.
 
 ## Restrictions
 

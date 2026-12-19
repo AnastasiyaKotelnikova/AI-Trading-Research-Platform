@@ -4687,3 +4687,32 @@ and configuration freeze remain pending.
 
 Synthetic engineering acceptance does not establish
 economic profitability or operational authorization.
+
+## O5-I - Operational research dashboard integration
+
+Date: 2026-12-19.
+
+Accepted module:
+- app/research_dashboard_integration.py
+
+The dashboard consumes fingerprinted O5-H synthetic economic
+assessment output and reuses existing unified HTML rendering,
+styling and financial presentation infrastructure.
+
+Implemented:
+- Six-portfolio comparative equity curves.
+- Comparative drawdown curves.
+- Net returns, profit and loss, transaction costs and trade metrics.
+- Benchmark excess-return comparisons.
+- Bootstrap confidence interval visualization.
+- Block-length sensitivity tables.
+- Observation coverage and structural blockers.
+- Snapshot and research-policy numerical threshold assessments.
+- Evidence fingerprints and closed authorization gates.
+- Deterministic static HTML and dashboard fingerprints.
+
+The renderer performs no research execution, network requests,
+production data access or file writes.
+
+Unavailable statistical results remain unavailable.
+Dashboard presentation does not establish economic acceptance.

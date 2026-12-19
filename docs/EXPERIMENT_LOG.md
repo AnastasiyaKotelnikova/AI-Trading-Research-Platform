@@ -5237,3 +5237,36 @@ trade accounting contract retained.
 
 No empirical profitability evaluation was performed.
 No operational authorization was granted.
+
+## 2026-12-19 - O5-I synthetic dashboard acceptance
+
+Parent Git checkpoint: 1a7c83e.
+
+Objective:
+Integrate accepted synthetic benchmark, economic and
+statistical results into a read-only research dashboard.
+
+Acceptance:
+- Tests collected: 25.
+- Tests passed: 25.
+- Failures: zero.
+- Runtime: 98.45 seconds.
+- Warnings: one non-blocking dependency deprecation warning.
+- Selected protected files: 17/17 unchanged.
+
+Verified:
+- Six-portfolio equity and drawdown reconciliation.
+- Initial-capital baseline preservation.
+- Benchmark and transaction-cost presentation.
+- Available and unavailable confidence interval rendering.
+- Observation coverage and economic threshold presentation.
+- Fingerprint verification and mutation rejection.
+- HTML escaping and offline content security.
+- Deterministic rendering and input preservation.
+- Closed authorization gates.
+
+Local synthetic dashboard preview opened and was viewed
+by the user. Detailed screenshot inspection was not performed.
+
+Synthetic engineering acceptance only.
+No empirical profitability claim or operational authorization.
