@@ -5972,3 +5972,13 @@ Limitations:
 Next: Safety C.
 O7-A remains paused.
 Observation clock NOT STARTED.
+
+## Safety C/D - final synthetic safety integration
+
+Targeted acceptance: 86/86 tests passed (58 controller and 28 reconciliation).
+New tests: 11. Existing controller and reconciliation acceptance repeated only
+because shared state transition and snapshot behavior changed.
+Covered anchored journal creation, durable halt, stale head, conflicting writer,
+tampering, missing store, policy binding, cancellation and exit, failed halt
+persistence, lifecycle suspension, invalid lifecycle evidence and rollback review.
+Synthetic fixture only; no actual model rollback or trading.

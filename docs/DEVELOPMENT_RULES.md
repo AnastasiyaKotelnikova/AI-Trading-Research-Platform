@@ -1382,3 +1382,12 @@ decision-making and execution authority.
 
 These requirements do not authorize collection, training,
 promotion, paper trading, live trading or deployment.
+
+## Safety C/D scope protection
+
+A synthetic audit head is not proof of authenticated independent authority.
+Never authorize operational execution from a synthetic journal or lifecycle
+report. Do not assume a restarted in-memory controller has recovered financial
+state; never clear its restart block without independently validated recovery.
+Do not reopen accepted synthetic tests without material changes. Operational
+audit and isolation remain gates in the existing roadmap.

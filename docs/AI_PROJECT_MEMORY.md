@@ -4748,3 +4748,12 @@ No duplicate monitoring, feedback or governance system added.
 
 Automatic retraining, promotion and actual rollback remain
 unauthorized.
+
+## Safety engineering checkpoint - synthetic scope
+
+Safety A, B and the final C/D integration have been accepted in synthetic scope.
+The capital controller is the existing execution safety implementation; lifecycle
+decisions can halt it without introducing another model governance pipeline.
+The operational security boundary still requires independently enforced permissions,
+audit storage, recovery and credential isolation. Do not repeat accepted engineering
+work without a material defect. Resume the existing O7-A roadmap next.

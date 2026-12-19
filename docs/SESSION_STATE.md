@@ -353,3 +353,9 @@ Safety A and Safety B synthetic scopes accepted.
 O7-A temporarily paused.
 
 No training, promotion, actual rollback or trading authorization.
+
+## Current continuation checkpoint
+
+Final synthetic safety integration accepted. Next: resume O7-A from the
+existing data-contract review and segmented roadmap; do not repeat accepted
+safety work. No operational authorization or observation start.

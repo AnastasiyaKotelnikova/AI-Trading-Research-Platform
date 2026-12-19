@@ -4567,3 +4567,9 @@ Added checkpoint-bound model loading and synthetic rollback
 selection to existing modules.
 
 Sixteen new distinct safety tests accepted.
+
+## Safety C/D - synthetic safety integration
+
+Extended two existing source/test files: accepted-transition journal,
+restart-safe halt, lifecycle-to-halt binding and eleven new targeted tests.
+No additional application module, competing pipeline or new policy source.

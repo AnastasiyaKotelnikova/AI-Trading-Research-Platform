@@ -5259,3 +5259,23 @@ and fail-closed suspension decisions.
 
 Actual model deployment and authenticated administrative
 authorization remain separate operational requirements.
+
+## Final synthetic safety integration
+
+The existing SyntheticCapitalController supports an optional external synthetic
+SQLite safety journal. Genesis binds the capital policy; accepted submissions,
+fills/attempts, cancellations and emergency halts append canonical evidence and
+post-state digests before committing the staged in-memory transition. The caller
+must retain the current head independently. A stale, missing or corrupt journal
+blocks new exposure. Restart with prior transitions blocks entries because the
+portfolio has not been restored. A halt remains effective after restart.
+Model lifecycle reports can request a halt but cannot clear one, deploy a rollback
+or grant exposure. A valid halted controller can still cancel and exit; a damaged
+journal prevents journaled state transitions, requiring a separate operational
+emergency exit path in future deployment.
+
+This is tamper-evident synthetic accepted-transition evidence, not immutable/WORM
+storage, complete rejected-decision auditing, authenticated authority, financial
+restart recovery, or OS-level process isolation. Legacy in-memory fixtures remain
+available solely for synthetic tests. Operational controls must not rely on these
+fixtures as an independent security boundary.

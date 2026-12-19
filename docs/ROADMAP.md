@@ -4164,3 +4164,12 @@ Safety B synthetic scope accepted.
 Continue Safety C and Safety D before resuming O7-A.
 
 Operational deployment gates remain unchanged.
+
+## Safety integration checkpoint
+
+Offline safety C/D engineering closes within synthetic scope. Resume O7-A
+prospective observation launch preparation under the existing segmented roadmap.
+Independent operational security, immutable audit retention, broker permission
+restriction, reconciled restart, emergency exit paths and independently tested
+financial and security controls remain mandatory before autonomous execution.
+No observation clock or trading authorization is established by this checkpoint.

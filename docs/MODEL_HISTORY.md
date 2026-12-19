@@ -1311,3 +1311,9 @@ model-independent.
 
 Future AI/ML revalidation requires separate authorization
 and independently acceptable evaluation evidence.
+
+## Safety lifecycle integration
+
+Model lifecycle evidence is connected to the synthetic capital controller's
+one-way halt. No model artifact, champion, registry, training result or rollback
+deployment was changed by this checkpoint.
