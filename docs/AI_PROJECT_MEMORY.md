@@ -4708,3 +4708,22 @@ Files:
 - tests/test_alpaca_provider.py
 
 Next segment: O5-B - Data Integrity.
+
+## AUTONOMOUS-SAFETY-GOVERNANCE-2026-12-19
+
+The platform must support bounded autonomy without self-authorization.
+
+The owner retains independent authority over protected policies,
+capital, credentials, code deployment, model promotion and shutdown.
+
+OpenAI may assist development but must remain outside operational
+decision-making and execution authority.
+
+Permanent safety requirements: DEVELOPMENT_RULES.md.
+Target architecture: ARCHITECTURE.md.
+Implementation sequence: SEGMENTED_DEVELOPMENT_PLAN.md.
+
+Reuse existing modules before creating new functionality.
+
+Safety requirements are documented, not operationally certified.
+No training, promotion, collection or trading authorization granted.

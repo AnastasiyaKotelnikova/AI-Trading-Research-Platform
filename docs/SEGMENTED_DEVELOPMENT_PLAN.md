@@ -358,3 +358,54 @@ Full-universe coverage, independent price accuracy,
 reverse splits, ticker continuity and account-specific
 retention permissions remain uncertified.
 
+
+## AUTONOMOUS-SAFETY-GOVERNANCE-2026-12-19
+
+### Mandatory safety integration across existing operational phases
+
+No new operational phase is introduced.
+
+O7 - Prospective Economic Validation:
+- Preserve the frozen research configuration.
+- Maintain evidence integrity and applicable monitoring requirements.
+- Do not interrupt prospective validation for unrelated development.
+- Do not change observation methodology without governed review.
+
+O8 - AI/ML Champion Revalidation:
+- Reuse accepted model governance and monitoring components.
+- Verify drift detection and controlled retraining recommendations.
+- Establish independent promotion and rollback authorization.
+- Preserve champion protection and reserved evaluation data.
+
+O9 - Controlled Paper Trading:
+- Verify independent risk and capital authorization.
+- Enforce a single authorized execution path.
+- Establish emergency shutdown and reconciliation.
+- Verify protected policies, credentials and audit evidence.
+- Complete applicable safety acceptance before paper execution.
+
+O10 - Operational Automation:
+- Verify process and operating-system permission isolation.
+- Enforce restricted credentials and protected configuration.
+- Verify unattended monitoring, failure handling and recovery.
+- Prevent unauthorized model, policy and execution changes.
+- Complete applicable safety gates before autonomous operation.
+
+O11 - Live Trading Readiness:
+- Require independent software and security review.
+- Independently verify financial calculations and execution controls.
+- Verify broker permissions and emergency shutdown.
+- Require economic acceptance and explicit owner authorization.
+
+Applicable protections must be accepted before the activity
+they protect begins, regardless of phase placement.
+
+Independent external audit remains mandatory before live trading.
+
+Use DEVELOPMENT_RULES.md as the authoritative safety policy.
+
+Do not create duplicate modules or repeat accepted test suites
+without material evidence or a new acceptance requirement.
+
+Current O7-A work remains unchanged.
+No operational authorization is granted by this update.

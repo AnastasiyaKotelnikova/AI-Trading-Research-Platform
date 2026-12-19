@@ -5187,3 +5187,49 @@ O7 data contract review and segmented development plan.
 
 Do not reopen accepted synthetic adjustment tests without
 material evidence of a defect or a changed requirement.
+
+## AUTONOMOUS-SAFETY-GOVERNANCE-2026-12-19
+
+### Target independent safety architecture
+
+Status: Required target architecture; operational acceptance pending.
+
+Market data
+    -> Local ML predictions
+    -> Research decision engine
+    -> Independent risk and capital authorization
+    -> Protected execution gateway
+    -> Authorized broker interface
+    -> Independent monitoring and reconciliation
+
+The system owner controls protected policies and administrative
+permissions independently of the research and learning processes.
+
+Existing implementation candidates identified by repository inspection:
+
+- app/position_sizing.py
+- app/risk_engine.py
+- app/portfolio_risk_manager.py
+- app/research_paper_capital.py
+- app/research_paper_execution.py
+- app/research_paper_reconciliation.py
+- app/research_governance_workflow.py
+- app/champion_manager.py
+- app/data_drift_monitor.py
+- app/drift_detector.py
+- app/research_model_rolling_performance.py
+- app/research_model_retraining_policy.py
+- app/research_model_monitoring_dashboard.py
+
+These are reuse candidates, not certified operational controls.
+
+Synthetic financial and execution acceptance must not be
+interpreted as operational security acceptance.
+
+Verify actual call paths, permissions and enforcement before
+selecting authoritative implementation components.
+
+Reuse existing validated logic and avoid parallel implementations.
+
+Permanent authority restrictions are defined in DEVELOPMENT_RULES.md.
+Implementation scheduling is defined in SEGMENTED_DEVELOPMENT_PLAN.md.

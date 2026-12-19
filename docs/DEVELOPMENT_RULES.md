@@ -1304,3 +1304,81 @@ Review publication scope for credentials, proprietary
 market data and generated artifacts.
 
 See OPERATIONAL_RESEARCH_CONTRACT.md.
+
+# Autonomous Trading Safety and Governance
+
+## AUTONOMOUS-SAFETY-GOVERNANCE-2026-12-19
+
+Status: Mandatory development requirements.
+Operational implementation and acceptance remain pending.
+
+### Permanent authority restrictions
+
+1. The system owner retains exclusive administrative authority.
+2. The learning system cannot modify its own safety policies.
+3. The learning system cannot increase authorized capital or exposure.
+4. The learning system cannot approve its own code modifications.
+5. The learning system cannot authorize its own model promotion.
+6. The learning system cannot disable monitoring, logging or shutdown.
+7. The learning system cannot access unrestricted broker credentials.
+8. The system owner retains independent emergency shutdown authority.
+
+### Mandatory safety mechanisms
+
+- Independent risk controller outside learning-system authority.
+- Protected hard capital and exposure limits.
+- Independent emergency kill switch.
+- Tamper-evident audit records with independently protected retention.
+- Model and data drift detection.
+- Independently authorized model rollback or trading suspension.
+- Restricted broker credentials and execution permissions.
+- Independent adversarial safety and security testing.
+
+### Enforcement requirements
+
+Safety restrictions must be enforced through software architecture,
+process isolation, operating-system permissions and protected
+configuration rather than documentation alone.
+
+All execution authorization must fail closed.
+
+Missing, stale, invalid or unverifiable authorization must prevent
+new exposure-increasing orders.
+
+Emergency shutdown must prevent new exposure-increasing orders
+and support controlled cancellation and reconciliation.
+Existing positions must remain visible to independent monitoring.
+
+Rollback must use an independently authorized and validated model.
+If no suitable model remains available, suspend new trading activity.
+
+Research processes must not possess authority to change protected
+policies, broker permissions, production models or audit retention.
+
+### Development restrictions
+
+Search existing modules before creating new functionality.
+
+Reuse accepted financial calculations, capital protection,
+execution controls, reconciliation, monitoring and governance.
+
+Do not create competing pipelines, feedback systems, policy
+authorities, model registries or execution gateways.
+
+Do not reopen accepted engineering milestones without material
+evidence of a defect or a new mandatory requirement.
+
+Independent safety testing must cover unauthorized access,
+policy modification, execution bypass, stale authorization,
+monitoring failure, audit tampering and recovery.
+
+Before live trading, require an independent software, security
+and financial-calculation audit covering external connections,
+filesystem modifications, credential access, execution paths,
+model replacement, shutdown and reconciliation.
+
+OpenAI may assist development but must remain outside operational
+decision-making and execution authority.
+
+These requirements do not authorize collection, training,
+promotion, paper trading, live trading or deployment.
