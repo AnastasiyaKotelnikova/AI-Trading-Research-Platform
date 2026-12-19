@@ -5315,3 +5315,34 @@ engineering acceptance. This does not establish empirical
 profitability, real-data readiness or operational authorization.
 
 Next phase: O6 - Research Configuration Freeze.
+
+## 2026-12-19 - O6-A configuration acceptance
+
+Parent Git checkpoint: 537b562.
+
+Objective:
+Reconcile existing research implementation with approved
+strategy and portfolio policies.
+
+Explicit user approvals:
+- NYSE and Nasdaq listed common-stock research universe.
+- Existing allocation, entry ordering, stop/target reference
+  and tenth-session time-exit conventions.
+
+Accepted approved values differ from synthetic fixtures:
+- Holding period: 10 rather than 5 sessions.
+- Target: 10% rather than 8%.
+- Planned risk per trade: 1% rather than 2%.
+- Aggregate planned risk: 5% rather than 6%.
+
+Acceptance: 15/15 checks passed.
+Selected protected files: 13/13 unchanged.
+
+Verified explicit configuration constructors, capital
+protection parameters and isolated synthetic exit boundaries.
+
+Cost constructor compatibility used existing O3 base
+assumptions only. O6-C cost configuration remains pending.
+
+No portfolio simulation or empirical economic assessment
+performed. No operational authorization granted.

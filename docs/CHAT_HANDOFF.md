@@ -4,52 +4,35 @@ Date: 2026-12-19.
 
 ## Verified development position
 
-Phase O5 - Operational research integration: COMPLETE.
+Phase O5: COMPLETE - 231/231 PASS.
+Phase O6-A: COMPLETE.
 
-O5-A through O5-J: COMPLETE.
+Latest acceptance: 15/15 PASS.
+Selected protected files: 13/13 unchanged.
 
-Final consolidated acceptance: 231/231 PASS.
-Selected protected files: 30/30 unchanged.
-Detected Python network attempts: zero.
-Zero failures, errors or skipped tests.
+Parent checkpoint: 537b562.
+Obtain current checkpoint using git log -1.
 
-Acceptance evidence:
-docs/O5_INTEGRATION_ACCEPTANCE.json
-
-Tested checkpoint: 06a0984.
-Obtain current checkpoint with git log -1.
-
-## Next phase
-
-O6 - Research Configuration Freeze.
-
-Objective:
-Establish a fixed, reproducible experiment before
-empirical profitability evaluation.
-
-Follow docs/SEGMENTED_DEVELOPMENT_PLAN.md and the
-existing approved operational research policies.
+Approved configuration record:
+docs/O6_STRATEGY_PORTFOLIO_CONFIGURATION.json
 
 ## Next segment
 
-O6-A - Strategy and portfolio configuration.
+O6-B - Approved economic acceptance thresholds.
 
-Inspect existing accepted research contracts, strategy
-configuration, portfolio configuration and prospective
-protocol definitions.
+Use the previously approved operational research contract.
+Reconcile approved economic threshold semantics with the
+accepted O5-H assessment infrastructure.
 
-Reuse accepted infrastructure and approved policies.
-Distinguish approved research assumptions from temporary
-synthetic fixture values.
+Preserve strict-positive return and benchmark excess-return
+requirements. Distinguish approved research thresholds from
+synthetic protocol fixture thresholds.
 
-Identify unresolved configuration decisions before
-formal approval.
+Do not revise existing approved economic policies without
+material evidence or explicit user authorization.
 
-Do not freeze unapproved assumptions or authorize execution.
+## Remaining O6 segments
 
-## O6 segments
-
-O6-A: Strategy and portfolio configuration.
 O6-B: Approved economic acceptance thresholds.
 O6-C: Transaction costs and benchmark rules.
 O6-D: Fixed prospective evaluation calendar.
@@ -70,12 +53,10 @@ No paper or live trading.
 Provider licensing restrictions remain active.
 
 Independent external anchor trust remains unestablished.
-Final statistical policy remains pending.
-Configuration is not frozen.
+Full configuration freeze remains pending.
 Economic acceptance is not established.
 
 GitHub push and USB backup deferred.
 
 Follow the Development Control Protocol.
-Git history and permanent project documentation
-remain authoritative.
+Git history and permanent documentation remain authoritative.

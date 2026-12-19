@@ -4746,3 +4746,31 @@ economic acceptance and operational authorization
 remain unestablished.
 
 Next phase: O6 - Research Configuration Freeze.
+
+## O6-A - Approved strategy and portfolio configuration
+
+Date: 2026-12-19.
+
+Configuration record:
+docs/O6_STRATEGY_PORTFOLIO_CONFIGURATION.json
+
+Approved:
+- Model-independent long-only momentum.
+- USD 7000 simulated starting capital.
+- NYSE and Nasdaq listed common stocks.
+- Existing approved price, liquidity and trend requirements.
+- Five concurrent positions maximum.
+- 20% maximum position weight.
+- 90% maximum exposure and 10% minimum cash reserve.
+- 40% maximum sector exposure.
+- 1% planned risk per trade and 5% aggregate planned risk.
+- 5% stop, 10% target and ten-session holding period.
+- Next-session opening entry.
+- Existing approved allocation and execution conventions.
+- Tenth-session close time exit after stop and target checks.
+
+Legacy scheduler defaults and synthetic protocol fixtures
+are not authorized as actual experiment configuration.
+
+Strategy and portfolio configuration approved.
+Full experiment configuration freeze remains pending O6-E.

@@ -1,0 +1,175 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-12-19",
+  "segment": "O6-A",
+  "status": "O6-A_APPROVED_PENDING_FULL_CONFIGURATION_FREEZE",
+  "parent_git_checkpoint": "537b562",
+  "policy_source": {
+    "path": "docs/OPERATIONAL_RESEARCH_CONTRACT.md",
+    "sha256": "78b5b4a73c8c7a0813ea7fc65b82133a0060b7f6f7bdb1266868c736dbab727a",
+    "sections": [
+      5,
+      6
+    ]
+  },
+  "strategy": {
+    "name": "MODEL_INDEPENDENT_LONG_ONLY_MOMENTUM",
+    "direction": "LONG_ONLY",
+    "model_usage": "MODEL_INDEPENDENT",
+    "minimum_price_usd": 5.0,
+    "minimum_average_daily_dollar_volume_usd": 1000000,
+    "momentum_lookback_sessions": 20,
+    "liquidity_lookback_sessions": 20,
+    "warmup_sessions": 50,
+    "momentum_formula": "adjusted_close_t / adjusted_close_t_minus_20 - 1",
+    "momentum_rule": "STRICTLY_POSITIVE",
+    "trend_rule": "ADJUSTED_CLOSE_GT_SMA20_GT_SMA50",
+    "ranking_rule": "MOMENTUM_DESC_SYMBOL_ASC",
+    "signal_timing": "AFTER_COMPLETED_SESSION",
+    "earliest_entry": "NEXT_SESSION_OPEN",
+    "signal_price_basis": "POINT_IN_TIME_ADJUSTED_CLOSE",
+    "execution_price_basis": "AS_TRADED_UNADJUSTED",
+    "liquidity_basis": "AS_TRADED_CLOSE_TIMES_SHARE_VOLUME"
+  },
+  "universe": {
+    "implemented_security_type": "COMMON_STOCK",
+    "contemporaneous_membership_required": true,
+    "canonical_identity_required": true,
+    "verified_sector_required": true,
+    "verified_corporate_actions_required": true,
+    "complete_required_session_history": true,
+    "allowed_exchanges": [
+      "NASDAQ",
+      "NYSE"
+    ],
+    "exchange_policy_status": "APPROVED"
+  },
+  "portfolio": {
+    "starting_capital": 7000,
+    "max_positions": 5,
+    "max_position_weight": 0.2,
+    "max_total_exposure": 0.9,
+    "minimum_cash_weight": 0.1,
+    "max_sector_weight": 0.4,
+    "max_trade_risk_weight": 0.01,
+    "max_portfolio_risk_weight": 0.05,
+    "stop_pct": 5,
+    "target_pct": 10,
+    "holding_sessions": 10,
+    "entry_delay_sessions": 1,
+    "leverage": false,
+    "whole_shares_only": true,
+    "margin_allowed": false,
+    "duplicate_active_positions_allowed": false,
+    "increase_on_repeated_signals_allowed": false,
+    "entry_session_counts_as_one": true,
+    "same_bar_policy": "STOP_FIRST",
+    "stop_gap_policy": "ADVERSE_OPENING_PRICE",
+    "missing_entry_price_policy": "REJECT",
+    "fabricated_execution_prices_allowed": false,
+    "unresolved_corporate_actions_policy": "BLOCK",
+    "apply_all_capital_limits_simultaneously": true
+  },
+  "implementation_reconciliation": {
+    "signal_constants": {
+      "PRICE_BASIS": "POINT_IN_TIME_ADJUSTED_CLOSE",
+      "LIQUIDITY_BASIS": "AS_TRADED_CLOSE_TIMES_SHARE_VOLUME",
+      "WARMUP_SESSIONS": 50,
+      "MOMENTUM_SESSIONS": 20,
+      "LIQUIDITY_SESSIONS": 20,
+      "MINIMUM_PRICE": 5.0,
+      "MINIMUM_DOLLAR_VOLUME": 1000000.0
+    },
+    "universe_constants": {
+      "MIN_PRICE": 5.0,
+      "MIN_DOLLAR_VOLUME": 1000000.0,
+      "LIQUIDITY_LOOKBACK": 20,
+      "MIN_WARMUP": 50
+    },
+    "legacy_scheduler_defaults": {
+      "starting_capital": 7000.0,
+      "max_positions": 5,
+      "allocation_pct": 20.0,
+      "hold_sessions": 5,
+      "stop_pct": 5.0,
+      "target_pct": 8.0,
+      "round_trip_cost_pct": 0.5,
+      "execution_costs": null
+    },
+    "synthetic_fixture_differences": {
+      "max_trade_risk_weight": {
+        "synthetic_fixture": 0.02,
+        "approved_research_policy": 0.01
+      },
+      "max_portfolio_risk_weight": {
+        "synthetic_fixture": 0.06,
+        "approved_research_policy": 0.05
+      },
+      "target_pct": {
+        "synthetic_fixture": 8,
+        "approved_research_policy": 10
+      },
+      "holding_sessions": {
+        "synthetic_fixture": 5,
+        "approved_research_policy": 10
+      }
+    },
+    "legacy_defaults_authorized_for_actual_experiment": false,
+    "synthetic_fixture_authorized_for_actual_experiment": false,
+    "time_exit_source_sha256": "06d1e85df11a6d83c8f21890074f9b89f3a9c5405379f978e1330eef5ea2757b",
+    "time_exit_semantics_review_pending": false,
+    "approved_exit_semantics_synthetic_verified": true
+  },
+  "remaining_configuration_segments": [
+    "O6-B",
+    "O6-C",
+    "O6-D",
+    "O6-E"
+  ],
+  "configuration_frozen": false,
+  "economic_acceptance": false,
+  "operational_authorization": false,
+  "collection_authorized": false,
+  "execution_authorized": false,
+  "training_authorized": false,
+  "paper_trading_authorized": false,
+  "live_trading_authorized": false,
+  "approved_execution_conventions": {
+    "allocation_rule": "REQUEST_20_PERCENT_PREVIOUS_CLOSING_EQUITY_SUBJECT_TO_ALL_CAPS",
+    "entry_exit_processing": "PROCESS_NEW_OPEN_ENTRIES_BEFORE_SESSION_EXITS",
+    "stop_target_reference": "RAW_MARKET_OPEN_REFERENCE_ADJUSTED_FOR_VERIFIED_SPLITS",
+    "holding_period_exit": "TENTH_SESSION_CLOSE_IF_NO_PRIOR_STOP_OR_TARGET_EXIT"
+  },
+  "approval": {
+    "date": "2026-12-19",
+    "method": "EXPLICIT_USER_APPROVAL",
+    "exchange_universe_approved": true,
+    "execution_conventions_approved": true,
+    "scope": "STRATEGY_AND_PORTFOLIO_RESEARCH_CONFIGURATION_ONLY",
+    "full_experiment_approval": false
+  },
+  "acceptance": {
+    "status": "PASS",
+    "checks": 15,
+    "passed": 15,
+    "failed": 0,
+    "check_names": [
+      "Configuration draft status",
+      "Approved research contract integrity",
+      "Time-exit implementation integrity",
+      "Approved strategy and portfolio parameters",
+      "User-approved operational research conventions",
+      "Explicit approved engine configuration",
+      "Approved capital protection limits",
+      "Entry session counted as session one",
+      "Position remains eligible through ninth session",
+      "Tenth-session closing-price time exit",
+      "Stop precedence over time exit",
+      "Ten-percent target precedence over time exit",
+      "Conservative same-bar stop priority",
+      "Adverse opening-gap exit",
+      "All authorization restrictions preserved"
+    ],
+    "scope": "CONFIGURATION_AND_SYNTHETIC_BOUNDARY_CHECKS"
+  }
+}
