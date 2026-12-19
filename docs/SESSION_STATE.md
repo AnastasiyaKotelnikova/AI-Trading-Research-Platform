@@ -57,3 +57,14 @@ Observation clock is not started.
 GitHub push and USB backup deferred.
 
 Follow docs/CHAT_HANDOFF.md.
+
+
+## Current session checkpoint ? 2026-12-19
+
+O6-E Fidelity fee-aware synthetic implementation accepted.
+See docs/O6_FIDELITY_COST_ACCEPTANCE.md.
+
+Formal configuration freeze remains pending.
+Observation clock has NOT STARTED.
+
+Next: Review remaining O6 configuration-freeze requirements.

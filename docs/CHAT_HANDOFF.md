@@ -78,3 +78,15 @@ GitHub push and USB backup deferred.
 
 Follow the Development Control Protocol.
 Git history and permanent documentation remain authoritative.
+
+
+## Current checkpoint ? supersedes earlier O6-E handoff
+
+O6-E Fidelity fee-aware synthetic implementation accepted.
+
+Read docs/O6_FIDELITY_COST_ACCEPTANCE.md.
+
+Next: Verify remaining O6 configuration-freeze requirements
+against the permanent development plan.
+
+All existing operational restrictions remain active.

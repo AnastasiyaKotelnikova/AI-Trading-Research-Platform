@@ -4273,3 +4273,13 @@ research universe eligibility and existing infrastructure.
 - Verified 31/31 selected protected files unchanged.
 - Preserved all operational restrictions.
 - Configuration freeze remains pending.
+
+
+## 2026-12-19 ? O6-E Fidelity fee-aware execution
+
+- Added isolated synthetic Fidelity cost accounting.
+- Integrated sell-side assessment into fixed-window execution,
+  capital protection, comparable benchmarks and economic reporting.
+- Preserved existing configuration fingerprints.
+- Targeted synthetic test execution succeeded.
+- No operational authorization granted.

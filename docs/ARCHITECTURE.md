@@ -4945,3 +4945,15 @@ Known threshold failures precede unavailable metrics.
 Interim review cannot authorize favorable early stopping.
 
 All operational authorization gates remain closed.
+
+
+## O6-E ? Isolated Fidelity fee-aware research path
+
+The research_fidelity_* modules implement a separately
+fingerprinted synthetic execution and economic-assessment path.
+
+The previously accepted zero-fee scheduler, fixed-window
+calendar and configuration binding remain unchanged.
+
+See docs/O6_FIDELITY_COST_ACCEPTANCE.md and
+docs/O6_FIDELITY_COST_CONFIGURATION.json.
