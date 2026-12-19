@@ -312,3 +312,39 @@ Files:
 - tests/test_alpaca_provider.py
 
 Next segment: O5-B - Data Integrity.
+
+## O5-B - Data Integrity Closure (2026-12-19)
+
+Checkpoint: O5-B-CLOSURE-20261219
+Status: COMPLETE - Offline synthetic engineering acceptance.
+Previous Git checkpoint: f694a54.
+
+Implemented:
+- Reused accepted O5-A provider normalization.
+- XNYS exchange-session validation.
+- Missing and unexpected session rejection.
+- Chronological and daily timestamp validation.
+- Completed-session availability checks.
+- SHA-256 source and request fingerprints.
+- Fail-closed exception handling.
+
+Acceptance: 21/21 targeted tests PASS.
+Execution time: 0.478 seconds.
+
+Affected source files:
+- app/providers/alpaca.py
+- tests/test_alpaca_data_integrity.py
+
+Restrictions:
+- Market-data budget: $0.
+- Network and persistent collection disabled.
+- Source authenticity and corporate-action certification pending.
+- Operational approval remains False.
+- No production deployment, model training, champion replacement,
+  reserved evaluation data modification or trading authorized.
+
+Next segment: O5-C - Research Universe.
+Objective: Point-in-time stock eligibility.
+
+GitHub push deferred.
+This checkpoint supersedes earlier operational status entries.

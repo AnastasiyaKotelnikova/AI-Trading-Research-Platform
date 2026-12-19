@@ -266,3 +266,180 @@ class RequestBudget:
         self._timestamps.append(now)
 
         return RATE_LIMIT_PER_MINUTE - len(self._timestamps)
+
+
+class DataIntegrityError(ValueError):
+    """Reject data that fails operational integrity requirements."""
+
+
+def normalize_validated_history_pages(
+    symbol, pages, *, start, end, now
+):
+    """Validate synthetic daily history entirely in memory."""
+
+    try:
+        import hashlib
+        import json
+        import exchange_calendars as xcals
+
+        if (
+            NETWORK_ENABLED
+            or PERSISTENT_COLLECTION_ENABLED
+            or MONTHLY_BUDGET_USD != 0
+        ):
+            raise DataIntegrityError(
+                "Offline protection boundary violated"
+            )
+
+        symbol = _symbol(symbol)
+
+        request = build_history_request(
+            symbol, start, end, now
+        )
+
+        start = _utc(start)
+        end = _utc(end)
+        now = _utc(now)
+
+        # Canonical in-memory snapshot of response pages.
+        source_bytes = json.dumps(
+            list(pages),
+            sort_keys=True,
+            separators=(",", ":"),
+            allow_nan=False,
+        ).encode("utf-8")
+
+        snapshot = json.loads(source_bytes)
+
+        # Reuse accepted O5-A normalization and validation.
+        result = normalize_history_pages(
+            symbol,
+            snapshot,
+            start=start,
+            end=end,
+            now=now,
+        )
+
+        # Reject incorrect source chronology before relying
+        # on the normalized, sorted DataFrame.
+        previous = None
+
+        for _, payload in snapshot:
+            for bar in payload["bars"].get(symbol, []):
+                timestamp = _utc(bar["t"])
+
+                if previous is not None and timestamp <= previous:
+                    raise DataIntegrityError(
+                        "Nonmonotonic source chronology"
+                    )
+
+                local = timestamp.astimezone(NY)
+
+                if local.time() != datetime.min.time():
+                    raise DataIntegrityError(
+                        "Unexpected daily bar timestamp"
+                    )
+
+                previous = timestamp
+
+        first_day = start.astimezone(NY).date()
+        last_day = end.astimezone(NY).date()
+
+        calendar = xcals.get_calendar(
+            "XNYS",
+            start=first_day - timedelta(days=7),
+            end=last_day + timedelta(days=7),
+        )
+
+        expected = set()
+
+        for label in calendar.sessions_in_range(
+            pd.Timestamp(first_day),
+            pd.Timestamp(last_day),
+        ):
+            day = pd.Timestamp(label).date()
+
+            bar_timestamp = datetime.combine(
+                day,
+                datetime.min.time(),
+                tzinfo=NY,
+            ).astimezone(timezone.utc)
+
+            if not start <= bar_timestamp <= end:
+                continue
+
+            close = _utc(
+                pd.Timestamp(
+                    calendar.session_close(label)
+                ).to_pydatetime()
+            )
+
+            available_at = close + timedelta(
+                minutes=SAFETY_DELAY_MINUTES
+            )
+
+            if available_at > now:
+                raise DataIntegrityError(
+                    f"Session not yet available: {day}"
+                )
+
+            expected.add(day)
+
+        if not expected:
+            raise DataIntegrityError(
+                "No completed expected exchange sessions"
+            )
+
+        actual = set(result["Date"].dt.date)
+
+        unexpected = sorted(actual - expected)
+        missing = sorted(expected - actual)
+
+        if unexpected:
+            raise DataIntegrityError(
+                f"Unexpected exchange sessions: {unexpected}"
+            )
+
+        if missing:
+            raise DataIntegrityError(
+                f"Missing exchange sessions: {missing}"
+            )
+
+        request_bytes = json.dumps(
+            request,
+            sort_keys=True,
+            separators=(",", ":"),
+            allow_nan=False,
+        ).encode("utf-8")
+
+        result.attrs.update({
+            "exchange_sessions_validated": True,
+            "data_integrity_validated": True,
+            "calendar": "XNYS",
+            "calendar_version": xcals.__version__,
+            "expected_sessions": len(expected),
+            "observed_sessions": len(actual),
+            "missing_sessions": (),
+            "source_sha256": hashlib.sha256(
+                source_bytes
+            ).hexdigest(),
+            "request_sha256": hashlib.sha256(
+                request_bytes
+            ).hexdigest(),
+            "request_parameters": request,
+            "validated_at_utc": now.isoformat(),
+            "source_kind": "synthetic_offline",
+            "source_authenticated": False,
+            "corporate_actions_validated": False,
+            "operationally_approved": False,
+        })
+
+        return result
+
+    except DataIntegrityError:
+        raise
+
+    except Exception as exc:
+        raise DataIntegrityError(
+            f"Data integrity validation failed: {exc}"
+        ) from exc
