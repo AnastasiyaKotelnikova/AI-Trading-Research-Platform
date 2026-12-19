@@ -5927,3 +5927,48 @@ including drift monitoring, promotion authorization and rollback.
 
 O7-A remains paused. Frozen configuration and champion protected.
 Observation clock NOT STARTED.
+
+## SAFETY-B-ACCEPTANCE-2026-12-19
+
+Status: Synthetic model lifecycle safety accepted.
+
+Extended existing model loader and retraining policy.
+No new application modules or feedback systems.
+
+Accepted controls:
+- Checkpoint-bound model identity and artifact verification.
+- Rejection of versioned champion artifact mismatches.
+- Status CSV cannot independently select another model.
+- Verified bytes passed to existing model loading interface.
+- Synthetic selection of a preapproved healthy rollback model.
+- Rejection of retired, corrupted or unhealthy models.
+- Suspension when monitoring evidence is insufficient or stale.
+- Existing training and promotion restrictions preserved.
+
+Acceptance:
+- Existing retraining policy: 28/28 PASS.
+- New lifecycle safety: 11/11 PASS.
+- New loader safety: 5/5 PASS.
+- Combined targeted acceptance: 44/44 PASS.
+- Additional subtests: 5/5 PASS.
+- New distinct Safety B tests: 16.
+- Combined new Safety A and B tests: 27.
+- Runtime: 1.09 seconds.
+- Loader tests used mocked deserialization.
+
+Accepted working-copy SHA-256 fingerprints:
+- app/model_loader.py: cd0a5d5dceb83b780deec3878a7ec1758b6ea8adca28a9ea41586fd16523e154
+- app/research_model_retraining_policy.py: 261aafffbef8301dd91c498a83777f3859cd686db403be60a6b824256eeee8fb
+- tests/test_research_governance_workflow.py: 2eebc50dfd36949b538af55457457fa5540647cca96ba5c62f551b63263fa206
+- tests/test_research_model_retraining_policy.py: 486c861fce3990a8ac9d4c0b86d60560d4a6edeb5c3041621910045402c87b57
+
+Limitations:
+- Actual champion file equality not tested against production data.
+- No production model was deserialized during acceptance.
+- No actual model rollback or champion replacement.
+- Lifecycle anchors do not authenticate administrative authority.
+- Operational security and independent safety enforcement pending.
+
+Next: Safety C.
+O7-A remains paused.
+Observation clock NOT STARTED.

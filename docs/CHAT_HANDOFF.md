@@ -368,3 +368,13 @@ and champion governance components.
 
 Do not reopen accepted Safety A without material evidence.
 Resume O7-A after the additional safety work.
+
+## SAFETY-B-ACCEPTANCE-2026-12-19
+
+Safety A and Safety B accepted.
+
+Next: Safety C - persistent emergency shutdown, protected audit
+evidence and independent administrative permissions.
+
+Do not repeat accepted safety tests without material reason.
+Preserve champion, frozen O7 configuration and operational locks.

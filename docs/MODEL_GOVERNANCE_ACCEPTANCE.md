@@ -248,3 +248,21 @@ Live trading remains unauthorized.
 - No destructive Git operations.
 
 End of acceptance record.
+
+## SAFETY-B-ACCEPTANCE-2026-12-19
+
+Addendum to historical governance acceptance.
+
+Existing protected application checkpoint sources were not
+modified by this safety implementation.
+
+The model loader and research retraining policy were strengthened.
+Their new acceptance evidence and fingerprints are recorded in
+EXPERIMENT_LOG.md.
+
+The existing governance test file was extended with five
+model-loader safety tests. Its historical checkpoint fingerprint
+remains a historical record.
+
+No actual champion revalidation, model promotion, training,
+production deployment or economic acceptance was performed.

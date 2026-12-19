@@ -485,3 +485,260 @@ def recommend_retraining(
     result["report_fingerprint"] = _fingerprint(result)
 
     return result
+
+
+
+def assess_model_lifecycle(
+    *,
+    policy,
+    expected_policy_fingerprint,
+    artifacts,
+    health_reports,
+    as_of,
+    fixture_mode=False,
+):
+    """Synthetic lifecycle decision; never changes model artifacts.
+
+    The caller supplies an externally retained policy fingerprint.
+    It is a synthetic anchor, not administrative authentication.
+    """
+
+    from hashlib import sha256
+
+    from app.research_governance_workflow import (
+        RETIRED_MODELS,
+    )
+
+    if fixture_mode is not True:
+        raise PermissionError("Synthetic fixture mode required")
+
+    result = {
+        "status": "SYNTHETIC_MODEL_LIFECYCLE_COMPLETE",
+        "as_of": None,
+        "policy_fingerprint": None,
+        "active_model_id": None,
+        "selected_model_id": None,
+        "decision": "SUSPEND_NEW_EXPOSURE",
+        "reason": None,
+        "synthetic_new_exposure_blocked": True,
+        "verified_models": {},
+        "research_only": True,
+        "fixture_mode": True,
+        "model_loaded": False,
+        "registry_modified": False,
+        "champion_replaced": False,
+        "rollback_executed": False,
+        "independent_authority_verified": False,
+    }
+
+    result.update({
+        field: False
+        for field in AUTHORIZATION_FIELDS
+    })
+
+    def finish(reason, decision="SUSPEND_NEW_EXPOSURE",
+               selected=None):
+
+        result["reason"] = reason
+        result["decision"] = decision
+        result["selected_model_id"] = selected
+
+        result["synthetic_new_exposure_blocked"] = (
+            selected is None
+        )
+
+        result["report_fingerprint"] = _fingerprint(result)
+
+        return result
+
+    def digest_valid(value):
+        return (
+            type(value) is str
+            and len(value) == 64
+            and all(c in "0123456789abcdef" for c in value)
+        )
+
+    def entry_id(entry):
+
+        if type(entry) is not dict or set(entry) != {
+            "model_id",
+            "artifact_sha256",
+            "health_report_fingerprint",
+        }:
+            raise ValueError("Invalid approved model entry")
+
+        model_id = _identity(entry["model_id"])
+
+        if model_id in RETIRED_MODELS:
+            raise ValueError("Retired model")
+
+        if not all(
+            digest_valid(entry[field])
+            for field in (
+                "artifact_sha256",
+                "health_report_fingerprint",
+            )
+        ):
+            raise ValueError("Invalid model fingerprint")
+
+        return model_id
+
+    try:
+        cutoff = _timestamp(as_of)
+        result["as_of"] = cutoff.isoformat()
+
+        if type(policy) is not dict or set(policy) != {
+            "active",
+            "rollback",
+            "valid_from",
+            "valid_until",
+            "maximum_report_age_days",
+        }:
+            raise ValueError("Invalid lifecycle policy")
+
+        fingerprint = _fingerprint(policy)
+
+        if (
+            not digest_valid(expected_policy_fingerprint)
+            or fingerprint != expected_policy_fingerprint
+        ):
+            raise ValueError("Policy anchor mismatch")
+
+        result["policy_fingerprint"] = fingerprint
+
+        start = _timestamp(policy["valid_from"])
+        end = _timestamp(policy["valid_until"])
+
+        if not start <= cutoff < end:
+            raise ValueError("Lifecycle policy outside validity")
+
+        age = policy["maximum_report_age_days"]
+
+        if type(age) is not int or not 1 <= age <= 3650:
+            raise ValueError("Invalid monitoring age policy")
+
+        active = policy["active"]
+        fallback = policy["rollback"]
+
+        active_id = entry_id(active)
+
+        result["active_model_id"] = active_id
+
+        permitted = {active_id}
+
+        if fallback is not None:
+            fallback_id = entry_id(fallback)
+
+            if fallback_id == active_id:
+                raise ValueError("Rollback identity conflict")
+
+            permitted.add(fallback_id)
+
+        if not isinstance(artifacts, Mapping):
+            raise ValueError("Artifact inventory required")
+
+        if not isinstance(health_reports, Mapping):
+            raise ValueError("Health inventory required")
+
+        if set(artifacts) - permitted:
+            raise ValueError("Unapproved model artifact")
+
+        if set(health_reports) - permitted:
+            raise ValueError("Unapproved model health report")
+
+    except Exception:
+        return finish("INVALID_OR_EXPIRED_POLICY")
+
+    def verify(entry):
+
+        model_id = entry["model_id"]
+
+        content = artifacts[model_id]
+
+        if (
+            type(content) is not bytes
+            or not content
+            or sha256(content).hexdigest()
+                != entry["artifact_sha256"]
+        ):
+            raise ValueError("Artifact integrity failure")
+
+        health = _verify_health(
+            health_reports[model_id],
+            model_id,
+        )
+
+        if (
+            health["fingerprint"]
+            != entry["health_report_fingerprint"]
+        ):
+            raise ValueError("Health anchor mismatch")
+
+        report_time = health["current_cutoff"]
+
+        if (
+            report_time > cutoff
+            or cutoff - report_time > timedelta(days=age)
+        ):
+            raise ValueError("Stale or future health evidence")
+
+        result["verified_models"][model_id] = {
+            "artifact_sha256": entry["artifact_sha256"],
+            "health_fingerprint": health["fingerprint"],
+            "health_status": health["health_status"],
+        }
+
+        return health
+
+    def healthy(health):
+        return (
+            health["evidence_complete"] is True
+            and health["health_status"] == "HEALTHY"
+            and not health["critical_metrics"]
+            and not health["warning_metrics"]
+        )
+
+    try:
+        current = verify(active)
+
+    except Exception:
+        return finish("ACTIVE_MODEL_EVIDENCE_INVALID")
+
+    if healthy(current):
+        return finish(
+            "ACTIVE_MODEL_HEALTHY",
+            "KEEP_ACTIVE_FOR_SYNTHETIC_REVIEW",
+            active_id,
+        )
+
+    if (
+        current["health_status"] != "CRITICAL"
+        or current["evidence_complete"] is not True
+    ):
+        return finish(
+            "ACTIVE_MODEL_NOT_HEALTHY_OR_INCOMPLETE"
+        )
+
+    if fallback is None:
+        return finish("NO_PREAPPROVED_ROLLBACK_MODEL")
+
+    try:
+        backup = verify(fallback)
+
+        if not healthy(backup):
+            raise ValueError("Rollback model not healthy")
+
+        if (
+            backup["policy_fingerprint"]
+            != current["policy_fingerprint"]
+        ):
+            raise ValueError("Monitoring policies differ")
+
+    except Exception:
+        return finish("ROLLBACK_MODEL_NOT_SUITABLE")
+
+    return finish(
+        "PREAPPROVED_ROLLBACK_MODEL_HEALTHY",
+        "SELECT_ROLLBACK_FOR_SYNTHETIC_REVIEW",
+        fallback["model_id"],
+    )

@@ -5246,3 +5246,16 @@ are preserved.
 
 This is synthetic enforcement, not process-level security.
 Acceptance evidence is recorded in EXPERIMENT_LOG.md.
+
+## SAFETY-B-ACCEPTANCE-2026-12-19
+
+Model loading now relies on the existing protected governance
+checkpoint rather than derived champion status reports.
+
+The versioned model must match the verified champion bytes.
+
+Existing retraining policy provides synthetic lifecycle selection
+and fail-closed suspension decisions.
+
+Actual model deployment and authenticated administrative
+authorization remain separate operational requirements.

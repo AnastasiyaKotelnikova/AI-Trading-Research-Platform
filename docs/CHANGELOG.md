@@ -4560,3 +4560,10 @@ Added emergency halt, fixed exposure ceiling, policy integrity
 and reconciliation compatibility.
 
 Eleven new distinct safety tests accepted.
+
+## SAFETY-B-ACCEPTANCE-2026-12-19
+
+Added checkpoint-bound model loading and synthetic rollback
+selection to existing modules.
+
+Sixteen new distinct safety tests accepted.

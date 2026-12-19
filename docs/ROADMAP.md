@@ -4156,3 +4156,11 @@ Continue Safety B, Safety C and integrated acceptance before
 resuming O7-A.
 
 Permanent operational safety gates remain unchanged.
+
+## SAFETY-B-ACCEPTANCE-2026-12-19
+
+Safety B synthetic scope accepted.
+
+Continue Safety C and Safety D before resuming O7-A.
+
+Operational deployment gates remain unchanged.

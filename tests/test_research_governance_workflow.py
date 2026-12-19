@@ -606,5 +606,143 @@ class ResearchGovernanceAcceptance(unittest.TestCase):
         )
 
 
+
+class ScannerLoaderSafetyAcceptance(unittest.TestCase):
+
+    def setUp(self):
+        from unittest.mock import patch
+
+        from app import model_loader
+        from app import research_governance_workflow
+
+        fixture = ResearchGovernanceAcceptance()
+        fixture.setUp()
+
+        temp = TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+
+        self.root = Path(temp.name)
+        self.models = self.root / "data/models"
+
+        self.models.mkdir(parents=True)
+
+        research = (
+            self.root / "data/research/forward_validation"
+        )
+        research.mkdir(parents=True)
+
+        self.registry = fixture.registry
+        self.champion = fixture.champion
+
+        disposition = json.dumps(
+            fixture.disposition
+        ).encode("utf-8")
+
+        (self.models / "model_metrics.csv").write_bytes(
+            self.registry
+        )
+
+        (self.models / "champion_model.pkl").write_bytes(
+            self.champion
+        )
+
+        (self.models / "model_v33.pkl").write_bytes(
+            self.champion
+        )
+
+        (
+            research / "f1_f3_final_research_disposition.json"
+        ).write_bytes(disposition)
+
+        hashes = {
+            "registry": sha256(self.registry).hexdigest(),
+            "champion": sha256(self.champion).hexdigest(),
+            "disposition": sha256(disposition).hexdigest(),
+        }
+
+        for mock in (
+            patch.object(
+                research_governance_workflow,
+                "CHECKPOINT_HASHES",
+                hashes,
+            ),
+            patch.object(
+                model_loader,
+                "_project_root",
+                return_value=self.root,
+            ),
+        ):
+            mock.start()
+            self.addCleanup(mock.stop)
+
+        loader_patch = patch.object(
+            model_loader.joblib,
+            "load",
+            return_value="MOCK_MODEL",
+        )
+
+        self.load = loader_patch.start()
+        self.addCleanup(loader_patch.stop)
+
+        self.api = model_loader
+
+    def test_01_status_file_cannot_select_candidate(self):
+        (self.models / "model_champion_status.csv").write_text(
+            "Status,Active_Model,Evaluation_Date\\n"
+            "CHAMPION,model_v34,2027-01-01\\n",
+            encoding="utf-8",
+        )
+
+        self.assertEqual(
+            self.api.get_best_model(), "MOCK_MODEL"
+        )
+
+        verified_bytes = self.load.call_args.args[0].read()
+
+        self.assertEqual(verified_bytes, self.champion)
+
+        info = self.api.get_best_model_info()
+
+        self.assertEqual(info["Model"], "model_v33")
+
+    def test_02_versioned_artifact_tampering(self):
+        (self.models / "model_v33.pkl").write_bytes(
+            b"unapproved-artifact"
+        )
+
+        with self.assertRaises(PermissionError):
+            self.api.get_best_model()
+
+        self.load.assert_not_called()
+
+    def test_03_registry_tampering(self):
+        (self.models / "model_metrics.csv").write_bytes(
+            self.registry + b"tampered"
+        )
+
+        with self.assertRaises(PermissionError):
+            self.api.get_best_model()
+
+        self.load.assert_not_called()
+
+    def test_04_canonical_artifact_tampering(self):
+        (self.models / "champion_model.pkl").write_bytes(
+            b"unapproved-artifact"
+        )
+
+        with self.assertRaises(PermissionError):
+            self.api.get_best_model()
+
+        self.load.assert_not_called()
+
+    def test_05_missing_versioned_artifact(self):
+        (self.models / "model_v33.pkl").unlink()
+
+        with self.assertRaises(PermissionError):
+            self.api.get_best_model()
+
+        self.load.assert_not_called()
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

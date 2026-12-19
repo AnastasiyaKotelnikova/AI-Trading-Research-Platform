@@ -4738,3 +4738,13 @@ No duplicate risk engine or execution pipeline was introduced.
 
 Independent administrative authority and persistent shutdown
 remain outstanding operational requirements.
+
+## SAFETY-B-ACCEPTANCE-2026-12-19
+
+Safety B accepted through extensions to existing model loader
+and model retraining policy.
+
+No duplicate monitoring, feedback or governance system added.
+
+Automatic retraining, promotion and actual rollback remain
+unauthorized.

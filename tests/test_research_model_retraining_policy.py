@@ -12,7 +12,7 @@ from app.research_model_retraining_policy import (
 )
 
 
-def make_records(prefix, predicted, available, bad=False):
+def make_records(prefix, predicted, available, bad=False, model_id="FIXTURE_A"):
 
     probabilities = [0.9, 0.8, 0.2, 0.1]
     outcomes = [1, 1, 0, 0]
@@ -25,7 +25,7 @@ def make_records(prefix, predicted, available, bad=False):
     return [
         {
             "prediction_id": f"{prefix}-{index}",
-            "model_id": "FIXTURE_A",
+            "model_id": model_id,
             "predicted_at": predicted,
             "probability": probability,
             "outcome": outcome,
@@ -43,12 +43,14 @@ def make_health(
     drift=False,
     incomplete=False,
     threshold=0.50,
+    model_id="FIXTURE_A",
 ):
 
     reference = make_records(
         "REF",
         "2027-01-20T12:00:00Z",
         "2027-01-21T12:00:00Z",
+        model_id=model_id,
     )
 
     if period == 1:
@@ -77,6 +79,7 @@ def make_health(
         predicted,
         available,
         bad=bad,
+        model_id=model_id,
     )
 
     if incomplete:
@@ -84,7 +87,7 @@ def make_health(
 
     return assess_model_health(
         records=reference + current,
-        model_id="FIXTURE_A",
+        model_id=model_id,
         reference_as_of="2027-01-31T12:00:00Z",
         current_as_of=cutoff,
         windows=(30,),
@@ -499,6 +502,171 @@ class RetrainingPolicyAcceptance(unittest.TestCase):
             result["recommendation"],
             "MONITOR_PERSISTENCE",
         )
+
+
+
+class LifecycleSafetyAcceptance(unittest.TestCase):
+
+    def setUp(self):
+        from hashlib import sha256
+
+        self.artifacts = {
+            "FIXTURE_A": b"active-model-fixture",
+            "FIXTURE_B": b"rollback-model-fixture",
+        }
+
+        self.health = {
+            "FIXTURE_A": make_health(period=2),
+            "FIXTURE_B": make_health(
+                period=2,
+                bad=False,
+                model_id="FIXTURE_B",
+            ),
+        }
+
+        def entry(model_id):
+            return {
+                "model_id": model_id,
+                "artifact_sha256": sha256(
+                    self.artifacts[model_id]
+                ).hexdigest(),
+                "health_report_fingerprint":
+                    self.health[model_id]["report_fingerprint"],
+            }
+
+        self.policy = {
+            "active": entry("FIXTURE_A"),
+            "rollback": entry("FIXTURE_B"),
+            "valid_from": "2027-04-01T12:00:00Z",
+            "valid_until": "2027-05-01T12:00:00Z",
+            "maximum_report_age_days": 7,
+        }
+
+    def assess(self, **changes):
+        from app.research_model_retraining_policy import (
+            assess_model_lifecycle,
+        )
+
+        arguments = {
+            "policy": self.policy,
+            "expected_policy_fingerprint":
+                _fingerprint(self.policy),
+            "artifacts": self.artifacts,
+            "health_reports": self.health,
+            "as_of": "2027-04-01T12:00:00Z",
+            "fixture_mode": True,
+        }
+
+        arguments.update(changes)
+
+        return assess_model_lifecycle(**arguments)
+
+    def assertSuspended(self, result):
+        self.assertEqual(
+            result["decision"], "SUSPEND_NEW_EXPOSURE"
+        )
+        self.assertIsNone(result["selected_model_id"])
+        self.assertTrue(result["synthetic_new_exposure_blocked"])
+
+    def test_01_critical_active_selects_healthy_rollback(self):
+        result = self.assess()
+
+        self.assertEqual(
+            result["decision"],
+            "SELECT_ROLLBACK_FOR_SYNTHETIC_REVIEW",
+        )
+        self.assertEqual(
+            result["selected_model_id"], "FIXTURE_B"
+        )
+
+    def test_02_healthy_active_retained(self):
+        self.health["FIXTURE_A"] = make_health(
+            period=2, bad=False
+        )
+
+        self.policy["active"]["health_report_fingerprint"] = (
+            self.health["FIXTURE_A"]["report_fingerprint"]
+        )
+
+        result = self.assess()
+
+        self.assertEqual(
+            result["selected_model_id"], "FIXTURE_A"
+        )
+
+    def test_03_no_approved_rollback_suspends(self):
+        self.policy["rollback"] = None
+        del self.artifacts["FIXTURE_B"]
+        del self.health["FIXTURE_B"]
+
+        self.assertSuspended(self.assess())
+
+    def test_04_policy_anchor_mismatch(self):
+        self.assertSuspended(
+            self.assess(
+                expected_policy_fingerprint="0" * 64
+            )
+        )
+
+    def test_05_corrupted_active_artifact(self):
+        self.artifacts["FIXTURE_A"] = b"tampered"
+
+        self.assertSuspended(self.assess())
+
+    def test_06_corrupted_rollback_artifact(self):
+        self.artifacts["FIXTURE_B"] = b"tampered"
+
+        self.assertSuspended(self.assess())
+
+    def test_07_stale_monitoring_suspends(self):
+        self.assertSuspended(
+            self.assess(as_of="2027-04-20T12:00:00Z")
+        )
+
+    def test_08_retired_model_blocked(self):
+        self.policy["rollback"]["model_id"] = "model_v27"
+
+        self.assertSuspended(self.assess())
+
+    def test_09_unhealthy_rollback_suspends(self):
+        self.health["FIXTURE_B"] = make_health(
+            period=2,
+            bad=True,
+            model_id="FIXTURE_B",
+        )
+
+        self.policy["rollback"]["health_report_fingerprint"] = (
+            self.health["FIXTURE_B"]["report_fingerprint"]
+        )
+
+        self.assertSuspended(self.assess())
+
+    def test_10_rehashed_health_not_independently_approved(self):
+        report = self.health["FIXTURE_B"]
+
+        report["health_status"] = "CRITICAL"
+        report.pop("report_fingerprint")
+        report["report_fingerprint"] = _fingerprint(report)
+
+        self.assertSuspended(self.assess())
+
+    def test_11_authorization_boundaries(self):
+        result = self.assess()
+
+        for field in AUTHORIZATION_FIELDS:
+            self.assertIs(result[field], False)
+
+        for field in (
+            "model_loaded",
+            "registry_modified",
+            "champion_replaced",
+            "rollback_executed",
+            "independent_authority_verified",
+        ):
+            self.assertIs(result[field], False)
+
+        with self.assertRaises(PermissionError):
+            self.assess(fixture_mode=False)
 
 
 if __name__ == "__main__":

@@ -5868,3 +5868,13 @@ Safety C and Safety D: PENDING.
 O7-A: TEMPORARILY PAUSED.
 
 Operational authorization remains closed.
+
+## SAFETY-B-ACCEPTANCE-2026-12-19
+
+Safety A: ACCEPTED.
+Safety B: ACCEPTED.
+Safety C: NEXT.
+Safety D: PENDING.
+
+Additional distinct safety tests accepted: 27.
+O7-A remains temporarily paused.
