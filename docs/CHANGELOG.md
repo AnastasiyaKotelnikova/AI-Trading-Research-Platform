@@ -4219,3 +4219,15 @@ research universe eligibility and existing infrastructure.
 - Selected protected files: 13/13 unchanged.
 - Economic configuration fingerprint verified.
 - No application source modifications.
+
+
+## 2026-12-19 - O6-C configuration acceptance
+
+- Recorded explicit user approval of benchmark and cost rules.
+- Added dividend-aware SPY and QQQ benchmark accounting.
+- Added verified whole-share split accounting.
+- Added deterministic 20-seed random benchmark ensembles.
+- Added four complete execution-cost sensitivity scenarios.
+- Preserved existing accepted application modules.
+- Passed 23 configuration checks and 31 implementation tests.
+- Full configuration freeze and operational authorization remain pending.

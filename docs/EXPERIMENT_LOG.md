@@ -5383,3 +5383,39 @@ before O6-E formal experiment approval.
 
 No empirical economic evaluation performed.
 No economic or operational acceptance authorized.
+
+
+## O6-C - Cost and benchmark configuration
+
+Date: 2026-12-19.
+
+Parent checkpoint: 7a66cb7.
+
+Objective:
+Reconcile previously approved research cost policies and
+implement approved benchmark comparison requirements.
+
+Configuration acceptance: 23/23 PASS.
+Implementation acceptance: 31/31 PASS.
+Combined acceptance: 54/54 PASS.
+Implementation runtime: 9.52 seconds.
+Failures: zero.
+Warnings: one non-blocking dependency warning.
+Selected protected files: 15/15 unchanged.
+
+Primary slippage assumption: 10 basis points per side.
+Sensitivity scenarios: 5, 10, 25 and 50 basis points.
+Primary random benchmark seed: 42.
+Supplementary ensemble: seeds 42 through 61 per scenario.
+
+User approval was explicitly provided.
+
+Configuration fingerprint:
+ca3dadc7d4c9bcb100e616882fcab5e87809b722da6ee346441d9b0505554b3d
+
+No actual market observations, profitability evaluation,
+training, operational execution or trading were performed.
+
+Regulatory fee schedule and empirical calibration remain
+unresolved. Final evaluation boundaries and actual approved
+portfolio configuration integration remain outstanding.

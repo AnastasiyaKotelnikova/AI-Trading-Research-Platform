@@ -4803,3 +4803,36 @@ seed 42 and paired daily benchmark excess returns.
 Final statistical decision semantics remain pending.
 Numerical acceptance alone cannot authorize economic
 acceptance or trading.
+
+
+## O6-C - Approved cost and benchmark configuration
+
+Date: 2026-12-19.
+
+New research integration:
+- app/research_benchmark_sensitivity.py
+- tests/test_research_benchmark_sensitivity.py
+- docs/O6_COST_BENCHMARK_CONFIGURATION.json
+
+The sensitivity workflow reuses verified synthetic execution,
+evidence-chain replay, portfolio constraints and corporate-action
+accounting infrastructure.
+
+SPY and QQQ market references use whole-share first-close
+entry and final-close exit, verified splits, cash dividend
+payments and outstanding dividend receivables.
+
+Random selection retains seed 42 as the primary benchmark.
+Supplementary seeds 42 through 61 produce descriptive
+median, minimum and maximum net returns.
+
+Each cost scenario reruns portfolio sizing and execution.
+Approved sensitivity scenarios are 5, 10, 25 and 50 basis
+points per side. The primary scenario is 10 basis points.
+
+The accepted synthetic implementation retains fixture
+portfolio settings and the existing synthetic execution horizon.
+Actual approved configuration integration and the fixed final
+evaluation boundary remain outstanding.
+
+The actual regulatory fee schedule remains unresolved.

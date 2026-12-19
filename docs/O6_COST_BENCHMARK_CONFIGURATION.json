@@ -1,0 +1,302 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-12-19",
+  "segment": "O6-C",
+  "status": "O6-C_APPROVED_PENDING_FULL_CONFIGURATION_FREEZE",
+  "parent_git_checkpoint": "7a66cb7",
+  "policy_source": {
+    "path": "docs/OPERATIONAL_RESEARCH_CONTRACT.md",
+    "sha256": "78b5b4a73c8c7a0813ea7fc65b82133a0060b7f6f7bdb1266868c736dbab727a",
+    "sections": [
+      7,
+      9
+    ]
+  },
+  "approved_execution_cost_assumptions": {
+    "base_commission_usd_per_order": 0,
+    "base_buy_slippage_bps": 10,
+    "base_sell_slippage_bps": 10,
+    "sensitivity_slippage_bps_per_side": [
+      5,
+      25,
+      50
+    ],
+    "whole_shares_only": true,
+    "adverse_slippage": true,
+    "fee_inclusive_affordability": true,
+    "double_counting_prohibited": true,
+    "actual_regulatory_fee_schedule": null,
+    "regulatory_fee_status": "UNRESOLVED",
+    "empirical_slippage_calibrated": false
+  },
+  "approved_benchmark_requirements": {
+    "required_benchmarks": [
+      "CASH",
+      "SPY",
+      "QQQ",
+      "LIQUIDITY_RANKING",
+      "RANDOM_SELECTION"
+    ],
+    "equivalent_starting_capital": true,
+    "equivalent_evaluation_dates": true,
+    "consistent_applicable_execution_costs": true,
+    "cash_return": 0.0,
+    "spy_and_qqq_buy_and_hold": true,
+    "spy_and_qqq_dividend_accounting_required": true
+  },
+  "implementation_reconciliation": {
+    "approved_cost_primitives_available": true,
+    "verified_dividend_ledger_available": true,
+    "verified_whole_share_split_accounting_available": true,
+    "existing_market_reference_price_basis": "SYNTHETIC_NO_ACTIONS_CLOSE",
+    "market_reference_dividend_integration_complete": true,
+    "random_ensemble_integration_complete": true,
+    "full_cost_sensitivity_workflow_complete": true,
+    "final_evaluation_boundary_engine_reconciliation": "PENDING_O6_D",
+    "implementation_scope": "SYNTHETIC_FIXTURE_ONLY",
+    "actual_configuration_reconciled": false,
+    "regulatory_fee_schedule_resolved": false,
+    "empirical_slippage_calibrated": false
+  },
+  "synthetic_cost_verification": {
+    "5": {
+      "synthetic_reference_price": "100",
+      "synthetic_quantity": 10,
+      "buy_execution_price": "100.0500",
+      "sell_execution_price": "99.9500",
+      "round_trip_cost_usd": "1.0"
+    },
+    "10": {
+      "synthetic_reference_price": "100",
+      "synthetic_quantity": 10,
+      "buy_execution_price": "100.100",
+      "sell_execution_price": "99.900",
+      "round_trip_cost_usd": "2"
+    },
+    "25": {
+      "synthetic_reference_price": "100",
+      "synthetic_quantity": 10,
+      "buy_execution_price": "100.2500",
+      "sell_execution_price": "99.7500",
+      "round_trip_cost_usd": "5.0"
+    },
+    "50": {
+      "synthetic_reference_price": "100",
+      "synthetic_quantity": 10,
+      "buy_execution_price": "100.500",
+      "sell_execution_price": "99.500",
+      "round_trip_cost_usd": "10"
+    }
+  },
+  "acceptance": {
+    "status": "PASS",
+    "checks": 23,
+    "passed": 23,
+    "failed": 0,
+    "check_names": [
+      "Previously approved cost and benchmark policies",
+      "O6-A and O6-B configuration continuity",
+      "Adverse execution prices - 5 bps",
+      "No double-counted costs - 5 bps",
+      "Whole-share affordability - 5 bps",
+      "Adverse execution prices - 10 bps",
+      "No double-counted costs - 10 bps",
+      "Whole-share affordability - 10 bps",
+      "Adverse execution prices - 25 bps",
+      "No double-counted costs - 25 bps",
+      "Whole-share affordability - 25 bps",
+      "Adverse execution prices - 50 bps",
+      "No double-counted costs - 50 bps",
+      "Whole-share affordability - 50 bps",
+      "Existing deterministic random ranking algorithm",
+      "Reproducible seed-dependent benchmark ranking",
+      "Dividend entitlement recorded without early cash credit",
+      "Unpaid dividend remains a receivable",
+      "Dividend settlement reconciles exactly once",
+      "Duplicate dividend payment prevented",
+      "No entitlement for a newly opened ex-date position",
+      "Whole-share split preserves position economics",
+      "Existing market-reference dividend integration gap identified"
+    ],
+    "scope": "SYNTHETIC_COST_AND_LEDGER_PRIMITIVES_ONLY"
+  },
+  "configuration_frozen": false,
+  "economic_acceptance": false,
+  "operational_authorization": false,
+  "collection_authorized": false,
+  "execution_authorized": false,
+  "training_authorized": false,
+  "paper_trading_authorized": false,
+  "live_trading_authorized": false,
+  "previous_draft_fingerprint": "9b3470dbe05ed25e32a48e46d71bd3aefdaa5744dd6acb34904fca36eaf62f94",
+  "approved_research_configuration_rules": {
+    "market_references": {
+      "entry": "FIRST_EVALUATION_SESSION_CLOSE",
+      "exit": "FINAL_EVALUATION_SESSION_CLOSE",
+      "price_basis": "AS_TRADED_UNADJUSTED",
+      "allocation": "MAXIMUM_AFFORDABLE_WHOLE_SHARES",
+      "residual_cash_return": 0.0,
+      "dividend_entitlement": "OWNERSHIP_FROM_PRECEDING_SESSION",
+      "dividends_reinvested": false,
+      "dividend_cash_credit": "VERIFIED_PAYMENT_DATE",
+      "unpaid_dividend_at_final_boundary": "RECEIVABLE_INCLUDED_IN_FINAL_EQUITY",
+      "verified_whole_share_splits": true,
+      "unresolved_corporate_action_policy": "BLOCK",
+      "fractional_split_without_verified_cash_in_lieu": "BLOCK"
+    },
+    "liquidity_benchmark": {
+      "common_point_in_time_eligible_universe": true,
+      "ranking": "AVERAGE_DOLLAR_VOLUME_DESC_SYMBOL_ASC",
+      "momentum_filter_applied": false,
+      "trend_filter_applied": false,
+      "same_strategy_execution_and_capital_limits": true
+    },
+    "random_benchmark": {
+      "common_point_in_time_eligible_universe": true,
+      "algorithm": "SHA256_SEED_SESSION_SYMBOL_V1",
+      "primary_seed": 42,
+      "primary_portfolio_count": 1,
+      "supplementary_ensemble_seeds": [
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61
+      ],
+      "supplementary_ensemble_count": 20,
+      "ensemble_summary": "MEDIAN_AND_MINIMUM_MAXIMUM_NET_RETURNS",
+      "seed_selection_after_outcomes": false,
+      "same_strategy_execution_and_capital_limits": true,
+      "supplementary_results_descriptive_only": true
+    },
+    "cost_sensitivity": {
+      "scenarios_bps_per_side": [
+        5,
+        10,
+        25,
+        50
+      ],
+      "primary_bps_per_side": 10,
+      "rerun_same_frozen_inputs_per_scenario": true,
+      "recalculate_quantity_and_allocation": true,
+      "apply_same_cost_convention_to_benchmarks": true,
+      "select_favorable_cost_scenario_after_results": false
+    },
+    "regulatory_fees": {
+      "zero_base_commission_is_not_zero_regulatory_fees": true,
+      "actual_fee_schedule": null,
+      "no_unverified_fee_schedule_invented": true,
+      "fully_costed_economic_acceptance_blocked": true
+    }
+  },
+  "approval": {
+    "date": "2026-12-19",
+    "method": "EXPLICIT_USER_APPROVAL",
+    "statement": "I approve all three O6-C research configuration decisions.",
+    "market_reference_rules_approved": true,
+    "random_benchmark_ensemble_approved": true,
+    "transaction_cost_sensitivity_approved": true,
+    "regulatory_fee_schedule_approved": false,
+    "operational_execution_authorized": false
+  },
+  "implementation": {
+    "module": "app/research_benchmark_sensitivity.py",
+    "tests": "tests/test_research_benchmark_sensitivity.py",
+    "cost_scenarios_bps_per_side": [
+      5,
+      10,
+      25,
+      50
+    ],
+    "primary_cost_bps_per_side": 10,
+    "primary_random_seed": 42,
+    "random_ensemble_seeds": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61
+    ],
+    "ensemble_count_per_cost_scenario": 20,
+    "ensemble_summary": "MEDIAN_MINIMUM_MAXIMUM",
+    "favorable_seed_selection_allowed": false,
+    "market_references": [
+      "SPY",
+      "QQQ"
+    ],
+    "whole_share_accounting": true,
+    "dividend_payment_accounting": true,
+    "unpaid_dividend_receivable_accounting": true,
+    "verified_stock_split_accounting": true,
+    "unresolved_fractional_split_policy": "BLOCK",
+    "complete_fixture_action_declaration_required": true,
+    "original_evidence_preserved": true,
+    "synthetic_portfolio_limits_retained": true,
+    "actual_regulatory_fee_schedule": null,
+    "regulatory_fee_status": "UNRESOLVED",
+    "evaluation_boundary": "SYNTHETIC_TAIL_HORIZON_NOT_FINAL_WINDOW"
+  },
+  "implementation_acceptance": {
+    "status": "PASS",
+    "passed": 31,
+    "failed": 0,
+    "warnings": 1,
+    "runtime_seconds": 9.52,
+    "protected_files_verified": 15,
+    "protected_files_unchanged": 15,
+    "scope": "SYNTHETIC_FIXTURE_ONLY"
+  },
+  "combined_o6_c_acceptance": {
+    "configuration_checks_passed": 23,
+    "implementation_tests_passed": 31,
+    "total_passed": 54,
+    "total_failed": 0
+  },
+  "draft_remaining_implementation_blockers": [
+    "MARKET_REFERENCE_CORPORATE_ACTION_INTEGRATION",
+    "RANDOM_BENCHMARK_ENSEMBLE_INTEGRATION",
+    "FULL_MATCHED_COST_SENSITIVITY_EXECUTION",
+    "REGULATORY_FEE_MODEL_UNRESOLVED",
+    "FINAL_EVALUATION_BOUNDARY_RECONCILIATION"
+  ],
+  "remaining_implementation_blockers": [
+    "ACTUAL_REGULATORY_FEE_SCHEDULE_UNRESOLVED",
+    "EMPIRICAL_EXECUTION_COST_CALIBRATION_PENDING",
+    "APPROVED_O6_A_CONFIGURATION_ENGINE_RECONCILIATION",
+    "FINAL_EVALUATION_BOUNDARY_ENGINE_RECONCILIATION",
+    "FIXED_PROSPECTIVE_EVALUATION_CALENDAR",
+    "FINAL_ECONOMIC_AND_STATISTICAL_DECISION_RULES",
+    "FORMAL_CONFIGURATION_FREEZE_AND_APPROVAL"
+  ],
+  "record_fingerprint": "ca3dadc7d4c9bcb100e616882fcab5e87809b722da6ee346441d9b0505554b3d"
+}
