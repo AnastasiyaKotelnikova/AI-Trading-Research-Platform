@@ -4550,3 +4550,13 @@ O7 data contract review and segmented development plan.
 
 Do not reopen accepted synthetic adjustment tests without
 material evidence of a defect or a changed requirement.
+
+
+## SAFETY-A-ACCEPTANCE-2026-12-19
+
+Extended existing capital controller and acceptance tests.
+
+Added emergency halt, fixed exposure ceiling, policy integrity
+and reconciliation compatibility.
+
+Eleven new distinct safety tests accepted.

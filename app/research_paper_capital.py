@@ -7,6 +7,7 @@ No external execution or operational trading authorization.
 """
 
 from copy import deepcopy
+from dataclasses import fields
 from decimal import Decimal, localcontext
 
 from app.position_sizing import (
@@ -55,6 +56,7 @@ class SyntheticCapitalController:
         cost_config,
         as_of,
         fixture_mode=False,
+        max_exposure_amount=None,
     ):
 
         if fixture_mode is not True:
@@ -76,8 +78,18 @@ class SyntheticCapitalController:
             _decimal(initial_cash, "initial_cash")
         )
 
-        self._limits = limits
-        self._cost_config = cost_config
+        self._limits = deepcopy(limits)
+        self._cost_config = deepcopy(cost_config)
+
+        self._max_exposure_amount = (
+            None if max_exposure_amount is None
+            else _decimal_text(
+                _decimal(
+                    max_exposure_amount,
+                    "max_exposure_amount",
+                )
+            )
+        )
         self._as_of = _timestamp(as_of)
 
         self._book = SyntheticOrderBook(
@@ -86,12 +98,107 @@ class SyntheticCapitalController:
 
         self._engine = SyntheticExecutionEngine(
             order_book=self._book,
-            cost_config=cost_config,
+            cost_config=self._cost_config,
             fixture_mode=True,
         )
 
         self._metadata = {}
         self._marks = {}
+
+        self._entry_halted = False
+        self._halt_event = None
+
+        self._policy_fingerprint = _fingerprint(
+            self._policy_payload()
+        )
+
+    def _policy_payload(self):
+
+        if type(self._limits) is not CapitalProtectionLimits:
+            raise ValueError("Invalid capital policy")
+
+        return {
+            "initial_cash": self._initial_cash,
+            "max_exposure_amount": self._max_exposure_amount,
+            "limits": {
+                field.name: str(
+                    getattr(self._limits, field.name)
+                )
+                for field in fields(self._limits)
+            },
+            "cost_config": {
+                field.name: _decimal_text(
+                    getattr(self._cost_config, field.name)
+                )
+                for field in fields(self._cost_config)
+            },
+        }
+
+    def _entry_block_reason(self):
+
+        if getattr(self, "_entry_halted", None) is True:
+            return "EMERGENCY_HALT"
+
+        if getattr(self, "_entry_halted", None) is not False:
+            return "INVALID_HALT_STATE"
+
+        if getattr(self, "_halt_event", False) is not None:
+            return "INVALID_HALT_STATE"
+
+        try:
+            payload = self._policy_payload()
+
+            if (
+                _fingerprint(payload)
+                != self._policy_fingerprint
+            ):
+                return "CAPITAL_POLICY_INTEGRITY_FAILURE"
+
+            if (
+                payload["cost_config"]
+                != self._engine._config_payload()
+            ):
+                return "EXECUTION_POLICY_INTEGRITY_FAILURE"
+
+        except (
+            AttributeError,
+            TypeError,
+            ValueError,
+            ArithmeticError,
+        ):
+            return "INVALID_CAPITAL_POLICY"
+
+        return None
+
+    def _require_new_exposure(self):
+
+        reason = self._entry_block_reason()
+
+        if reason is not None:
+            raise PermissionError(reason)
+
+    def halt_new_exposure(self, *, timestamp, reason):
+
+        """One-way halt for this synthetic controller instance."""
+
+        if getattr(self, "_entry_halted", None) is True:
+            return deepcopy(self._halt_event)
+
+        reason = _identifier(reason, "halt_reason")
+
+        staged = self._stage()
+        staged._advance(timestamp)
+
+        staged._entry_halted = True
+        staged._halt_event = {
+            "status": "EMERGENCY_HALT",
+            "timestamp": _iso(staged._as_of),
+            "reason": reason,
+        }
+
+        self._commit(staged)
+
+        return deepcopy(self._halt_event)
 
     def _stage(self):
 
@@ -323,13 +430,25 @@ class SyntheticCapitalController:
             self._projected_account()
         )
 
-        return assess_portfolio_capital(
+        assessment = assess_portfolio_capital(
             cash=cash,
             equity=equity,
             positions=positions,
             candidates=candidates,
             limits=self._limits,
         )
+
+        if (
+            not candidates
+            and self._max_exposure_amount is not None
+            and assessment["portfolio_exposure"]
+                > Decimal(self._max_exposure_amount)
+        ):
+            raise ValueError(
+                "HARD_EXPOSURE_LIMIT_EXCEEDED"
+            )
+
+        return assessment
 
     def _verify_reservations(self):
 
@@ -399,6 +518,9 @@ class SyntheticCapitalController:
             raise PermissionError(
                 "Explicit synthetic candidate approval required"
             )
+
+        if side == "BUY":
+            self._require_new_exposure()
 
         staged = self._stage()
 
@@ -579,6 +701,9 @@ class SyntheticCapitalController:
 
             order = staged._book.get_order(order_id)
 
+            if order["side"] == "BUY":
+                staged._require_new_exposure()
+
             staged._verify_reservations()
 
             if order["side"] == "BUY":
@@ -698,6 +823,18 @@ class SyntheticCapitalController:
                 "research_only": True,
                 "fixture_mode": True,
                 "capital_protection_integrated": True,
+                "safety": {
+                    "new_exposure_blocked":
+                        self._entry_block_reason() is not None,
+                    "block_reason":
+                        self._entry_block_reason(),
+                    "halt_event":
+                        deepcopy(getattr(self, "_halt_event", None)),
+                    "policy_fingerprint":
+                        getattr(self, "_policy_fingerprint", None),
+                    "max_exposure_amount":
+                        getattr(self, "_max_exposure_amount", None),
+                },
                 "pretrade_cash_reservation": True,
                 "pretrade_share_reservation": True,
                 "reserved_cash":
@@ -728,6 +865,8 @@ class SyntheticCapitalController:
                     "NO_SETTLEMENT_DELAY_MODEL",
                     "NO_CORPORATE_ACTION_ACCOUNTING",
                     "NO_PERSISTENT_RESTART_RECOVERY",
+                    "IN_PROCESS_POLICY_INTEGRITY_ONLY",
+                    "NO_AUTHENTICATED_ADMINISTRATIVE_AUTHORITY",
                     "NO_EXTERNAL_TRADING_AUTHORIZATION",
                     "NO_ECONOMIC_CERTIFICATION",
                 ],

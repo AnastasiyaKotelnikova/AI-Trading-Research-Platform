@@ -34,7 +34,13 @@ class PaperCapitalAcceptance(unittest.TestCase):
 
         self.reset()
 
-    def reset(self, cash="7000", **changes):
+    def reset(
+        self,
+        cash="7000",
+        *,
+        max_exposure_amount=None,
+        **changes,
+    ):
 
         values = {
             "max_positions": 5,
@@ -63,6 +69,7 @@ class PaperCapitalAcceptance(unittest.TestCase):
             cost_config=self.config,
             as_of=T0,
             fixture_mode=True,
+            max_exposure_amount=max_exposure_amount,
         )
 
     def buy(self, order_id="O1", **changes):
@@ -633,6 +640,217 @@ class PaperCapitalAcceptance(unittest.TestCase):
         self.assertEqual(
             first, self.snapshot()
         )
+
+
+    def test_37_emergency_halt_blocks_submission(self):
+        self.controller.halt_new_exposure(
+            timestamp=T1,
+            reason="OWNER_STOP",
+        )
+
+        before = self.snapshot()
+
+        with self.assertRaisesRegex(
+            PermissionError, "EMERGENCY_HALT"
+        ):
+            self.buy()
+
+        self.assertEqual(before, self.snapshot())
+
+    def test_38_halt_blocks_pending_buy_fill(self):
+        self.buy()
+
+        self.controller.halt_new_exposure(
+            timestamp=T1,
+            reason="OWNER_STOP",
+        )
+
+        before = self.snapshot()
+
+        with self.assertRaisesRegex(
+            PermissionError, "EMERGENCY_HALT"
+        ):
+            self.execute()
+
+        self.assertEqual(before, self.snapshot())
+
+    def test_39_cancel_available_during_halt(self):
+        self.buy()
+        self.execute(available_quantity=4)
+
+        self.controller.halt_new_exposure(
+            timestamp=T2,
+            reason="OWNER_STOP",
+        )
+
+        self.cancel()
+
+        result = self.snapshot()
+
+        self.assertEqual(result["reserved_cash"], "0")
+        self.assertTrue(
+            result["safety"]["new_exposure_blocked"]
+        )
+
+    def test_40_existing_position_exit_during_halt(self):
+        self.buy()
+        self.execute()
+
+        self.controller.halt_new_exposure(
+            timestamp=T2,
+            reason="OWNER_STOP",
+        )
+
+        self.sell()
+
+        self.execute(
+            "S1",
+            timestamp=T4,
+            reference_price="100",
+        )
+
+        self.assertEqual(
+            self.snapshot()["ledger"]["open_position_count"],
+            0,
+        )
+
+    def test_41_halt_is_one_way_and_idempotent(self):
+        first = self.controller.halt_new_exposure(
+            timestamp=T1,
+            reason="OWNER_STOP",
+        )
+
+        second = self.controller.halt_new_exposure(
+            timestamp=T2,
+            reason="SECOND_REQUEST",
+        )
+
+        self.assertEqual(first, second)
+
+        self.assertTrue(
+            self.snapshot()["safety"]["new_exposure_blocked"]
+        )
+
+    def test_42_hard_dollar_cap(self):
+        self.reset(max_exposure_amount="900")
+
+        before = self.snapshot()
+
+        with self.assertRaisesRegex(
+            ValueError,
+            "HARD_EXPOSURE_LIMIT_EXCEEDED",
+        ):
+            self.buy(quantity=10)
+
+        self.assertEqual(before, self.snapshot())
+
+        self.buy(quantity=9)
+        self.execute(available_quantity=9)
+
+    def test_43_hard_cap_includes_pending_orders(self):
+        self.reset(max_exposure_amount="1500")
+
+        self.buy(quantity=10)
+
+        before = self.snapshot()
+
+        with self.assertRaisesRegex(
+            ValueError,
+            "HARD_EXPOSURE_LIMIT_EXCEEDED",
+        ):
+            self.buy(
+                "O2",
+                symbol="OTHER",
+                quantity=6,
+            )
+
+        self.assertEqual(before, self.snapshot())
+
+    def test_44_external_limit_mutation_isolated(self):
+        self.reset(max_position_pct=10)
+
+        object.__setattr__(
+            self.limits,
+            "max_position_pct",
+            Decimal("100"),
+        )
+
+        before = self.snapshot()
+
+        with self.assertRaises(ValueError):
+            self.buy()
+
+        self.assertEqual(before, self.snapshot())
+
+    def test_45_policy_tampering_blocks_execution(self):
+        self.buy()
+
+        self.controller._max_exposure_amount = "999999"
+
+        before = self.snapshot()
+
+        with self.assertRaisesRegex(
+            PermissionError,
+            "CAPITAL_POLICY_INTEGRITY_FAILURE",
+        ):
+            self.execute()
+
+        self.assertEqual(before, self.snapshot())
+
+    def test_46_missing_safety_state_fails_closed(self):
+        del self.controller._entry_halted
+
+        with self.assertRaisesRegex(
+            PermissionError,
+            "INVALID_HALT_STATE",
+        ):
+            self.buy()
+
+
+    def test_47_halted_snapshot_reconciliation(self):
+        from app.research_paper_reconciliation import (
+            reconcile_paper_snapshot,
+        )
+
+        self.buy()
+        self.execute(available_quantity=4)
+
+        self.controller.halt_new_exposure(
+            timestamp=T2,
+            reason="OWNER_STOP",
+        )
+
+        snapshot = self.snapshot()
+
+        report = reconcile_paper_snapshot(
+            snapshot=snapshot,
+            fixture_mode=True,
+        )
+
+        self.assertIs(report["reconciled"], True)
+        self.assertEqual(report["holdings"], {"FIXTURE": 4})
+
+        self.assertEqual(
+            report["source_controller_fingerprint"],
+            snapshot["report_fingerprint"],
+        )
+
+        self.cancel()
+        self.sell(quantity=4)
+
+        self.execute(
+            "S1",
+            timestamp=T4,
+            reference_price="100",
+        )
+
+        report = reconcile_paper_snapshot(
+            snapshot=self.snapshot(),
+            fixture_mode=True,
+        )
+
+        self.assertIs(report["reconciled"], True)
+        self.assertEqual(report["open_position_count"], 0)
 
 
 if __name__ == "__main__":

@@ -4727,3 +4727,14 @@ Reuse existing modules before creating new functionality.
 
 Safety requirements are documented, not operationally certified.
 No training, promotion, collection or trading authorization granted.
+
+
+## SAFETY-A-ACCEPTANCE-2026-12-19
+
+Synthetic execution safety protections were accepted through
+extensions to the existing capital controller.
+
+No duplicate risk engine or execution pipeline was introduced.
+
+Independent administrative authority and persistent shutdown
+remain outstanding operational requirements.

@@ -5233,3 +5233,16 @@ Reuse existing validated logic and avoid parallel implementations.
 
 Permanent authority restrictions are defined in DEVELOPMENT_RULES.md.
 Implementation scheduling is defined in SEGMENTED_DEVELOPMENT_PLAN.md.
+
+
+## SAFETY-A-ACCEPTANCE-2026-12-19
+
+The existing SyntheticCapitalController now includes emergency
+halt, hard dollar-exposure limits, policy integrity validation
+and fail-closed entry protection.
+
+Existing cancellation, exit and financial reconciliation paths
+are preserved.
+
+This is synthetic enforcement, not process-level security.
+Acceptance evidence is recorded in EXPERIMENT_LOG.md.

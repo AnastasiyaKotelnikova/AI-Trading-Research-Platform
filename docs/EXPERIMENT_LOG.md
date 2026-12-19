@@ -5882,3 +5882,48 @@ No frozen research configuration changes.
 
 Remaining work: Targeted implementation and independent acceptance
 at the applicable existing operational milestones.
+
+
+## SAFETY-A-ACCEPTANCE-2026-12-19
+
+Status: Synthetic execution safety implementation accepted.
+
+Extended existing SyntheticCapitalController and its existing
+acceptance suite. No new application modules were created.
+
+Accepted capabilities:
+- One-way emergency halt within the controller instance.
+- Blocking new BUY submissions and pending BUY fills.
+- Continued cancellation and controlled position exits.
+- Configurable hard dollar-exposure ceiling.
+- Protection against unexpected capital policy changes.
+- Fail-closed behavior for missing safety state.
+- Safety status included in controller snapshots.
+- Compatibility with independent financial reconciliation.
+
+Acceptance:
+- Capital controller suite: 46/46 PASS.
+- Reconciliation compatibility suite: 76/76 PASS.
+- New distinct safety tests: 11.
+- Inherited capital tests are not additional unique tests.
+- Git diff validation: PASS.
+
+Accepted working-copy SHA-256 fingerprints:
+- app/research_paper_capital.py: ad7da706ad04b3246e004d97354bdcfc3689a3f57dd4bb2ee8b52cd38426f389
+- tests/test_research_paper_capital.py: c7468c4d913da4dfc2ab5cce4ab213d8e5a8626f937a9f4b95fb66cb5778fefa
+
+Limitations:
+- Synthetic single-process implementation only.
+- Hard dollar ceiling must be explicitly configured.
+- No authenticated administrative authority.
+- Shutdown persistence across process restarts remains pending.
+- Operating-system isolation remains pending.
+- Operational broker enforcement remains unverified.
+
+No operational safety certification is granted.
+
+Next: Safety B - Existing model lifecycle protections,
+including drift monitoring, promotion authorization and rollback.
+
+O7-A remains paused. Frozen configuration and champion protected.
+Observation clock NOT STARTED.
