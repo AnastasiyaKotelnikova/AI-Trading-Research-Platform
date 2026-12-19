@@ -1,0 +1,162 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-12-19",
+  "segment": "O6-B",
+  "status": "O6-B_APPROVED_PENDING_FULL_CONFIGURATION_FREEZE",
+  "parent_git_checkpoint": "eed1a07",
+  "policy_source": {
+    "path": "docs/OPERATIONAL_RESEARCH_CONTRACT.md",
+    "sha256": "78b5b4a73c8c7a0813ea7fc65b82133a0060b7f6f7bdb1266868c736dbab727a",
+    "sections": [
+      8,
+      10,
+      11
+    ]
+  },
+  "approval_basis": "PREVIOUSLY_APPROVED_O3_RESEARCH_POLICIES",
+  "decision_rule": "ALL_REQUIRED_NUMERICAL_RULES",
+  "numerical_rules": {
+    "net_return": {
+      "operator": ">",
+      "threshold": 0.0,
+      "unit": "FRACTION"
+    },
+    "drawdown": {
+      "operator": "<=",
+      "threshold": 0.15,
+      "unit": "FRACTION"
+    },
+    "profit_factor": {
+      "operator": ">=",
+      "threshold": 1.2,
+      "unit": "RATIO"
+    },
+    "trade_count": {
+      "operator": ">=",
+      "threshold": 30,
+      "unit": "COMPLETED_TRADES"
+    },
+    "spy_excess_return": {
+      "operator": ">",
+      "threshold": 0.0,
+      "unit": "FRACTION"
+    },
+    "qqq_excess_return": {
+      "operator": ">",
+      "threshold": 0.0,
+      "unit": "FRACTION"
+    },
+    "profit_concentration": {
+      "operator": "<=",
+      "threshold": 0.3,
+      "unit": "FRACTION_OF_GROSS_WINNING_TRADE_PROFITS"
+    },
+    "data_coverage": {
+      "operator": ">=",
+      "threshold": 0.95,
+      "unit": "CAPTURED_OVER_PLANNED_SESSIONS"
+    }
+  },
+  "protocol_threshold_values": {
+    "minimum_net_return": 0.0,
+    "maximum_drawdown": 0.15,
+    "minimum_profit_factor": 1.2,
+    "minimum_trade_count": 30,
+    "minimum_spy_excess_return": 0.0,
+    "minimum_qqq_excess_return": 0.0,
+    "maximum_profit_concentration": 0.3,
+    "minimum_data_coverage": 0.95
+  },
+  "strict_positive_metrics": [
+    "net_return",
+    "spy_excess_return",
+    "qqq_excess_return"
+  ],
+  "synthetic_fixture_differences": {
+    "minimum_net_return": {
+      "synthetic_fixture": 0.01,
+      "approved_research_policy": 0.0
+    },
+    "minimum_profit_factor": {
+      "synthetic_fixture": 1.1,
+      "approved_research_policy": 1.2
+    },
+    "maximum_profit_concentration": {
+      "synthetic_fixture": 0.4,
+      "approved_research_policy": 0.3
+    }
+  },
+  "synthetic_fixture_thresholds_authorized": false,
+  "implemented_numerical_statuses": [
+    "FAIL",
+    "INSUFFICIENT_EVIDENCE",
+    "NUMERICAL_THRESHOLDS_MET"
+  ],
+  "uncertainty_requirements": {
+    "method": "MOVING_BLOCK_BOOTSTRAP",
+    "confidence_level": 0.95,
+    "primary_block_length": 10,
+    "sensitivity_block_lengths": [
+      5,
+      20
+    ],
+    "replications": 10000,
+    "random_seed": 42,
+    "paired_daily_benchmark_excess_returns": true,
+    "required_positive_lower_bounds": [
+      "MOMENTUM",
+      "MOMENTUM_MINUS_SPY",
+      "MOMENTUM_MINUS_QQQ"
+    ],
+    "lower_bound_operator": ">",
+    "lower_bound_threshold": 0.0
+  },
+  "unresolved_before_final_freeze": [
+    "MULTIPLE_COMPARISON_TREATMENT",
+    "FINAL_MISSING_DATA_SEMANTICS",
+    "FINAL_INSUFFICIENT_SAMPLE_DECISION_RULE"
+  ],
+  "numerical_success_alone_authorizes_economic_acceptance": false,
+  "acceptance": {
+    "status": "PASS",
+    "passed": 25,
+    "failed": 0,
+    "check_names": [
+      "Approved economic contract statements",
+      "Implemented O5-H research threshold alignment",
+      "Synthetic threshold differences identified",
+      "All approved numerical boundaries accepted",
+      "Reject threshold violation - net_return",
+      "Reject threshold violation - drawdown",
+      "Reject threshold violation - profit_factor",
+      "Reject threshold violation - trade_count",
+      "Reject threshold violation - spy_excess_return",
+      "Reject threshold violation - qqq_excess_return",
+      "Reject threshold violation - profit_concentration",
+      "Reject threshold violation - data_coverage",
+      "Unavailable metric handling - net_return",
+      "Unavailable metric handling - drawdown",
+      "Unavailable metric handling - profit_factor",
+      "Unavailable metric handling - trade_count",
+      "Unavailable metric handling - spy_excess_return",
+      "Unavailable metric handling - qqq_excess_return",
+      "Unavailable metric handling - profit_concentration",
+      "Unavailable metric handling - data_coverage",
+      "Known failure precedes unavailable metric status",
+      "Numerical success grants no economic authorization",
+      "Strictly positive values accepted without extra threshold",
+      "Deterministic economic assessment",
+      "Previously approved bootstrap configuration preserved"
+    ],
+    "scope": "SYNTHETIC_NUMERICAL_BOUNDARY_CHECKS"
+  },
+  "configuration_frozen": false,
+  "economic_acceptance": false,
+  "operational_authorization": false,
+  "collection_authorized": false,
+  "execution_authorized": false,
+  "training_authorized": false,
+  "paper_trading_authorized": false,
+  "live_trading_authorized": false,
+  "record_fingerprint": "5f9c70855a46596671ddcd5ed074b4f866f3bc0d9a81539169bef7b821405893"
+}

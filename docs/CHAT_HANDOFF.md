@@ -6,34 +6,46 @@ Date: 2026-12-19.
 
 Phase O5: COMPLETE - 231/231 PASS.
 Phase O6-A: COMPLETE.
+Phase O6-B: COMPLETE.
 
-Latest acceptance: 15/15 PASS.
+Latest acceptance: 25/25 PASS.
 Selected protected files: 13/13 unchanged.
 
-Parent checkpoint: 537b562.
+Parent checkpoint: eed1a07.
 Obtain current checkpoint using git log -1.
 
-Approved configuration record:
+Approved configuration records:
 docs/O6_STRATEGY_PORTFOLIO_CONFIGURATION.json
+docs/O6_ECONOMIC_ACCEPTANCE_CONFIGURATION.json
 
 ## Next segment
 
-O6-B - Approved economic acceptance thresholds.
+O6-C - Transaction costs and benchmark rules.
 
-Use the previously approved operational research contract.
-Reconcile approved economic threshold semantics with the
-accepted O5-H assessment infrastructure.
+Inspect existing research execution-cost configuration,
+market-reference execution, benchmark selection and
+corporate-action accounting interfaces.
 
-Preserve strict-positive return and benchmark excess-return
-requirements. Distinguish approved research thresholds from
-synthetic protocol fixture thresholds.
+Reuse previously approved operational research policies
+and accepted execution and benchmark infrastructure.
 
-Do not revise existing approved economic policies without
-material evidence or explicit user authorization.
+Reconcile:
+- Zero-dollar base commission and modeled regulatory costs.
+- Base slippage of ten basis points per side.
+- Sensitivity assumptions of five, twenty-five and
+  fifty basis points per side.
+- Comparable starting capital and evaluation windows.
+- SPY and QQQ buy-and-hold dividend accounting.
+- Cash zero-return reference.
+- Liquidity-ranked and random-selection portfolios.
+- Random seed and ensemble design.
+- Exact benchmark execution conventions.
+
+Do not silently promote synthetic assumptions to final
+operational configuration.
 
 ## Remaining O6 segments
 
-O6-B: Approved economic acceptance thresholds.
 O6-C: Transaction costs and benchmark rules.
 O6-D: Fixed prospective evaluation calendar.
 O6-E: Configuration fingerprints and formal experiment approval.
@@ -53,7 +65,9 @@ No paper or live trading.
 Provider licensing restrictions remain active.
 
 Independent external anchor trust remains unestablished.
-Full configuration freeze remains pending.
+Multiple-comparison treatment, final missing-data semantics
+and insufficient-sample rules remain unresolved.
+Configuration is not frozen.
 Economic acceptance is not established.
 
 GitHub push and USB backup deferred.

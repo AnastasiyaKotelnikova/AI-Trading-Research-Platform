@@ -4774,3 +4774,32 @@ are not authorized as actual experiment configuration.
 
 Strategy and portfolio configuration approved.
 Full experiment configuration freeze remains pending O6-E.
+
+## O6-B - Approved economic acceptance configuration
+
+Date: 2026-12-19.
+
+Configuration record:
+docs/O6_ECONOMIC_ACCEPTANCE_CONFIGURATION.json
+
+Approved numerical requirements:
+- Net portfolio return strictly above zero.
+- Maximum drawdown at most 15%.
+- Dollar profit factor at least 1.20.
+- At least 30 completed trades.
+- SPY excess return strictly above zero.
+- QQQ excess return strictly above zero.
+- Largest winning trade concentration at most 30%.
+- Captured session coverage at least 95%.
+
+All numerical requirements must be satisfied.
+Existing O5-H assessment infrastructure reused.
+
+Approved bootstrap requirements preserved:
+95% confidence, primary ten-session block, five- and
+twenty-session sensitivity blocks, 10000 replications,
+seed 42 and paired daily benchmark excess returns.
+
+Final statistical decision semantics remain pending.
+Numerical acceptance alone cannot authorize economic
+acceptance or trading.

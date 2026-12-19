@@ -5346,3 +5346,40 @@ assumptions only. O6-C cost configuration remains pending.
 
 No portfolio simulation or empirical economic assessment
 performed. No operational authorization granted.
+
+## 2026-12-19 - O6-B economic configuration acceptance
+
+Parent Git checkpoint: eed1a07.
+
+Objective:
+Establish previously approved economic acceptance
+thresholds using existing O5-H infrastructure.
+
+Reconciled synthetic fixture differences:
+- Minimum net return: fixture 1%, approved strictly above zero.
+- Dollar profit factor: fixture 1.10, approved at least 1.20.
+- Largest winning trade concentration: fixture 40%,
+  approved maximum 30%.
+
+Acceptance: 25/25 synthetic configuration checks passed.
+Selected protected files: 13/13 unchanged.
+
+Verified:
+- Approved policy and implementation alignment.
+- All numerical boundary conditions.
+- Rejection of individual threshold violations.
+- Unavailable-metric handling.
+- Strict-positive return and excess-return semantics.
+- Deterministic assessment.
+- Preserved approved bootstrap parameters.
+- Closed authorization gates.
+
+Configuration fingerprint:
+5f9c70855a46596671ddcd5ed074b4f866f3bc0d9a81539169bef7b821405893
+
+Multiple-comparison treatment, final missing-data semantics
+and insufficient-sample decision rules remain pending
+before O6-E formal experiment approval.
+
+No empirical economic evaluation performed.
+No economic or operational acceptance authorized.

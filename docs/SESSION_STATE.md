@@ -9,21 +9,21 @@ Phase O5: COMPLETE - 231/231 consolidated acceptance.
 Phase O6 - Research Configuration Freeze.
 
 O6-A: COMPLETE.
-O6-B: NEXT.
-O6-C: PENDING.
+O6-B: COMPLETE.
+O6-C: NEXT.
 O6-D: PENDING.
 O6-E: PENDING.
 
 ## Latest acceptance
 
-O6-A: 15/15 configuration acceptance checks passed.
+O6-B: 25/25 configuration acceptance checks passed.
 Selected protected files: 13/13 unchanged.
 
-Strategy and portfolio configuration approved by user.
-Configuration record:
+Approved configuration records:
 docs/O6_STRATEGY_PORTFOLIO_CONFIGURATION.json
+docs/O6_ECONOMIC_ACCEPTANCE_CONFIGURATION.json
 
-Parent checkpoint: 537b562.
+Parent checkpoint: eed1a07.
 Current checkpoint: obtain using git log -1.
 
 ## Restrictions
@@ -41,9 +41,10 @@ No paper or live trading.
 
 Provider licensing restrictions remain active.
 Independent external anchor trust remains unestablished.
+Final statistical decision rules remain pending.
 Configuration is not frozen.
 Economic acceptance is not established.
 
 GitHub push and USB backup deferred.
 
-Next segment: O6-B - Approved economic acceptance thresholds.
+Next segment: O6-C - Transaction costs and benchmark rules.
