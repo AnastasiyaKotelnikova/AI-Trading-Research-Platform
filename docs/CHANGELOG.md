@@ -4579,3 +4579,9 @@ No additional application module, competing pipeline or new policy source.
 Extended existing research_source_binding and research_adjustment_capture plus
 existing research universe tests. Added dated-source inventory checks and strict
 anchored replay without new modules or another capture pipeline.
+
+## O7-A FF12 research classification [O7-A APPROVED FF12 MAPPING 2026-12-19]
+
+Extended existing research_universe and its tests with an approved reference
+mapping, definition fingerprint and strict SEC issuer metadata normalization.
+No new modules or scanner pipeline.

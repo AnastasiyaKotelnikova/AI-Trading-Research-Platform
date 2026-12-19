@@ -4764,3 +4764,9 @@ Reuse the existing research source binding and adjustment capture interfaces.
 The strict mode binds separately supplied dated membership and sector snapshots.
 Undated ticker cache values are not point-in-time sector evidence. Actual source
 completeness and operational evidence trust are not certified by fixtures.
+
+## O7-A sector taxonomy selection [O7-A APPROVED FF12 MAPPING 2026-12-19]
+
+Use the owner-approved SEC SIC to FF12 mapping for future O7 sector-risk
+grouping; missing SIC or ambiguous issuer/listing association fails closed.
+Existing scanner sector cache is unchanged. No historical backfill.

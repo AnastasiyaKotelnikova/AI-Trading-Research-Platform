@@ -5288,3 +5288,11 @@ artifacts and verifies them on strict anchored replay. The chain cannot mix
 legacy and roster-bound capture modes or change source publishers/taxonomy.
 No scanner cache lookup is used for point-in-time research classification.
 Fixture completeness, authenticity and timing are not independently certified.
+
+## O7-A SEC SIC classification adapter [O7-A APPROVED FF12 MAPPING 2026-12-19]
+
+The existing research_universe module contains the approved FF12 numeric mapping
+and a pure original-byte SEC issuer metadata adapter. It rejects invalid SIC or
+CIK/ticker/exchange mismatch and returns source and mapping fingerprints.
+Legacy sector_provider and scanner cache stay unchanged. Classification cannot
+establish provider authenticity, receipt timing or full coverage by itself.

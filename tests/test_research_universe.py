@@ -646,3 +646,109 @@ class TestUniverseSectorProvenance:
                 expected_head_fingerprint=saved["head_fingerprint"],
                 require_universe_sector=True,
             )
+
+class TestApprovedFF12Classification:
+    def test_all_published_groups(self):
+        from app.research_universe import classify_sec_sic_ff12
+        cases = {
+            "2011": "NoDur", "3711": "Durbl", "3712": "Manuf",
+            "1311": "Enrgy", "2810": "Chems", "3571": "BusEq",
+            "4813": "Telcm", "4911": "Utils", "5411": "Shops",
+            "2834": "Hlth", "6021": "Money", "1000": "Other",
+        }
+        for sic, group in cases.items():
+            assert classify_sec_sic_ff12(sic) == group
+
+    def test_boundaries_and_leading_zero(self):
+        from app.research_universe import classify_sec_sic_ff12
+        for sic, group in [
+            ("0100", "NoDur"), (100, "NoDur"), ("100", "NoDur"),
+            (3692, "BusEq"), (3693, "Hlth"), (3694, "BusEq"),
+            (3713, "Manuf"), (3714, "Durbl"), (3715, "Manuf"),
+        ]:
+            assert classify_sec_sic_ff12(sic) == group
+
+    def test_invalid_sic_never_becomes_other(self):
+        from app.research_universe import classify_sec_sic_ff12
+        for value in (None, "", "Unknown", " 3571", "3571 ", 0, True,
+                      99, 10000, -1, 3571.0, "３５７１"):
+            with pytest.raises(ValueError):
+                classify_sec_sic_ff12(value)
+
+    def test_mapping_matches_approved_reference_fingerprint(self):
+        from hashlib import sha256
+        import json
+        from app import research_universe as api
+        calculated = sha256(json.dumps(
+            api._FF12_RANGES, separators=(",", ":"), ensure_ascii=True,
+        ).encode()).hexdigest()
+        assert calculated == api.FF12_MAPPING_SHA256
+        assert len(api._FF12_RANGES) == 12
+        assert api.FF12_TAXONOMY.endswith(calculated)
+
+    def normalize(self, obj=None, **changes):
+        from hashlib import sha256
+        import json
+        from app.research_universe import normalize_sec_ff12_submission
+        raw = json.dumps(obj if obj is not None else {
+            "cik": "0000000123", "tickers": ["FIXTURE", "SECOND"],
+            "exchanges": ["Nasdaq", "NYSE"], "sic": "3571",
+        }).encode()
+        params = dict(
+            source_bytes=raw, expected_source_fingerprint=sha256(raw).hexdigest(),
+            expected_cik=123, security_id="ID-001", expected_ticker="FIXTURE",
+            expected_exchange="NASDAQ",
+        )
+        params.update(changes)
+        return normalize_sec_ff12_submission(**params)
+
+    def test_source_identity_and_digest(self):
+        result = self.normalize()
+        assert result["sector"] == "BusEq"
+        assert result["cik"] == "0000000123"
+        assert result["security_id"] == "ID-001"
+        assert result["sic"] == "3571"
+        assert len(result["source_fingerprint"]) == 64
+        assert result["provider_authenticity_verified"] is False
+        assert result["independent_receipt_time_verified"] is False
+        assert result["operational_classification_verified"] is False
+
+    def test_wrong_issuer_rejected(self):
+        with pytest.raises(ValueError, match="issuer identity"):
+            self.normalize(expected_cik=124)
+
+    def test_wrong_ticker_exchange_pair_rejected(self):
+        with pytest.raises(ValueError, match="ticker or exchange"):
+            self.normalize(expected_ticker="SECOND", expected_exchange="NASDAQ")
+        with pytest.raises(ValueError, match="ticker or exchange"):
+            self.normalize(expected_ticker="FIXTURE-B")
+
+    def test_missing_or_malformed_classification_rejected(self):
+        with pytest.raises(ValueError, match="SEC SIC"):
+            self.normalize({
+                "cik": 123, "tickers": ["FIXTURE"], "exchanges": ["Nasdaq"],
+            })
+
+    def test_invalid_listing_inventory_rejected(self):
+        with pytest.raises(ValueError, match="inventory"):
+            self.normalize({
+                "cik": 123, "tickers": ["FIXTURE", "SECOND"],
+                "exchanges": ["Nasdaq"], "sic": "3571",
+            })
+        with pytest.raises(ValueError, match="Ambiguous"):
+            self.normalize({
+                "cik": 123, "tickers": ["FIXTURE", "FIXTURE"],
+                "exchanges": ["Nasdaq", "Nasdaq"], "sic": "3571",
+            })
+
+    def test_source_hash_mismatch_rejected(self):
+        with pytest.raises(ValueError, match="fingerprint"):
+            self.normalize(expected_source_fingerprint="0" * 64)
+
+    def test_duplicate_json_field_rejected(self):
+        from hashlib import sha256
+        raw = b'{"cik":123,"sic":"3571","sic":"6021","tickers":["FIXTURE"],"exchanges":["Nasdaq"]}'
+        with pytest.raises(ValueError, match="Duplicate SEC JSON"):
+            self.normalize(
+                source_bytes=raw, expected_source_fingerprint=sha256(raw).hexdigest(),
+            )

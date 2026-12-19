@@ -4179,3 +4179,9 @@ No observation clock or trading authorization is established by this checkpoint.
 Dated synthetic universe and sector evidence binding accepted. Actual
 contemporaneous source availability and independent trust remain O7-A launch
 dependencies, not completed operational observation requirements.
+
+## O7-A classification policy [O7-A APPROVED FF12 MAPPING 2026-12-19]
+
+FF12 reference mapping prepared and accepted. Actual source identity,
+classification coverage and receipt evidence remain prerequisites to launch
+under the existing roadmap.

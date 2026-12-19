@@ -1397,3 +1397,9 @@ audit and isolation remain gates in the existing roadmap.
 Do not treat undated scanner cache classifications or caller-declared fixture
 completeness as actual point-in-time evidence. Reuse the existing source binding
 and capture/replay path. Strict replay requires both dated source artifacts.
+
+## O7-A approved taxonomy boundary [O7-A APPROVED FF12 MAPPING 2026-12-19]
+
+Do not silently change FF12 definition or mapping fingerprints. Use only verified
+dated source SIC, never fill missing classifications with Other or backfill with
+current metadata. Preserve frozen risk limits and existing champion.

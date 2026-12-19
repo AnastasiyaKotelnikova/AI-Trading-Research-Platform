@@ -5989,3 +5989,10 @@ Synthetic fixture only; no actual model rollback or trading.
 rejection. 28 previously accepted adjustment capture tests passed as targeted
 regression for the changed shared capture path. Distinct O7-A acceptance grows
 from 136 to 154. No production, provider, economic or model evaluation performed.
+
+## O7-A FF12 reference mapping [O7-A APPROVED FF12 MAPPING 2026-12-19]
+
+Owner approved the classification policy. Official reference definition verified
+against reviewed mapping fingerprint, frozen configuration verified, 11 new
+targeted mapping and source normalization tests passed. No prior suites repeated.
+Distinct O7-A acceptance: 165/165. No prospective session or economic evaluation.

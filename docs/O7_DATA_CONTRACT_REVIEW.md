@@ -300,3 +300,29 @@ No economic acceptance or operational authorization. Observation clock not start
 Next: reconcile remaining actual O7-A data-contract readiness gaps against the
 existing segmented development plan; do not substitute synthetic evidence for
 prospective observations or repeat accepted engineering without a material reason.
+
+## O7-A approved sector classification source [O7-A APPROVED FF12 MAPPING 2026-12-19]
+
+Owner approved SEC SIC to the published Fama-French 12-industry mapping for
+future O7 research sector-risk grouping, subject to existing frozen configuration.
+Imported and verified the official definition archive; retained its definition
+digest and canonical numeric mapping digest in the existing research universe.
+Added a pure SEC submissions normalizer that requires original source bytes,
+matching source fingerprint, expected issuer CIK and exact ticker/exchange
+association. Missing or malformed SIC is rejected, never assigned to Other.
+11/11 new targeted tests passed. Cumulative distinct O7-A acceptance: 165/165.
+
+This implements the selected mapping, not an independently authenticated SEC
+acquisition pipeline. Receipt provenance, actual issuer/security mapping,
+full-universe coverage, source timing, classification revisions and operational
+capture remain unverified. Official FF12 portfolio construction is not being
+replicated; its industry-range classification is applied only to future verified
+SEC SIC evidence. No historical backfill, scanner cache replacement, capital
+policy change, model change, operational collection or observation launch.
+
+Official definition: https://mba.tuck.dartmouth.edu/pages/faculty/ken.French/ftp/Siccodes12.zip
+Definition SHA256: 55b51d1dc6939a570cd866824e9d49a9b16c0ad6247286b676aca25af8c78409
+Canonical mapping SHA256: fca48cafb7eed7035b411141b3ae7977492868ea5c107daf6137735620a53c11
+
+Next: prepare actual dated source acquisition and cross-source identity mapping
+without creating a second research pipeline.

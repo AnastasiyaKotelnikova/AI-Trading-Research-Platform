@@ -365,3 +365,8 @@ safety work. No operational authorization or observation start.
 O7-A dated synthetic universe/sector source binding accepted. Next reconcile
 actual data-contract readiness against existing roadmap. No persistent operational
 collection or observation launch authorized.
+
+## O7-A classification preparation [O7-A APPROVED FF12 MAPPING 2026-12-19]
+
+FF12 reference mapping accepted. Operational data acquisition is not authorized.
+Next: dated source acquisition and cross-source identity preparation.

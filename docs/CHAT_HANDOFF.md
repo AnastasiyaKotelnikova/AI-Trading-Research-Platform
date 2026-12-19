@@ -393,3 +393,9 @@ Dated synthetic roster and sector binding accepted. 154 distinct targeted O7-A
 tests accepted. Continue from O7_DATA_CONTRACT_REVIEW and segmented plan,
 distinguishing actual data readiness from synthetic technical implementation.
 Do not reopen adjustment, identity or safety milestones without a material reason.
+
+## O7-A FF12 source continuation [O7-A APPROVED FF12 MAPPING 2026-12-19]
+
+Owner-approved SIC mapping is pinned in research_universe. 165 distinct O7-A
+tests accepted. Reuse actual source acquisition infrastructure next; do not
+retroactively classify old observations using current SEC metadata.

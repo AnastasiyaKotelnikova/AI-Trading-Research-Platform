@@ -311,3 +311,122 @@ def build_research_universe(
             key=lambda s: (s.ticker, s.security_id),
         )
     )
+
+# O7 prospective research only. Generated from the official downloadable
+# Fama-French 12-industry definition; scanner classifications remain unchanged.
+FF12_DEFINITION_URL = (
+    "https://mba.tuck.dartmouth.edu/pages/faculty/ken.French/ftp/Siccodes12.zip"
+)
+FF12_DEFINITION_SHA256 = '55b51d1dc6939a570cd866824e9d49a9b16c0ad6247286b676aca25af8c78409'
+FF12_MAPPING_SHA256 = 'fca48cafb7eed7035b411141b3ae7977492868ea5c107daf6137735620a53c11'
+FF12_TAXONOMY = "SEC_SIC_FF12_V1:" + FF12_MAPPING_SHA256
+_FF12_RANGES = (('NoDur', ((100, 999), (2000, 2399), (2700, 2749), (2770, 2799), (3100, 3199), (3940, 3989))), ('Durbl', ((2500, 2519), (2590, 2599), (3630, 3659), (3710, 3711), (3714, 3714), (3716, 3716), (3750, 3751), (3792, 3792), (3900, 3939), (3990, 3999))), ('Manuf', ((2520, 2589), (2600, 2699), (2750, 2769), (3000, 3099), (3200, 3569), (3580, 3629), (3700, 3709), (3712, 3713), (3715, 3715), (3717, 3749), (3752, 3791), (3793, 3799), (3830, 3839), (3860, 3899))), ('Enrgy', ((1200, 1399), (2900, 2999))), ('Chems', ((2800, 2829), (2840, 2899))), ('BusEq', ((3570, 3579), (3660, 3692), (3694, 3699), (3810, 3829), (7370, 7379))), ('Telcm', ((4800, 4899),)), ('Utils', ((4900, 4949),)), ('Shops', ((5000, 5999), (7200, 7299), (7600, 7699))), ('Hlth', ((2830, 2839), (3693, 3693), (3840, 3859), (8000, 8099))), ('Money', ((6000, 6999),)), ('Other', ()))
+
+
+def _sec_sic_number(value):
+    """Normalize a nonmissing SIC supplied by a verified issuer source."""
+    if type(value) is str:
+        if not 1 <= len(value) <= 4 or not value.isascii() or not value.isdecimal():
+            raise ValueError("Invalid SEC SIC")
+        value = int(value)
+    if type(value) is not int or not 100 <= value <= 9999:
+        raise ValueError("Missing or invalid SEC SIC")
+    return value
+
+
+def classify_sec_sic_ff12(sic):
+    """Map a source-supplied SIC to the owner-approved FF12 risk grouping.
+
+    Other is the residual group for nonmissing SIC values outside all explicit
+    published intervals. Missing or malformed SIC is never assigned to Other.
+    This does not independently verify that the SIC belongs to an issuer.
+    """
+    value = _sec_sic_number(sic)
+    for group, ranges in _FF12_RANGES:
+        if any(low <= value <= high for low, high in ranges):
+            return group
+    return "Other"
+
+
+def normalize_sec_ff12_submission(
+    *,
+    source_bytes,
+    expected_source_fingerprint,
+    expected_cik,
+    security_id,
+    expected_ticker,
+    expected_exchange,
+):
+    """Derive classification evidence from one retained SEC submissions document.
+
+    CIK is issuer identity, not security identity. The canonical security ID,
+    CIK and contemporaneous ticker/exchange association must come from external
+    evidence. This pure adapter does not authenticate the provider, prove receipt
+    time, look up live data, certify membership or establish historical SIC.
+    """
+    from hashlib import sha256
+    import json
+
+    if type(source_bytes) is not bytes or not source_bytes:
+        raise ValueError("Original SEC response bytes required")
+    digest = sha256(source_bytes).hexdigest()
+    if (type(expected_source_fingerprint) is not str
+            or digest != expected_source_fingerprint):
+        raise ValueError("SEC source fingerprint mismatch")
+
+    def cik(value):
+        if type(value) is int:
+            value = str(value)
+        if (type(value) is not str or not 1 <= len(value) <= 10
+                or not value.isascii() or not value.isdecimal()
+                or int(value) == 0):
+            raise ValueError("Invalid issuer CIK")
+        return value.zfill(10)
+
+    def unique_object(pairs):
+        obj = {}
+        for key, value in pairs:
+            if key in obj:
+                raise ValueError("Duplicate SEC JSON field")
+            obj[key] = value
+        return obj
+
+    if any(type(value) is not str or not value.strip() or value != value.strip()
+           for value in (security_id, expected_ticker, expected_exchange)):
+        raise ValueError("Explicit security identity and listing required")
+    obj = json.loads(source_bytes.decode("utf-8"), object_pairs_hook=unique_object)
+    if type(obj) is not dict:
+        raise ValueError("SEC submissions object required")
+    canonical_cik = cik(expected_cik)
+    if cik(obj.get("cik")) != canonical_cik:
+        raise ValueError("SEC issuer identity mismatch")
+
+    tickers, exchanges = obj.get("tickers"), obj.get("exchanges")
+    if (type(tickers) is not list or type(exchanges) is not list
+            or len(tickers) != len(exchanges)
+            or any(type(item) is not str or not item.strip()
+                   or item != item.strip() for item in tickers + exchanges)):
+        raise ValueError("Invalid SEC ticker and exchange inventory")
+
+    # Do not silently normalize share-class punctuation or exchange aliases.
+    pairs = [(ticker, exchange.upper()) for ticker, exchange in zip(tickers, exchanges)]
+    if len(pairs) != len(set(pairs)):
+        raise ValueError("Ambiguous SEC listing association")
+    if (expected_ticker, expected_exchange.upper()) not in pairs:
+        raise ValueError("SEC ticker or exchange mismatch")
+
+    sic = _sec_sic_number(obj.get("sic"))
+    return {
+        "security_id": security_id,
+        "ticker": expected_ticker,
+        "exchange": expected_exchange,
+        "cik": canonical_cik,
+        "sic": f"{sic:04d}",
+        "sector": classify_sec_sic_ff12(sic),
+        "taxonomy": FF12_TAXONOMY,
+        "source_fingerprint": digest,
+        "mapping_fingerprint": FF12_MAPPING_SHA256,
+        "provider_authenticity_verified": False,
+        "independent_receipt_time_verified": False,
+        "operational_classification_verified": False,
+    }
