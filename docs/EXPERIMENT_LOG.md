@@ -5419,3 +5419,50 @@ training, operational execution or trading were performed.
 Regulatory fee schedule and empirical calibration remain
 unresolved. Final evaluation boundaries and actual approved
 portfolio configuration integration remain outstanding.
+
+
+## O6-D - Fixed evaluation calendar acceptance
+
+Date: 2026-12-19.
+
+Parent checkpoint: 0257b6f.
+
+Objective:
+Establish a reproducible prospective research calendar
+and reconcile final-session execution behavior.
+
+Approved schedule, subject to operational readiness:
+
+Warmup begins: 2026-10-21.
+Warmup ends: 2026-12-31.
+Evaluation begins: 2027-01-04.
+Interim review: 2027-03-31.
+Final evaluation: 2027-06-25.
+
+Scheduled sessions: 120.
+Minimum interim capture: 57/60.
+Minimum final capture: 114/120.
+Post-evaluation tail sessions: zero.
+
+Synthetic acceptance: 32/32 PASS.
+Runtime: 2.71 seconds.
+
+Regression acceptance: 102/102 PASS.
+Additional regression subtests: 20 PASS.
+Runtime: 40.58 seconds.
+
+Selected protected files: 19/19 unchanged.
+Non-blocking dependency warning observed.
+
+Calendar fingerprint:
+4a007aec8c7a0f7e5a1fd207088a9916304a5e7e620afb36087c31d434049e4f
+
+Approved configuration record fingerprint:
+e10a8c9dc044545f766475ac59bffe137a383c64b0a8d9cfa0e5ad2d5f196cb0
+
+Explicit conditional user approval recorded.
+
+No actual observations were collected.
+No historical backtesting or operational execution occurred.
+The observation clock remains stopped.
+Economic acceptance remains unestablished.

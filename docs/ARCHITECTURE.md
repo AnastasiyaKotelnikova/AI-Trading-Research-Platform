@@ -4836,3 +4836,38 @@ Actual approved configuration integration and the fixed final
 evaluation boundary remain outstanding.
 
 The actual regulatory fee schedule remains unresolved.
+
+
+## O6-D - Fixed prospective evaluation calendar
+
+Date: 2026-12-19.
+
+Research implementation:
+
+- app/research_fixed_evaluation.py
+- app/research_portfolio_scheduler.py
+- tests/test_research_fixed_evaluation.py
+- docs/O6_EVALUATION_CALENDAR_CONFIGURATION.json
+
+The fixed-calendar adapter uses the existing XNYS exchange
+calendar and exactly 120 scheduled evaluation sessions.
+
+Fifty preceding sessions are reserved for indicator warmup.
+
+The scheduler supports an explicitly enabled synthetic
+fixed-boundary mode while retaining legacy behavior by default.
+
+Final-session entries are prohibited.
+Remaining positions are liquidated at the final close
+with configured execution costs.
+
+Normal exit conditions retain precedence.
+Forced exits are separately identified and reported.
+
+Missing active-position prices block execution.
+Post-evaluation execution bars are prohibited.
+
+The adapter uses approved O6-A portfolio parameter values
+and O6-C execution cost scenarios.
+
+Complete anchored fixed-window integration remains pending.

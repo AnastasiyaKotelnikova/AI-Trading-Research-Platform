@@ -4231,3 +4231,17 @@ research universe eligibility and existing infrastructure.
 - Preserved existing accepted application modules.
 - Passed 23 configuration checks and 31 implementation tests.
 - Full configuration freeze and operational authorization remain pending.
+
+
+## 2026-12-19 - O6-D configuration acceptance
+
+- Recorded conditional user approval of the evaluation calendar.
+- Added reproducible XNYS evaluation schedule generation.
+- Added fixed 60-session and 120-session coverage checks.
+- Implemented final-session entry restrictions.
+- Implemented forced final-close liquidation.
+- Preserved legacy scheduler behavior.
+- Passed 32 synthetic tests and 102 regression tests.
+- Passed 20 additional regression subtests.
+- Preserved 19 selected protected files.
+- Operational authorization remains closed.

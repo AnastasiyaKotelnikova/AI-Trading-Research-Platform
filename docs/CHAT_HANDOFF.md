@@ -4,68 +4,71 @@ Date: 2026-12-19.
 
 ## Verified development position
 
+Phase O5: COMPLETE.
 Phase O6 - Research Configuration Freeze.
 
-Phase O5: COMPLETE.
-O6-A through O6-C: COMPLETE.
+O6-A through O6-D: COMPLETE.
 
-Latest acceptance: O6-C.
-Configuration checks: 23/23 PASS.
-Implementation tests: 31/31 PASS.
-Combined acceptance: 54/54 PASS.
-Protected files: 15/15 unchanged.
-User approval: RECORDED.
+Latest acceptance:
+32 synthetic tests passed.
+102 regression tests passed.
+20 additional regression subtests passed.
+19 selected protected files unchanged.
 
-Parent checkpoint: 7a66cb7.
+Parent checkpoint: 0257b6f.
 Obtain current checkpoint using git log -1.
 
 ## Next segment
 
-O6-D - Fixed prospective evaluation calendar.
+O6-E - Configuration fingerprints and formal experiment approval.
 
-Reuse accepted exchange-calendar, prospective protocol,
-portfolio scheduler, execution and benchmark infrastructure.
+Review the four approved configuration records:
 
-Inspect existing calendar and final-boundary interfaces
-before implementing the smallest necessary changes.
+- docs/O6_STRATEGY_PORTFOLIO_CONFIGURATION.json
+- docs/O6_ECONOMIC_ACCEPTANCE_CONFIGURATION.json
+- docs/O6_COST_BENCHMARK_CONFIGURATION.json
+- docs/O6_EVALUATION_CALENDAR_CONFIGURATION.json
 
-Previously approved observation policy:
+Reconcile these records with the operational research
+contract and implemented research interfaces.
 
-- Interim review: 60 scheduled exchange sessions.
-- Primary evaluation: 120 scheduled exchange sessions.
-- Minimum interim captured sessions: 57.
-- Minimum final captured sessions: 114.
-- No favorable early stopping.
-- No selective evaluation extension.
-- No reconstructed contemporaneous evidence.
-- No new entries on the final session.
-- Liquidate remaining positions at the final close.
-- Report forced exits separately.
+Verify all configuration fingerprints and identify any
+remaining discrepancies before formal experiment approval.
 
-Final boundary implementation must be reconciled.
-Do not represent the existing synthetic tail horizon
-as the approved final evaluation window.
+Do not silently replace approved policies with synthetic
+fixture settings.
 
-Actual prospective dates require explicit approval.
-No prospective collection or execution is authorized.
+## Conditional calendar approval
 
-## Remaining segments
+Evaluation start: 2027-01-04.
+Interim review: 2027-03-31.
+Final evaluation: 2027-06-25.
 
-O6-D: Fixed prospective evaluation calendar.
-O6-E: Configuration fingerprints and formal experiment approval.
+Exactly 120 scheduled exchange sessions.
+Minimum capture: 57/60 and 114/120.
 
-## Outstanding freeze requirements
+Conditional user approval recorded.
+Operational readiness required before starting.
 
-- Regulatory fee schedule remains unresolved.
-- Execution costs are not empirically calibrated.
-- Approved O6-A configuration requires engine reconciliation.
-- Final economic and statistical decision rules remain pending.
-- Formal configuration freeze is not complete.
+If the approved start cannot be met, require a newly
+approved prospective calendar. No retrospective filling
+of missed signals or selective extensions.
+
+## Outstanding requirements
+
+Regulatory fee schedule unresolved.
+Execution cost calibration pending.
+Multiple-comparison treatment pending.
+Final missing-data semantics pending.
+Final insufficient-sample decision rules pending.
+Anchored fixed-window integration pending.
+Formal experiment approval pending.
 
 ## Restrictions
 
+Observation clock NOT STARTED.
 Offline synthetic development only.
-Market-data budget USD 0.
+USD 0 market-data budget.
 No network requests or downloads.
 No persistent operational market-data collection.
 No historical backtesting.
@@ -74,9 +77,10 @@ No production modifications.
 No model training or promotion.
 Preserve champion model_v33 and reserved evaluation data.
 No paper or live trading.
-Provider licensing restrictions remain active.
 
+Provider licensing restrictions remain active.
 Independent external evidence trust remains unestablished.
+Configuration is not frozen.
 Economic acceptance is not established.
 
 GitHub push and USB backup deferred.

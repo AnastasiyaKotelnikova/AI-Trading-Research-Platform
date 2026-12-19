@@ -1,0 +1,1033 @@
+{
+  "schema_version": "1.0",
+  "segment": "O6-D",
+  "date": "2026-12-19",
+  "status": "O6-D_APPROVED_SUBJECT_TO_OPERATIONAL_READINESS",
+  "parent_git_checkpoint": "0257b6f",
+  "start_date_approval": true,
+  "calendar_approved": true,
+  "configuration_frozen": false,
+  "economic_acceptance": false,
+  "observation_clock_started": false,
+  "collection_authorized": false,
+  "execution_authorized": false,
+  "operational_authorization": false,
+  "regulatory_fee_schedule_resolved": false,
+  "readiness_condition": "OPERATIONAL_READINESS_AND_SEPARATE_AUTHORIZATION_REQUIRED_BEFORE_START",
+  "previous_draft_fingerprint": "0fe9ae86febfa1a22b05be9aecdc9ef4d2842769acdffc36a2c59323c74b2810",
+  "verified_synthetic_calendar": {
+    "schema_version": "1.0",
+    "scope": "SYNTHETIC_FIXTURE_ONLY",
+    "exchange": "XNYS",
+    "calendar_package": "exchange_calendars",
+    "calendar_package_version": "4.13.3",
+    "start_session": "2027-01-04",
+    "interim_session": "2027-03-31",
+    "final_session": "2027-06-25",
+    "sessions": [
+      "2027-01-04",
+      "2027-01-05",
+      "2027-01-06",
+      "2027-01-07",
+      "2027-01-08",
+      "2027-01-11",
+      "2027-01-12",
+      "2027-01-13",
+      "2027-01-14",
+      "2027-01-15",
+      "2027-01-19",
+      "2027-01-20",
+      "2027-01-21",
+      "2027-01-22",
+      "2027-01-25",
+      "2027-01-26",
+      "2027-01-27",
+      "2027-01-28",
+      "2027-01-29",
+      "2027-02-01",
+      "2027-02-02",
+      "2027-02-03",
+      "2027-02-04",
+      "2027-02-05",
+      "2027-02-08",
+      "2027-02-09",
+      "2027-02-10",
+      "2027-02-11",
+      "2027-02-12",
+      "2027-02-16",
+      "2027-02-17",
+      "2027-02-18",
+      "2027-02-19",
+      "2027-02-22",
+      "2027-02-23",
+      "2027-02-24",
+      "2027-02-25",
+      "2027-02-26",
+      "2027-03-01",
+      "2027-03-02",
+      "2027-03-03",
+      "2027-03-04",
+      "2027-03-05",
+      "2027-03-08",
+      "2027-03-09",
+      "2027-03-10",
+      "2027-03-11",
+      "2027-03-12",
+      "2027-03-15",
+      "2027-03-16",
+      "2027-03-17",
+      "2027-03-18",
+      "2027-03-19",
+      "2027-03-22",
+      "2027-03-23",
+      "2027-03-24",
+      "2027-03-25",
+      "2027-03-29",
+      "2027-03-30",
+      "2027-03-31",
+      "2027-04-01",
+      "2027-04-02",
+      "2027-04-05",
+      "2027-04-06",
+      "2027-04-07",
+      "2027-04-08",
+      "2027-04-09",
+      "2027-04-12",
+      "2027-04-13",
+      "2027-04-14",
+      "2027-04-15",
+      "2027-04-16",
+      "2027-04-19",
+      "2027-04-20",
+      "2027-04-21",
+      "2027-04-22",
+      "2027-04-23",
+      "2027-04-26",
+      "2027-04-27",
+      "2027-04-28",
+      "2027-04-29",
+      "2027-04-30",
+      "2027-05-03",
+      "2027-05-04",
+      "2027-05-05",
+      "2027-05-06",
+      "2027-05-07",
+      "2027-05-10",
+      "2027-05-11",
+      "2027-05-12",
+      "2027-05-13",
+      "2027-05-14",
+      "2027-05-17",
+      "2027-05-18",
+      "2027-05-19",
+      "2027-05-20",
+      "2027-05-21",
+      "2027-05-24",
+      "2027-05-25",
+      "2027-05-26",
+      "2027-05-27",
+      "2027-05-28",
+      "2027-06-01",
+      "2027-06-02",
+      "2027-06-03",
+      "2027-06-04",
+      "2027-06-07",
+      "2027-06-08",
+      "2027-06-09",
+      "2027-06-10",
+      "2027-06-11",
+      "2027-06-14",
+      "2027-06-15",
+      "2027-06-16",
+      "2027-06-17",
+      "2027-06-21",
+      "2027-06-22",
+      "2027-06-23",
+      "2027-06-24",
+      "2027-06-25"
+    ],
+    "warmup_sessions": [
+      "2026-10-21",
+      "2026-10-22",
+      "2026-10-23",
+      "2026-10-26",
+      "2026-10-27",
+      "2026-10-28",
+      "2026-10-29",
+      "2026-10-30",
+      "2026-11-02",
+      "2026-11-03",
+      "2026-11-04",
+      "2026-11-05",
+      "2026-11-06",
+      "2026-11-09",
+      "2026-11-10",
+      "2026-11-11",
+      "2026-11-12",
+      "2026-11-13",
+      "2026-11-16",
+      "2026-11-17",
+      "2026-11-18",
+      "2026-11-19",
+      "2026-11-20",
+      "2026-11-23",
+      "2026-11-24",
+      "2026-11-25",
+      "2026-11-27",
+      "2026-11-30",
+      "2026-12-01",
+      "2026-12-02",
+      "2026-12-03",
+      "2026-12-04",
+      "2026-12-07",
+      "2026-12-08",
+      "2026-12-09",
+      "2026-12-10",
+      "2026-12-11",
+      "2026-12-14",
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-21",
+      "2026-12-22",
+      "2026-12-23",
+      "2026-12-24",
+      "2026-12-28",
+      "2026-12-29",
+      "2026-12-30",
+      "2026-12-31"
+    ],
+    "schedule": [
+      {
+        "session": "2027-01-04",
+        "ordinal": 1,
+        "opens_at": "2027-01-04T14:30:00+00:00",
+        "closes_at": "2027-01-04T21:00:00+00:00"
+      },
+      {
+        "session": "2027-01-05",
+        "ordinal": 2,
+        "opens_at": "2027-01-05T14:30:00+00:00",
+        "closes_at": "2027-01-05T21:00:00+00:00"
+      },
+      {
+        "session": "2027-01-06",
+        "ordinal": 3,
+        "opens_at": "2027-01-06T14:30:00+00:00",
+        "closes_at": "2027-01-06T21:00:00+00:00"
+      },
+      {
+        "session": "2027-01-07",
+        "ordinal": 4,
+        "opens_at": "2027-01-07T14:30:00+00:00",
+        "closes_at": "2027-01-07T21:00:00+00:00"
+      },
+      {
+        "session": "2027-01-08",
+        "ordinal": 5,
+        "opens_at": "2027-01-08T14:30:00+00:00",
+        "closes_at": "2027-01-08T21:00:00+00:00"
+      },
+      {
+        "session": "2027-01-11",
+        "ordinal": 6,
+        "opens_at": "2027-01-11T14:30:00+00:00",
+        "closes_at": "2027-01-11T21:00:00+00:00"
+      },
+      {
+        "session": "2027-01-12",
+        "ordinal": 7,
+        "opens_at": "2027-01-12T14:30:00+00:00",
+        "closes_at": "2027-01-12T21:00:00+00:00"
+      },
+      {
+        "session": "2027-01-13",
+        "ordinal": 8,
+        "opens_at": "2027-01-13T14:30:00+00:00",
+        "closes_at": "2027-01-13T21:00:00+00:00"
+      },
+      {
+        "session": "2027-01-14",
+        "ordinal": 9,
+        "opens_at": "2027-01-14T14:30:00+00:00",
+        "closes_at": "2027-01-14T21:00:00+00:00"
+      },
+      {
+        "session": "2027-01-15",
+        "ordinal": 10,
+        "opens_at": "2027-01-15T14:30:00+00:00",
+        "closes_at": "2027-01-15T21:00:00+00:00"
+      },
+      {
+        "session": "2027-01-19",
+        "ordinal": 11,
+        "opens_at": "2027-01-19T14:30:00+00:00",
+        "closes_at": "2027-01-19T21:00:00+00:00"
+      },
+      {
+        "session": "2027-01-20",
+        "ordinal": 12,
+        "opens_at": "2027-01-20T14:30:00+00:00",
+        "closes_at": "2027-01-20T21:00:00+00:00"
+      },
+      {
+        "session": "2027-01-21",
+        "ordinal": 13,
+        "opens_at": "2027-01-21T14:30:00+00:00",
+        "closes_at": "2027-01-21T21:00:00+00:00"
+      },
+      {
+        "session": "2027-01-22",
+        "ordinal": 14,
+        "opens_at": "2027-01-22T14:30:00+00:00",
+        "closes_at": "2027-01-22T21:00:00+00:00"
+      },
+      {
+        "session": "2027-01-25",
+        "ordinal": 15,
+        "opens_at": "2027-01-25T14:30:00+00:00",
+        "closes_at": "2027-01-25T21:00:00+00:00"
+      },
+      {
+        "session": "2027-01-26",
+        "ordinal": 16,
+        "opens_at": "2027-01-26T14:30:00+00:00",
+        "closes_at": "2027-01-26T21:00:00+00:00"
+      },
+      {
+        "session": "2027-01-27",
+        "ordinal": 17,
+        "opens_at": "2027-01-27T14:30:00+00:00",
+        "closes_at": "2027-01-27T21:00:00+00:00"
+      },
+      {
+        "session": "2027-01-28",
+        "ordinal": 18,
+        "opens_at": "2027-01-28T14:30:00+00:00",
+        "closes_at": "2027-01-28T21:00:00+00:00"
+      },
+      {
+        "session": "2027-01-29",
+        "ordinal": 19,
+        "opens_at": "2027-01-29T14:30:00+00:00",
+        "closes_at": "2027-01-29T21:00:00+00:00"
+      },
+      {
+        "session": "2027-02-01",
+        "ordinal": 20,
+        "opens_at": "2027-02-01T14:30:00+00:00",
+        "closes_at": "2027-02-01T21:00:00+00:00"
+      },
+      {
+        "session": "2027-02-02",
+        "ordinal": 21,
+        "opens_at": "2027-02-02T14:30:00+00:00",
+        "closes_at": "2027-02-02T21:00:00+00:00"
+      },
+      {
+        "session": "2027-02-03",
+        "ordinal": 22,
+        "opens_at": "2027-02-03T14:30:00+00:00",
+        "closes_at": "2027-02-03T21:00:00+00:00"
+      },
+      {
+        "session": "2027-02-04",
+        "ordinal": 23,
+        "opens_at": "2027-02-04T14:30:00+00:00",
+        "closes_at": "2027-02-04T21:00:00+00:00"
+      },
+      {
+        "session": "2027-02-05",
+        "ordinal": 24,
+        "opens_at": "2027-02-05T14:30:00+00:00",
+        "closes_at": "2027-02-05T21:00:00+00:00"
+      },
+      {
+        "session": "2027-02-08",
+        "ordinal": 25,
+        "opens_at": "2027-02-08T14:30:00+00:00",
+        "closes_at": "2027-02-08T21:00:00+00:00"
+      },
+      {
+        "session": "2027-02-09",
+        "ordinal": 26,
+        "opens_at": "2027-02-09T14:30:00+00:00",
+        "closes_at": "2027-02-09T21:00:00+00:00"
+      },
+      {
+        "session": "2027-02-10",
+        "ordinal": 27,
+        "opens_at": "2027-02-10T14:30:00+00:00",
+        "closes_at": "2027-02-10T21:00:00+00:00"
+      },
+      {
+        "session": "2027-02-11",
+        "ordinal": 28,
+        "opens_at": "2027-02-11T14:30:00+00:00",
+        "closes_at": "2027-02-11T21:00:00+00:00"
+      },
+      {
+        "session": "2027-02-12",
+        "ordinal": 29,
+        "opens_at": "2027-02-12T14:30:00+00:00",
+        "closes_at": "2027-02-12T21:00:00+00:00"
+      },
+      {
+        "session": "2027-02-16",
+        "ordinal": 30,
+        "opens_at": "2027-02-16T14:30:00+00:00",
+        "closes_at": "2027-02-16T21:00:00+00:00"
+      },
+      {
+        "session": "2027-02-17",
+        "ordinal": 31,
+        "opens_at": "2027-02-17T14:30:00+00:00",
+        "closes_at": "2027-02-17T21:00:00+00:00"
+      },
+      {
+        "session": "2027-02-18",
+        "ordinal": 32,
+        "opens_at": "2027-02-18T14:30:00+00:00",
+        "closes_at": "2027-02-18T21:00:00+00:00"
+      },
+      {
+        "session": "2027-02-19",
+        "ordinal": 33,
+        "opens_at": "2027-02-19T14:30:00+00:00",
+        "closes_at": "2027-02-19T21:00:00+00:00"
+      },
+      {
+        "session": "2027-02-22",
+        "ordinal": 34,
+        "opens_at": "2027-02-22T14:30:00+00:00",
+        "closes_at": "2027-02-22T21:00:00+00:00"
+      },
+      {
+        "session": "2027-02-23",
+        "ordinal": 35,
+        "opens_at": "2027-02-23T14:30:00+00:00",
+        "closes_at": "2027-02-23T21:00:00+00:00"
+      },
+      {
+        "session": "2027-02-24",
+        "ordinal": 36,
+        "opens_at": "2027-02-24T14:30:00+00:00",
+        "closes_at": "2027-02-24T21:00:00+00:00"
+      },
+      {
+        "session": "2027-02-25",
+        "ordinal": 37,
+        "opens_at": "2027-02-25T14:30:00+00:00",
+        "closes_at": "2027-02-25T21:00:00+00:00"
+      },
+      {
+        "session": "2027-02-26",
+        "ordinal": 38,
+        "opens_at": "2027-02-26T14:30:00+00:00",
+        "closes_at": "2027-02-26T21:00:00+00:00"
+      },
+      {
+        "session": "2027-03-01",
+        "ordinal": 39,
+        "opens_at": "2027-03-01T14:30:00+00:00",
+        "closes_at": "2027-03-01T21:00:00+00:00"
+      },
+      {
+        "session": "2027-03-02",
+        "ordinal": 40,
+        "opens_at": "2027-03-02T14:30:00+00:00",
+        "closes_at": "2027-03-02T21:00:00+00:00"
+      },
+      {
+        "session": "2027-03-03",
+        "ordinal": 41,
+        "opens_at": "2027-03-03T14:30:00+00:00",
+        "closes_at": "2027-03-03T21:00:00+00:00"
+      },
+      {
+        "session": "2027-03-04",
+        "ordinal": 42,
+        "opens_at": "2027-03-04T14:30:00+00:00",
+        "closes_at": "2027-03-04T21:00:00+00:00"
+      },
+      {
+        "session": "2027-03-05",
+        "ordinal": 43,
+        "opens_at": "2027-03-05T14:30:00+00:00",
+        "closes_at": "2027-03-05T21:00:00+00:00"
+      },
+      {
+        "session": "2027-03-08",
+        "ordinal": 44,
+        "opens_at": "2027-03-08T14:30:00+00:00",
+        "closes_at": "2027-03-08T21:00:00+00:00"
+      },
+      {
+        "session": "2027-03-09",
+        "ordinal": 45,
+        "opens_at": "2027-03-09T14:30:00+00:00",
+        "closes_at": "2027-03-09T21:00:00+00:00"
+      },
+      {
+        "session": "2027-03-10",
+        "ordinal": 46,
+        "opens_at": "2027-03-10T14:30:00+00:00",
+        "closes_at": "2027-03-10T21:00:00+00:00"
+      },
+      {
+        "session": "2027-03-11",
+        "ordinal": 47,
+        "opens_at": "2027-03-11T14:30:00+00:00",
+        "closes_at": "2027-03-11T21:00:00+00:00"
+      },
+      {
+        "session": "2027-03-12",
+        "ordinal": 48,
+        "opens_at": "2027-03-12T14:30:00+00:00",
+        "closes_at": "2027-03-12T21:00:00+00:00"
+      },
+      {
+        "session": "2027-03-15",
+        "ordinal": 49,
+        "opens_at": "2027-03-15T13:30:00+00:00",
+        "closes_at": "2027-03-15T20:00:00+00:00"
+      },
+      {
+        "session": "2027-03-16",
+        "ordinal": 50,
+        "opens_at": "2027-03-16T13:30:00+00:00",
+        "closes_at": "2027-03-16T20:00:00+00:00"
+      },
+      {
+        "session": "2027-03-17",
+        "ordinal": 51,
+        "opens_at": "2027-03-17T13:30:00+00:00",
+        "closes_at": "2027-03-17T20:00:00+00:00"
+      },
+      {
+        "session": "2027-03-18",
+        "ordinal": 52,
+        "opens_at": "2027-03-18T13:30:00+00:00",
+        "closes_at": "2027-03-18T20:00:00+00:00"
+      },
+      {
+        "session": "2027-03-19",
+        "ordinal": 53,
+        "opens_at": "2027-03-19T13:30:00+00:00",
+        "closes_at": "2027-03-19T20:00:00+00:00"
+      },
+      {
+        "session": "2027-03-22",
+        "ordinal": 54,
+        "opens_at": "2027-03-22T13:30:00+00:00",
+        "closes_at": "2027-03-22T20:00:00+00:00"
+      },
+      {
+        "session": "2027-03-23",
+        "ordinal": 55,
+        "opens_at": "2027-03-23T13:30:00+00:00",
+        "closes_at": "2027-03-23T20:00:00+00:00"
+      },
+      {
+        "session": "2027-03-24",
+        "ordinal": 56,
+        "opens_at": "2027-03-24T13:30:00+00:00",
+        "closes_at": "2027-03-24T20:00:00+00:00"
+      },
+      {
+        "session": "2027-03-25",
+        "ordinal": 57,
+        "opens_at": "2027-03-25T13:30:00+00:00",
+        "closes_at": "2027-03-25T20:00:00+00:00"
+      },
+      {
+        "session": "2027-03-29",
+        "ordinal": 58,
+        "opens_at": "2027-03-29T13:30:00+00:00",
+        "closes_at": "2027-03-29T20:00:00+00:00"
+      },
+      {
+        "session": "2027-03-30",
+        "ordinal": 59,
+        "opens_at": "2027-03-30T13:30:00+00:00",
+        "closes_at": "2027-03-30T20:00:00+00:00"
+      },
+      {
+        "session": "2027-03-31",
+        "ordinal": 60,
+        "opens_at": "2027-03-31T13:30:00+00:00",
+        "closes_at": "2027-03-31T20:00:00+00:00"
+      },
+      {
+        "session": "2027-04-01",
+        "ordinal": 61,
+        "opens_at": "2027-04-01T13:30:00+00:00",
+        "closes_at": "2027-04-01T20:00:00+00:00"
+      },
+      {
+        "session": "2027-04-02",
+        "ordinal": 62,
+        "opens_at": "2027-04-02T13:30:00+00:00",
+        "closes_at": "2027-04-02T20:00:00+00:00"
+      },
+      {
+        "session": "2027-04-05",
+        "ordinal": 63,
+        "opens_at": "2027-04-05T13:30:00+00:00",
+        "closes_at": "2027-04-05T20:00:00+00:00"
+      },
+      {
+        "session": "2027-04-06",
+        "ordinal": 64,
+        "opens_at": "2027-04-06T13:30:00+00:00",
+        "closes_at": "2027-04-06T20:00:00+00:00"
+      },
+      {
+        "session": "2027-04-07",
+        "ordinal": 65,
+        "opens_at": "2027-04-07T13:30:00+00:00",
+        "closes_at": "2027-04-07T20:00:00+00:00"
+      },
+      {
+        "session": "2027-04-08",
+        "ordinal": 66,
+        "opens_at": "2027-04-08T13:30:00+00:00",
+        "closes_at": "2027-04-08T20:00:00+00:00"
+      },
+      {
+        "session": "2027-04-09",
+        "ordinal": 67,
+        "opens_at": "2027-04-09T13:30:00+00:00",
+        "closes_at": "2027-04-09T20:00:00+00:00"
+      },
+      {
+        "session": "2027-04-12",
+        "ordinal": 68,
+        "opens_at": "2027-04-12T13:30:00+00:00",
+        "closes_at": "2027-04-12T20:00:00+00:00"
+      },
+      {
+        "session": "2027-04-13",
+        "ordinal": 69,
+        "opens_at": "2027-04-13T13:30:00+00:00",
+        "closes_at": "2027-04-13T20:00:00+00:00"
+      },
+      {
+        "session": "2027-04-14",
+        "ordinal": 70,
+        "opens_at": "2027-04-14T13:30:00+00:00",
+        "closes_at": "2027-04-14T20:00:00+00:00"
+      },
+      {
+        "session": "2027-04-15",
+        "ordinal": 71,
+        "opens_at": "2027-04-15T13:30:00+00:00",
+        "closes_at": "2027-04-15T20:00:00+00:00"
+      },
+      {
+        "session": "2027-04-16",
+        "ordinal": 72,
+        "opens_at": "2027-04-16T13:30:00+00:00",
+        "closes_at": "2027-04-16T20:00:00+00:00"
+      },
+      {
+        "session": "2027-04-19",
+        "ordinal": 73,
+        "opens_at": "2027-04-19T13:30:00+00:00",
+        "closes_at": "2027-04-19T20:00:00+00:00"
+      },
+      {
+        "session": "2027-04-20",
+        "ordinal": 74,
+        "opens_at": "2027-04-20T13:30:00+00:00",
+        "closes_at": "2027-04-20T20:00:00+00:00"
+      },
+      {
+        "session": "2027-04-21",
+        "ordinal": 75,
+        "opens_at": "2027-04-21T13:30:00+00:00",
+        "closes_at": "2027-04-21T20:00:00+00:00"
+      },
+      {
+        "session": "2027-04-22",
+        "ordinal": 76,
+        "opens_at": "2027-04-22T13:30:00+00:00",
+        "closes_at": "2027-04-22T20:00:00+00:00"
+      },
+      {
+        "session": "2027-04-23",
+        "ordinal": 77,
+        "opens_at": "2027-04-23T13:30:00+00:00",
+        "closes_at": "2027-04-23T20:00:00+00:00"
+      },
+      {
+        "session": "2027-04-26",
+        "ordinal": 78,
+        "opens_at": "2027-04-26T13:30:00+00:00",
+        "closes_at": "2027-04-26T20:00:00+00:00"
+      },
+      {
+        "session": "2027-04-27",
+        "ordinal": 79,
+        "opens_at": "2027-04-27T13:30:00+00:00",
+        "closes_at": "2027-04-27T20:00:00+00:00"
+      },
+      {
+        "session": "2027-04-28",
+        "ordinal": 80,
+        "opens_at": "2027-04-28T13:30:00+00:00",
+        "closes_at": "2027-04-28T20:00:00+00:00"
+      },
+      {
+        "session": "2027-04-29",
+        "ordinal": 81,
+        "opens_at": "2027-04-29T13:30:00+00:00",
+        "closes_at": "2027-04-29T20:00:00+00:00"
+      },
+      {
+        "session": "2027-04-30",
+        "ordinal": 82,
+        "opens_at": "2027-04-30T13:30:00+00:00",
+        "closes_at": "2027-04-30T20:00:00+00:00"
+      },
+      {
+        "session": "2027-05-03",
+        "ordinal": 83,
+        "opens_at": "2027-05-03T13:30:00+00:00",
+        "closes_at": "2027-05-03T20:00:00+00:00"
+      },
+      {
+        "session": "2027-05-04",
+        "ordinal": 84,
+        "opens_at": "2027-05-04T13:30:00+00:00",
+        "closes_at": "2027-05-04T20:00:00+00:00"
+      },
+      {
+        "session": "2027-05-05",
+        "ordinal": 85,
+        "opens_at": "2027-05-05T13:30:00+00:00",
+        "closes_at": "2027-05-05T20:00:00+00:00"
+      },
+      {
+        "session": "2027-05-06",
+        "ordinal": 86,
+        "opens_at": "2027-05-06T13:30:00+00:00",
+        "closes_at": "2027-05-06T20:00:00+00:00"
+      },
+      {
+        "session": "2027-05-07",
+        "ordinal": 87,
+        "opens_at": "2027-05-07T13:30:00+00:00",
+        "closes_at": "2027-05-07T20:00:00+00:00"
+      },
+      {
+        "session": "2027-05-10",
+        "ordinal": 88,
+        "opens_at": "2027-05-10T13:30:00+00:00",
+        "closes_at": "2027-05-10T20:00:00+00:00"
+      },
+      {
+        "session": "2027-05-11",
+        "ordinal": 89,
+        "opens_at": "2027-05-11T13:30:00+00:00",
+        "closes_at": "2027-05-11T20:00:00+00:00"
+      },
+      {
+        "session": "2027-05-12",
+        "ordinal": 90,
+        "opens_at": "2027-05-12T13:30:00+00:00",
+        "closes_at": "2027-05-12T20:00:00+00:00"
+      },
+      {
+        "session": "2027-05-13",
+        "ordinal": 91,
+        "opens_at": "2027-05-13T13:30:00+00:00",
+        "closes_at": "2027-05-13T20:00:00+00:00"
+      },
+      {
+        "session": "2027-05-14",
+        "ordinal": 92,
+        "opens_at": "2027-05-14T13:30:00+00:00",
+        "closes_at": "2027-05-14T20:00:00+00:00"
+      },
+      {
+        "session": "2027-05-17",
+        "ordinal": 93,
+        "opens_at": "2027-05-17T13:30:00+00:00",
+        "closes_at": "2027-05-17T20:00:00+00:00"
+      },
+      {
+        "session": "2027-05-18",
+        "ordinal": 94,
+        "opens_at": "2027-05-18T13:30:00+00:00",
+        "closes_at": "2027-05-18T20:00:00+00:00"
+      },
+      {
+        "session": "2027-05-19",
+        "ordinal": 95,
+        "opens_at": "2027-05-19T13:30:00+00:00",
+        "closes_at": "2027-05-19T20:00:00+00:00"
+      },
+      {
+        "session": "2027-05-20",
+        "ordinal": 96,
+        "opens_at": "2027-05-20T13:30:00+00:00",
+        "closes_at": "2027-05-20T20:00:00+00:00"
+      },
+      {
+        "session": "2027-05-21",
+        "ordinal": 97,
+        "opens_at": "2027-05-21T13:30:00+00:00",
+        "closes_at": "2027-05-21T20:00:00+00:00"
+      },
+      {
+        "session": "2027-05-24",
+        "ordinal": 98,
+        "opens_at": "2027-05-24T13:30:00+00:00",
+        "closes_at": "2027-05-24T20:00:00+00:00"
+      },
+      {
+        "session": "2027-05-25",
+        "ordinal": 99,
+        "opens_at": "2027-05-25T13:30:00+00:00",
+        "closes_at": "2027-05-25T20:00:00+00:00"
+      },
+      {
+        "session": "2027-05-26",
+        "ordinal": 100,
+        "opens_at": "2027-05-26T13:30:00+00:00",
+        "closes_at": "2027-05-26T20:00:00+00:00"
+      },
+      {
+        "session": "2027-05-27",
+        "ordinal": 101,
+        "opens_at": "2027-05-27T13:30:00+00:00",
+        "closes_at": "2027-05-27T20:00:00+00:00"
+      },
+      {
+        "session": "2027-05-28",
+        "ordinal": 102,
+        "opens_at": "2027-05-28T13:30:00+00:00",
+        "closes_at": "2027-05-28T20:00:00+00:00"
+      },
+      {
+        "session": "2027-06-01",
+        "ordinal": 103,
+        "opens_at": "2027-06-01T13:30:00+00:00",
+        "closes_at": "2027-06-01T20:00:00+00:00"
+      },
+      {
+        "session": "2027-06-02",
+        "ordinal": 104,
+        "opens_at": "2027-06-02T13:30:00+00:00",
+        "closes_at": "2027-06-02T20:00:00+00:00"
+      },
+      {
+        "session": "2027-06-03",
+        "ordinal": 105,
+        "opens_at": "2027-06-03T13:30:00+00:00",
+        "closes_at": "2027-06-03T20:00:00+00:00"
+      },
+      {
+        "session": "2027-06-04",
+        "ordinal": 106,
+        "opens_at": "2027-06-04T13:30:00+00:00",
+        "closes_at": "2027-06-04T20:00:00+00:00"
+      },
+      {
+        "session": "2027-06-07",
+        "ordinal": 107,
+        "opens_at": "2027-06-07T13:30:00+00:00",
+        "closes_at": "2027-06-07T20:00:00+00:00"
+      },
+      {
+        "session": "2027-06-08",
+        "ordinal": 108,
+        "opens_at": "2027-06-08T13:30:00+00:00",
+        "closes_at": "2027-06-08T20:00:00+00:00"
+      },
+      {
+        "session": "2027-06-09",
+        "ordinal": 109,
+        "opens_at": "2027-06-09T13:30:00+00:00",
+        "closes_at": "2027-06-09T20:00:00+00:00"
+      },
+      {
+        "session": "2027-06-10",
+        "ordinal": 110,
+        "opens_at": "2027-06-10T13:30:00+00:00",
+        "closes_at": "2027-06-10T20:00:00+00:00"
+      },
+      {
+        "session": "2027-06-11",
+        "ordinal": 111,
+        "opens_at": "2027-06-11T13:30:00+00:00",
+        "closes_at": "2027-06-11T20:00:00+00:00"
+      },
+      {
+        "session": "2027-06-14",
+        "ordinal": 112,
+        "opens_at": "2027-06-14T13:30:00+00:00",
+        "closes_at": "2027-06-14T20:00:00+00:00"
+      },
+      {
+        "session": "2027-06-15",
+        "ordinal": 113,
+        "opens_at": "2027-06-15T13:30:00+00:00",
+        "closes_at": "2027-06-15T20:00:00+00:00"
+      },
+      {
+        "session": "2027-06-16",
+        "ordinal": 114,
+        "opens_at": "2027-06-16T13:30:00+00:00",
+        "closes_at": "2027-06-16T20:00:00+00:00"
+      },
+      {
+        "session": "2027-06-17",
+        "ordinal": 115,
+        "opens_at": "2027-06-17T13:30:00+00:00",
+        "closes_at": "2027-06-17T20:00:00+00:00"
+      },
+      {
+        "session": "2027-06-21",
+        "ordinal": 116,
+        "opens_at": "2027-06-21T13:30:00+00:00",
+        "closes_at": "2027-06-21T20:00:00+00:00"
+      },
+      {
+        "session": "2027-06-22",
+        "ordinal": 117,
+        "opens_at": "2027-06-22T13:30:00+00:00",
+        "closes_at": "2027-06-22T20:00:00+00:00"
+      },
+      {
+        "session": "2027-06-23",
+        "ordinal": 118,
+        "opens_at": "2027-06-23T13:30:00+00:00",
+        "closes_at": "2027-06-23T20:00:00+00:00"
+      },
+      {
+        "session": "2027-06-24",
+        "ordinal": 119,
+        "opens_at": "2027-06-24T13:30:00+00:00",
+        "closes_at": "2027-06-24T20:00:00+00:00"
+      },
+      {
+        "session": "2027-06-25",
+        "ordinal": 120,
+        "opens_at": "2027-06-25T13:30:00+00:00",
+        "closes_at": "2027-06-25T20:00:00+00:00"
+      }
+    ],
+    "interim_session_count": 60,
+    "final_session_count": 120,
+    "minimum_interim_captured": 57,
+    "minimum_final_captured": 114,
+    "minimum_coverage_fraction": 0.95,
+    "selective_extension_allowed": false,
+    "favorable_early_stopping_allowed": false,
+    "post_evaluation_tail_allowed": false,
+    "final_session_new_entries_allowed": false,
+    "final_session_liquidation": true,
+    "forced_exit_outcome": "FORCED_FINAL_EXIT",
+    "actual_evaluation_dates_approved": false,
+    "hypothesis_approved": false,
+    "data_contract_approved": false,
+    "configuration_frozen": false,
+    "collection_authorized": false,
+    "strategy_execution_authorized": false,
+    "historical_execution_authorized": false,
+    "training_authorized": false,
+    "technical_execution_accepted": false,
+    "economic_acceptance": false,
+    "historical_data_certified": false,
+    "champion_promotion_authorized": false,
+    "production_pipeline_authorized": false,
+    "paper_trading_authorized": false,
+    "live_trading_authorized": false,
+    "fixture_mode": true,
+    "research_only": true,
+    "operational_authorization": false,
+    "execution_authorized": false,
+    "observation_clock_started": false,
+    "evaluation_complete": false,
+    "authorization_gates": {
+      "A": false,
+      "B": false,
+      "C": false,
+      "D": false,
+      "E": false,
+      "F": false,
+      "G": false
+    },
+    "calendar_fingerprint": "4a007aec8c7a0f7e5a1fd207088a9916304a5e7e620afb36087c31d434049e4f"
+  },
+  "approved_evaluation_calendar": {
+    "exchange": "XNYS",
+    "calendar_package_version": "4.13.3",
+    "warmup_start": "2026-10-21",
+    "warmup_end": "2026-12-31",
+    "warmup_sessions": 50,
+    "evaluation_start": "2027-01-04",
+    "interim_review": "2027-03-31",
+    "final_evaluation": "2027-06-25",
+    "interim_sessions": 60,
+    "final_sessions": 120,
+    "minimum_interim_captured": 57,
+    "minimum_final_captured": 114,
+    "minimum_coverage": 0.95,
+    "calendar_fingerprint": "4a007aec8c7a0f7e5a1fd207088a9916304a5e7e620afb36087c31d434049e4f",
+    "post_evaluation_tail_sessions": 0,
+    "selective_extension_allowed": false,
+    "favorable_early_stopping_allowed": false,
+    "final_session_new_entries_allowed": false,
+    "final_session_liquidation_required": true,
+    "forced_exits_reported_separately": true
+  },
+  "approval": {
+    "date": "2026-12-19",
+    "method": "EXPLICIT_USER_APPROVAL",
+    "statement": "I approve the O6-D research evaluation calendar from January 4, 2027 through June 25, 2027, subject to operational readiness.",
+    "conditional_on_operational_readiness": true,
+    "operational_readiness_established": false,
+    "collection_authorized": false,
+    "execution_authorized": false
+  },
+  "missed_start_policy": "REQUIRE_NEW_PROSPECTIVE_CALENDAR_AND_APPROVAL",
+  "implementation_acceptance": {
+    "status": "PASS",
+    "synthetic_tests_passed": 32,
+    "synthetic_tests_failed": 0,
+    "synthetic_runtime_seconds": 2.71,
+    "regression_tests_passed": 102,
+    "regression_subtests_passed": 20,
+    "regression_runtime_seconds": 40.58,
+    "protected_files_unchanged": 19,
+    "scope": "SYNTHETIC_FIXTURE_ONLY",
+    "scheduler_boundary_implemented": true,
+    "legacy_boundary_behavior_preserved": true,
+    "approved_portfolio_parameters_tested": true,
+    "anchored_end_to_end_integration_complete": false
+  },
+  "implementation_files": {
+    "app/research_portfolio_scheduler.py": "4a60bcc5a35636eb2d6f9bb03a85511108c71745804883cc342225bd2963faf9",
+    "app/research_fixed_evaluation.py": "9f03ebf8facd089bb157423aad48ba622e4647ced97c5eaef0d3a7c862deeb6c",
+    "tests/test_research_fixed_evaluation.py": "eefdc18e43d575e77fd36a1c1327628f922f501c9943a8b53f32eb866af8cda9"
+  },
+  "implementation_hash_basis": "SHA256_UTF8_WITHOUT_BOM_NORMALIZED_LF",
+  "remaining_requirements": [
+    "REGULATORY_FEE_SCHEDULE_RESOLUTION",
+    "EXECUTION_COST_CALIBRATION",
+    "FINAL_STATISTICAL_DECISION_RULES",
+    "FINAL_MISSING_DATA_SEMANTICS",
+    "ANCHORED_FIXED_WINDOW_INTEGRATION",
+    "FORMAL_CONFIGURATION_FREEZE",
+    "OPERATIONAL_READINESS_VERIFICATION",
+    "SEPARATE_OPERATIONAL_AUTHORIZATION"
+  ],
+  "training_authorized": false,
+  "paper_trading_authorized": false,
+  "live_trading_authorized": false,
+  "record_fingerprint": "e10a8c9dc044545f766475ac59bffe137a383c64b0a8d9cfa0e5ad2d5f196cb0"
+}
