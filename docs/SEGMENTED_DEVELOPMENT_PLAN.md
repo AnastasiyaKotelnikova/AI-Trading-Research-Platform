@@ -52,7 +52,7 @@ not rebuilding completed engineering infrastructure.
 | O3 | Operational research contract | Approved |
 | O4 | Market-data provider qualification | Current phase |
 | O5 | Operational research integration | Pending |
-| O6 | Research configuration freeze | Pending |
+| O6 | Research configuration freeze | Complete (conditional research design) |
 | O7 | Prospective economic validation | Pending |
 | O8 | AI/ML champion revalidation | Pending |
 | O9 | Controlled paper trading | Pending |
