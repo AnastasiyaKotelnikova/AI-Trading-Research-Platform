@@ -4584,3 +4584,21 @@ Synthetic fixture mode remains mandatory.
 All execution authorization gates remain closed.
 
 O5-E execution simulation is outside this module's scope.
+
+## O5-E - Synthetic research execution integration
+
+Added app/research_execution_integration.py.
+
+The integration regenerates accepted O5-D signals,
+reconciles candidates against anchored prospective
+evidence, reuses the existing execution-input adapter,
+and invokes the existing chronological portfolio scheduler.
+
+Execution uses synthetic as-traded OHLC bars, configured
+transaction costs, capital limits and candidate approvals.
+
+Inputs, signal provenance, execution bars, corporate
+actions and results are fingerprinted deterministically.
+
+Existing accepted infrastructure remains unchanged.
+No operational execution is authorized.

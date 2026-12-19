@@ -1,112 +1,59 @@
-﻿# AI Trading Research Platform
-# CHAT HANDOFF
+# AI Trading Research Platform - Chat Handoff
 
-Last updated: 2026-12-19.
+Date: 2026-12-19.
 
-## Current position
+## Verified development position
 
-Phase: O5 - Operational research integration.
+Phase O5 - Operational research integration.
 
-O5-A - Provider Integration: COMPLETE.
-O5-B - Data Integrity: COMPLETE.
-O5-C - Research Universe: COMPLETE.
-O5-D - Signal Integration: COMPLETE.
+O5-A through O5-E: COMPLETE.
 
-Next: O5-E - Realistic simulated trade execution.
+Latest acceptance: O5-E, 21/21 PASS.
+Parent checkpoint: 5c6f5b9.
+Obtain current checkpoint with git log -1.
 
-Git checkpoint: obtain actual HEAD using git log -1.
-O5-D parent checkpoint: a6b8e46.
-GitHub push and USB backup: deferred.
+## Next segment
 
-## Latest acceptance
+O5-F - Persistent, independently anchored evidence.
 
-O5-D: 41/41 targeted synthetic tests passed.
-Execution time: 1.85 seconds.
-Zero failures.
-One non-blocking dependency warning.
+Reuse accepted evidence-chain, fingerprinting,
+signal integration and execution infrastructure.
 
-Files:
-- app/research_signal_integration.py
-- tests/test_research_signal_integration.py
+Verify the existing evidence persistence and anchoring
+interfaces before implementing the smallest necessary
+integration change.
 
-Accepted integration:
-- Point-in-time research universe eligibility.
-- Existing prospective momentum signal generator.
-- Completed-session timing.
-- Canonical security identity and sector mapping.
-- Deterministic ranking and provenance fingerprints.
-- Synthetic-only authorization safeguards.
+Synthetic engineering acceptance only.
+Do not represent fixture fingerprints as independently
+verified timestamps or external evidence anchors.
 
-## Next objective
+## Remaining O5 segments
 
-O5-E - Realistic simulated trade execution.
-
-Reuse existing accepted execution and capital-protection
-infrastructure.
-
-Integrate the accepted O5-D synthetic signal output.
-
-Follow approved operational research contract:
-- Simulated starting capital USD 7000.
-- Real capital committed USD 0.
-- Earliest entry at following exchange session open.
-- Whole shares only.
-- No margin or leverage.
-- No duplicate active positions or repeated-signal increases.
-- Maximum concurrent positions 5.
-- Maximum position weight 20 percent.
-- Maximum total exposure 90 percent.
-- Minimum cash reserve 10 percent.
-- Maximum sector exposure 40 percent.
-- Maximum planned risk per trade 1 percent.
-- Maximum aggregate planned risk 5 percent.
-- Stop loss 5 percent.
-- Profit target 10 percent.
-- Maximum holding period 10 exchange sessions.
-- Entry session counts as session one.
-- Conservative stop-first same-bar handling.
-- Adverse opening price for gaps through stops.
-- Reject missing entry prices.
-- Never fabricate execution prices.
-- Block unresolved corporate-action evidence.
-- Base commission assumption USD 0.
-- Base slippage 10 basis points per side.
-
-Reconcile unresolved execution semantics against existing
-accepted infrastructure. Do not invent policy thresholds.
-
-Do not implement O5-F persistent evidence storage.
+O5-F: Persistent, independently anchored evidence.
+O5-G: SPY, QQQ, cash, liquidity and random benchmarks.
+O5-H: Bootstrap confidence intervals and economic assessment.
+O5-I: Operational research dashboard and charts.
+O5-J: Final integration acceptance.
 
 ## Restrictions
 
-Market-data budget: USD 0.
 Offline synthetic development only.
-No network requests or dataset downloads.
-No persistent market-data collection.
-No production modifications or pipeline execution.
-No historical backtesting or prospective operational execution.
-No model training, promotion or replacement.
-Preserve model_v33 and reserved evaluation data.
+USD 0 market-data budget.
+No network requests or downloads.
+No persistent operational market-data collection.
+No historical backtesting.
+No prospective operational execution.
+No production modifications.
+No model training or promotion.
+Preserve champion model_v33 and reserved evaluation data.
 No paper or live trading.
-No GitHub push without authorization.
+Provider licensing restrictions remain active.
 
-Provider licensing and retention restrictions remain active.
-Operational data certification is not established.
 Configuration is not frozen.
+Economic acceptance is not established.
 
-## Development protocol
+GitHub push and USB backup deferred.
 
-Follow docs/DEVELOPMENT_RULES.md.
-Follow docs/SEGMENTED_DEVELOPMENT_PLAN.md.
-Follow docs/OPERATIONAL_RESEARCH_CONTRACT.md.
-
-Use actual Git and documentation evidence.
-Do not repeat completed acceptance tests.
-Do not invent policy thresholds or step identifiers.
-Reuse existing accepted infrastructure.
-
-Required response structure:
-PROJECT POSITION / NEXT ACTION / EXECUTION / ACCEPTANCE.
-
-Complete one segment per chat.
-Update documentation and local Git checkpoint at closure.
+Follow the Development Control Protocol.
+Git history and permanent project documentation
+remain authoritative.

@@ -5121,3 +5121,25 @@ No model training or champion replacement.
 No paper or live trading.
 
 Next: O5-E - Realistic simulated trade execution.
+
+## 2026-12-19 - O5-E synthetic acceptance
+
+Objective: realistic simulated trade execution.
+
+Results:
+- Tests: 21/21 PASS.
+- Runtime: 31.24 seconds.
+- Failures: zero.
+- Warnings: one non-blocking dependency warning.
+
+Verified next-session entry, stop and target exits,
+ambiguous stop-first handling, opening gaps, time exits,
+transaction costs, capital protection, missing-bar
+handling, evidence reconciliation, reproducibility,
+input isolation and closed authorization gates.
+
+The initial test-fixture field-inventory failure was
+corrected without modifying the execution implementation.
+
+No historical backtest or economic evaluation performed.
+No economic acceptance established.

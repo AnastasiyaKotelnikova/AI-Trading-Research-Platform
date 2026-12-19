@@ -1,4 +1,4 @@
-﻿# AI Trading Research Platform - Session State
+# AI Trading Research Platform - Session State
 
 Last updated: 2026-12-19.
 
@@ -10,32 +10,44 @@ O5-A: COMPLETE.
 O5-B: COMPLETE.
 O5-C: COMPLETE.
 O5-D: COMPLETE.
+O5-E: COMPLETE.
 
-Next segment: O5-E - Realistic simulated trade execution.
+Next segment: O5-F - Persistent, independently anchored evidence.
 
 ## Latest acceptance
 
-O5-D: 41/41 targeted synthetic tests passed.
-Runtime: 1.85 seconds.
+O5-E: 21/21 targeted synthetic tests passed.
+Runtime: 31.24 seconds.
 Failures: zero.
 Warnings: one non-blocking dependency warning.
 
-Parent Git checkpoint: a6b8e46.
+Parent Git checkpoint: 5c6f5b9.
 Current checkpoint: obtain using git log -1.
 
 ## Accepted files
 
-app/research_signal_integration.py
-tests/test_research_signal_integration.py
+app/research_execution_integration.py
+tests/test_research_execution_integration.py
 
-Existing universe and prospective signal modules preserved.
+Existing signal integration, evidence verification,
+execution adapter, portfolio scheduler and capital
+protection infrastructure preserved.
+
+## Limitations
+
+Synthetic evidence only.
+Daily OHLC execution model.
+No intraday order-book or partial-fill model.
+Transaction costs not empirically calibrated.
+Independent price provenance not established.
+Final evaluation tail policy not approved.
 
 ## Restrictions
 
 Offline synthetic development only.
 Market-data budget USD 0.
 No network requests or downloads.
-No persistent market-data collection.
+No persistent operational market-data collection.
 No production modifications or execution.
 No historical backtesting.
 No prospective operational execution.
