@@ -348,3 +348,66 @@ Objective: Point-in-time stock eligibility.
 
 GitHub push deferred.
 This checkpoint supersedes earlier operational status entries.
+
+## O5-C - Research Universe - 2026-12-19
+
+Status: COMPLETE within offline synthetic acceptance scope.
+
+Implementation:
+- app/research_universe.py
+- tests/test_research_universe.py
+
+Acceptance:
+- 37/37 targeted tests passed.
+- Execution time: 0.13 seconds.
+- Zero failures.
+- One non-blocking dependency deprecation warning.
+- Previous O5-A and O5-B tests not repeated.
+
+Implemented:
+- Point-in-time membership evidence gate.
+- Canonical security identity and ticker mapping.
+- Listing and delisting boundaries.
+- Explicit exchange allowlist.
+- Common-stock eligibility.
+- Minimum raw stock price: USD 5.
+- Minimum average daily dollar volume: USD 1000000.
+- Liquidity lookback: 20 completed sessions.
+- Minimum warmup: 50 completed sessions.
+- Missing-session and future-information rejection.
+- Sector and corporate-action verification gates.
+- Source fingerprint validation.
+- Deterministic eligibility and exclusion decisions.
+
+Implementation SHA256:
+BD7A8988B31C43DDA961E518D548DAD282137AAB4CF1217FDF5BCAF73534F9BB
+
+Test SHA256:
+7E36388C95B6CD611A46CD031C8E181E2BCDE2D0DA897F70390853EF9BC7DCCF
+
+Limitations:
+- Synthetic acceptance only.
+- Upstream calendar and evidence verification required.
+- Actual session completion times not independently verified.
+- Historical universe completeness not certified.
+- Provider licensing and retention restrictions remain active.
+- Exchange allowlist not operationally frozen.
+- No production integration or operational acquisition.
+
+Protection boundaries:
+- Market-data budget: USD 0.
+- No network requests.
+- No persistent market-data collection.
+- No production modifications.
+- No model fitting, retraining or promotion.
+- Preserve model_v33 and reserved evaluation data.
+- No paper or live trading.
+- GitHub push deferred.
+
+Next segment:
+O5-D - Signal Integration.
+
+Implement the approved model-independent momentum
+and trend-confirmation signal logic using accepted
+research universe eligibility and existing infrastructure.
+
