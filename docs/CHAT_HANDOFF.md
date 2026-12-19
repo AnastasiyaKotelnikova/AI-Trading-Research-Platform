@@ -159,3 +159,44 @@ training, promotion, paper trading or live trading authorized.
 
 Observation clock: NOT STARTED.
 GitHub push and USB backup remain deferred.
+
+## 2026-12-19 - O7-A synthetic preflight capture integration
+
+Status: COMPLETE - OFFLINE SYNTHETIC ENGINEERING
+
+Implemented:
+- Data contract validation before evidence capture.
+- Atomic SQLite storage of source bytes, signal requests,
+  signal results and preflight reports.
+- Deterministic replay against supplied evidence anchors.
+- Rejection of altered artifacts and inconsistent reports.
+- Rejection of stale or missing chain-head fingerprints.
+- Explicit missing-session handling.
+- Dedicated synthetic O7 capture path.
+- Existing O5 capture behavior preserved.
+
+Acceptance:
+- Timestamp verification: 10/10 PASS.
+- Timestamp evidence binding: 12/12 PASS.
+- Data contract preflight: 15/15 PASS.
+- Preflight capture and replay: 13/13 PASS.
+- Combined targeted acceptance: 50/50 PASS.
+
+Implementation:
+- app/research_preflight_capture.py
+- tests/test_research_preflight_capture.py
+
+Limitations:
+- Source authenticity remains unverified.
+- Adjustment provenance remains unverified.
+- Independent operational timestamp trust remains unestablished.
+- Provider licensing restrictions remain active.
+- Empirical execution-cost calibration remains pending.
+
+O6 frozen configuration preserved.
+Operational authorization remains closed.
+Economic acceptance remains unestablished.
+Observation clock has not started.
+
+Next: Reconcile remaining O7-A operational readiness
+requirements against permanent project documentation.
