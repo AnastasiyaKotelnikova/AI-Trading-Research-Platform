@@ -5200,3 +5200,40 @@ remain subject to configuration approval.
 
 No empirical profitability claims established.
 No historical backtest or operational execution performed.
+
+## 2026-12-19 - O5-H synthetic engineering acceptance
+
+Parent Git checkpoint: dd7dd2f.
+
+Objective:
+Integrate reproducible statistical uncertainty and economic
+assessment with the accepted O5-G benchmark infrastructure.
+
+Statistical configuration:
+- Moving-block bootstrap, non-circular percentile method.
+- Confidence level: 95%.
+- Primary block: 10 sessions.
+- Sensitivity blocks: 5 and 20 sessions.
+- Replications: 10,000.
+- Seed: 42.
+- Paired daily benchmark excess returns.
+
+Acceptance:
+- Tests collected: 27.
+- Tests passed: 27.
+- Tests failed: 0.
+- Runtime: 36.26 seconds.
+- Warnings: one non-blocking dependency deprecation warning.
+- Selected protected files: 14/14 unchanged.
+
+Verified reproducibility, paired confidence intervals,
+insufficient-sample handling, return alignment, planned
+coverage, fingerprint integrity and closed authorization gates.
+
+Limitations:
+Provisional minimum sample rule; multiple-comparison treatment
+and final statistical policy not frozen. Existing synthetic
+trade accounting contract retained.
+
+No empirical profitability evaluation was performed.
+No operational authorization was granted.

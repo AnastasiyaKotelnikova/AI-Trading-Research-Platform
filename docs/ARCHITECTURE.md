@@ -4656,3 +4656,34 @@ declared starting capital as its initial baseline.
 
 Benchmark methods remain synthetic and are not
 operationally approved.
+
+## O5-H - Synthetic statistical and economic integration
+
+Date: 2026-12-19.
+
+Accepted module:
+- app/research_economic_integration.py
+
+The integration consumes verified O5-G benchmark comparisons
+and reuses existing prospective evidence, portfolio analytics
+and economic threshold assessment infrastructure.
+
+Implemented:
+- Aligned equity and daily net-return series for six portfolios.
+- Initial-capital return baseline preserving first-session costs.
+- Paired non-circular moving-block percentile bootstrap.
+- 95% confidence intervals.
+- Primary block length of 10 sessions.
+- Sensitivity block lengths of 5 and 20 sessions.
+- 10,000 replications with random seed 42.
+- Strictly positive return and benchmark excess-return checks.
+- Separate snapshot and research-policy numerical assessments.
+- Planned observation coverage accounting.
+- Deterministic, fingerprinted consolidated assessment output.
+
+The two-complete-block minimum is provisional.
+Multiple-comparison treatment, final sample requirements
+and configuration freeze remain pending.
+
+Synthetic engineering acceptance does not establish
+economic profitability or operational authorization.

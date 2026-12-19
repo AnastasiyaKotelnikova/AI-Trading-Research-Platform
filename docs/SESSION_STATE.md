@@ -13,41 +13,36 @@ O5-D: COMPLETE.
 O5-E: COMPLETE.
 O5-F: COMPLETE.
 O5-G: COMPLETE.
+O5-H: COMPLETE.
 
-Next segment: O5-H - Bootstrap confidence intervals and economic assessment.
+Next segment: O5-I - Operational research dashboard and charts.
 
 ## Latest acceptance
 
-O5-G: 18/18 targeted synthetic tests passed.
-Runtime: 73.12 seconds.
+O5-H: 27/27 targeted synthetic tests passed.
+Runtime: 36.26 seconds.
 Failures: zero.
-Warnings: one non-blocking dependency warning.
-Selected protected files: 11/11 unchanged.
+Warnings: one non-blocking dependency deprecation warning.
+Selected protected files: 14/14 unchanged.
 
-Parent Git checkpoint: 4620283.
+Parent Git checkpoint: dd7dd2f.
 Current checkpoint: obtain using git log -1.
 
 ## Accepted files
 
-app/research_benchmark_integration.py
-tests/test_research_benchmark_integration.py
+app/research_economic_integration.py
+tests/test_research_economic_integration.py
 
-Existing benchmark, evidence, signal and portfolio
-execution infrastructure preserved.
+Existing benchmark, execution, evidence, signal,
+performance and economic assessment modules preserved.
 
-## Remaining limitations
+## Statistical limitations
 
-Synthetic evidence only.
-Local mutable storage.
-Independent external anchor trust not established.
-Trusted timestamps not established.
-Immutable storage not established.
-Independent provider certification not established.
-Transaction costs not empirically calibrated.
-Final evaluation tail policy not approved.
-Benchmark policies not operationally frozen.
-Single snapshot random seed.
-Complete common-bar panel required for fixtures.
+Two-complete-block minimum remains provisional.
+Multiple-comparison treatment is not approved.
+Final sample requirements remain pending.
+Synthetic confidence intervals do not establish
+empirical profitability.
 
 ## Restrictions
 
@@ -63,6 +58,7 @@ Preserve model_v33 and reserved evaluation data.
 No paper or live trading.
 
 Provider licensing restrictions remain active.
+Independent external anchor trust remains unestablished.
 Configuration is not frozen.
 Economic acceptance is not established.
 

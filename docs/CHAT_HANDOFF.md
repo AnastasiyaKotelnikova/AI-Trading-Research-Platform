@@ -6,36 +6,39 @@ Date: 2026-12-19.
 
 Phase O5 - Operational research integration.
 
-O5-A through O5-G: COMPLETE.
+O5-A through O5-H: COMPLETE.
 
-Latest acceptance: O5-G, 18/18 PASS.
-Selected protected files: 11/11 unchanged.
-Parent checkpoint: 4620283.
+Latest acceptance: O5-H, 27/27 PASS.
+Selected protected files: 14/14 unchanged.
+Parent checkpoint: dd7dd2f.
 Obtain current checkpoint with git log -1.
 
 ## Next segment
 
-O5-H - Bootstrap confidence intervals and economic assessment.
+O5-I - Operational research dashboard and charts.
 
-Reuse existing statistical uncertainty, prospective economic
-assessment, performance reporting and benchmark integration.
+Inspect existing research dashboard, HTML rendering,
+portfolio reporting and visualization interfaces.
 
-Inspect existing interfaces before implementing the smallest
-necessary synthetic economic-assessment integration.
+Reuse accepted dashboard infrastructure and the
+consolidated O5-H economic assessment output.
 
-Use the aligned O5-G equity curves and verified starting
-capital. Preserve entry transaction costs when deriving
-returns from market-reference equity curves.
+Integrate:
+- Six-portfolio equity curves.
+- Comparative net returns and drawdowns.
+- Benchmark excess returns.
+- Bootstrap confidence intervals and sensitivity results.
+- Trade accounting, costs and observation coverage.
+- Numerical threshold assessments.
+- Evidence fingerprints and authorization status.
+- Explicit insufficient-evidence and synthetic-only labels.
 
-Maintain chronological alignment and paired benchmark
-comparisons. Preserve sample-size limitations and prevent
-synthetic results from establishing economic acceptance.
-
-Statistical configuration remains subject to O6 approval.
+Do not rebuild accepted infrastructure unnecessarily.
+Do not represent fixture results as empirical profitability.
+Unavailable statistical results must remain unavailable.
 
 ## Remaining O5 segments
 
-O5-H: Bootstrap confidence intervals and economic assessment.
 O5-I: Operational research dashboard and charts.
 O5-J: Final integration acceptance.
 
@@ -54,6 +57,8 @@ No paper or live trading.
 Provider licensing restrictions remain active.
 
 Independent external anchor trust remains unestablished.
+Statistical minimum sample rule remains provisional.
+Multiple-comparison treatment remains pending.
 Configuration is not frozen.
 Economic acceptance is not established.
 
