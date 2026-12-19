@@ -5030,3 +5030,49 @@ Observation clock has not started.
 
 Next: Reconcile remaining O7-A operational readiness
 requirements against permanent project documentation.
+
+## 2026-12-19 - O7-A synthetic source-field binding
+
+Status: COMPLETE - OFFLINE SYNTHETIC ENGINEERING
+
+Parent checkpoint: 3e92fcf.
+
+Implemented:
+- Canonical synthetic source-document verification.
+- Security identity and classification field matching.
+- Dated sector evidence checks.
+- Raw and adjusted price field matching.
+- Volume and observation-date verification.
+- Declared source attribution and receipt chronology.
+- Duplicate record and inconsistent field rejection.
+- Deterministic source verification during evidence replay.
+
+Implementation:
+- app/research_source_binding.py
+- tests/test_research_source_binding.py
+
+Windows acceptance:
+- Source-field binding: 13/13 PASS.
+- Runtime: 13.37 seconds.
+- Combined O7-A targeted acceptance: 63/63 PASS.
+- Existing acceptance tests repeated: NONE.
+
+Remaining requirements:
+- Cross-session security identity continuity.
+- Point-in-time adjustment-factor provenance.
+- Actual contemporaneous universe and sector evidence.
+- Corporate-action completeness and publication timing.
+- Provider usage and retention permissions.
+- Independent operational evidence timing and trust.
+- Empirical execution-cost calibration.
+
+Synthetic source matching does not establish actual
+provider authenticity or operational data correctness.
+
+O6 frozen configuration preserved.
+Operational authorization remains closed.
+Economic acceptance remains unestablished.
+Observation clock has not started.
+
+Next: O7-A cross-session security identity continuity
+and preservation of historical security identities.
