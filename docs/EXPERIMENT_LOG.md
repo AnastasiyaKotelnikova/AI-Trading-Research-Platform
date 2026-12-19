@@ -5466,3 +5466,53 @@ No actual observations were collected.
 No historical backtesting or operational execution occurred.
 The observation clock remains stopped.
 Economic acceptance remains unestablished.
+
+
+## O6-E - Configuration binding and fixed-window integration
+
+Date: 2026-12-19.
+
+Parent checkpoint: 0701703.
+
+Configuration binding acceptance:
+24/24 PASS in 11.72 seconds.
+
+Initial bound execution acceptance identified a calendar
+lookback boundary defect when the requested start date
+fell on a non-exchange session.
+
+Both affected signal-generation interfaces were corrected.
+
+Calendar boundary regression: 4/4 PASS.
+Affected component regression: 177/177 PASS.
+Additional regression subtests: 11 PASS.
+Affected component runtime: 36.48 seconds.
+
+Final bound execution acceptance: 16/16 PASS.
+Runtime: 1729.51 seconds.
+
+The complete synthetic integration verified:
+- 120 scheduled and captured sessions.
+- Two fabricated common securities.
+- Six primary portfolio types.
+- Four transaction-cost scenarios.
+- Twenty random seeds per scenario.
+- Fixed final execution boundary.
+- No post-evaluation execution sessions.
+- No remaining open positions.
+
+Configuration binding fingerprint:
+02d67633f63e0b93db604e26792444be7adf845f6fa6e1239a0d8ca1169a458f
+
+Accepted synthetic execution result fingerprint:
+e948e73d25b1ba2afb1da34b6510acebeaff61408ac891cf6dd455040bea7386
+
+Acceptance results are recorded from the local test output.
+They have no independent timestamp or external attestation.
+
+The approximately 29-minute integration runtime was
+observed on the local research environment. Operational
+performance readiness has not been established.
+
+The observation clock remains stopped.
+No market data, model training or trading was performed.

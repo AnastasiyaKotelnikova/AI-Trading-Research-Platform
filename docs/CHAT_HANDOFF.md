@@ -8,67 +8,79 @@ Phase O5: COMPLETE.
 Phase O6 - Research Configuration Freeze.
 
 O6-A through O6-D: COMPLETE.
+O6-E: IN PROGRESS.
 
-Latest acceptance:
-32 synthetic tests passed.
-102 regression tests passed.
-20 additional regression subtests passed.
-19 selected protected files unchanged.
+Latest accepted O6-E implementation:
+Configuration binding and anchored fixed-window execution.
 
-Parent checkpoint: 0257b6f.
+Parent checkpoint: 0701703.
 Obtain current checkpoint using git log -1.
 
-## Next segment
+## Latest verification
 
-O6-E - Configuration fingerprints and formal experiment approval.
+Configuration binding: 24/24 PASS.
+Calendar regression: 4/4 PASS.
+Affected component regression: 177/177 PASS.
+Additional regression subtests: 11 PASS.
+Bound execution: 16/16 PASS.
 
-Review the four approved configuration records:
+Complete synthetic integration runtime:
+1729.51 seconds.
 
-- docs/O6_STRATEGY_PORTFOLIO_CONFIGURATION.json
-- docs/O6_ECONOMIC_ACCEPTANCE_CONFIGURATION.json
-- docs/O6_COST_BENCHMARK_CONFIGURATION.json
-- docs/O6_EVALUATION_CALENDAR_CONFIGURATION.json
+Binding fingerprint:
+02d67633f63e0b93db604e26792444be7adf845f6fa6e1239a0d8ca1169a458f
 
-Reconcile these records with the operational research
-contract and implemented research interfaces.
+Synthetic execution fingerprint:
+e948e73d25b1ba2afb1da34b6510acebeaff61408ac891cf6dd455040bea7386
 
-Verify all configuration fingerprints and identify any
-remaining discrepancies before formal experiment approval.
+## Next action
 
-Do not silently replace approved policies with synthetic
-fixture settings.
+Integrate the accepted bound execution result with
+existing economic and uncertainty assessment primitives.
 
-## Conditional calendar approval
+Reuse:
 
-Evaluation start: 2027-01-04.
-Interim review: 2027-03-31.
-Final evaluation: 2027-06-25.
+- app/research_bound_execution.py
+- app/research_economic_integration.py
+- app/research_prospective_economic_assessment.py
+- app/research_prospective_evaluation_report.py
 
-Exactly 120 scheduled exchange sessions.
-Minimum capture: 57/60 and 114/120.
+Use the approved O6-B thresholds and O6-C primary
+cost scenario. Preserve supplementary sensitivity
+and random benchmark results.
 
-Conditional user approval recorded.
+Resolve remaining statistical decision rules explicitly.
+Do not silently substitute original synthetic fixture
+parameters for approved research configuration values.
+
+Avoid repeating the expensive full-window integration
+test unless required by a relevant implementation change.
+
+## Remaining freeze requirements
+
+- Integrated economic assessment.
+- Multiple-comparison treatment.
+- Final missing-data semantics.
+- Final insufficient-sample decision rules.
+- Regulatory fee schedule resolution.
+- Empirical execution-cost calibration.
+- Final experiment fingerprint and formal approval.
+
+## Approved conditional evaluation calendar
+
+Start: 2027-01-04.
+Interim: 2027-03-31.
+Final: 2027-06-25.
+
+Fixed 120-session window.
 Operational readiness required before starting.
-
-If the approved start cannot be met, require a newly
-approved prospective calendar. No retrospective filling
-of missed signals or selective extensions.
-
-## Outstanding requirements
-
-Regulatory fee schedule unresolved.
-Execution cost calibration pending.
-Multiple-comparison treatment pending.
-Final missing-data semantics pending.
-Final insufficient-sample decision rules pending.
-Anchored fixed-window integration pending.
-Formal experiment approval pending.
 
 ## Restrictions
 
-Observation clock NOT STARTED.
 Offline synthetic development only.
-USD 0 market-data budget.
+Market-data budget USD 0.
+Observation clock NOT STARTED.
+
 No network requests or downloads.
 No persistent operational market-data collection.
 No historical backtesting.
@@ -80,8 +92,9 @@ No paper or live trading.
 
 Provider licensing restrictions remain active.
 Independent external evidence trust remains unestablished.
-Configuration is not frozen.
-Economic acceptance is not established.
+Configuration freeze remains pending.
+Economic acceptance remains unestablished.
+Operational authorization remains closed.
 
 GitHub push and USB backup deferred.
 

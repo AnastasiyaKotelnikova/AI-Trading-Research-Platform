@@ -4871,3 +4871,46 @@ The adapter uses approved O6-A portfolio parameter values
 and O6-C execution cost scenarios.
 
 Complete anchored fixed-window integration remains pending.
+
+
+## O6-E - Anchored fixed-window research integration
+
+Date: 2026-12-19.
+
+New research modules:
+
+- app/research_configuration_binding.py
+- app/research_bound_execution.py
+
+The configuration binding verifies the four approved O6
+configuration records and reconstructs a deterministic
+synthetic protocol snapshot.
+
+Bound execution replays verified persistent evidence,
+checks supplied input fingerprints, reconstructs common
+benchmark candidate universes and compares execution
+prices against captured signal closing prices.
+
+The workflow uses the fixed 120-session calendar,
+approved portfolio parameters, four execution-cost
+scenarios and twenty random seeds per scenario.
+
+Six primary portfolio types are evaluated:
+
+- Momentum
+- Liquidity ranking
+- Primary random selection
+- SPY
+- QQQ
+- Cash
+
+The calendar lookback correction preserves the established
+180-calendar-day lookback and 50-session indicator warmup
+while handling weekend and holiday calendar boundaries.
+
+Final-session entry restrictions and forced liquidation
+are applied throughout the fixed-window comparison.
+
+Integrated economic assessment remains pending.
+All execution remains synthetic and unauthorized
+for operational use.

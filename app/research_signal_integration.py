@@ -126,8 +126,9 @@ def generate_research_signals(
     completed_sessions = tuple(
         item.date()
         for item in calendar.sessions_in_range(
-            (
-                signal_session - timedelta(days=180)
+            max(
+                signal_session - timedelta(days=180),
+                calendar.first_session.date(),
             ).isoformat(),
             session_text,
         )

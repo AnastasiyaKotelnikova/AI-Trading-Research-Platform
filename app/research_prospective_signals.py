@@ -158,7 +158,10 @@ def generate_prospective_signals(
         raise ValueError("Decision outside completed-session window")
 
     available_sessions = calendar.sessions_in_range(
-        (session - timedelta(days=180)).isoformat(),
+        max(
+            session - timedelta(days=180),
+            calendar.first_session.date(),
+        ).isoformat(),
         signal_session,
     )
 
