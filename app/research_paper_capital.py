@@ -1,0 +1,745 @@
+﻿"""Synthetic paper capital protection.
+
+Isolated single-writer controller with staged state transitions,
+cash/share reservations and accepted portfolio capital rules.
+
+No external execution or operational trading authorization.
+"""
+
+from copy import deepcopy
+from decimal import Decimal, localcontext
+
+from app.position_sizing import (
+    CapitalProtectionLimits,
+    CapitalPosition,
+    CapitalCandidate,
+    assess_portfolio_capital,
+)
+
+from app.research_execution_costs import (
+    ExecutionCostConfig,
+    calculate_fill,
+)
+
+from app.research_paper_orders import (
+    SyntheticOrderBook,
+    ACTIVE_STATES,
+    AUTHORIZATION_FIELDS,
+    _identifier,
+    _timestamp,
+    _iso,
+    _decimal,
+    _decimal_text,
+    _fingerprint,
+)
+
+from app.research_paper_execution import (
+    SyntheticExecutionEngine,
+)
+
+from app.research_paper_ledger import (
+    build_paper_ledger,
+)
+
+
+ZERO = Decimal("0")
+
+
+class SyntheticCapitalController:
+
+    def __init__(
+        self,
+        *,
+        initial_cash,
+        limits,
+        cost_config,
+        as_of,
+        fixture_mode=False,
+    ):
+
+        if fixture_mode is not True:
+            raise PermissionError(
+                "Synthetic fixture mode required"
+            )
+
+        if type(limits) is not CapitalProtectionLimits:
+            raise TypeError(
+                "Explicit capital limits required"
+            )
+
+        if type(cost_config) is not ExecutionCostConfig:
+            raise TypeError(
+                "Explicit execution costs required"
+            )
+
+        self._initial_cash = _decimal_text(
+            _decimal(initial_cash, "initial_cash")
+        )
+
+        self._limits = limits
+        self._cost_config = cost_config
+        self._as_of = _timestamp(as_of)
+
+        self._book = SyntheticOrderBook(
+            fixture_mode=True
+        )
+
+        self._engine = SyntheticExecutionEngine(
+            order_book=self._book,
+            cost_config=cost_config,
+            fixture_mode=True,
+        )
+
+        self._metadata = {}
+        self._marks = {}
+
+    def _stage(self):
+
+        return deepcopy(self)
+
+    def _commit(self, staged):
+
+        self.__dict__ = staged.__dict__
+
+    def _advance(self, timestamp):
+
+        current = _timestamp(timestamp)
+
+        if current < self._as_of:
+            raise ValueError(
+                "Controller chronology violation"
+            )
+
+        self._as_of = current
+
+    def _ledger(self):
+
+        quantities = {}
+
+        for attempt in self._engine.snapshot()["attempts"]:
+
+            if attempt["status"] != "FILL_APPLIED":
+                continue
+
+            symbol = attempt["symbol"]
+            quantity = attempt["filled_quantity"]
+
+            if attempt["side"] == "SELL":
+                quantity = -quantity
+
+            quantities[symbol] = (
+                quantities.get(symbol, 0) + quantity
+            )
+
+        marks = {
+            symbol: {
+                "price": self._marks[symbol],
+                "timestamp": _iso(self._as_of),
+            }
+            for symbol, quantity in quantities.items()
+            if quantity > 0
+        }
+
+        return build_paper_ledger(
+            execution_report=self._engine.snapshot(),
+            initial_cash=self._initial_cash,
+            marks=marks,
+            as_of=_iso(self._as_of),
+            fixture_mode=True,
+        )
+
+    def _reservations(self):
+
+        result = []
+
+        for order in self._book.snapshot()["orders"]:
+
+            if order["status"] not in ACTIVE_STATES:
+                continue
+
+            meta = self._metadata[order["order_id"]]
+
+            quantity = order["remaining_quantity"]
+
+            if order["side"] == "BUY":
+
+                cash = (
+                    Decimal(meta["unit_cash"])
+                    * quantity
+                )
+
+                risk = (
+                    Decimal(meta["unit_risk"])
+                    * quantity
+                )
+
+            else:
+
+                cash = ZERO
+                risk = ZERO
+
+            result.append({
+                "order_id": order["order_id"],
+                "symbol": order["symbol"],
+                "side": order["side"],
+                "quantity": quantity,
+                "reserved_cash": _decimal_text(cash),
+                "reserved_risk": _decimal_text(risk),
+                "reserved_shares": (
+                    quantity
+                    if order["side"] == "SELL"
+                    else 0
+                ),
+            })
+
+        return result
+
+    def _position_metadata(self, symbol):
+
+        for order in reversed(
+            self._book.snapshot()["orders"]
+        ):
+
+            if (
+                order["symbol"] == symbol
+                and order["side"] == "BUY"
+                and order["filled_quantity"] > 0
+            ):
+                return self._metadata[
+                    order["order_id"]
+                ]
+
+        raise ValueError(
+            "Missing position risk metadata"
+        )
+
+    def _projected_account(self):
+
+        ledger = self._ledger()
+
+        cash = Decimal(ledger["cash"])
+
+        projected = {}
+
+        for position in ledger["positions"]:
+
+            quantity = position["quantity"]
+
+            if quantity == 0:
+                continue
+
+            symbol = position["symbol"]
+
+            meta = self._position_metadata(symbol)
+
+            value = Decimal(position["market_value"])
+
+            # Conservative original modeled stop risk.
+            risk = (
+                Decimal(meta["unit_risk"])
+                * quantity
+            )
+
+            if risk > value:
+                raise ValueError(
+                    "Position risk evidence invalid"
+                )
+
+            projected[symbol] = {
+                "sector": meta["sector"],
+                "value": value,
+                "risk": risk,
+            }
+
+        for reservation in self._reservations():
+
+            if reservation["side"] != "BUY":
+                continue
+
+            meta = self._metadata[
+                reservation["order_id"]
+            ]
+
+            symbol = reservation["symbol"]
+
+            quantity = reservation["quantity"]
+
+            cash -= Decimal(
+                reservation["reserved_cash"]
+            )
+
+            value = (
+                Decimal(meta["entry_ceiling"])
+                * quantity
+            )
+
+            risk = Decimal(
+                reservation["reserved_risk"]
+            )
+
+            if symbol not in projected:
+
+                projected[symbol] = {
+                    "sector": meta["sector"],
+                    "value": ZERO,
+                    "risk": ZERO,
+                }
+
+            projected[symbol]["value"] += value
+            projected[symbol]["risk"] += risk
+
+        if cash < ZERO:
+            raise ValueError(
+                "INSUFFICIENT_UNRESERVED_CASH"
+            )
+
+        positions = tuple(
+            CapitalPosition(
+                symbol=symbol,
+                sector=item["sector"],
+                market_value=item["value"],
+                remaining_stop_risk=item["risk"],
+            )
+            for symbol, item in sorted(
+                projected.items()
+            )
+        )
+
+        equity = cash + sum(
+            (p.market_value for p in positions),
+            ZERO,
+        )
+
+        if equity <= ZERO:
+            raise ValueError(
+                "Nonpositive projected equity"
+            )
+
+        return cash, equity, positions
+
+    def _assess(self, candidates=()):
+
+        cash, equity, positions = (
+            self._projected_account()
+        )
+
+        return assess_portfolio_capital(
+            cash=cash,
+            equity=equity,
+            positions=positions,
+            candidates=candidates,
+            limits=self._limits,
+        )
+
+    def _verify_reservations(self):
+
+        ledger = self._ledger()
+
+        held = {
+            position["symbol"]: position["quantity"]
+            for position in ledger["positions"]
+        }
+
+        reservations = self._reservations()
+
+        reserved_cash = sum(
+            (
+                Decimal(item["reserved_cash"])
+                for item in reservations
+            ),
+            ZERO,
+        )
+
+        if reserved_cash > Decimal(ledger["cash"]):
+            raise ValueError(
+                "INSUFFICIENT_UNRESERVED_CASH"
+            )
+
+        reserved_shares = {}
+
+        for item in reservations:
+
+            symbol = item["symbol"]
+
+            reserved_shares[symbol] = (
+                reserved_shares.get(symbol, 0)
+                + item["reserved_shares"]
+            )
+
+        for symbol, quantity in reserved_shares.items():
+
+            if quantity > held.get(symbol, 0):
+                raise ValueError(
+                    "INSUFFICIENT_UNRESERVED_SHARES"
+                )
+
+        return ledger
+
+    def submit_order(
+        self,
+        *,
+        order_id,
+        client_order_id,
+        symbol,
+        side,
+        quantity,
+        order_type,
+        event_id,
+        acceptance_event_id,
+        timestamp,
+        approved,
+        sector=None,
+        entry_ceiling=None,
+        stop=None,
+        requested_allocation_pct="100",
+        limit_price=None,
+    ):
+
+        if approved is not True:
+            raise PermissionError(
+                "Explicit synthetic candidate approval required"
+            )
+
+        staged = self._stage()
+
+        with localcontext() as context:
+
+            context.prec = 50
+
+            staged._advance(timestamp)
+
+            order = staged._book.create_order(
+                order_id=order_id,
+                client_order_id=client_order_id,
+                symbol=symbol,
+                side=side,
+                quantity=quantity,
+                order_type=order_type,
+                event_id=event_id,
+                timestamp=timestamp,
+                limit_price=limit_price,
+            )
+
+            if side == "BUY":
+
+                ceiling = _decimal(
+                    entry_ceiling,
+                    "entry_ceiling",
+                )
+
+                stop_price = _decimal(
+                    stop,
+                    "stop",
+                )
+
+                if not ZERO < stop_price < ceiling:
+                    raise ValueError("Invalid stop")
+
+                if (
+                    order_type == "LIMIT"
+                    and Decimal(order["limit_price"])
+                    > ceiling
+                ):
+                    raise ValueError(
+                        "Limit exceeds reservation ceiling"
+                    )
+
+                sector = _identifier(
+                    sector, "sector"
+                )
+
+                buy_cost = calculate_fill(
+                    "BUY",
+                    ceiling,
+                    1,
+                    staged._cost_config,
+                )
+
+                exit_cost = calculate_fill(
+                    "SELL",
+                    stop_price,
+                    1,
+                    staged._cost_config,
+                )
+
+                entry_cost = Decimal(
+                    buy_cost.total_execution_cost
+                )
+
+                exit_cost_per_share = Decimal(
+                    exit_cost.total_execution_cost
+                )
+
+                candidate = CapitalCandidate(
+                    symbol=symbol,
+                    sector=sector,
+                    rank=1,
+                    entry=ceiling,
+                    stop=stop_price,
+                    requested_allocation_pct=(
+                        requested_allocation_pct
+                    ),
+                    approved=True,
+                    entry_cost_per_share=entry_cost,
+                    exit_cost_per_share=(
+                        exit_cost_per_share
+                    ),
+                )
+
+                assessment = staged._assess(
+                    (candidate,)
+                )
+
+                decision = assessment["decisions"][0]
+
+                if (
+                    decision["status"]
+                    != "RESEARCH_ALLOCATION"
+                    or decision["shares"] < quantity
+                ):
+                    raise ValueError(
+                        "CAPITAL_ALLOCATION_REJECTED:"
+                        + str(decision["reason"])
+                    )
+
+                unit_cash = ceiling + entry_cost
+
+                unit_risk = (
+                    ceiling - stop_price
+                    + entry_cost
+                    + exit_cost_per_share
+                )
+
+                staged._metadata[order_id] = {
+                    "sector": sector,
+                    "entry_ceiling":
+                        _decimal_text(ceiling),
+                    "stop":
+                        _decimal_text(stop_price),
+                    "unit_cash":
+                        _decimal_text(unit_cash),
+                    "unit_risk":
+                        _decimal_text(unit_risk),
+                }
+
+            else:
+
+                if any(
+                    value is not None
+                    for value in (
+                        sector,
+                        entry_ceiling,
+                        stop,
+                    )
+                ):
+                    raise ValueError(
+                        "Unexpected sell risk metadata"
+                    )
+
+                staged._metadata[order_id] = {
+                    "sector": None,
+                    "entry_ceiling": None,
+                    "stop": None,
+                    "unit_cash": "0",
+                    "unit_risk": "0",
+                }
+
+            accepted = staged._book.accept_order(
+                order_id=order_id,
+                event_id=acceptance_event_id,
+                timestamp=timestamp,
+            )
+
+            staged._verify_reservations()
+
+            if side == "BUY":
+
+                if staged._assess()[
+                    "existing_limit_breach"
+                ]:
+                    raise ValueError(
+                        "PROJECTED_PORTFOLIO_LIMIT_BREACH"
+                    )
+
+        self._commit(staged)
+
+        return accepted
+
+    def execute(self, **arguments):
+
+        staged = self._stage()
+
+        with localcontext() as context:
+
+            context.prec = 50
+
+            staged._advance(arguments["timestamp"])
+
+            order_id = arguments["order_id"]
+
+            order = staged._book.get_order(order_id)
+
+            staged._verify_reservations()
+
+            if order["side"] == "BUY":
+
+                if staged._assess()[
+                    "existing_limit_breach"
+                ]:
+                    raise ValueError(
+                        "PROJECTED_PORTFOLIO_LIMIT_BREACH"
+                    )
+
+                meta = staged._metadata[order_id]
+
+                reference = _decimal(
+                    arguments["reference_price"],
+                    "reference_price",
+                )
+
+                if reference > Decimal(
+                    meta["entry_ceiling"]
+                ):
+                    raise ValueError(
+                        "RESERVATION_PRICE_CEILING_EXCEEDED"
+                    )
+
+            result = staged._engine.execute(
+                **arguments
+            )
+
+            if result["status"] == "FILL_APPLIED":
+
+                if order["side"] == "BUY":
+
+                    actual_cash = -Decimal(
+                        result["cash_flow"]
+                    )
+
+                    allowed_cash = (
+                        Decimal(meta["unit_cash"])
+                        * result["filled_quantity"]
+                    )
+
+                    if actual_cash > allowed_cash:
+                        raise ValueError(
+                            "FILL_EXCEEDS_CASH_RESERVATION"
+                        )
+
+                staged._marks[result["symbol"]] = (
+                    result["reference_price"]
+                )
+
+            staged._verify_reservations()
+
+            if (
+                order["side"] == "BUY"
+                and staged._assess()[
+                    "existing_limit_breach"
+                ]
+            ):
+                raise ValueError(
+                    "POST_FILL_PORTFOLIO_LIMIT_BREACH"
+                )
+
+        self._commit(staged)
+
+        return result
+
+    def cancel_order(
+        self,
+        *,
+        order_id,
+        event_id,
+        timestamp,
+        reason="USER_CANCEL",
+    ):
+
+        staged = self._stage()
+
+        staged._advance(timestamp)
+
+        result = staged._book.cancel_order(
+            order_id=order_id,
+            event_id=event_id,
+            timestamp=timestamp,
+            reason=reason,
+        )
+
+        staged._verify_reservations()
+
+        self._commit(staged)
+
+        return result
+
+    def snapshot(self):
+
+        with localcontext() as context:
+
+            context.prec = 50
+
+            ledger = self._verify_reservations()
+
+            reservations = self._reservations()
+
+            reserved_cash = sum(
+                (
+                    Decimal(item["reserved_cash"])
+                    for item in reservations
+                ),
+                ZERO,
+            )
+
+            result = {
+                "status":
+                    "SYNTHETIC_CAPITAL_CONTROLLER_COMPLETE",
+                "schema_version": "1.0",
+                "as_of": _iso(self._as_of),
+                "research_only": True,
+                "fixture_mode": True,
+                "capital_protection_integrated": True,
+                "pretrade_cash_reservation": True,
+                "pretrade_share_reservation": True,
+                "reserved_cash":
+                    _decimal_text(reserved_cash),
+                "available_cash": _decimal_text(
+                    Decimal(ledger["cash"])
+                    - reserved_cash
+                ),
+                "reservations": reservations,
+                "order_metadata":
+                    deepcopy(self._metadata),
+                "order_book": self._book.snapshot(),
+                "execution": self._engine.snapshot(),
+                "ledger": ledger,
+                "broker_connected": False,
+                "external_orders_submitted": False,
+                "production_data_accessed": False,
+                "limitations": [
+                    "SYNTHETIC_INPUTS_ONLY",
+                    "SINGLE_WRITER_IN_MEMORY_CONTROLLER",
+                    "STAGED_COPY_NOT_DATABASE_TRANSACTION",
+                    "NO_POSITION_PYRAMIDING",
+                    "LAST_EXECUTION_REFERENCE_VALUATION",
+                    "NO_INDEPENDENT_MARK_PROVENANCE",
+                    "CONSERVATIVE_ORIGINAL_STOP_RISK",
+                    "STOP_LOSS_NOT_GUARANTEED",
+                    "RESERVATION_ADJUSTED_PROJECTED_EQUITY",
+                    "NO_SETTLEMENT_DELAY_MODEL",
+                    "NO_CORPORATE_ACTION_ACCOUNTING",
+                    "NO_PERSISTENT_RESTART_RECOVERY",
+                    "NO_EXTERNAL_TRADING_AUTHORIZATION",
+                    "NO_ECONOMIC_CERTIFICATION",
+                ],
+            }
+
+            result.update({
+                field: False
+                for field in AUTHORIZATION_FIELDS
+            })
+
+            result["report_fingerprint"] = (
+                _fingerprint(result)
+            )
+
+            return result
