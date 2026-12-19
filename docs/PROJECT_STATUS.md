@@ -5529,3 +5529,23 @@ Remaining O6-E work:
 Operational readiness remains unestablished.
 Configuration freeze remains pending.
 Economic acceptance remains unestablished.
+
+
+## O6-E economic assessment checkpoint
+
+Configuration binding: ACCEPTED.
+Anchored fixed-window execution: ACCEPTED.
+Integrated economic assessment: ACCEPTED SYNTHETICALLY.
+Economic and statistical decision rules: APPROVED.
+Decision record: docs/O6_ECONOMIC_DECISION_RULES.json.
+
+Remaining O6-E requirements:
+
+- Regulatory fee schedule resolution.
+- Empirical execution-cost calibration.
+- Final experiment configuration fingerprint.
+- Formal configuration freeze and experiment approval.
+
+Operational readiness remains unestablished.
+Observation clock remains stopped.
+All operational authorization gates remain closed.

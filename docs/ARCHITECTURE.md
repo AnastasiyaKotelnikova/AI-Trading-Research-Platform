@@ -4914,3 +4914,34 @@ are applied throughout the fixed-window comparison.
 Integrated economic assessment remains pending.
 All execution remains synthetic and unauthorized
 for operational use.
+
+
+## O6-E - Bound economic assessment
+
+Accepted module:
+app/research_bound_economic_assessment.py
+
+Consumes caller-anchored synthetic bound execution results.
+Verifies result, manifest and scenario fingerprints.
+Uses the approved fixed 120-session calendar.
+Reuses existing economic and moving-block bootstrap primitives.
+
+All eight economic thresholds remain unchanged.
+The primary cost assumption is 10 bps per side.
+Supplementary cost scenarios and random seeds are descriptive.
+
+Requires positive primary lower confidence bounds for
+momentum returns and paired excess returns against SPY and QQQ.
+Conjunctive intersection-union decision treatment applies.
+No simultaneous confidence interval coverage claim is made.
+
+Dividend-adjusted completed trade profits are reconciled
+against paid dividends and outstanding receivables.
+Daily portfolio equity is not credited twice.
+
+Missing signal captures remain missing.
+Complete aligned execution valuations are mandatory.
+Known threshold failures precede unavailable metrics.
+Interim review cannot authorize favorable early stopping.
+
+All operational authorization gates remain closed.

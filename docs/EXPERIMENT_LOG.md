@@ -5516,3 +5516,36 @@ performance readiness has not been established.
 
 The observation clock remains stopped.
 No market data, model training or trading was performed.
+
+
+## O6-E - Bound economic assessment acceptance
+
+Date: 2026-12-19.
+Parent Git checkpoint: e6bc6bf.
+
+Scope: Synthetic engineering acceptance only.
+
+Targeted tests: 30/30 PASS.
+Runtime: 24.06 seconds.
+Failures: zero.
+Warnings: one non-blocking dependency warning.
+Protected files: 31/31 unchanged.
+
+Fixed evaluation sessions: 120.
+Cost scenarios: 5, 10, 25 and 50 bps per side.
+Random seeds: 20 per scenario.
+Bootstrap replications: 10000.
+
+Primary statistical decision:
+SYNTHETIC_DECISION_RULES_MET.
+
+Reported synthetic assessment fingerprint:
+af1791b4034c069e4e6d60c65d8439987695298a95db8b65325aab85df3c8c4c
+
+Targeted integration exercised the actual bound execution
+producer using synthetic replay and benchmark preparation inputs.
+The previously accepted persistent capture replay was not repeated.
+
+No empirical profitability claim.
+No operational economic acceptance.
+No configuration freeze or operational authorization.
