@@ -4,45 +4,56 @@ Date: 2026-12-19.
 
 ## Verified development position
 
-Phase O5 - Operational research integration.
+Phase O5 - Operational research integration: COMPLETE.
 
-O5-A through O5-I: COMPLETE.
+O5-A through O5-J: COMPLETE.
 
-Latest acceptance: O5-I, 25/25 PASS.
-Selected protected files: 17/17 unchanged.
-Local synthetic dashboard preview viewed by user.
-Parent checkpoint: 1a7c83e.
+Final consolidated acceptance: 231/231 PASS.
+Selected protected files: 30/30 unchanged.
+Detected Python network attempts: zero.
+Zero failures, errors or skipped tests.
+
+Acceptance evidence:
+docs/O5_INTEGRATION_ACCEPTANCE.json
+
+Tested checkpoint: 06a0984.
 Obtain current checkpoint with git log -1.
+
+## Next phase
+
+O6 - Research Configuration Freeze.
+
+Objective:
+Establish a fixed, reproducible experiment before
+empirical profitability evaluation.
+
+Follow docs/SEGMENTED_DEVELOPMENT_PLAN.md and the
+existing approved operational research policies.
 
 ## Next segment
 
-O5-J - Final integration acceptance.
+O6-A - Strategy and portfolio configuration.
 
-Verify the complete O5 integration chain:
+Inspect existing accepted research contracts, strategy
+configuration, portfolio configuration and prospective
+protocol definitions.
 
-- O5-A: Offline provider integration.
-- O5-B: Operational data-integrity gates.
-- O5-C: Point-in-time research universe.
-- O5-D: Operational strategy signals.
-- O5-E: Realistic simulated trade execution.
-- O5-F: Persistent synthetic evidence and fingerprint anchors.
-- O5-G: Comparable benchmark portfolios.
-- O5-H: Statistical uncertainty and economic assessment.
-- O5-I: Operational research dashboard and charts.
+Reuse accepted infrastructure and approved policies.
+Distinguish approved research assumptions from temporary
+synthetic fixture values.
 
-Perform consolidated synthetic regression and integration
-acceptance using the existing accepted modules and tests.
+Identify unresolved configuration decisions before
+formal approval.
 
-Review integration boundaries, reproducibility,
-evidence integrity, protected files and authorization gates.
+Do not freeze unapproved assumptions or authorize execution.
 
-Do not rebuild previously accepted infrastructure.
-Do not interpret synthetic engineering acceptance as
-economic profitability or independent evidence certification.
+## O6 segments
 
-After successful O5-J acceptance, close Phase O5 and
-proceed to Phase O6 - Research Configuration Freeze,
-subject to the approved segmented development plan.
+O6-A: Strategy and portfolio configuration.
+O6-B: Approved economic acceptance thresholds.
+O6-C: Transaction costs and benchmark rules.
+O6-D: Fixed prospective evaluation calendar.
+O6-E: Configuration fingerprints and formal experiment approval.
 
 ## Restrictions
 
@@ -59,8 +70,7 @@ No paper or live trading.
 Provider licensing restrictions remain active.
 
 Independent external anchor trust remains unestablished.
-Statistical minimum sample rule remains provisional.
-Multiple-comparison treatment remains pending.
+Final statistical policy remains pending.
 Configuration is not frozen.
 Economic acceptance is not established.
 

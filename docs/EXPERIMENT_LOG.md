@@ -5270,3 +5270,48 @@ by the user. Detailed screenshot inspection was not performed.
 
 Synthetic engineering acceptance only.
 No empirical profitability claim or operational authorization.
+
+## 2026-12-19 - O5-J consolidated integration acceptance
+
+Tested Git checkpoint: 06a0984.
+
+Objective:
+Verify the complete set of accepted O5 engineering
+modules and their synthetic integration boundaries.
+
+Segment acceptance totals:
+- O5-A: 24/24.
+- O5-B: 21/21.
+- O5-C: 37/37.
+- O5-D: 41/41.
+- O5-E: 21/21.
+- O5-F: 17/17.
+- O5-G: 18/18.
+- O5-H: 27/27.
+- O5-I: 25/25.
+
+Consolidated result:
+- Tests collected: 231.
+- Tests passed: 231.
+- Failures: zero.
+- Errors: zero.
+- Skipped: zero.
+- Runtime: 282.94 seconds.
+- Warnings: one non-blocking dependency deprecation warning.
+- Selected protected files: 30/30 unchanged.
+- Detected Python network attempts: zero.
+- Repository working tree unchanged during testing.
+
+Permanent acceptance record:
+docs/O5_INTEGRATION_ACCEPTANCE.json
+
+The record preserves the test inventory, source JUnit XML
+SHA256 and a canonical evidence fingerprint. It is not an
+independently trusted external evidence anchor.
+
+Conclusion:
+O5 operational research integration has passed synthetic
+engineering acceptance. This does not establish empirical
+profitability, real-data readiness or operational authorization.
+
+Next phase: O6 - Research Configuration Freeze.

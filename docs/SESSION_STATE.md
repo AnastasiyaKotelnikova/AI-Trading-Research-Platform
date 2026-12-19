@@ -4,41 +4,40 @@ Last updated: 2026-12-19.
 
 ## Current position
 
-Phase O5 - Operational research integration.
+Phase O5 - Operational research integration: COMPLETE.
 
-O5-A: COMPLETE.
-O5-B: COMPLETE.
-O5-C: COMPLETE.
-O5-D: COMPLETE.
-O5-E: COMPLETE.
-O5-F: COMPLETE.
-O5-G: COMPLETE.
-O5-H: COMPLETE.
-O5-I: COMPLETE.
+O5-A through O5-J: COMPLETE.
 
-Next segment: O5-J - Final integration acceptance.
+Next phase: O6 - Research Configuration Freeze.
+Next segment: O6-A - Strategy and portfolio configuration.
 
 ## Latest acceptance
 
-O5-I: 25/25 targeted synthetic tests passed.
-Runtime: 98.45 seconds.
+O5-J consolidated regression: 231/231 PASS.
+Runtime: 282.94 seconds.
 Failures: zero.
+Errors: zero.
+Skipped: zero.
 Warnings: one non-blocking dependency deprecation warning.
-Selected protected files: 17/17 unchanged.
+Selected protected files: 30/30 unchanged.
+Detected Python network attempts: zero.
+Repository working tree unchanged during acceptance.
 
-Local synthetic dashboard preview viewed by user.
-Detailed screenshot inspection not performed.
-
-Parent Git checkpoint: 1a7c83e.
+Tested Git checkpoint: 06a0984.
 Current checkpoint: obtain using git log -1.
 
-## Accepted files
+## Acceptance evidence
 
-app/research_dashboard_integration.py
-tests/test_research_dashboard_integration.py
+docs/O5_INTEGRATION_ACCEPTANCE.json
 
-Existing research dashboard, benchmark, execution,
-signal, evidence and economic assessment modules preserved.
+Synthetic engineering acceptance only.
+
+## Phase O6 objective
+
+Establish a fixed and reproducible research configuration
+before empirical profitability evaluation.
+
+Actual configuration is not yet frozen.
 
 ## Restrictions
 
@@ -57,7 +56,6 @@ Provider licensing restrictions remain active.
 Independent external anchor trust remains unestablished.
 Statistical minimum sample rule remains provisional.
 Multiple-comparison treatment remains pending.
-Configuration is not frozen.
 Economic acceptance is not established.
 
 GitHub push and USB backup deferred.

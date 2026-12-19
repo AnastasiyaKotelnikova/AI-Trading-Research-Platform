@@ -1,0 +1,1193 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-12-19",
+  "phase": "O5",
+  "segment": "O5-J",
+  "tested_git_checkpoint": "06a0984",
+  "scope": "SYNTHETIC_ENGINEERING_ACCEPTANCE_ONLY",
+  "status": "PASS",
+  "test_count": 231,
+  "passed": 231,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0,
+  "reported_runtime_seconds": 282.94,
+  "reported_dependency_warnings": 1,
+  "reported_protected_files_unchanged": 30,
+  "reported_python_network_attempts": 0,
+  "reported_working_tree_unchanged": true,
+  "source_junit_xml_sha256": "09313df2feb595cdb782c146d948ebe9bfbf0dbf3d0ccf061f13da8af54d6042",
+  "segment_test_counts": {
+    "test_alpaca_provider": 24,
+    "test_alpaca_data_integrity": 21,
+    "test_research_universe": 37,
+    "test_research_signal_integration": 41,
+    "test_research_execution_integration": 21,
+    "test_research_evidence_integration": 17,
+    "test_research_benchmark_integration": 18,
+    "test_research_economic_integration": 27,
+    "test_research_dashboard_integration": 25
+  },
+  "test_records": [
+    {
+      "module": "test_alpaca_provider",
+      "test": "tests.test_alpaca_provider::test_protection_boundaries",
+      "status": "PASS"
+    },
+    {
+      "module": "test_alpaca_provider",
+      "test": "tests.test_alpaca_provider::test_request_configuration",
+      "status": "PASS"
+    },
+    {
+      "module": "test_alpaca_provider",
+      "test": "tests.test_alpaca_provider::test_safety_delay",
+      "status": "PASS"
+    },
+    {
+      "module": "test_alpaca_provider",
+      "test": "tests.test_alpaca_provider::test_complete_pagination",
+      "status": "PASS"
+    },
+    {
+      "module": "test_alpaca_provider",
+      "test": "tests.test_alpaca_provider::test_invalid_pagination[pages0]",
+      "status": "PASS"
+    },
+    {
+      "module": "test_alpaca_provider",
+      "test": "tests.test_alpaca_provider::test_invalid_pagination[pages1]",
+      "status": "PASS"
+    },
+    {
+      "module": "test_alpaca_provider",
+      "test": "tests.test_alpaca_provider::test_invalid_pagination[pages2]",
+      "status": "PASS"
+    },
+    {
+      "module": "test_alpaca_provider",
+      "test": "tests.test_alpaca_provider::test_invalid_pagination[pages3]",
+      "status": "PASS"
+    },
+    {
+      "module": "test_alpaca_provider",
+      "test": "tests.test_alpaca_provider::test_invalid_pagination[pages4]",
+      "status": "PASS"
+    },
+    {
+      "module": "test_alpaca_provider",
+      "test": "tests.test_alpaca_provider::test_duplicate_session",
+      "status": "PASS"
+    },
+    {
+      "module": "test_alpaca_provider",
+      "test": "tests.test_alpaca_provider::test_invalid_bar[o-0]",
+      "status": "PASS"
+    },
+    {
+      "module": "test_alpaca_provider",
+      "test": "tests.test_alpaca_provider::test_invalid_bar[h-90]",
+      "status": "PASS"
+    },
+    {
+      "module": "test_alpaca_provider",
+      "test": "tests.test_alpaca_provider::test_invalid_bar[l-110]",
+      "status": "PASS"
+    },
+    {
+      "module": "test_alpaca_provider",
+      "test": "tests.test_alpaca_provider::test_invalid_bar[c-nan]",
+      "status": "PASS"
+    },
+    {
+      "module": "test_alpaca_provider",
+      "test": "tests.test_alpaca_provider::test_invalid_bar[v--1]",
+      "status": "PASS"
+    },
+    {
+      "module": "test_alpaca_provider",
+      "test": "tests.test_alpaca_provider::test_invalid_bar[v-1.5]",
+      "status": "PASS"
+    },
+    {
+      "module": "test_alpaca_provider",
+      "test": "tests.test_alpaca_provider::test_invalid_bar[v-True]",
+      "status": "PASS"
+    },
+    {
+      "module": "test_alpaca_provider",
+      "test": "tests.test_alpaca_provider::test_invalid_bar[t-2026-12-20T05:00:00Z]",
+      "status": "PASS"
+    },
+    {
+      "module": "test_alpaca_provider",
+      "test": "tests.test_alpaca_provider::test_empty_response",
+      "status": "PASS"
+    },
+    {
+      "module": "test_alpaca_provider",
+      "test": "tests.test_alpaca_provider::test_unexpected_symbol",
+      "status": "PASS"
+    },
+    {
+      "module": "test_alpaca_provider",
+      "test": "tests.test_alpaca_provider::test_reproducibility",
+      "status": "PASS"
+    },
+    {
+      "module": "test_alpaca_provider",
+      "test": "tests.test_alpaca_provider::test_request_budget_limit",
+      "status": "PASS"
+    },
+    {
+      "module": "test_alpaca_provider",
+      "test": "tests.test_alpaca_provider::test_request_budget_recovery",
+      "status": "PASS"
+    },
+    {
+      "module": "test_alpaca_provider",
+      "test": "tests.test_alpaca_provider::test_request_budget_clock_reversal",
+      "status": "PASS"
+    },
+    {
+      "module": "test_alpaca_data_integrity",
+      "test": "tests.test_alpaca_data_integrity.TestAlpacaDataIntegrity::test_budget_boundary_is_preserved",
+      "status": "PASS"
+    },
+    {
+      "module": "test_alpaca_data_integrity",
+      "test": "tests.test_alpaca_data_integrity.TestAlpacaDataIntegrity::test_calendar_failure_is_fail_closed",
+      "status": "PASS"
+    },
+    {
+      "module": "test_alpaca_data_integrity",
+      "test": "tests.test_alpaca_data_integrity.TestAlpacaDataIntegrity::test_chronology_across_pages_rejected",
+      "status": "PASS"
+    },
+    {
+      "module": "test_alpaca_data_integrity",
+      "test": "tests.test_alpaca_data_integrity.TestAlpacaDataIntegrity::test_daily_timestamp_rejected",
+      "status": "PASS"
+    },
+    {
+      "module": "test_alpaca_data_integrity",
+      "test": "tests.test_alpaca_data_integrity.TestAlpacaDataIntegrity::test_early_exchange_close",
+      "status": "PASS"
+    },
+    {
+      "module": "test_alpaca_data_integrity",
+      "test": "tests.test_alpaca_data_integrity.TestAlpacaDataIntegrity::test_exchange_holiday_rejected",
+      "status": "PASS"
+    },
+    {
+      "module": "test_alpaca_data_integrity",
+      "test": "tests.test_alpaca_data_integrity.TestAlpacaDataIntegrity::test_input_remains_unchanged",
+      "status": "PASS"
+    },
+    {
+      "module": "test_alpaca_data_integrity",
+      "test": "tests.test_alpaca_data_integrity.TestAlpacaDataIntegrity::test_missing_internal_session",
+      "status": "PASS"
+    },
+    {
+      "module": "test_alpaca_data_integrity",
+      "test": "tests.test_alpaca_data_integrity.TestAlpacaDataIntegrity::test_missing_leading_session",
+      "status": "PASS"
+    },
+    {
+      "module": "test_alpaca_data_integrity",
+      "test": "tests.test_alpaca_data_integrity.TestAlpacaDataIntegrity::test_missing_trailing_session",
+      "status": "PASS"
+    },
+    {
+      "module": "test_alpaca_data_integrity",
+      "test": "tests.test_alpaca_data_integrity.TestAlpacaDataIntegrity::test_network_boundary_is_preserved",
+      "status": "PASS"
+    },
+    {
+      "module": "test_alpaca_data_integrity",
+      "test": "tests.test_alpaca_data_integrity.TestAlpacaDataIntegrity::test_no_operational_approval",
+      "status": "PASS"
+    },
+    {
+      "module": "test_alpaca_data_integrity",
+      "test": "tests.test_alpaca_data_integrity.TestAlpacaDataIntegrity::test_nonchronological_data_rejected",
+      "status": "PASS"
+    },
+    {
+      "module": "test_alpaca_data_integrity",
+      "test": "tests.test_alpaca_data_integrity.TestAlpacaDataIntegrity::test_persistence_boundary_is_preserved",
+      "status": "PASS"
+    },
+    {
+      "module": "test_alpaca_data_integrity",
+      "test": "tests.test_alpaca_data_integrity.TestAlpacaDataIntegrity::test_provider_validation_failure_is_fail_closed",
+      "status": "PASS"
+    },
+    {
+      "module": "test_alpaca_data_integrity",
+      "test": "tests.test_alpaca_data_integrity.TestAlpacaDataIntegrity::test_session_availability_boundary",
+      "status": "PASS"
+    },
+    {
+      "module": "test_alpaca_data_integrity",
+      "test": "tests.test_alpaca_data_integrity.TestAlpacaDataIntegrity::test_source_fingerprint_changes",
+      "status": "PASS"
+    },
+    {
+      "module": "test_alpaca_data_integrity",
+      "test": "tests.test_alpaca_data_integrity.TestAlpacaDataIntegrity::test_source_fingerprint_reproducible",
+      "status": "PASS"
+    },
+    {
+      "module": "test_alpaca_data_integrity",
+      "test": "tests.test_alpaca_data_integrity.TestAlpacaDataIntegrity::test_unavailable_session_rejected",
+      "status": "PASS"
+    },
+    {
+      "module": "test_alpaca_data_integrity",
+      "test": "tests.test_alpaca_data_integrity.TestAlpacaDataIntegrity::test_valid_exchange_sessions",
+      "status": "PASS"
+    },
+    {
+      "module": "test_alpaca_data_integrity",
+      "test": "tests.test_alpaca_data_integrity.TestAlpacaDataIntegrity::test_weekend_rejected",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_universe",
+      "test": "tests.test_research_universe::test_eligible_security",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_universe",
+      "test": "tests.test_research_universe::test_exact_price_and_liquidity_boundaries",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_universe",
+      "test": "tests.test_research_universe::test_price_below_minimum",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_universe",
+      "test": "tests.test_research_universe::test_liquidity_below_minimum",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_universe",
+      "test": "tests.test_research_universe::test_raw_price_used_for_dollar_volume",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_universe",
+      "test": "tests.test_research_universe::test_security_exclusions[changes0-UNSUPPORTED_SECURITY_TYPE]",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_universe",
+      "test": "tests.test_research_universe::test_security_exclusions[changes1-UNSUPPORTED_SECURITY_TYPE]",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_universe",
+      "test": "tests.test_research_universe::test_security_exclusions[changes2-EXCHANGE_NOT_ALLOWED]",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_universe",
+      "test": "tests.test_research_universe::test_security_exclusions[changes3-TEST_ISSUE]",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_universe",
+      "test": "tests.test_research_universe::test_security_exclusions[changes4-NOT_YET_LISTED]",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_universe",
+      "test": "tests.test_research_universe::test_security_exclusions[changes5-DELISTED]",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_universe",
+      "test": "tests.test_research_universe::test_security_exclusions[changes6-NONCONTEMPORANEOUS_MEMBERSHIP]",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_universe",
+      "test": "tests.test_research_universe::test_security_exclusions[changes7-UNVERIFIED_MEMBERSHIP]",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_universe",
+      "test": "tests.test_research_universe::test_security_exclusions[changes8-UNVERIFIED_IDENTITY]",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_universe",
+      "test": "tests.test_research_universe::test_security_exclusions[changes9-UNVERIFIED_SECTOR]",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_universe",
+      "test": "tests.test_research_universe::test_security_exclusions[changes10-UNVERIFIED_CORPORATE_ACTIONS]",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_universe",
+      "test": "tests.test_research_universe::test_security_exclusions[changes11-SECURITY_EVIDENCE_NOT_AVAILABLE]",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_universe",
+      "test": "tests.test_research_universe::test_security_exclusions[changes12-INVALID_SECURITY_PROVENANCE]",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_universe",
+      "test": "tests.test_research_universe::test_future_delisting_does_not_exclude",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_universe",
+      "test": "tests.test_research_universe::test_missing_session",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_universe",
+      "test": "tests.test_research_universe::test_insufficient_warmup",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_universe",
+      "test": "tests.test_research_universe::test_future_observation",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_universe",
+      "test": "tests.test_research_universe::test_late_observation",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_universe",
+      "test": "tests.test_research_universe::test_duplicate_session",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_universe",
+      "test": "tests.test_research_universe::test_identity_mismatch",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_universe",
+      "test": "tests.test_research_universe::test_invalid_numeric_evidence[changes0]",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_universe",
+      "test": "tests.test_research_universe::test_invalid_numeric_evidence[changes1]",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_universe",
+      "test": "tests.test_research_universe::test_invalid_numeric_evidence[changes2]",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_universe",
+      "test": "tests.test_research_universe::test_invalid_numeric_evidence[changes3]",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_universe",
+      "test": "tests.test_research_universe::test_invalid_observation_provenance",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_universe",
+      "test": "tests.test_research_universe::test_no_permanent_ticker_suffix_blacklist",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_universe",
+      "test": "tests.test_research_universe::test_explicit_exchange_policy_required",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_universe",
+      "test": "tests.test_research_universe::test_deterministic_universe",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_universe",
+      "test": "tests.test_research_universe::test_duplicate_canonical_identity",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_universe",
+      "test": "tests.test_research_universe::test_ambiguous_ticker_mapping",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_universe",
+      "test": "tests.test_research_universe::test_missing_observations_fail_closed",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_universe",
+      "test": "tests.test_research_universe::test_naive_decision_time_rejected",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_signal_integration",
+      "test": "tests.test_research_signal_integration::test_eligible_universe_generates_signal",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_signal_integration",
+      "test": "tests.test_research_signal_integration::test_existing_indicator_integration",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_signal_integration",
+      "test": "tests.test_research_signal_integration::test_universe_exclusions_block_signals[changes0-UNVERIFIED_MEMBERSHIP]",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_signal_integration",
+      "test": "tests.test_research_signal_integration::test_universe_exclusions_block_signals[changes1-UNVERIFIED_IDENTITY]",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_signal_integration",
+      "test": "tests.test_research_signal_integration::test_universe_exclusions_block_signals[changes2-UNVERIFIED_SECTOR]",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_signal_integration",
+      "test": "tests.test_research_signal_integration::test_universe_exclusions_block_signals[changes3-UNVERIFIED_CORPORATE_ACTIONS]",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_signal_integration",
+      "test": "tests.test_research_signal_integration::test_universe_exclusions_block_signals[changes4-UNSUPPORTED_SECURITY_TYPE]",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_signal_integration",
+      "test": "tests.test_research_signal_integration::test_universe_exclusions_block_signals[changes5-INVALID_SECURITY_PROVENANCE]",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_signal_integration",
+      "test": "tests.test_research_signal_integration::test_universe_exclusions_block_signals[changes6-DELISTED]",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_signal_integration",
+      "test": "tests.test_research_signal_integration::test_universe_exclusions_block_signals[changes7-NONCONTEMPORANEOUS_MEMBERSHIP]",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_signal_integration",
+      "test": "tests.test_research_signal_integration::test_invalid_observations_block_signals[changes0-PRICE_BELOW_MINIMUM]",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_signal_integration",
+      "test": "tests.test_research_signal_integration::test_invalid_observations_block_signals[changes1-LIQUIDITY_BELOW_MINIMUM]",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_signal_integration",
+      "test": "tests.test_research_signal_integration::test_invalid_observations_block_signals[changes2-INVALID_OBSERVATION_PROVENANCE]",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_signal_integration",
+      "test": "tests.test_research_signal_integration::test_invalid_observations_block_signals[changes3-INVALID_OBSERVATION]",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_signal_integration",
+      "test": "tests.test_research_signal_integration::test_invalid_observations_block_signals[changes4-OBSERVATION_NOT_AVAILABLE]",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_signal_integration",
+      "test": "tests.test_research_signal_integration::test_exact_eligibility_boundaries",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_signal_integration",
+      "test": "tests.test_research_signal_integration::test_missing_required_session",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_signal_integration",
+      "test": "tests.test_research_signal_integration::test_future_observation_fails_closed",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_signal_integration",
+      "test": "tests.test_research_signal_integration::test_duplicate_observation_fails_closed",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_signal_integration",
+      "test": "tests.test_research_signal_integration::test_identity_mismatch_fails_closed",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_signal_integration",
+      "test": "tests.test_research_signal_integration::test_eligible_universe_nonpositive_momentum[0.0]",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_signal_integration",
+      "test": "tests.test_research_signal_integration::test_eligible_universe_nonpositive_momentum[-0.1]",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_signal_integration",
+      "test": "tests.test_research_signal_integration::test_trend_confirmation_required",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_signal_integration",
+      "test": "tests.test_research_signal_integration::test_ranking_and_excluded_security",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_signal_integration",
+      "test": "tests.test_research_signal_integration::test_tie_break_and_order_invariance",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_signal_integration",
+      "test": "tests.test_research_signal_integration::test_canonical_identity_preserved",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_signal_integration",
+      "test": "tests.test_research_signal_integration::test_source_provenance_fingerprint",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_signal_integration",
+      "test": "tests.test_research_signal_integration::test_reproducibility",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_signal_integration",
+      "test": "tests.test_research_signal_integration::test_no_fixture_authorization",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_signal_integration",
+      "test": "tests.test_research_signal_integration::test_before_session_close_rejected",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_signal_integration",
+      "test": "tests.test_research_signal_integration::test_next_open_boundary_rejected",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_signal_integration",
+      "test": "tests.test_research_signal_integration::test_preclose_bar_rejected",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_signal_integration",
+      "test": "tests.test_research_signal_integration::test_naive_decision_rejected",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_signal_integration",
+      "test": "tests.test_research_signal_integration::test_next_session_contract",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_signal_integration",
+      "test": "tests.test_research_signal_integration::test_empty_universe",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_signal_integration",
+      "test": "tests.test_research_signal_integration::test_unknown_security_observations_rejected",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_signal_integration",
+      "test": "tests.test_research_signal_integration::test_duplicate_security_identity_rejected",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_signal_integration",
+      "test": "tests.test_research_signal_integration::test_candidate_contract_preserved",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_signal_integration",
+      "test": "tests.test_research_signal_integration::test_input_isolation",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_signal_integration",
+      "test": "tests.test_research_signal_integration::test_authorization_safeguards",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_signal_integration",
+      "test": "tests.test_research_signal_integration::test_explicit_exchange_policy_required",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_execution_integration",
+      "test": "tests.test_research_execution_integration::test_complete_execution",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_execution_integration",
+      "test": "tests.test_research_execution_integration::test_exit_behavior[STOP]",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_execution_integration",
+      "test": "tests.test_research_execution_integration::test_exit_behavior[TARGET]",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_execution_integration",
+      "test": "tests.test_research_execution_integration::test_exit_behavior[AMBIGUOUS_STOP_FIRST]",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_execution_integration",
+      "test": "tests.test_research_execution_integration::test_exit_behavior[STOP_GAP]",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_execution_integration",
+      "test": "tests.test_research_execution_integration::test_exit_behavior[TARGET_GAP]",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_execution_integration",
+      "test": "tests.test_research_execution_integration::test_exit_behavior[TIME_EXIT]",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_execution_integration",
+      "test": "tests.test_research_execution_integration::test_missing_entry_bar",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_execution_integration",
+      "test": "tests.test_research_execution_integration::test_missing_active_position_bar",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_execution_integration",
+      "test": "tests.test_research_execution_integration::test_capital_limit_preserved",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_execution_integration",
+      "test": "tests.test_research_execution_integration::test_fixture_mode_required",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_execution_integration",
+      "test": "tests.test_research_execution_integration::test_wrong_anchor_rejected",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_execution_integration",
+      "test": "tests.test_research_execution_integration::test_missing_signal_evidence",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_execution_integration",
+      "test": "tests.test_research_execution_integration::test_anchored_candidate_mismatch",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_execution_integration",
+      "test": "tests.test_research_execution_integration::test_adjusted_execution_prices_rejected",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_execution_integration",
+      "test": "tests.test_research_execution_integration::test_unknown_bar_symbol_rejected",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_execution_integration",
+      "test": "tests.test_research_execution_integration::test_deterministic_result",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_execution_integration",
+      "test": "tests.test_research_execution_integration::test_execution_bar_fingerprint",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_execution_integration",
+      "test": "tests.test_research_execution_integration::test_signal_provenance_fingerprint",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_execution_integration",
+      "test": "tests.test_research_execution_integration::test_input_isolation",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_execution_integration",
+      "test": "tests.test_research_execution_integration::test_closed_authorization_gates",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_evidence_integration",
+      "test": "tests.test_research_evidence_integration::test_persistent_signal_replay",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_evidence_integration",
+      "test": "tests.test_research_evidence_integration::test_replay_determinism",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_evidence_integration",
+      "test": "tests.test_research_evidence_integration::test_missing_head_rejected",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_evidence_integration",
+      "test": "tests.test_research_evidence_integration::test_wrong_head_rejected",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_evidence_integration",
+      "test": "tests.test_research_evidence_integration::test_stale_capture_anchor_rejected",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_evidence_integration",
+      "test": "tests.test_research_evidence_integration::test_missing_session_preserved",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_evidence_integration",
+      "test": "tests.test_research_evidence_integration::test_artifact_mutation_detected",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_evidence_integration",
+      "test": "tests.test_research_evidence_integration::test_truncated_chain_detected",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_evidence_integration",
+      "test": "tests.test_research_evidence_integration::test_rechained_signal_forgery_detected",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_evidence_integration",
+      "test": "tests.test_research_evidence_integration::test_execution_report_roundtrip",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_evidence_integration",
+      "test": "tests.test_research_evidence_integration::test_execution_report_reproducibility",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_evidence_integration",
+      "test": "tests.test_research_evidence_integration::test_report_overwrite_prohibited",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_evidence_integration",
+      "test": "tests.test_research_evidence_integration::test_report_mutation_detected",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_evidence_integration",
+      "test": "tests.test_research_evidence_integration::test_report_anchor_required",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_evidence_integration",
+      "test": "tests.test_research_evidence_integration::test_fixture_mode_required",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_evidence_integration",
+      "test": "tests.test_research_evidence_integration::test_report_scope_restriction",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_evidence_integration",
+      "test": "tests.test_research_evidence_integration::test_authorization_gates_closed",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_benchmark_integration",
+      "test": "tests.test_research_benchmark_integration::test_six_portfolios",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_benchmark_integration",
+      "test": "tests.test_research_benchmark_integration::test_verified_common_universe",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_benchmark_integration",
+      "test": "tests.test_research_benchmark_integration::test_aligned_evaluation_windows",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_benchmark_integration",
+      "test": "tests.test_research_benchmark_integration::test_cash_reference",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_benchmark_integration",
+      "test": "tests.test_research_benchmark_integration::test_market_reference_costs",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_benchmark_integration",
+      "test": "tests.test_research_benchmark_integration::test_portfolio_costs_and_capital_limits",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_benchmark_integration",
+      "test": "tests.test_research_benchmark_integration::test_snapshot_random_seed",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_benchmark_integration",
+      "test": "tests.test_research_benchmark_integration::test_reproducible_comparison",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_benchmark_integration",
+      "test": "tests.test_research_benchmark_integration::test_excess_return_calculation",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_benchmark_integration",
+      "test": "tests.test_research_benchmark_integration::test_wrong_report_anchor_rejected",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_benchmark_integration",
+      "test": "tests.test_research_benchmark_integration::test_strategy_prices_cannot_change",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_benchmark_integration",
+      "test": "tests.test_research_benchmark_integration::test_incomplete_common_panel_rejected",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_benchmark_integration",
+      "test": "tests.test_research_benchmark_integration::test_missing_market_session_rejected",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_benchmark_integration",
+      "test": "tests.test_research_benchmark_integration::test_corporate_action_mismatch",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_benchmark_integration",
+      "test": "tests.test_research_benchmark_integration::test_market_price_basis_required",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_benchmark_integration",
+      "test": "tests.test_research_benchmark_integration::test_fixture_mode_required",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_benchmark_integration",
+      "test": "tests.test_research_benchmark_integration::test_original_evidence_preserved",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_benchmark_integration",
+      "test": "tests.test_research_benchmark_integration::test_authorization_gates_closed",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_economic_integration",
+      "test": "tests.test_research_economic_integration::test_bootstrap_configuration",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_economic_integration",
+      "test": "tests.test_research_economic_integration::test_constant_return_confidence_interval",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_economic_integration",
+      "test": "tests.test_research_economic_integration::test_paired_excess_confidence_intervals",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_economic_integration",
+      "test": "tests.test_research_economic_integration::test_identical_paired_returns",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_economic_integration",
+      "test": "tests.test_research_economic_integration::test_deterministic_bootstrap",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_economic_integration",
+      "test": "tests.test_research_economic_integration::test_moving_block_reference_calculation",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_economic_integration",
+      "test": "tests.test_research_economic_integration::test_insufficient_sample_handling[6-available0]",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_economic_integration",
+      "test": "tests.test_research_economic_integration::test_insufficient_sample_handling[10-available1]",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_economic_integration",
+      "test": "tests.test_research_economic_integration::test_insufficient_sample_handling[20-available2]",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_economic_integration",
+      "test": "tests.test_research_economic_integration::test_insufficient_sample_handling[40-available3]",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_economic_integration",
+      "test": "tests.test_research_economic_integration::test_invalid_returns_rejected[nan]",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_economic_integration",
+      "test": "tests.test_research_economic_integration::test_invalid_returns_rejected[inf]",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_economic_integration",
+      "test": "tests.test_research_economic_integration::test_invalid_returns_rejected[True]",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_economic_integration",
+      "test": "tests.test_research_economic_integration::test_invalid_returns_rejected[-1.0]",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_economic_integration",
+      "test": "tests.test_research_economic_integration::test_unaligned_returns_rejected",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_economic_integration",
+      "test": "tests.test_research_economic_integration::test_missing_portfolio_rejected",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_economic_integration",
+      "test": "tests.test_research_economic_integration::test_fixture_mode_required",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_economic_integration",
+      "test": "tests.test_research_economic_integration::test_initial_capital_daily_return_baseline",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_economic_integration",
+      "test": "tests.test_research_economic_integration::test_strict_positive_economic_thresholds",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_economic_integration",
+      "test": "tests.test_research_economic_integration::test_complete_integrated_assessment",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_economic_integration",
+      "test": "tests.test_research_economic_integration::test_planned_observation_coverage",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_economic_integration",
+      "test": "tests.test_research_economic_integration::test_aligned_net_return_series",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_economic_integration",
+      "test": "tests.test_research_economic_integration::test_integrated_fingerprint",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_economic_integration",
+      "test": "tests.test_research_economic_integration::test_wrong_report_anchor_rejected",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_economic_integration",
+      "test": "tests.test_research_economic_integration::test_integrated_fixture_mode_required",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_economic_integration",
+      "test": "tests.test_research_economic_integration::test_integrated_authorization_gates_closed",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_economic_integration",
+      "test": "tests.test_research_economic_integration::test_integrated_reproducibility",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_dashboard_integration",
+      "test": "tests.test_research_dashboard_integration::test_complete_dashboard",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_dashboard_integration",
+      "test": "tests.test_research_dashboard_integration::test_six_portfolio_equity_curves",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_dashboard_integration",
+      "test": "tests.test_research_dashboard_integration::test_initial_capital_baseline",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_dashboard_integration",
+      "test": "tests.test_research_dashboard_integration::test_drawdown_reconciliation",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_dashboard_integration",
+      "test": "tests.test_research_dashboard_integration::test_benchmark_and_trade_sections",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_dashboard_integration",
+      "test": "tests.test_research_dashboard_integration::test_coverage_and_policy_sections",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_dashboard_integration",
+      "test": "tests.test_research_dashboard_integration::test_available_confidence_interval_chart",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_dashboard_integration",
+      "test": "tests.test_research_dashboard_integration::test_unavailable_confidence_interval_chart",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_dashboard_integration",
+      "test": "tests.test_research_dashboard_integration::test_sensitivity_table",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_dashboard_integration",
+      "test": "tests.test_research_dashboard_integration::test_wrong_source_anchor_rejected",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_dashboard_integration",
+      "test": "tests.test_research_dashboard_integration::test_missing_source_anchor_rejected",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_dashboard_integration",
+      "test": "tests.test_research_dashboard_integration::test_source_mutation_rejected",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_dashboard_integration",
+      "test": "tests.test_research_dashboard_integration::test_rehashed_authorization_rejected",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_dashboard_integration",
+      "test": "tests.test_research_dashboard_integration::test_rehashed_open_gate_rejected",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_dashboard_integration",
+      "test": "tests.test_research_dashboard_integration::test_rehashed_return_mismatch_rejected",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_dashboard_integration",
+      "test": "tests.test_research_dashboard_integration::test_rehashed_coverage_mismatch_rejected",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_dashboard_integration",
+      "test": "tests.test_research_dashboard_integration::test_unaligned_daily_returns_rejected",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_dashboard_integration",
+      "test": "tests.test_research_dashboard_integration::test_unavailable_bounds_not_fabricated",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_dashboard_integration",
+      "test": "tests.test_research_dashboard_integration::test_fixture_mode_required",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_dashboard_integration",
+      "test": "tests.test_research_dashboard_integration::test_html_content_escaped",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_dashboard_integration",
+      "test": "tests.test_research_dashboard_integration::test_offline_html_boundary",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_dashboard_integration",
+      "test": "tests.test_research_dashboard_integration::test_dashboard_fingerprint",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_dashboard_integration",
+      "test": "tests.test_research_dashboard_integration::test_rendering_reproducibility",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_dashboard_integration",
+      "test": "tests.test_research_dashboard_integration::test_source_input_preserved",
+      "status": "PASS"
+    },
+    {
+      "module": "test_research_dashboard_integration",
+      "test": "tests.test_research_dashboard_integration::test_authorization_gates_closed",
+      "status": "PASS"
+    }
+  ],
+  "independent_external_anchor_trust_established": false,
+  "configuration_frozen": false,
+  "economic_acceptance": false,
+  "operational_authorization": false,
+  "evidence_fingerprint": "9d2cbc4bf1cf1d35bf33789e76259da4f5f3104edd6452e155144f3da92494a2"
+}
