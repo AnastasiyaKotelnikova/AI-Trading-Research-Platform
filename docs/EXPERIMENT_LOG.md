@@ -5791,3 +5791,70 @@ Observation clock has not started.
 Next: O7-A point-in-time adjustment-factor provenance.
 Preserve raw execution prices and prevent future
 corporate-action information from entering past signals.
+
+## O7-A ADJUSTMENT PROVENANCE ACCEPTANCE 2026-12-19
+
+Status: SYNTHETIC IMPLEMENTATION AND TARGETED ACCEPTANCE COMPLETE.
+
+Implemented:
+- app/research_adjustment_provenance.py
+- app/research_adjustment_capture.py
+- tests/test_research_adjustment_provenance.py
+- tests/test_research_adjustment_capture.py
+
+Accepted controls:
+- Point-in-time backward adjustment reconstruction.
+- Forward and reverse split factors.
+- Cash dividend adjustment factors.
+- Future-effective action exclusion.
+- Late action and coverage rejection.
+- Raw execution price preservation.
+- Canonical synthetic adjustment evidence.
+- Corporate-action evidence fingerprint binding.
+- Exchange-session and receipt chronology checks.
+- Atomic adjustment-aware synthetic capture.
+- Deterministic anchored replay.
+- Multi-session append and identity continuity.
+- Atomic rejection of invalid subsequent evidence.
+- Fixture-only authorization safeguards.
+
+Acceptance:
+- Previous O7-A controls: 80/80 PASS.
+- Adjustment reconstruction: 28/28 PASS.
+- Adjustment capture and replay: 25/25 PASS.
+- Multi-session integration: 3/3 PASS.
+- New adjustment tests: 56/56 PASS.
+- Combined O7-A acceptance: 136/136 PASS.
+- Previously accepted tests repeated: NONE.
+- AnyIO pytest deprecation warning: non-blocking.
+
+Scope and limitations:
+- Synthetic fixture acceptance only.
+- Dedicated adjustment-aware capture path.
+- Existing legacy capture interfaces remain unchanged.
+- Actual provider authenticity remains unverified.
+- Actual corporate-action completeness remains unverified.
+- Cross-session corporate-action revision consistency
+  has not been independently established.
+- Historical ticker-to-action mapping remains restricted.
+- Independent timestamp and anchor trust remain unresolved.
+- Operational adjustment provenance is not certified.
+- Economic acceptance remains unestablished.
+
+Protected state:
+- Frozen O6 configuration unchanged.
+- Champion models unchanged.
+- Production datasets unchanged.
+- No network requests.
+- No model training or promotion.
+- No operational collection authorization.
+- No execution authorization.
+- Observation clock NOT STARTED.
+
+Next:
+Advance to the next unresolved O7-A operational data
+contract requirement identified in the authoritative
+O7 data contract review and segmented development plan.
+
+Do not reopen accepted synthetic adjustment tests without
+material evidence of a defect or a changed requirement.
