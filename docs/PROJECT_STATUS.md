@@ -5293,3 +5293,24 @@ Economic acceptance and operational authorization
 remain unestablished.
 
 This checkpoint supersedes previous O5 segment status.
+
+## O5-F checkpoint - 2026-12-19
+
+O5-A through O5-F: COMPLETE.
+
+O5-F acceptance: 17/17 PASS.
+Selected protected files: 10/10 unchanged.
+
+Next segment: O5-G - SPY, QQQ, cash, liquidity
+and random benchmarks.
+
+Engineering acceptance is synthetic only.
+External anchor trust, immutable storage, trusted
+timestamps and independent provider certification
+remain unestablished.
+
+Configuration remains unfrozen.
+Economic acceptance and operational authorization
+remain unestablished.
+
+This checkpoint supersedes previous O5 segment status.

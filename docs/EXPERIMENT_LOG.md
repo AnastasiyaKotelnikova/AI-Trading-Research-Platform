@@ -5143,3 +5143,30 @@ corrected without modifying the execution implementation.
 
 No historical backtest or economic evaluation performed.
 No economic acceptance established.
+
+## 2026-12-19 - O5-F synthetic acceptance
+
+Objective: persistent evidence and supplied-anchor verification.
+
+Results:
+- Tests: 17/17 PASS.
+- Runtime: 31.38 seconds.
+- Failures: zero.
+- Warnings: one non-blocking dependency warning.
+- Selected protected files: 10/10 unchanged.
+
+Verified persistent signal replay, deterministic results,
+missing-session preservation, stale and missing anchor
+rejection, artifact mutation detection, chain truncation
+detection and deterministic replay-forgery detection.
+
+Verified execution-report persistence, reproducibility,
+overwrite prevention, report mutation detection,
+required report anchors and closed authorization gates.
+
+All tests used isolated temporary synthetic storage.
+
+No historical backtest, economic evaluation, model
+training, operational collection or trading performed.
+
+Trusted external anchoring remains unestablished.

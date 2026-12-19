@@ -11,35 +11,39 @@ O5-B: COMPLETE.
 O5-C: COMPLETE.
 O5-D: COMPLETE.
 O5-E: COMPLETE.
+O5-F: COMPLETE.
 
-Next segment: O5-F - Persistent, independently anchored evidence.
+Next segment: O5-G - SPY, QQQ, cash, liquidity and random benchmarks.
 
 ## Latest acceptance
 
-O5-E: 21/21 targeted synthetic tests passed.
-Runtime: 31.24 seconds.
+O5-F: 17/17 targeted synthetic tests passed.
+Runtime: 31.38 seconds.
 Failures: zero.
 Warnings: one non-blocking dependency warning.
+Selected protected files: 10/10 unchanged.
 
-Parent Git checkpoint: 5c6f5b9.
+Parent Git checkpoint: b97b112.
 Current checkpoint: obtain using git log -1.
 
 ## Accepted files
 
-app/research_execution_integration.py
-tests/test_research_execution_integration.py
+app/research_evidence_integration.py
+tests/test_research_evidence_integration.py
 
-Existing signal integration, evidence verification,
-execution adapter, portfolio scheduler and capital
-protection infrastructure preserved.
+Existing evidence storage, signal integration,
+simulated execution and capital protection preserved.
 
-## Limitations
+## Remaining limitations
 
 Synthetic evidence only.
-Daily OHLC execution model.
-No intraday order-book or partial-fill model.
+Local mutable storage.
+Caller-retained fingerprint anchors.
+Independent external anchor trust not established.
+Trusted timestamps not established.
+Immutable storage not established.
+Independent provider certification not established.
 Transaction costs not empirically calibrated.
-Independent price provenance not established.
 Final evaluation tail policy not approved.
 
 ## Restrictions

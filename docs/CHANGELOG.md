@@ -4138,3 +4138,15 @@ research universe eligibility and existing infrastructure.
 - Added 21 targeted acceptance tests.
 - Acceptance: 21/21 PASS.
 - Next segment: O5-F.
+
+## 2026-12-19 - O5-F acceptance
+
+- Added persistent synthetic evidence integration.
+- Reused existing transactional evidence infrastructure.
+- Integrated O5-D signal capture and deterministic replay.
+- Integrated O5-E execution report persistence.
+- Added separately supplied report anchor verification.
+- Added mutation, truncation and replay-forgery safeguards.
+- Acceptance: 17/17 PASS.
+- Selected protected files: 10/10 unchanged.
+- Next segment: O5-G.

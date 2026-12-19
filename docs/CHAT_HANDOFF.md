@@ -6,30 +6,31 @@ Date: 2026-12-19.
 
 Phase O5 - Operational research integration.
 
-O5-A through O5-E: COMPLETE.
+O5-A through O5-F: COMPLETE.
 
-Latest acceptance: O5-E, 21/21 PASS.
-Parent checkpoint: 5c6f5b9.
+Latest acceptance: O5-F, 17/17 PASS.
+Selected protected files: 10/10 unchanged.
+Parent checkpoint: b97b112.
 Obtain current checkpoint with git log -1.
 
 ## Next segment
 
-O5-F - Persistent, independently anchored evidence.
+O5-G - SPY, QQQ, cash, liquidity and random benchmarks.
 
-Reuse accepted evidence-chain, fingerprinting,
-signal integration and execution infrastructure.
+Reuse accepted benchmark, prospective benchmark
+execution, portfolio execution and evidence modules.
 
-Verify the existing evidence persistence and anchoring
-interfaces before implementing the smallest necessary
-integration change.
+Inspect existing benchmark interfaces before implementing
+the smallest necessary operational research integration.
 
-Synthetic engineering acceptance only.
-Do not represent fixture fingerprints as independently
-verified timestamps or external evidence anchors.
+Benchmark execution must remain synthetic, reproducible
+and subject to equivalent evaluation boundaries.
+
+Do not introduce empirical profitability claims,
+unapproved benchmark assumptions or real market data.
 
 ## Remaining O5 segments
 
-O5-F: Persistent, independently anchored evidence.
 O5-G: SPY, QQQ, cash, liquidity and random benchmarks.
 O5-H: Bootstrap confidence intervals and economic assessment.
 O5-I: Operational research dashboard and charts.
@@ -49,6 +50,7 @@ Preserve champion model_v33 and reserved evaluation data.
 No paper or live trading.
 Provider licensing restrictions remain active.
 
+Independent external anchor trust remains unestablished.
 Configuration is not frozen.
 Economic acceptance is not established.
 

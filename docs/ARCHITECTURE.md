@@ -4602,3 +4602,26 @@ actions and results are fingerprinted deterministically.
 
 Existing accepted infrastructure remains unchanged.
 No operational execution is authorized.
+
+## O5-F - Persistent synthetic evidence integration
+
+Added app/research_evidence_integration.py.
+
+Reuses the accepted transactional SQLite capture store,
+prospective evidence chain, O5-D signal integration and
+O5-E chronological simulated execution.
+
+Typed signal requests and results are persisted as
+fingerprinted artifacts. Stored signals are regenerated
+and reconciled before simulated execution.
+
+Execution reports are written without overwriting
+existing files and verified using separately supplied
+SHA-256 fingerprints.
+
+Snapshot, evidence-chain head and execution-report
+anchors are required for relevant verification stages.
+
+Local storage remains mutable. Independently trusted
+external anchoring, trusted timestamps and provider
+certification have not been established.
