@@ -4931,3 +4931,52 @@ Actual prospective observations: zero.
 Economic decision: NOT_EVALUABLE.
 
 Detailed results: OPERATIONAL_RESEARCH_CONTRACT.md.
+
+## O4 Provider Qualification Closure - 2026-12-19
+
+Checkpoint: O4-CLOSURE-20261219
+
+This checkpoint supersedes earlier O4 status entries.
+
+- O4-A: COMPLETE.
+- O4-B: CONDITIONAL - account-specific licensing restrictions remain.
+- O4-C: PASS - API technical qualification.
+- O4-D: PASS - historical coverage sample.
+- O4-E: PASS - corporate-action sample.
+- O4-F: CONDITIONAL ACCEPTANCE.
+
+Selected provider: Alpaca Basic.
+Market-data budget: $0/month.
+Historical research feed: Delayed SIP.
+Latest quote feed: IEX.
+
+Accepted evidence:
+- 4077 historical observations.
+- 100 percent sampled exchange-session coverage.
+- Zero missing sessions, duplicate dates or invalid bars.
+- 12 cash dividends and 1 stock split validated.
+- NVDA 10-for-1 split confirmed.
+- Pagination completed successfully.
+
+Qualification scripts:
+- scripts/o4c_alpaca_api_check.py
+- scripts/o4d_alpaca_coverage_check.py
+- scripts/o4e_alpaca_corporate_actions_check.py
+
+Detailed decision:
+docs/ALPACA_PROVIDER_QUALIFICATION.md
+
+Current roadmap position:
+O5-A - Provider Integration.
+
+Authorized boundary:
+Offline integration preparation only.
+Persistent market-data collection remains gated.
+No production deployment, model training, champion
+replacement, reserved evaluation data modification,
+paper trading or live trading.
+
+Full-universe coverage, independent price accuracy,
+reverse splits, ticker continuity and account-specific
+retention permissions remain uncertified.
+
