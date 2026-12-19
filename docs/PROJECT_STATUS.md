@@ -5128,3 +5128,31 @@ Full-universe coverage, independent price accuracy,
 reverse splits, ticker continuity and account-specific
 retention permissions remain uncertified.
 
+
+## O5-A - Offline Provider Integration (2026-12-19)
+
+Status: COMPLETE - Offline preparation only.
+
+- Alpaca Basic historical-data adapter implemented.
+- Delayed SIP feed with 20-minute safety delay.
+- Raw historical adjustment.
+- Pagination and OHLCV validation.
+- Offline rolling-window rate-limit guard.
+- Acceptance: 24/24 targeted tests PASS.
+- Market-data budget: $0.
+- Network and persistent collection disabled.
+- Existing production provider pipeline unchanged.
+
+Remaining restrictions:
+- Operational connectivity not authorized.
+- Rate-limit guard not connected to live transport.
+- Exchange-session and corporate-action validation pending.
+- Account-specific licensing limitations remain.
+- No model training, champion replacement, reserved
+  evaluation data modification, paper or live trading.
+
+Files:
+- app/providers/alpaca.py
+- tests/test_alpaca_provider.py
+
+Next segment: O5-B - Data Integrity.
