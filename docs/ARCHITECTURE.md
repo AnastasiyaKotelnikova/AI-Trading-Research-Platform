@@ -5076,3 +5076,47 @@ Observation clock has not started.
 
 Next: O7-A cross-session security identity continuity
 and preservation of historical security identities.
+
+## 2026-12-19 - O7-A security identity continuity
+
+Status: COMPLETE - OFFLINE SYNTHETIC ENGINEERING
+
+Parent checkpoint: cc27c08.
+
+Implemented:
+- Cross-session canonical security identity tracking.
+- Observed ticker change detection.
+- Controlled ticker reuse after documented release.
+- Delisting and historical identity preservation.
+- Rejection of contradictory listing intervals.
+- Protection against unauthorized identity reassignment.
+- Identity preservation across roster omissions and gaps.
+- Deterministic identity replay and fingerprinting.
+- Rejected append leaves the synthetic store unchanged.
+
+Implementation:
+- app/research_identity_continuity.py
+- tests/test_research_identity_continuity.py
+
+Windows acceptance:
+- Identity continuity: 17/17 PASS.
+- Additional subtests: 5/5 PASS.
+- Runtime: 12.08 seconds.
+- Combined O7-A targeted acceptance: 80/80 PASS.
+- Existing acceptance tests repeated: NONE.
+
+Limitations:
+- Actual provider identity verification remains pending.
+- Observed ticker changes do not certify effective dates.
+- Operational universe completeness remains unverified.
+- Provider licensing restrictions remain active.
+- Independent operational evidence trust remains pending.
+
+O6 frozen configuration preserved.
+Economic acceptance remains unestablished.
+Operational authorization remains closed.
+Observation clock has not started.
+
+Next: O7-A point-in-time adjustment-factor provenance.
+Preserve raw execution prices and prevent future
+corporate-action information from entering past signals.
