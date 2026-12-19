@@ -4112,3 +4112,20 @@ Implement the approved model-independent momentum
 and trend-confirmation signal logic using accepted
 research universe eligibility and existing infrastructure.
 
+
+## 2026-12-19 - O5-D Signal Integration
+
+- Added app/research_signal_integration.py.
+- Added tests/test_research_signal_integration.py.
+- Integrated accepted point-in-time universe eligibility.
+- Reused the existing prospective momentum signal generator.
+- Preserved canonical security identity and sector mapping.
+- Enforced completed-session timing and chronological evidence.
+- Preserved deterministic ranking and candidate compatibility.
+- Added universe and integration fingerprints.
+- Preserved synthetic-only authorization safeguards.
+- Targeted acceptance: 41/41 PASS in 1.85 seconds.
+- One non-blocking dependency deprecation warning.
+- Existing accepted modules unchanged.
+- No network requests, persistent collection or trading.
+- O5-D complete; O5-E is next.

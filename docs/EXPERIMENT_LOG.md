@@ -5079,3 +5079,45 @@ Implement the approved model-independent momentum
 and trend-confirmation signal logic using accepted
 research universe eligibility and existing infrastructure.
 
+
+## O5-D - Signal Integration Acceptance
+
+Date: 2026-12-19.
+Parent Git checkpoint: a6b8e46.
+
+Scope: offline synthetic integration acceptance.
+
+Test file:
+tests/test_research_signal_integration.py
+
+Command:
+python -m pytest tests/test_research_signal_integration.py -q --tb=short -p no:cacheprovider
+
+Results:
+- Passed: 41.
+- Failed: 0.
+- Warnings: 1.
+- Runtime: 1.85 seconds.
+- Acceptance: PASS.
+
+Module SHA256:
+290C48DC79EB569A1A310E9F4E926585837D1B509DBB7C5BB5844960BA7EE61F
+
+Test SHA256:
+3D4B79540B35D10C2D7A399C630499BEBE63E58769A6B32C088877E04157CBBE
+
+Accepted integration behavior:
+- Universe eligibility before signal generation.
+- Approved momentum and trend confirmation.
+- Raw and adjusted price separation.
+- Chronological and provenance protection.
+- Deterministic ranking and reproducibility.
+- Existing candidate contract compatibility.
+- Synthetic-only authorization boundaries.
+
+No economic evaluation performed.
+No actual market observations collected.
+No model training or champion replacement.
+No paper or live trading.
+
+Next: O5-E - Realistic simulated trade execution.

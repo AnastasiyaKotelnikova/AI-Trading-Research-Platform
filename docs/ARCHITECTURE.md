@@ -4539,3 +4539,48 @@ Implement the approved model-independent momentum
 and trend-confirmation signal logic using accepted
 research universe eligibility and existing infrastructure.
 
+
+## O5-D - Operational Signal Integration
+
+Accepted: 2026-12-19.
+
+Module: app/research_signal_integration.py.
+
+The integration connects the accepted point-in-time research
+universe to the existing prospective signal generator.
+
+Architecture:
+
+SecurityEvidence and SessionEvidence
+-> completed XNYS exchange-session validation
+-> build_research_universe
+-> eligible canonical security mapping
+-> generate_prospective_signals
+-> deterministic synthetic research candidates.
+
+Approved strategy:
+- Positive 20-session adjusted-close momentum.
+- Adjusted close above SMA20.
+- SMA20 above SMA50.
+- Minimum raw price USD 5.
+- Minimum trailing 20-session average dollar volume USD 1000000.
+- Minimum warmup 50 completed sessions.
+- Descending momentum ranking.
+- Ascending canonical ticker tie resolution.
+- Earliest hypothetical entry at following session open.
+
+The existing universe and prospective signal modules remain
+unchanged.
+
+Future observations fail closed under the universe policy.
+Daily-bar availability is checked against exchange close.
+Canonical security identity and sector mapping are preserved.
+Integration fingerprints bind accepted evidence, configuration,
+signal inputs and ranked candidates.
+
+Fingerprints do not establish independent evidence certification.
+
+Synthetic fixture mode remains mandatory.
+All execution authorization gates remain closed.
+
+O5-E execution simulation is outside this module's scope.
