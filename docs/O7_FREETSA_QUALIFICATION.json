@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "segment": "O7-A",
+  "qualification_date": "2026-12-19",
+  "parent_git_checkpoint": "bef934b",
+  "provider": "FreeTSA",
+  "protocol": "RFC3161",
+  "digest_algorithm": "SHA256",
+  "status": "SYNTHETIC_TECHNICAL_QUALIFICATION_PASS",
+  "service_cost_usd": 0,
+  "timestamp_requests": 1,
+  "timestamp_utc": "2026-12-19T20:57:49.422Z",
+  "timestamp_serial": "0x0AF86C9A",
+  "proof_archive": "tests/fixtures/o7_freetsa/SYNTHETIC_PROOF.zip",
+  "proof_archive_sha256": "4a51b47c151f5c2afb3f892d35a2fb668a3963c6a9192af0a14a2105d5c90e17",
+  "proof_inventory": {
+    "README.txt": "de9d20a46815717199dececfa35072059f7d86b7b21eef21df13897953d0058b",
+    "ca.pem": "2151b61137ffa86bf664691ba67e7da0b19f98c758e3d228d5d8ebf27e044438",
+    "crl.pem": "13d85acc0dd6a7ace445822b09dcba0de4236e84d60494dcbe6d7a6c97031935",
+    "request.tsq": "662e6d8b68f51b59ccaae1f80353d5d887abf79f682b42c0d67a35bc8fc3f9b6",
+    "response.tsr": "b966ed8b6cb30e445514976001d6e9bc25e907a87cf91b814f44887547e1e7cb",
+    "root.crl": "13d85acc0dd6a7ace445822b09dcba0de4236e84d60494dcbe6d7a6c97031935",
+    "synthetic.bin": "26746b277d4f979143cb9fd1a7d5b6cc78581c99a674e68d47e8c4f8509ac572",
+    "tsa.crt": "8bfb0305bb64e2571ca507552ef3245cb1c2fee8728e0ff8689225081ea13467",
+    "verify.py": "2e0f0b54a35ffd49d1738f049055345ac7d7bf0956babc323e405ca768674eb3"
+  },
+  "verification": {
+    "linux_openssl": "3.5.10",
+    "windows_openssl": "3.5.7",
+    "certificate_chain": true,
+    "signed_crl_validation": true,
+    "timestamp_signature": true,
+    "request_binding": true,
+    "original_data_binding": true,
+    "altered_data_rejected": true,
+    "offline_verification": true
+  },
+  "revocation_evidence": {
+    "method": "CRL",
+    "issued": "2026-09-18",
+    "next_update": "2027-09-18",
+    "ocsp_checked": false
+  },
+  "limitations": [
+    "PROVISIONAL_TRUST_PROVIDER",
+    "NO_INDEPENDENT_PROVIDER_AUDIT_ESTABLISHED",
+    "NO_SERVICE_AVAILABILITY_GUARANTEE",
+    "SYNTHETIC_EVIDENCE_ONLY",
+    "OPERATIONAL_INTEGRATION_PENDING"
+  ],
+  "market_data_transmitted": false,
+  "project_fingerprints_transmitted": false,
+  "operational_trust_accepted": false,
+  "operational_authorization": false,
+  "collection_authorized": false,
+  "execution_authorized": false,
+  "observation_clock_started": false,
+  "record_fingerprint": "786f68490ceab48466cd208d516a5bf9843d667666aac0b23c711f83042ce58b"
+}
