@@ -4957,3 +4957,35 @@ calendar and configuration binding remain unchanged.
 
 See docs/O6_FIDELITY_COST_ACCEPTANCE.md and
 docs/O6_FIDELITY_COST_CONFIGURATION.json.
+
+## 2026-12-19 - O7-A timestamp evidence integration
+
+Status: OFFLINE SYNTHETIC INTEGRATION ACCEPTED.
+
+- FreeTSA provisional RFC3161 qualification completed.
+- Qualification checkpoint: c2df728.
+- Offline verification adapter checkpoint: ccda8b1.
+- Offline adapter acceptance: 10/10 PASS.
+- Timestamp binding acceptance: 12/12 PASS.
+- Combined targeted acceptance: 22/22 PASS.
+- Latest Windows acceptance runtime: 3.79 seconds.
+- One non-blocking anyio deprecation warning.
+- SQLite capture-store integrity verification reused.
+- Altered artifacts and stale chain heads rejected.
+- Unrelated external timestamp proof rejected.
+- Matching synthetic proof verified using a local test signer.
+
+The real FreeTSA qualification proof covers synthetic random
+bytes only. Independent timestamping of actual session evidence
+and operational trust acceptance remain pending.
+
+Existing O6 frozen research configuration remains protected.
+
+O7-A prospective observation launch remains blocked.
+Operational data-contract readiness verification is next.
+
+No market-data acquisition, operational execution, model
+training, promotion, paper trading or live trading authorized.
+
+Observation clock: NOT STARTED.
+GitHub push and USB backup remain deferred.
