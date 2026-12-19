@@ -386,3 +386,10 @@ including 11 new tests. Remaining operational security gates are recorded
 in ARCHITECTURE and ROADMAP. Resume existing O7-A preparation, not a new
 safety pipeline. Frozen O6 and production champion preserved; no collection,
 training, promotion, broker connectivity, paper or live trading authorized.
+
+## Current O7-A handoff [O7-A DATED SOURCE BINDING 2026-12-19]
+
+Dated synthetic roster and sector binding accepted. 154 distinct targeted O7-A
+tests accepted. Continue from O7_DATA_CONTRACT_REVIEW and segmented plan,
+distinguishing actual data readiness from synthetic technical implementation.
+Do not reopen adjustment, identity or safety milestones without a material reason.

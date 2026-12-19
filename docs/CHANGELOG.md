@@ -4573,3 +4573,9 @@ Sixteen new distinct safety tests accepted.
 Extended two existing source/test files: accepted-transition journal,
 restart-safe halt, lifecycle-to-halt binding and eleven new targeted tests.
 No additional application module, competing pipeline or new policy source.
+
+## O7-A universe and sector evidence binding [O7-A DATED SOURCE BINDING 2026-12-19]
+
+Extended existing research_source_binding and research_adjustment_capture plus
+existing research universe tests. Added dated-source inventory checks and strict
+anchored replay without new modules or another capture pipeline.

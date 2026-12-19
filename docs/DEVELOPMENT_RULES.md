@@ -1391,3 +1391,9 @@ report. Do not assume a restarted in-memory controller has recovered financial
 state; never clear its restart block without independently validated recovery.
 Do not reopen accepted synthetic tests without material changes. Operational
 audit and isolation remain gates in the existing roadmap.
+
+## O7-A roster evidence boundary [O7-A DATED SOURCE BINDING 2026-12-19]
+
+Do not treat undated scanner cache classifications or caller-declared fixture
+completeness as actual point-in-time evidence. Reuse the existing source binding
+and capture/replay path. Strict replay requires both dated source artifacts.

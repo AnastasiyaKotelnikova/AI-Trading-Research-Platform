@@ -5279,3 +5279,12 @@ storage, complete rejected-decision auditing, authenticated authority, financial
 restart recovery, or OS-level process isolation. Legacy in-memory fixtures remain
 available solely for synthetic tests. Operational controls must not rely on these
 fixtures as an independent security boundary.
+
+## O7-A dated roster and sector evidence [O7-A DATED SOURCE BINDING 2026-12-19]
+
+The existing research source binder validates distinct declared membership and
+classification artifacts. The adjustment-aware capture path persists both
+artifacts and verifies them on strict anchored replay. The chain cannot mix
+legacy and roster-bound capture modes or change source publishers/taxonomy.
+No scanner cache lookup is used for point-in-time research classification.
+Fixture completeness, authenticity and timing are not independently certified.

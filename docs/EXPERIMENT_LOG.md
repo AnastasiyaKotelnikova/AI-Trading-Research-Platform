@@ -5982,3 +5982,10 @@ Covered anchored journal creation, durable halt, stale head, conflicting writer,
 tampering, missing store, policy binding, cancellation and exit, failed halt
 persistence, lifecycle suspension, invalid lifecycle evidence and rollback review.
 Synthetic fixture only; no actual model rollback or trading.
+
+## O7-A dated universe and sector provenance [O7-A DATED SOURCE BINDING 2026-12-19]
+
+18 new synthetic tests passed, including strict capture/replay and atomic
+rejection. 28 previously accepted adjustment capture tests passed as targeted
+regression for the changed shared capture path. Distinct O7-A acceptance grows
+from 136 to 154. No production, provider, economic or model evaluation performed.

@@ -272,3 +272,31 @@ O7 data contract review and segmented development plan.
 
 Do not reopen accepted synthetic adjustment tests without
 material evidence of a defect or a changed requirement.
+
+## O7-A DATED UNIVERSE AND SECTOR SOURCE BINDING ACCEPTANCE [O7-A DATED SOURCE BINDING 2026-12-19]
+
+Synthetic technical acceptance: COMPLETE.
+New acceptance: 18/18 PASS; changed adjustment capture regression: 28/28 PASS.
+Combined distinct targeted O7-A acceptance: 154/154 PASS.
+
+The existing source binder and adjustment capture/replay interfaces were extended.
+Separate canonical membership and sector snapshots declare the signal session,
+publisher, complete inventory, observation and receipt timestamps, exchange scope
+and sector taxonomy. The exact roster and classifications must match the dated
+security evidence, including excluded securities; both receipts must precede
+security evidence availability and the decision. Source bytes and digests are
+retained in the existing anchored chain. Strict replay requires both sources and
+rejects mixed legacy/roster-bound captures or changed publisher/taxonomy contracts.
+Historical synthetic adjustment-only capture remains compatible, but cannot
+satisfy strict roster-bound replay.
+
+The undated scanner sector cache and existing universe builder were not modified.
+No thresholds or frozen configuration were changed. Declared fixture completeness
+does not prove actual provider coverage, membership, sector history, provider
+authenticity, timestamp trust or independent operational evidence. Actual
+contemporaneous membership and sector evidence remains an operational data gate.
+No economic acceptance or operational authorization. Observation clock not started.
+
+Next: reconcile remaining actual O7-A data-contract readiness gaps against the
+existing segmented development plan; do not substitute synthetic evidence for
+prospective observations or repeat accepted engineering without a material reason.

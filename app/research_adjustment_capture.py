@@ -25,6 +25,8 @@ from app.research_prospective_protocol import protocol_fingerprint
 SCHEMA = "O7_SYNTHETIC_ADJUSTMENT_V1"
 EVIDENCE = "o7_adjustment_evidence"
 REPORT = "o7_adjustment_report"
+MEMBERSHIP = "o7_universe_membership_source"
+SECTORS = "o7_sector_classification_source"
 
 
 def _validate(request, evidence_bytes):
@@ -259,7 +261,8 @@ def _validate(request, evidence_bytes):
     }
 
 
-def _build(snapshot, encoded, sources, evidence_bytes):
+def _build(snapshot, encoded, sources, evidence_bytes,
+           membership_evidence=None, sector_evidence=None):
     source_summary = source._verify(encoded, sources)
 
     request = legacy._decode_request(encoded)
@@ -268,6 +271,21 @@ def _build(snapshot, encoded, sources, evidence_bytes):
         raise ValueError("Noncanonical adjustment request")
 
     adjustment = _validate(request, evidence_bytes)
+
+    roster = None
+    if membership_evidence is not None or sector_evidence is not None:
+        day = request["signal_session"]
+        calendar = xcals.get_calendar(
+            "XNYS",
+            start=(day - timedelta(days=30)).isoformat(),
+            end=(day + timedelta(days=30)).isoformat(),
+        )
+        roster = source.verify_universe_sector_sources(
+            request=request, membership_evidence=membership_evidence,
+            sector_evidence=sector_evidence,
+            session_close=calendar.session_close(day.isoformat()).to_pydatetime(),
+            fixture_mode=True,
+        )
 
     action_status = (
         "FIXTURE_ACTIONS_RECORDED"
@@ -286,6 +304,10 @@ def _build(snapshot, encoded, sources, evidence_bytes):
     }
 
     artifacts[EVIDENCE] = evidence_bytes
+    if roster is not None:
+        report["universe_sector"] = roster
+        artifacts[MEMBERSHIP] = membership_evidence
+        artifacts[SECTORS] = sector_evidence
     artifacts[REPORT] = legacy._encode(report)
 
     record["source_artifacts"] = store._artifact_hashes(
@@ -293,6 +315,20 @@ def _build(snapshot, encoded, sources, evidence_bytes):
     )
 
     return record, artifacts, report
+
+
+def _roster_contract(reports):
+    contracts = set()
+    for report in reports:
+        roster = report.get("universe_sector")
+        contracts.add(None if roster is None else (
+            roster["membership_publisher"],
+            roster["sector_publisher"],
+            roster["taxonomy"],
+        ))
+    if len(contracts) > 1:
+        raise ValueError("Mixed roster evidence modes or changed source contract")
+    return next(iter(contracts), None)
 
 
 def _read(path, anchors):
@@ -342,6 +378,8 @@ def _read(path, anchors):
                 raw[legacy.REQUEST_ARTIFACT],
                 sources,
                 raw[EVIDENCE],
+                raw.get(MEMBERSHIP),
+                raw.get(SECTORS),
             )
 
             if (
@@ -359,6 +397,7 @@ def _read(path, anchors):
 
             reports.append(report)
 
+    _roster_contract(reports)
     timeline = identity._timeline(requests)
 
     return current, requests, reports, missing, timeline
@@ -372,6 +411,8 @@ def capture_adjustment_session(
     adjustment_evidence,
     expected_snapshot_fingerprint,
     expected_head_fingerprint,
+    membership_evidence=None,
+    sector_evidence=None,
     fixture_mode=False,
 ):
     legacy._require_fixture(fixture_mode)
@@ -383,7 +424,7 @@ def capture_adjustment_session(
             expected_head_fingerprint,
     )
 
-    current, prior, _, _, _ = _read(path, anchors)
+    current, prior, prior_reports, _, _ = _read(path, anchors)
 
     encoded = legacy._encode_request(request)
     normalized = legacy._decode_request(encoded)
@@ -400,7 +441,11 @@ def capture_adjustment_session(
         encoded,
         sources,
         adjustment_evidence,
+        membership_evidence,
+        sector_evidence,
     )
+
+    _roster_contract([*prior_reports, report])
 
     saved = store.capture_session(
         path=path,
@@ -416,6 +461,7 @@ def capture_adjustment_session(
         "status": "SYNTHETIC_ADJUSTMENT_CAPTURED",
         "synthetic_adjustment_validated": True,
         "adjustment_report": report,
+        "synthetic_universe_sector_bound": "universe_sector" in report,
         "adjustment_fingerprint":
             protocol_fingerprint(report),
     }
@@ -426,9 +472,13 @@ def replay_adjustment_evidence(
     path,
     expected_snapshot_fingerprint,
     expected_head_fingerprint,
+    require_universe_sector=False,
     fixture_mode=False,
 ):
     legacy._require_fixture(fixture_mode)
+
+    if type(require_universe_sector) is not bool:
+        raise ValueError("Explicit universe evidence requirement must be boolean")
 
     if expected_head_fingerprint is None:
         raise ValueError("External head anchor required")
@@ -447,6 +497,10 @@ def replay_adjustment_evidence(
     if not requests:
         raise ValueError("No captured adjustment evidence")
 
+    roster_bound = _roster_contract(reports) is not None
+    if require_universe_sector and not roster_bound:
+        raise ValueError("Bound universe and sector evidence required")
+
     manifest = {
         "schema": SCHEMA,
         **anchors,
@@ -461,6 +515,7 @@ def replay_adjustment_evidence(
         "status": "SYNTHETIC_ADJUSTMENT_REPLAY_VERIFIED",
         "synthetic_adjustment_validated": True,
         "adjustment_manifest": manifest,
+        "synthetic_universe_sector_bound": roster_bound,
         "adjustment_fingerprint":
             protocol_fingerprint(manifest),
     }

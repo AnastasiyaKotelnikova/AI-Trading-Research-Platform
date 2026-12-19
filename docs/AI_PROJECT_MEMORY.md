@@ -4757,3 +4757,10 @@ decisions can halt it without introducing another model governance pipeline.
 The operational security boundary still requires independently enforced permissions,
 audit storage, recovery and credential isolation. Do not repeat accepted engineering
 work without a material defect. Resume the existing O7-A roadmap next.
+
+## O7-A dated universe evidence [O7-A DATED SOURCE BINDING 2026-12-19]
+
+Reuse the existing research source binding and adjustment capture interfaces.
+The strict mode binds separately supplied dated membership and sector snapshots.
+Undated ticker cache values are not point-in-time sector evidence. Actual source
+completeness and operational evidence trust are not certified by fixtures.

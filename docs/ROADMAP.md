@@ -4173,3 +4173,9 @@ Independent operational security, immutable audit retention, broker permission
 restriction, reconciled restart, emergency exit paths and independently tested
 financial and security controls remain mandatory before autonomous execution.
 No observation clock or trading authorization is established by this checkpoint.
+
+## O7-A data readiness [O7-A DATED SOURCE BINDING 2026-12-19]
+
+Dated synthetic universe and sector evidence binding accepted. Actual
+contemporaneous source availability and independent trust remain O7-A launch
+dependencies, not completed operational observation requirements.
