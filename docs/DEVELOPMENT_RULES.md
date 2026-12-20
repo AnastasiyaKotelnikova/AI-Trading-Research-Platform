@@ -1414,3 +1414,7 @@ fingerprints, receipt evidence and explicit uncertainties.
 ## 2026-12-19 - O7-A qualified external timestamp chain binding
 
 External timestamps prove a digest existed by the signer-declared instant. They do not prove source authenticity, completeness, actual capture timing or immutable storage. Do not automatically trust a replacement certificate or CRL. Operational timestamp use requires a separately accepted trust/renewal and failure policy.
+
+## 2026-12-19 - O7-A original-byte acquisition ingress
+
+Use the all-category corporate-action request with data_quality=all; retain unknown, incomplete and future-effective events. A successful page chain or an empty response does not establish action completeness or original publication time. Never convert a provider response into verified CorporateAction or SecurityEvidence merely because local parsing succeeds. Do not silently remap tickers, drop unresolved roster entries, or backdate local receipt times.

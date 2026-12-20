@@ -5911,3 +5911,7 @@ Observation clock not started.
 ## 2026-12-19 - O7-A qualified external timestamp chain binding
 
 O7-A synthetic external timestamp binding accepted: 9/9 new, one compatibility regression passed, 188/188 distinct O7-A targeted acceptance. Operational timestamp trust, actual evidence completeness and acquisition remain unverified/unauthorized.
+
+## 2026-12-19 - O7-A original-byte acquisition ingress
+
+O7-A offline raw acquisition ingress accepted: 10 new tests, 198 distinct accepted. The existing provider and capture workflow now assemble and replay one raw response package. Actual collection, economic acceptance, timestamp trust, source completeness and trading authorization remain closed.

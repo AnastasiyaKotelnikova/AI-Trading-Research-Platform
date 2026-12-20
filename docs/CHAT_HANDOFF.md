@@ -412,3 +412,7 @@ evidence preparation under existing authorization gates.
 ## 2026-12-19 - O7-A qualified external timestamp chain binding
 
 External timestamp binding completed within synthetic engineering; historical archive verification is not current revocation or operational trust certification. Continue the remaining O7-A operational readiness gates; do not repeat timestamp qualification.
+
+## 2026-12-19 - O7-A original-byte acquisition ingress
+
+O7-A raw acquisition ingress accepted (198/198 distinct targeted). Reuse prepare_research_acquisition_plan, assemble_research_acquisition and replay_research_acquisition in the existing capture workflow. Never treat the package as operational eligibility or use a synthetic store for actual observations. Next reconcile remaining actual launch dependencies against the frozen operational contract; do not reopen accepted provider or timestamp work.

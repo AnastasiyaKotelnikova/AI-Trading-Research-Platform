@@ -429,5 +429,217 @@ class CaptureWorkflowAcceptance(unittest.TestCase):
             engine.assert_not_called()
 
 
+class AcquisitionIntegrationAcceptance(unittest.TestCase):
+    """Actual response shapes, synthetic data only, no network or persistence."""
+
+    def setUp(self):
+        from app.research_prospective_capture_workflow import (
+            prepare_research_acquisition_plan, assemble_research_acquisition,
+            replay_research_acquisition,
+        )
+        from tests.test_research_universe import TestActualFormatSourceReconciliation
+        from app.providers import alpaca
+        self.alpaca = alpaca
+        self.prepare = prepare_research_acquisition_plan
+        self.assemble = assemble_research_acquisition
+        self.replay_acquisition = replay_research_acquisition
+        self.inputs = TestActualFormatSourceReconciliation().fixture()
+        close = self.inputs["session_close"]
+        self.inputs["source_receipts"] = {
+            key: close + timedelta(minutes=5) for key in self.inputs["source_receipts"]
+        }
+        for submission in self.inputs["sec_submissions"].values():
+            submission["received_at"] = close + timedelta(minutes=6)
+        self.plan = self.prepare(roster_inputs=self.inputs, fixture_mode=True)
+        self.bar_id = next(k for k, v in self.plan["requests"].items() if v["kind"] == "bars")
+        self.action_id = next(k for k, v in self.plan["requests"].items() if v["kind"] == "actions")
+
+    def page(self, request_id, payload, *, token=None, requested=None, received=None):
+        from datetime import datetime
+        spec = self.plan["requests"][request_id]
+        start = datetime.fromisoformat(self.plan["earliest_request_at"])
+        params = dict(spec["params"])
+        if token is not None:
+            params["page_token"] = token
+        return {
+            "method": "GET", "url": spec["url"], "params": params, "http_status": 200,
+            "requested_at": (requested or start).isoformat(),
+            "received_at": (received or start).isoformat(),
+            "body": json.dumps(payload).encode(),
+        }
+
+    def price_rows(self):
+        from datetime import datetime
+        import exchange_calendars as xcals
+        first = self.plan["warmup_start_session"]
+        last = self.inputs["signal_session"].isoformat()
+        calendar = xcals.get_calendar("XNYS", start=first, end=last)
+        return [
+            {"t": datetime.combine(s.date(), datetime.min.time(), tzinfo=self.alpaca.NY).isoformat(),
+             "o": 10, "h": 12, "l": 9, "c": 11, "v": 1000000}
+            for s in calendar.sessions_in_range(first, last)
+        ]
+
+    def dividend(self, **changes):
+        action = {"id": "event-1", "symbol": "AAA", "ex_date": "2027-01-04",
+                  "rate": 0.25, "payable_date": "2027-02-01", "cusip": "synthetic-cusip",
+                  "currency": "USD", "foreign": False}
+        action.update(changes)
+        return action
+
+    def responses(self, *, missing=False, events=None):
+        rows = self.price_rows()
+        return {
+            self.bar_id: [
+                self.page(self.bar_id, {"bars": {"AAA": rows}, "next_page_token": "p2"}),
+                self.page(self.bar_id, {"bars": {} if missing else {"CCC": rows},
+                                       "next_page_token": None}, token="p2"),
+            ],
+            self.action_id: [
+                self.page(self.action_id, {"corporate_actions": (
+                    {"cash_dividends": [self.dividend()]} if events is None else events
+                ), "next_page_token": None}),
+            ],
+        }
+
+    def execute(self, responses=None):
+        return self.assemble(roster_inputs=self.inputs,
+                             responses_by_request=self.responses() if responses is None else responses,
+                             fixture_mode=True)
+
+    def test_acquisition_01_plan_preserves_roster_and_requests_all_actions(self):
+        self.assertEqual(self.plan["roster"]["summary"]["directory_rows"], 5)
+        self.assertEqual(set(self.plan["planned_asset_ids"]), {"AAA", "CCC"})
+        bars = self.plan["requests"][self.bar_id]["params"]
+        actions = self.plan["requests"][self.action_id]["params"]
+        self.assertEqual(bars["asof"], "-")
+        self.assertEqual(bars["adjustment"], "raw")
+        self.assertEqual(bars["feed"], "sip")
+        self.assertEqual(actions["data_quality"], "all")
+        self.assertNotIn("types", actions)
+        self.assertFalse(self.plan["signal_eligibility_certified"])
+
+    def test_acquisition_02_complete_bytes_and_replay(self):
+        bundle = self.execute()
+        report = bundle["report"]
+        raw = report["reports"][self.bar_id]["by_symbol"]
+        for ticker in ("AAA", "CCC"):
+            self.assertEqual(raw[ticker]["status"], "RAW_HISTORY_VALIDATED")
+            self.assertEqual(len(raw[ticker]["rows"]), self.plan["required_sessions"])
+        action = report["reports"][self.action_id]["events"][0]
+        self.assertEqual(action["candidate"]["value"], "0.25")
+        self.assertFalse(action["candidate"]["verified"])
+        self.assertTrue(self.replay_acquisition(bundle, expected_fingerprint=bundle["report_fingerprint"],
+                                                fixture_mode=True)["acquisition_replay_verified"])
+        for name, content in bundle["artifacts"].items():
+            self.assertEqual(sha256(content).hexdigest(), report["artifact_sha256"][name])
+        self.assertFalse(report["operational_authorization"])
+        self.assertFalse(report["observation_clock_started"])
+
+    def test_acquisition_03_missing_symbol_and_empty_actions_not_certified(self):
+        report = self.execute(self.responses(missing=True, events={}))["report"]
+        self.assertEqual(report["reports"][self.bar_id]["by_symbol"]["CCC"]["status"],
+                         "UNRESOLVED_RAW_HISTORY")
+        actions = report["reports"][self.action_id]
+        self.assertEqual(actions["returned_event_count"], 0)
+        self.assertFalse(actions["no_actions_certified"])
+        self.assertFalse(actions["corporate_action_completeness_verified"])
+
+    def test_acquisition_04_incomplete_unsupported_duplicate_and_future_actions(self):
+        events = {
+            "cash_dividends": [self.dividend(), self.dividend(),
+                               self.dividend(id="incomplete", ex_date=None),
+                               self.dividend(id="future", ex_date="2027-01-08")],
+            "forward_splits": [{"id": "forward", "symbol": "CCC", "ex_date": "2027-01-04",
+                                "old_rate": 1, "new_rate": 10, "cusip": "synthetic"}],
+            "reverse_splits": [{"id": "reverse", "symbol": "AAA", "ex_date": "2027-01-04",
+                                "old_rate": 10, "new_rate": 1, "old_cusip": "old", "new_cusip": "new"}],
+            "name_changes": [{"id": "rename", "symbol": "AAA"}],
+        }
+        actions = self.execute(self.responses(events=events))["report"]["reports"][self.action_id]
+        self.assertEqual(actions["returned_event_count"], 7)
+        self.assertEqual(actions["unresolved_event_count"], 4)
+        by_id = {event["event_id"]: event for event in actions["events"]}
+        self.assertIsNone(by_id["event-1"]["candidate"])
+        self.assertTrue(by_id["future"]["candidate"]["future_effective"])
+        self.assertEqual(by_id["forward"]["candidate"]["value"], "10")
+        self.assertEqual(by_id["reverse"]["candidate"]["value"], "0.1")
+
+    def test_acquisition_05_request_and_pagination_mismatch(self):
+        responses = self.responses()
+        responses[self.bar_id].pop()
+        with self.assertRaisesRegex(ValueError, "Incomplete acquisition pagination"):
+            self.execute(responses)
+        responses = self.responses()
+        responses[self.action_id][0]["params"]["types"] = "cash_dividend"
+        with self.assertRaisesRegex(ValueError, "request binding mismatch"):
+            self.execute(responses)
+        responses = self.responses()
+        responses[self.bar_id][1]["url"] = "https://example.invalid/"
+        with self.assertRaisesRegex(ValueError, "request binding mismatch"):
+            self.execute(responses)
+
+    def test_acquisition_06_receipt_and_calendar_controls(self):
+        responses = self.responses()
+        responses[self.bar_id][0]["received_at"] = (
+            self.inputs["decision_at"] + timedelta(seconds=1)).isoformat()
+        with self.assertRaisesRegex(ValueError, "receipt outside decision window"):
+            self.execute(responses)
+        responses = self.responses()
+        responses[self.action_id][0]["requested_at"] = self.inputs["session_close"].isoformat()
+        with self.assertRaisesRegex(ValueError, "receipt outside decision window"):
+            self.execute(responses)
+        inputs = deepcopy(self.inputs)
+        inputs["session_close"] -= timedelta(minutes=1)
+        with self.assertRaisesRegex(ValueError, "exchange close mismatch"):
+            self.prepare(roster_inputs=inputs, fixture_mode=True)
+
+    def test_acquisition_07_duplicate_json_and_unexpected_symbol(self):
+        responses = self.responses()
+        responses[self.action_id][0]["body"] = (
+            b'{"corporate_actions":{},"next_page_token":null,"next_page_token":null}')
+        with self.assertRaisesRegex(ValueError, "Duplicate JSON field"):
+            self.execute(responses)
+        responses = self.responses()
+        responses[self.bar_id][0]["body"] = json.dumps({
+            "bars": {"UNPLANNED": self.price_rows()}, "next_page_token": "p2"}).encode()
+        with self.assertRaisesRegex(ValueError, "Unexpected bars response symbol"):
+            self.execute(responses)
+
+    def test_acquisition_08_tamper_and_anchor_rejection(self):
+        bundle = self.execute()
+        anchor = bundle["report_fingerprint"]
+        name = next(name for name in bundle["artifacts"] if name.startswith("acquisition_"))
+        bundle["artifacts"][name] += b" "
+        with self.assertRaisesRegex(ValueError, "original-byte inventory mismatch"):
+            self.replay_acquisition(bundle, expected_fingerprint=anchor, fixture_mode=True)
+        with self.assertRaisesRegex(ValueError, "anchor mismatch"):
+            self.replay_acquisition(bundle, expected_fingerprint="0" * 64, fixture_mode=True)
+
+    def test_acquisition_09_global_request_budget(self):
+        responses = self.responses()
+        responses[self.action_id] = [
+            self.page(self.action_id, {"corporate_actions": {},
+                      "next_page_token": str(i + 1) if i < 198 else None},
+                      token=str(i) if i else None)
+            for i in range(199)
+        ]
+        with self.assertRaisesRegex(PermissionError, "Provider rate limit"):
+            self.execute(responses)
+
+    def test_acquisition_10_authorization_and_inventory(self):
+        with self.assertRaises(PermissionError):
+            self.prepare(roster_inputs=self.inputs, fixture_mode=False)
+        with self.assertRaises(PermissionError):
+            self.assemble(roster_inputs=self.inputs, responses_by_request={}, fixture_mode=False)
+        with self.assertRaises(PermissionError):
+            self.alpaca.get_history("AAA")
+        responses = self.responses()
+        del responses[self.action_id]
+        with self.assertRaisesRegex(ValueError, "Incomplete acquisition request inventory"):
+            self.execute(responses)
+        self.assertIs(self.alpaca.NETWORK_ENABLED, False)
+        self.assertIs(self.alpaca.PERSISTENT_COLLECTION_ENABLED, False)
+
 if __name__ == "__main__":
     unittest.main()

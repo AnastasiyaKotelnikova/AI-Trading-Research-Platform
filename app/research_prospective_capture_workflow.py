@@ -449,3 +449,152 @@ def run_captured_synthetic_evaluation(
         "historical_backtest_executed": False,
         **_flags(),
     }
+
+def prepare_research_acquisition_plan(*, roster_inputs, fixture_mode=False):
+    """Reconcile exact raw roster evidence, then plan bounded provider GET batches."""
+    from datetime import timedelta, timezone
+    import exchange_calendars as xcals
+    from app.providers import alpaca
+    from app.research_universe import reconcile_research_sources, MIN_WARMUP
+
+    _require_fixture(fixture_mode)
+    alpaca._acquisition_guard(True)
+    roster = reconcile_research_sources(**roster_inputs)
+    day = roster_inputs["signal_session"]
+    close = roster_inputs["session_close"]
+    decision = roster_inputs["decision_at"]
+    calendar = xcals.get_calendar("XNYS", start=day - timedelta(days=365),
+                                  end=day + timedelta(days=14))
+    if not calendar.is_session(day.isoformat()) or close != calendar.session_close(day.isoformat()).to_pydatetime():
+        raise ValueError("Acquisition exchange close mismatch")
+    sessions = calendar.sessions_in_range(calendar.first_session, day.isoformat())
+    if len(sessions) < MIN_WARMUP:
+        raise ValueError("Incomplete acquisition warmup calendar")
+    first = sessions[-MIN_WARMUP].date()
+    history_start = datetime.combine(first, datetime.min.time(), tzinfo=alpaca.NY)
+    receipts = [_timestamp(item["received_at"]) for inventory in (
+        roster["source_manifest"], roster["submission_manifest"]) for item in inventory.values()]
+    earliest = max(close + timedelta(minutes=alpaca.SAFETY_DELAY_MINUTES), *receipts)
+    if earliest >= decision:
+        raise ValueError("No remaining acquisition decision window")
+    candidates, unplanned = {}, []
+    for row in roster["directory_rows"]:
+        if not row["exact_three_source_match"]:
+            continue
+        ticker = row["symbol"]
+        try:
+            if alpaca._symbol(ticker) != ticker:
+                raise ValueError("Noncanonical provider ticker")
+        except ValueError:
+            unplanned.append({"symbol": ticker, "reason": "UNSUPPORTED_PROVIDER_SYMBOL"})
+            continue
+        if ticker in candidates:
+            raise ValueError("Ambiguous acquisition ticker")
+        candidates[ticker] = row["matched_asset_id"]
+    symbols = sorted(candidates)
+    requests = {}
+    for offset in range(0, len(symbols), alpaca._RESEARCH_BATCH_SIZE):
+        batch = symbols[offset:offset + alpaca._RESEARCH_BATCH_SIZE]
+        for spec in alpaca.build_research_batch_requests(
+            batch, start=history_start, end=close, request_at=earliest,
+            signal_session=day, fixture_mode=True,
+        ):
+            requests[f"{offset // alpaca._RESEARCH_BATCH_SIZE:04d}_{spec['kind']}"] = spec
+    return json.loads(_encode({
+        "schema": "O7_ACQUISITION_PLAN_V1", "roster": roster,
+        "warmup_start_session": first.isoformat(), "required_sessions": MIN_WARMUP,
+        "earliest_request_at": earliest.astimezone(timezone.utc).isoformat(),
+        "planned_asset_ids": candidates, "unplanned_exact_matches": unplanned,
+        "requests": requests, "signal_eligibility_certified": False, **_flags(),
+    }))
+
+
+def assemble_research_acquisition(*, roster_inputs, responses_by_request, fixture_mode=False):
+    """Build one original-byte evidence package, with deterministic normalized reports.
+
+    No network, SQLite append, credentials, signals, model access or operational
+    authority. This is the ingress before the existing O7 evidence validators.
+    """
+    from app.providers import alpaca
+
+    _require_fixture(fixture_mode)
+    plan = prepare_research_acquisition_plan(roster_inputs=roster_inputs, fixture_mode=True)
+    if type(responses_by_request) is not dict or set(responses_by_request) != set(plan["requests"]):
+        raise ValueError("Incomplete acquisition request inventory")
+    artifacts = {
+        "roster_nasdaq": roster_inputs["nasdaq_bytes"],
+        "roster_other": roster_inputs["other_bytes"],
+        "roster_alpaca_assets": roster_inputs["alpaca_assets_bytes"],
+        "roster_sec_directory": roster_inputs["sec_directory_bytes"],
+    }
+    for cik, evidence in roster_inputs["sec_submissions"].items():
+        artifacts["roster_sec_" + cik] = evidence["content"]
+    reports, starts = {}, []
+    for request_id, spec in sorted(plan["requests"].items()):
+        pages = responses_by_request[request_id]
+        report = alpaca.validate_research_batch_pages(
+            spec, pages, earliest_request_at=plan["earliest_request_at"],
+            decision_at=plan["roster"]["decision_at"], fixture_mode=True,
+        )
+        for manifest, page in zip(report["page_manifest"], pages):
+            name = f"acquisition_{request_id}_{manifest['index']:04d}"
+            artifacts[name] = page["body"]
+            manifest["artifact_name"] = name
+            starts.append(_timestamp(manifest["requested_at"]))
+        reports[request_id] = report
+    budget = alpaca.RequestBudget()
+    for moment in sorted(starts):
+        budget.reserve(moment)
+    report = json.loads(_encode({
+        "schema": "O7_ACQUISITION_EVIDENCE_V1", "plan": plan, "reports": reports,
+        "artifact_sha256": {name: sha256(content).hexdigest()
+                            for name, content in sorted(artifacts.items())},
+        "market_data_request_count": len(starts), "request_inventory_complete": True,
+        "corporate_action_completeness_verified": False, "no_actions_certified": False,
+        "provider_authenticity_verified": False, "independent_receipt_time_verified": False,
+        "signal_eligibility_certified": False, "persistent_collection_authorized": False,
+        "operational_authorization": False, "observation_clock_started": False,
+        **_flags(),
+    }))
+    return {"report": report, "artifacts": artifacts, "report_fingerprint": protocol_fingerprint(report)}
+
+
+def replay_research_acquisition(bundle, *, expected_fingerprint, fixture_mode=False):
+    """Rebuild raw acquisition evidence from original bytes and an explicit anchor."""
+    from datetime import date
+
+    _require_fixture(fixture_mode)
+    if (type(bundle) is not dict or set(bundle) != {"report", "artifacts", "report_fingerprint"}
+            or type(expected_fingerprint) is not str
+            or protocol_fingerprint(bundle["report"]) != expected_fingerprint
+            or bundle["report_fingerprint"] != expected_fingerprint):
+        raise ValueError("Acquisition evidence anchor mismatch")
+    report, artifacts = bundle["report"], bundle["artifacts"]
+    if (type(artifacts) is not dict or any(type(blob) is not bytes for blob in artifacts.values())
+            or {name: sha256(blob).hexdigest() for name, blob in artifacts.items()}
+            != report["artifact_sha256"]):
+        raise ValueError("Acquisition original-byte inventory mismatch")
+    roster = report["plan"]["roster"]
+    inputs = {
+        "nasdaq_bytes": artifacts["roster_nasdaq"], "other_bytes": artifacts["roster_other"],
+        "alpaca_assets_bytes": artifacts["roster_alpaca_assets"],
+        "sec_directory_bytes": artifacts["roster_sec_directory"],
+        "source_receipts": {key: _timestamp(value["received_at"])
+                            for key, value in roster["source_manifest"].items()},
+        "sec_submissions": {cik: {"content": artifacts["roster_sec_" + cik],
+                                "received_at": _timestamp(value["received_at"])}
+                            for cik, value in roster["submission_manifest"].items()},
+        "signal_session": date.fromisoformat(roster["signal_session"]),
+        "session_close": _timestamp(roster["session_close"]), "decision_at": _timestamp(roster["decision_at"]),
+    }
+    pages = {}
+    for request_id, item in report["reports"].items():
+        pages[request_id] = [{**{key: page[key] for key in (
+            "method", "url", "params", "requested_at", "received_at", "http_status")},
+            "body": artifacts[page["artifact_name"]]} for page in item["page_manifest"]]
+    rebuilt = assemble_research_acquisition(roster_inputs=inputs, responses_by_request=pages,
+                                           fixture_mode=True)
+    if rebuilt != bundle:
+        raise ValueError("Deterministic acquisition replay mismatch")
+    return {"report_fingerprint": expected_fingerprint, "acquisition_replay_verified": True,
+            "operational_authorization": False, "observation_clock_started": False, **_flags()}

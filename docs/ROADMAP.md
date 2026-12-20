@@ -4195,3 +4195,7 @@ gated in the existing roadmap. The 120-session observation clock is closed.
 ## 2026-12-19 - O7-A qualified external timestamp chain binding
 
 O7-A synthetic external timestamp engineering is accepted. Reuse existing timestamp and evidence modules when assessing remaining operational readiness requirements. Do not equate this synthetic acceptance with launch authorization or economic acceptance.
+
+## 2026-12-19 - O7-A original-byte acquisition ingress
+
+O7-A raw acquisition ingress engineering complete within offline actual-format test scope. Remaining work is the actual launch gate: authorized bounded transport and retention, contemporaneous source coverage and timing, and approved economic observation protocol. Do not repeat accepted engineering solely to increase test counts.

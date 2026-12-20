@@ -1336,3 +1336,7 @@ promotion occurred in source availability or reconciliation preparation.
 ## 2026-12-19 - O7-A qualified external timestamp chain binding
 
 Evidence timestamp binding is model independent. No training, promotion, rollback, model loading or model artifact change occurred in this milestone.
+
+## 2026-12-19 - O7-A original-byte acquisition ingress
+
+Acquisition ingress is model independent. No training, model replacement, model loading or performance metric change.

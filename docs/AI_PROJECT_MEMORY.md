@@ -4782,3 +4782,7 @@ and research universe rather than a parallel pipeline.
 ## 2026-12-19 - O7-A qualified external timestamp chain binding
 
 The external FreeTSA receipt now binds the existing synthetic SQLite chain manifest through the existing timestamp verifier and binding adapter. No duplicate timestamp pipeline was created. Retain the original pinned qualification archive and the distinct synthetic chain receipt. Operational trust and acquisition remain gated.
+
+## 2026-12-19 - O7-A original-byte acquisition ingress
+
+Reuse the existing Alpaca provider and capture workflow. One acquisition plan and original-byte evidence bundle integrates dated roster reconciliation, batched raw SIP histories, all corporate-action categories, receipt chronology, request budget and replay. No second acquisition pipeline or persistent store.

@@ -6011,3 +6011,7 @@ Pre-existing scanner metadata string parsing changes were preserved in a separat
 ## 2026-12-19 - O7-A qualified external timestamp chain binding
 
 Fresh FreeTSA request on synthetic chain: certificate/CRL, nonce, digest, exact signer, request-window sanity, wrong-digest rejection, nonce substitution rejection and deterministic replay all passed. Signed UTC: 2026-12-20T00:36:06.882000+00:00. Original diagnostic archive SHA-256: b6f8456ccaeb80ac2bb6559df2f39a31136a33ffbfecb4d9b576907f7d2d7aff. Offline acceptance: 9 new tests and 1 changed-path compatibility regression passed. Distinct O7-A targeted acceptance: 188/188 PASS. No additional external requests. No economic observations were created.
+
+## 2026-12-19 - O7-A original-byte acquisition ingress
+
+Actual-format synthetic acquisition ingress acceptance: 10/10 new tests passed; distinct O7-A acceptance 198/198 PASS. Tests cover roster preservation, complete raw receipts and replay, missing observations, all-category action handling, request/page mismatches, chronology, duplicate JSON, tampering, rolling global request budget and closed authorization gates. No previously accepted suites repeated; no network requests, actual observations, production changes, training or trading.

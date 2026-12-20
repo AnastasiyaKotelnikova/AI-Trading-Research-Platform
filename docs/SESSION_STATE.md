@@ -380,3 +380,7 @@ collection, observation launch or trading authorization.
 ## 2026-12-19 - O7-A qualified external timestamp chain binding
 
 Current synthetic external timestamp milestone closed with 188/188 distinct O7-A targeted acceptance. O6 unchanged. No operational acquisition, execution, training, promotion or observation clock. Next: remaining O7-A launch gates under the existing plan.
+
+## 2026-12-19 - O7-A original-byte acquisition ingress
+
+Offline actual-format acquisition ingress closed. 10/10 new, 198/198 distinct O7-A targeted. O6 preserved; no real network or persistent data. Operational collection/execution, economic acceptance and observation clock remain closed. Next: resolve O7-A actual launch gates.

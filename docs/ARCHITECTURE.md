@@ -5309,3 +5309,7 @@ not generate an eligible SecurityEvidence or operational authorization.
 ## 2026-12-19 - O7-A qualified external timestamp chain binding
 
 The existing timestamp modules now accept an explicit qualified FreeTSA proof consisting of RFC3161 query and reply bytes. The verifier checks SHA-256, required nonce, exact qualified signer, granted status, certificate validity and archived CRL at signed time. The binding adapter reconstructs the anchored SQLite manifest before verifying the receipt. The old local-test signer and original fixed-fixture interfaces are preserved. No network client, automatic trust renewal, or operational authorization is added.
+
+## 2026-12-19 - O7-A original-byte acquisition ingress
+
+The existing provider builds bounded GET-only request descriptions (100 symbols per transport batch), explicitly raw SIP USD daily bars and symbol remapping disabled. The capture workflow derives the 50-session history window from the existing universe warmup and actual exchange calendar, uses the accepted roster reconciler, assembles raw response bytes and deterministic reports, and replays against an explicit bundle fingerprint. No transport implementation or activation is added. Existing capture/store interfaces and source-evidence validators remain unchanged; this is the acquisition ingress before those validators.

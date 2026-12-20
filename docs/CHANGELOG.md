@@ -4595,3 +4595,7 @@ classification availability without network or storage side effects.
 ## 2026-12-19 - O7-A qualified external timestamp chain binding
 
 Extended the two existing timestamp modules and the existing binding test file for offline replay of a real external signature on synthetic evidence. Stored the distinct query, reply, and synthetic manifest in a compact fixture without duplicate certificates.
+
+## 2026-12-19 - O7-A original-byte acquisition ingress
+
+Extended two existing application modules and one existing test file for one offline actual-format acquisition plan, page inventory, raw-byte report and anchored deterministic replay. No new modules, data files or alternate storage path.
