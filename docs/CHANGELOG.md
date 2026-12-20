@@ -4728,3 +4728,9 @@ Added explicit bounded exchange-calendar metadata and 14 targeted acceptance tes
 ## 2026-12-20 - O8-D V3 calendar binding
 
 Added V3 calendar-binding adapter and 14 targeted tests. Existing policy behavior preserved.
+
+
+## O8-E through O8-G | Offline synthetic review
+
+O8-E registration 16/16, O8-F descriptive comparison 19/19 and O8-G fixture governance 20/20 passed. Cumulative O7-O8 engineering and specification checks 828/828. No training, promotion or rollback. Operational authorization remains NO. Observation clock not started.
+Actual evaluation and formal decision remain pending. See O8_G_GOVERNANCE.md.

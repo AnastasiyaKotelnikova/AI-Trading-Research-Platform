@@ -4327,3 +4327,9 @@ FreeTSA OCSP Version 2 accepted under the approved 60-second status-age limit. T
 ## 2026-12-20 - O7-A Version 2 capture trust integration
 
 FreeTSA Version 2 offline capture trust integration accepted: 14/14 PASS. Combined O7-O8 acceptance: 773/773. Provider-specific 60-second OCSP protection integrated. Independent capture and receipt timing assurance remains pending. Operational authorization: NO. See EXPERIMENT_LOG.md.
+
+
+## O8-E through O8-G | Offline synthetic review
+
+O8-E registration 16/16, O8-F descriptive comparison 19/19 and O8-G fixture governance 20/20 passed. Cumulative O7-O8 engineering and specification checks 828/828. No training, promotion or rollback. Operational authorization remains NO. Observation clock not started.
+O8 remains open pending independent O7 disposition, eligible prospective evidence, independent timing, licensing, O8-D evaluation and formal governance. No O9 execution.

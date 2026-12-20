@@ -5481,3 +5481,9 @@ Existing exchange-calendar module now provides additive explicitly bounded sched
 ## 2026-12-20 - O8-D V3 calendar binding
 
 Optional calendar-bound V3 review validates the maximum schedule against local XNYS metadata before delegating to the unchanged statistical policy review.
+
+
+## O8-E through O8-G | Offline synthetic review
+
+O8-E registration 16/16, O8-F descriptive comparison 19/19 and O8-G fixture governance 20/20 passed. Cumulative O7-O8 engineering and specification checks 828/828. No training, promotion or rollback. Operational authorization remains NO. Observation clock not started.
+review_governance_fixture replays compare_three_fixtures and assess_governance. Monitoring inputs are fixture projections. See O8_G_GOVERNANCE.md.
