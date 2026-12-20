@@ -4624,3 +4624,27 @@ Permanent acceptance record:
 docs/O7_A_QUARANTINE_ACCEPTANCE.md
 
 Offline quarantine engineering acceptance complete. Operational readiness remains blocked.
+
+
+## O7-B Offline Monitoring Acceptance - 318/318
+
+O7-B offline collection monitoring engineering accepted.
+
+- Targeted acceptance: 22/22 PASS.
+- Cumulative O7 acceptance: 318/318 PASS.
+- Read-only quarantine-aware monitoring implemented.
+- Recording, capture and economic coverage separated.
+- Synthetic evidence contributes zero valid economic sessions.
+- Existing capture and replay infrastructure reused.
+- Frozen O6 and O7-A configurations preserved.
+- Operational authorization remains closed.
+- Observation clock remains NOT STARTED.
+
+Detailed acceptance:
+docs/O7_B_COLLECTION_MONITORING_ACCEPTANCE.md
+
+O7-A operational launch and O7-B actual collection
+monitoring remain deferred.
+
+Next: O7-C offline interim assessment preparation,
+without claiming actual observation completion.
