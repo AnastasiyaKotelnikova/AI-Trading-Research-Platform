@@ -6131,3 +6131,21 @@ O7-E positive integration is covered for this fixture only. This does not
 certify capture-time quarantine, market data, actual costs or profitability.
 No operational observation, collection, training or trading authorized.
 Observation clock stopped. O7-G decision rules remain subject to review.
+
+## O7-G Offline Decision Reconciliation
+
+Offline decision-policy reconciliation completed at parent
+checkpoint 1094a59.
+
+All 23 runtime decision-policy fields matched the approved policy.
+Three approved record fingerprints were verified.
+Cumulative O7 engineering acceptance remains 365/365.
+No previous acceptance suites were repeated.
+
+The existing decision implementation was preserved.
+See docs/O7_G_DECISION_RECONCILIATION.md.
+
+Prospective economic acceptance remains outstanding.
+The observation clock has not started.
+Independent assessment remains required.
+All operational restrictions remain in force.
