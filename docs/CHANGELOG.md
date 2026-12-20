@@ -4585,3 +4585,9 @@ anchored replay without new modules or another capture pipeline.
 Extended existing research_universe and its tests with an approved reference
 mapping, definition fingerprint and strict SEC issuer metadata normalization.
 No new modules or scanner pipeline.
+
+## O7-A actual-format roster reconciliation [2026-12-19 CHECKPOINT]
+
+Extended two existing modules and existing universe tests to preserve
+all dated directory rows and report exact-pair, issuer, ID and FF12
+classification availability without network or storage side effects.

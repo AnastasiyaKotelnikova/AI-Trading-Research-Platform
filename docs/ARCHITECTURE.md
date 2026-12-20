@@ -5296,3 +5296,12 @@ and a pure original-byte SEC issuer metadata adapter. It rejects invalid SIC or
 CIK/ticker/exchange mismatch and returns source and mapping fingerprints.
 Legacy sector_provider and scanner cache stay unchanged. Classification cannot
 establish provider authenticity, receipt timing or full coverage by itself.
+
+## O7-A actual-format source reconciliation [2026-12-19 CHECKPOINT]
+
+Extend the existing metadata builder with a side-effect-free dated directory
+parser and research universe with raw-source identity reconciliation.
+Preserve all original directory rows, exact source-pair conflicts, missing
+classifications, source-only pairs, and hashes. The legacy scanner loader,
+metadata CSV writer and sector cache remain unchanged. Reconciliation does
+not generate an eligible SecurityEvidence or operational authorization.

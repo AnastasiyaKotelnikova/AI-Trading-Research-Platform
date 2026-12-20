@@ -4770,3 +4770,11 @@ completeness and operational evidence trust are not certified by fixtures.
 Use the owner-approved SEC SIC to FF12 mapping for future O7 sector-risk
 grouping; missing SIC or ambiguous issuer/listing association fails closed.
 Existing scanner sector cache is unchanged. No historical backfill.
+
+## O7-A actual-format source evidence [2026-12-19 CHECKPOINT]
+
+Exact cross-source ticker/exchange matches support preparation, not
+verified security eligibility. Preserve all directory rows, unresolved
+matches and missing FF12 classification; no suffix blacklist, ticker-only
+deduplication or historical backfill. Use the existing metadata builder
+and research universe rather than a parallel pipeline.

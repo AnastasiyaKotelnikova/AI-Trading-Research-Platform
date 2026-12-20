@@ -326,3 +326,40 @@ Canonical mapping SHA256: fca48cafb7eed7035b411141b3ae7977492868ea5c107daf613773
 
 Next: prepare actual dated source acquisition and cross-source identity mapping
 without creating a second research pipeline.
+
+## O7-A real-source availability and reconciliation [2026-12-19 CHECKPOINT]
+
+Bounded owner-authorized read-only diagnostic (2026-12-19 local; UTC
+2026-12-20 around 00:10): 7/7 GET requests; all three providers responded.
+Nasdaq directory generation footer declared 2026-12-18 18:01 in both files.
+First source had 5591 rows and other-listed source had 7721 rows.
+The approved NYSE/NASDAQ non-ETF, non-test diagnostic subset had 7053
+unambiguous directory pairs: 6640 intersected Alpaca active ID pairs, 6568
+intersected SEC CIK pairs, 6564 intersected both (93.1 percent); 489 lacked
+a unique three-source match. SEC FF12 issuer samples: AAPL/MSFT/IBM all
+returned BusEq. These counts are diagnostic, not verified eligibility;
+current source publication, full membership, common-stock type, listing
+intervals and independent receipt timing were not certified. No raw data
+was retained, no orders placed and no observation period started.
+
+Implemented an actual-format, original-byte reconciliation in existing
+metadata_builder and research_universe. Every directory row (including
+excluded/unmatched/ambiguous rows) is represented; candidate rows are
+matched by exact approved exchange and ticker, unique active Alpaca asset
+ID and unique SEC CIK. Source-only pairs are separately reported. The
+existing FF12 submission adapter derives classifications only after exact
+identity and source receipt checks. Original source and submission
+fingerprints and supplied receipt dates are reported. Directory generation
+date must match the evaluated session, but the timezone and independent
+timing are not certified. Missing classifications and symbol ambiguity
+remain unresolved, not silently dropped. Directory names provide hints
+only, not verified common-stock type or listing history. No candidate
+is made eligible for signals or operational execution by this adapter.
+
+14/14 new targeted tests accepted; cumulative distinct O7-A acceptance
+179/179. Existing O6 configuration fingerprints verified before and after;
+no prior test suites repeated, parallel pipelines or production changes.
+Actual storage, acquisition coordination, source authenticity, event
+completeness and independent receipt/anchor trust remain O7-A dependencies.
+Next: prepare actual source acquisition and independent operational
+evidence timing under existing authorization gates.

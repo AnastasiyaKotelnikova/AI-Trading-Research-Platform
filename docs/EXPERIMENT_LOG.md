@@ -5996,3 +5996,14 @@ Owner approved the classification policy. Official reference definition verified
 against reviewed mapping fingerprint, frozen configuration verified, 11 new
 targeted mapping and source normalization tests passed. No prior suites repeated.
 Distinct O7-A acceptance: 165/165. No prospective session or economic evaluation.
+
+## O7-A source availability and reconciliation [2026-12-19 CHECKPOINT]
+
+Limited actual read-only probe: 7/7 requests, three providers available,
+6564 of 7053 directory NYSE/NASDAQ candidate pairs matched (93.1 percent),
+489 unresolved and FF12 samples 3/3. No retained source content or
+prospective observations. Actual-format reconciliation: 14/14 new
+targeted tests passed; 179 distinct O7-A tests accumulated. No previous
+accepted suite repeated; frozen configuration verified.
+
+Pre-existing scanner metadata string parsing changes were preserved in a separate scoped commit before reconciliation.

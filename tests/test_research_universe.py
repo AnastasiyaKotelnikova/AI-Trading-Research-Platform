@@ -752,3 +752,217 @@ class TestApprovedFF12Classification:
             self.normalize(
                 source_bytes=raw, expected_source_fingerprint=sha256(raw).hexdigest(),
             )
+
+class TestActualFormatSourceReconciliation:
+    def fixture(self):
+        import json
+        day = date(2027, 1, 4)
+        close = datetime(2027, 1, 4, 21, tzinfo=UTC)
+        decision = close + timedelta(hours=2)
+        nasdaq = (
+            "Symbol|Security Name|Market Category|ETF|Test Issue\n"
+            "AAA|A Common Stock|Q|N|N\n"
+            "BBB|B Common Stock|Q|N|N\n"
+            "FUND|Sample Fund|Q|Y|N\n"
+            "File Creation Time: 0104202717:01||||\n"
+        ).encode()
+        other = (
+            "ACT Symbol|Security Name|Exchange|ETF|Test Issue\n"
+            "CCC|C Common Stock|N|N|N\n"
+            "OUT|Other Listing|P|N|N\n"
+            "File Creation Time: 0104202717:01||||\n"
+        ).encode()
+
+        def asset(symbol, exchange, number):
+            return {
+                "class": "us_equity", "status": "active",
+                "symbol": symbol, "exchange": exchange,
+                "id": f"00000000-0000-0000-0000-{number:012d}",
+            }
+
+        assets = [
+            asset("AAA", "NASDAQ", 1), asset("BBB", "NASDAQ", 2),
+            asset("CCC", "NYSE", 3), asset("ASSETONLY", "NYSE", 4),
+        ]
+        sec = dict(fields=["cik", "name", "ticker", "exchange"], data=[
+            [101, "A", "AAA", "Nasdaq"], [303, "C", "CCC", "NYSE"],
+            [404, "Extra", "SECONLY", "NYSE"],
+        ])
+        submissions = {
+            "0000000101": {
+                "content": json.dumps({
+                    "cik": 101, "tickers": ["AAA"], "exchanges": ["Nasdaq"],
+                    "sic": "3571",
+                }).encode(),
+                "received_at": decision,
+            },
+        }
+        return {
+            "nasdaq_bytes": nasdaq, "other_bytes": other,
+            "alpaca_assets_bytes": json.dumps(assets).encode(),
+            "sec_directory_bytes": json.dumps(sec).encode(),
+            "source_receipts": {
+                key: decision for key in ("nasdaq", "other", "alpaca_assets", "sec_directory")
+            },
+            "sec_submissions": submissions, "signal_session": day,
+            "session_close": close, "decision_at": decision,
+        }
+
+    def run_reconciliation(self, args=None):
+        from app.research_universe import reconcile_research_sources
+        return reconcile_research_sources(**(self.fixture() if args is None else args))
+
+    def find(self, result, symbol):
+        return [row for row in result["directory_rows"] if row["symbol"] == symbol]
+
+    def test_actual_format_preserves_every_directory_row(self):
+        from app.metadata_builder import parse_research_directory
+        args = self.fixture()
+        report = parse_research_directory(args["other_bytes"], directory="other")
+        assert len(report["rows"]) == 2
+        assert report["rows"][1]["source_exchange_code"] == "P"
+        assert report["rows"][1]["exchange"] is None
+        assert report["declared_generation_date"] == "2027-01-04"
+        assert report["declared_generation_timezone_verified"] is False
+
+    def test_match_exclusions_and_unresolved_reconciled(self):
+        from hashlib import sha256
+        args = self.fixture()
+        result = self.run_reconciliation(args)
+        assert result["summary"] == {
+            "directory_rows": 5, "explicit_source_exclusions": 2,
+            "candidate_rows": 3, "exact_three_source_matches": 2,
+            "unresolved_identity_candidates": 1, "derived_ff12_classifications": 1,
+            "matched_without_classification": 1,
+        }
+        aaa = self.find(result, "AAA")[0]
+        assert aaa["classification"]["sector"] == "BusEq"
+        assert aaa["directory_common_stock_name_hint"] is True
+        assert aaa["sector_verified"] is False
+        assert aaa["security_type_verified"] is False
+        assert not any(item["eligible_for_signal"] for item in result["directory_rows"])
+        assert self.find(result, "BBB")[0]["reasons"] == ["MISSING_SEC_PAIR"]
+        assert "ETF" in self.find(result, "FUND")[0]["reasons"]
+        assert "EXCHANGE_NOT_ALLOWED" in self.find(result, "OUT")[0]["reasons"]
+        assert result["source_manifest"]["nasdaq"]["source_fingerprint"] == sha256(
+            args["nasdaq_bytes"]
+        ).hexdigest()
+        assert result["source_only_pairs"]["alpaca_active_pairs_without_directory"] == [
+            ("ASSETONLY", "NYSE")
+        ]
+        assert result["source_only_pairs"]["sec_pairs_without_directory"] == [
+            ("SECONLY", "NYSE")
+        ]
+        assert result["operational_authorization"] is False
+        assert result["observation_clock_started"] is False
+
+    def test_missing_classification_never_falls_back_to_other(self):
+        args = self.fixture()
+        args["sec_submissions"] = {}
+        result = self.run_reconciliation(args)
+        assert result["summary"]["derived_ff12_classifications"] == 0
+        assert self.find(result, "AAA")[0]["classification"] is None
+        assert "SEC_SUBMISSION_NOT_SUPPLIED" in self.find(result, "AAA")[0]["reasons"]
+
+    def test_bad_submission_preserves_unresolved_row(self):
+        import json
+        args = self.fixture()
+        args["sec_submissions"]["0000000101"]["content"] = json.dumps({
+            "cik": 999, "tickers": ["AAA"], "exchanges": ["Nasdaq"], "sic": "3571",
+        }).encode()
+        result = self.run_reconciliation(args)
+        aaa = self.find(result, "AAA")[0]
+        assert aaa["classification"] is None
+        assert "SEC_SUBMISSION_IDENTITY_OR_SIC_UNRESOLVED" in aaa["reasons"]
+        assert aaa["eligible_for_signal"] is False
+
+    def test_duplicate_directory_pair_retained(self):
+        args = self.fixture()
+        args["sec_submissions"] = {}
+        args["nasdaq_bytes"] = args["nasdaq_bytes"].replace(
+            b"File Creation Time:", b"AAA|A Common Stock|Q|N|N\nFile Creation Time:",
+        )
+        result = self.run_reconciliation(args)
+        records = self.find(result, "AAA")
+        assert len(records) == 2
+        assert all("AMBIGUOUS_DIRECTORY_PAIR" in item["reasons"] for item in records)
+
+    def test_ticker_on_both_exchanges_unresolved(self):
+        args = self.fixture()
+        args["sec_submissions"] = {}
+        args["other_bytes"] = args["other_bytes"].replace(
+            b"File Creation Time:", b"AAA|A Common Stock|N|N|N\nFile Creation Time:",
+        )
+        result = self.run_reconciliation(args)
+        assert len(self.find(result, "AAA")) == 2
+        assert all("AMBIGUOUS_DIRECTORY_TICKER" in r["reasons"] for r in self.find(result, "AAA"))
+
+    def test_duplicate_alpaca_pair_unresolved(self):
+        import json
+        args = self.fixture()
+        args["sec_submissions"] = {}
+        assets = json.loads(args["alpaca_assets_bytes"])
+        assets.append(dict(assets[0]))
+        args["alpaca_assets_bytes"] = json.dumps(assets).encode()
+        result = self.run_reconciliation(args)
+        assert "UNRESOLVED_ALPACA_PAIR" in self.find(result, "AAA")[0]["reasons"]
+
+    def test_reused_alpaca_security_id_unresolved(self):
+        import json
+        args = self.fixture()
+        args["sec_submissions"] = {}
+        assets = json.loads(args["alpaca_assets_bytes"])
+        assets[1]["id"] = assets[0]["id"]
+        args["alpaca_assets_bytes"] = json.dumps(assets).encode()
+        result = self.run_reconciliation(args)
+        assert "AMBIGUOUS_ALPACA_SECURITY_ID" in self.find(result, "AAA")[0]["reasons"]
+
+    def test_duplicate_sec_pair_unresolved(self):
+        import json
+        args = self.fixture()
+        args["sec_submissions"] = {}
+        source = json.loads(args["sec_directory_bytes"])
+        source["data"].append(source["data"][0])
+        args["sec_directory_bytes"] = json.dumps(source).encode()
+        result = self.run_reconciliation(args)
+        assert "UNRESOLVED_SEC_PAIR" in self.find(result, "AAA")[0]["reasons"]
+
+    def test_stale_directory_rejected(self):
+        args = self.fixture()
+        args["nasdaq_bytes"] = args["nasdaq_bytes"].replace(b"01042027", b"01032027")
+        with pytest.raises(ValueError, match="generation date"):
+            self.run_reconciliation(args)
+
+    def test_late_or_missing_source_receipt_rejected(self):
+        args = self.fixture()
+        args["source_receipts"]["sec_directory"] = args["decision_at"] + timedelta(seconds=1)
+        with pytest.raises(ValueError, match="receipt outside"):
+            self.run_reconciliation(args)
+        del args["source_receipts"]["sec_directory"]
+        with pytest.raises(ValueError, match="receipt inventory"):
+            self.run_reconciliation(args)
+
+    def test_unassociated_submission_rejected(self):
+        args = self.fixture()
+        args["sec_submissions"]["0000000999"] = args["sec_submissions"]["0000000101"]
+        with pytest.raises(ValueError, match="Unexpected SEC submission"):
+            self.run_reconciliation(args)
+
+    def test_no_permanent_ticker_suffix_exclusion(self):
+        args = self.fixture()
+        args["nasdaq_bytes"] = args["nasdaq_bytes"].replace(b"AAA|", b"AAAW|")
+        args["alpaca_assets_bytes"] = args["alpaca_assets_bytes"].replace(b'"AAA"', b'"AAAW"')
+        args["sec_directory_bytes"] = args["sec_directory_bytes"].replace(b'"AAA"', b'"AAAW"')
+        sub = args["sec_submissions"]["0000000101"]
+        sub["content"] = sub["content"].replace(b'"AAA"', b'"AAAW"')
+        result = self.run_reconciliation(args)
+        record = self.find(result, "AAAW")[0]
+        assert record["exact_three_source_match"] is True
+        assert record["classification"]["sector"] == "BusEq"
+        assert record["explicit_source_exclusion"] is False
+
+    def test_invalid_directory_flags_rejected(self):
+        args = self.fixture()
+        args["nasdaq_bytes"] = args["nasdaq_bytes"].replace(b"|Q|N|N\n", b"|Q|X|N\n", 1)
+        with pytest.raises(ValueError, match="ETF or test-issue"):
+            self.run_reconciliation(args)

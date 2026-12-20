@@ -370,3 +370,9 @@ collection or observation launch authorized.
 
 FF12 reference mapping accepted. Operational data acquisition is not authorized.
 Next: dated source acquisition and cross-source identity preparation.
+
+## O7-A source reconciliation continuation [2026-12-19 CHECKPOINT]
+
+Actual-format source reconciliation accepted. Next: actual source
+acquisition and independent evidence timing preparation. No persistent
+collection, observation launch or trading authorization.

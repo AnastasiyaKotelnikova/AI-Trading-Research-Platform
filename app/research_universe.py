@@ -430,3 +430,268 @@ def normalize_sec_ff12_submission(
         "independent_receipt_time_verified": False,
         "operational_classification_verified": False,
     }
+
+def reconcile_research_sources(
+    *,
+    nasdaq_bytes,
+    other_bytes,
+    alpaca_assets_bytes,
+    sec_directory_bytes,
+    source_receipts,
+    sec_submissions,
+    signal_session,
+    session_close,
+    decision_at,
+):
+    """Pure actual-format source reconciliation before operational certification.
+
+    No acquisition, storage, signals or eligibility evaluation is performed.
+    Return every directory row, including rejected and ambiguous candidates.
+    Supplied receipt times and hashes do not establish independent authenticity.
+    """
+    from collections import Counter, defaultdict
+    from datetime import timezone
+    from hashlib import sha256
+    import json
+    import re
+    from uuid import UUID
+    from zoneinfo import ZoneInfo
+
+    from app.metadata_builder import parse_research_directory
+
+    exchanges = {"NASDAQ", "NYSE"}
+    if (type(signal_session) is not date or not _aware(session_close)
+            or not _aware(decision_at) or session_close > decision_at
+            or session_close.astimezone(ZoneInfo("America/New_York")).date() != signal_session):
+        raise ValueError("Valid signal session and decision chronology required")
+
+    def receipt(value):
+        if not _aware(value) or not session_close <= value <= decision_at:
+            raise ValueError("Source receipt outside completed-session decision window")
+        return value.astimezone(timezone.utc).isoformat()
+
+    raw_sources = {
+        "nasdaq": nasdaq_bytes, "other": other_bytes,
+        "alpaca_assets": alpaca_assets_bytes, "sec_directory": sec_directory_bytes,
+    }
+    if type(source_receipts) is not dict or set(source_receipts) != set(raw_sources):
+        raise ValueError("Complete source receipt inventory required")
+    sources = {}
+    for label, raw in raw_sources.items():
+        if type(raw) is not bytes or not raw:
+            raise ValueError("Original source bytes required")
+        sources[label] = {
+            "source_fingerprint": sha256(raw).hexdigest(),
+            "received_at": receipt(source_receipts[label]),
+        }
+
+    directories = (
+        parse_research_directory(nasdaq_bytes, directory="nasdaq"),
+        parse_research_directory(other_bytes, directory="other"),
+    )
+    rows = []
+    for result in directories:
+        if result["declared_generation_date"] != signal_session.isoformat():
+            raise ValueError("Stale or future directory generation date")
+        sources[result["directory"]]["declared_generation"] = result["declared_generation"]
+        sources[result["directory"]]["generation_timezone_verified"] = False
+        rows.extend(result["rows"])
+
+    def unique_object(items):
+        result = {}
+        for key, value in items:
+            if key in result:
+                raise ValueError("Duplicate source JSON field")
+            result[key] = value
+        return result
+
+    def load(raw):
+        return json.loads(raw.decode("utf-8"), object_pairs_hook=unique_object)
+
+    def pair(symbol, exchange):
+        if (type(symbol) is not str or not symbol or symbol != symbol.strip()
+                or type(exchange) is not str or exchange != exchange.strip()
+                or exchange.upper() not in exchanges):
+            return None
+        return symbol, exchange.upper()
+
+    def canonical_cik(value):
+        if type(value) is int:
+            value = str(value)
+        if (type(value) is not str or not value.isascii() or not value.isdecimal()
+                or not 1 <= len(value) <= 10 or int(value) == 0):
+            return None
+        return value.zfill(10)
+
+    asset_data = load(alpaca_assets_bytes)
+    if type(asset_data) is not list or not asset_data:
+        raise ValueError("Invalid Alpaca assets inventory")
+    assets = defaultdict(list)
+    id_counts = Counter()
+    for item in asset_data:
+        if type(item) is not dict:
+            raise ValueError("Invalid Alpaca asset object")
+        if item.get("class") != "us_equity" or item.get("status") != "active":
+            continue
+        key = pair(item.get("symbol"), item.get("exchange"))
+        if key is None:
+            continue
+        try:
+            identifier = str(UUID(item["id"]))
+        except (ValueError, KeyError, TypeError, AttributeError):
+            identifier = None
+        assets[key].append(identifier)
+        if identifier is not None:
+            id_counts[identifier] += 1
+
+    sec_data = load(sec_directory_bytes)
+    if (type(sec_data) is not dict or type(sec_data.get("fields")) is not list
+            or type(sec_data.get("data")) is not list or not sec_data["data"]):
+        raise ValueError("Invalid SEC directory inventory")
+    fields = sec_data["fields"]
+    if (any(type(field) is not str for field in fields)
+            or len(fields) != len(set(fields))
+            or not {"cik", "ticker", "exchange"} <= set(fields)):
+        raise ValueError("Invalid SEC directory fields")
+    indexes = {field: fields.index(field) for field in ("cik", "ticker", "exchange")}
+    issuers = defaultdict(list)
+    for item in sec_data["data"]:
+        if type(item) is not list or len(item) != len(fields):
+            raise ValueError("Malformed SEC directory row")
+        key = pair(item[indexes["ticker"]], item[indexes["exchange"]])
+        if key is not None:
+            issuers[key].append(canonical_cik(item[indexes["cik"]]))
+
+    # Count every in-scope listing before eligibility filters, so duplicate
+    # source rows cannot disappear through an ETF/test-issue filter.
+    directory_pairs = Counter()
+    ticker_counts = Counter()
+    for row in rows:
+        key = pair(row["symbol"], row["exchange"])
+        if key is not None:
+            directory_pairs[key] += 1
+            ticker_counts[key[0]] += 1
+
+    matched = []
+    reconciled = []
+    for row in rows:
+        key = pair(row["symbol"], row["exchange"])
+        reasons = []
+        excluded = False
+        if row["exchange"] not in exchanges:
+            excluded = True
+            reasons.append("EXCHANGE_NOT_ALLOWED")
+        if row["etf"] == "Y":
+            excluded = True
+            reasons.append("ETF")
+        if row["test_issue"] == "Y":
+            excluded = True
+            reasons.append("TEST_ISSUE")
+        if key is None and not excluded:
+            reasons.append("INVALID_DIRECTORY_SYMBOL")
+
+        identifier = issuer = None
+        if not excluded and key is not None:
+            if directory_pairs[key] != 1:
+                reasons.append("AMBIGUOUS_DIRECTORY_PAIR")
+            if ticker_counts[key[0]] != 1:
+                reasons.append("AMBIGUOUS_DIRECTORY_TICKER")
+            asset_candidates = assets.get(key, ())
+            if not asset_candidates:
+                reasons.append("MISSING_ALPACA_PAIR")
+            elif len(asset_candidates) != 1 or asset_candidates[0] is None:
+                reasons.append("UNRESOLVED_ALPACA_PAIR")
+            elif id_counts[asset_candidates[0]] != 1:
+                reasons.append("AMBIGUOUS_ALPACA_SECURITY_ID")
+            else:
+                identifier = asset_candidates[0]
+            issuer_candidates = issuers.get(key, ())
+            if not issuer_candidates:
+                reasons.append("MISSING_SEC_PAIR")
+            elif len(issuer_candidates) != 1 or issuer_candidates[0] is None:
+                reasons.append("UNRESOLVED_SEC_PAIR")
+            else:
+                issuer = issuer_candidates[0]
+
+        exact_match = not excluded and not reasons and identifier is not None and issuer is not None
+        name = row["security_name"]
+        name_hint = bool(re.search(r"\bcommon stock\b", name, re.I)) and not bool(
+            re.search(r"\bwarrants?\b|\brights?\b|\bunits?\b", name, re.I)
+        )
+        item = {
+            **row, "explicit_source_exclusion": excluded,
+            "directory_common_stock_name_hint": name_hint,
+            "exact_three_source_match": exact_match,
+            "matched_asset_id": identifier, "matched_issuer_cik": issuer,
+            "classification": None, "reasons": reasons,
+            "security_type_verified": False, "listing_interval_verified": False,
+            "membership_verified": False, "identity_verified": False,
+            "sector_verified": False, "eligible_for_signal": False,
+        }
+        reconciled.append(item)
+        if exact_match:
+            matched.append(item)
+
+    if type(sec_submissions) is not dict:
+        raise ValueError("SEC submissions mapping required")
+    matched_ciks = {item["matched_issuer_cik"] for item in matched}
+    submissions = {}
+    for cik, evidence in sec_submissions.items():
+        if (cik not in matched_ciks or type(evidence) is not dict
+                or set(evidence) != {"content", "received_at"}):
+            raise ValueError("Unexpected SEC submission inventory")
+        raw = evidence["content"]
+        if type(raw) is not bytes or not raw:
+            raise ValueError("Original SEC submission bytes required")
+        submissions[cik] = {
+            "source_fingerprint": sha256(raw).hexdigest(),
+            "received_at": receipt(evidence["received_at"]),
+        }
+
+    classified = 0
+    for item in matched:
+        cik = item["matched_issuer_cik"]
+        if cik not in submissions:
+            item["reasons"].append("SEC_SUBMISSION_NOT_SUPPLIED")
+            continue
+        try:
+            item["classification"] = normalize_sec_ff12_submission(
+                source_bytes=sec_submissions[cik]["content"],
+                expected_source_fingerprint=submissions[cik]["source_fingerprint"],
+                expected_cik=cik, security_id=item["matched_asset_id"],
+                expected_ticker=item["symbol"], expected_exchange=item["exchange"],
+            )
+            classified += 1
+        except (ValueError, TypeError, KeyError):
+            item["reasons"].append("SEC_SUBMISSION_IDENTITY_OR_SIC_UNRESOLVED")
+
+    excluded = sum(item["explicit_source_exclusion"] for item in reconciled)
+    candidate_count = len(reconciled) - excluded
+    summary = {
+        "directory_rows": len(reconciled), "explicit_source_exclusions": excluded,
+        "candidate_rows": candidate_count,
+        "exact_three_source_matches": len(matched),
+        "unresolved_identity_candidates": candidate_count - len(matched),
+        "derived_ff12_classifications": classified,
+        "matched_without_classification": len(matched) - classified,
+    }
+    absent = {
+        "alpaca_active_pairs_without_directory": sorted(assets.keys() - directory_pairs.keys()),
+        "sec_pairs_without_directory": sorted(issuers.keys() - directory_pairs.keys()),
+    }
+    return {
+        "schema": "O7_SOURCE_RECONCILIATION_V1",
+        "signal_session": signal_session.isoformat(),
+        "session_close": session_close.astimezone(timezone.utc).isoformat(),
+        "decision_at": decision_at.astimezone(timezone.utc).isoformat(),
+        "allowed_exchanges": sorted(exchanges),
+        "taxonomy": FF12_TAXONOMY,
+        "source_manifest": sources, "submission_manifest": submissions,
+        "summary": summary, "directory_rows": reconciled,
+        "source_only_pairs": absent,
+        "operational_roster_completeness_verified": False,
+        "provider_authenticity_verified": False,
+        "independent_receipt_time_verified": False,
+        "operational_classification_verified": False,
+        "operational_authorization": False, "observation_clock_started": False,
+    }

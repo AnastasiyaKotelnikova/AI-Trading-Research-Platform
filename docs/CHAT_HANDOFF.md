@@ -399,3 +399,12 @@ Do not reopen adjustment, identity or safety milestones without a material reaso
 Owner-approved SIC mapping is pinned in research_universe. 165 distinct O7-A
 tests accepted. Reuse actual source acquisition infrastructure next; do not
 retroactively classify old observations using current SEC metadata.
+
+## O7-A source reconciliation handoff [2026-12-19 CHECKPOINT]
+
+Read-only source availability and actual-format reconciliation accepted.
+Use existing metadata_builder and research_universe. All directory rows
+including unresolved records retained in the reconciliation result. Do
+not repeat actual connectivity or accepted synthetic suites without a
+material reason. Next: operational acquisition and independently timed
+evidence preparation under existing authorization gates.

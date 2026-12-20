@@ -4185,3 +4185,9 @@ dependencies, not completed operational observation requirements.
 FF12 reference mapping prepared and accepted. Actual source identity,
 classification coverage and receipt evidence remain prerequisites to launch
 under the existing roadmap.
+
+## O7-A source reconciliation [2026-12-19 CHECKPOINT]
+
+Source availability and actual-format mapping preparation accepted.
+Operational collection and separate timing/authenticity evidence remain
+gated in the existing roadmap. The 120-session observation clock is closed.

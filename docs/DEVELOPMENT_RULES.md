@@ -1403,3 +1403,10 @@ and capture/replay path. Strict replay requires both dated source artifacts.
 Do not silently change FF12 definition or mapping fingerprints. Use only verified
 dated source SIC, never fill missing classifications with Other or backfill with
 current metadata. Preserve frozen risk limits and existing champion.
+
+## O7-A unresolved source identity boundary [2026-12-19 CHECKPOINT]
+
+Do not silently drop or permanently blacklist unmatched directory rows.
+Matched source pairs are not verified common-stock classification,
+listing history or operational eligibility. Preserve original-byte
+fingerprints, receipt evidence and explicit uncertainties.
