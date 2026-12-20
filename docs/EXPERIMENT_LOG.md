@@ -6117,3 +6117,17 @@ real partial and quarantine store rejections and simulated dispatch to both
 assessors. A complete real-store positive integration is still unverified.
 No collection, strategy execution, training, trading or economic acceptance.
 Observation clock stopped.
+
+## O7-F synthetic statistical integration review
+
+Parent 607f144. Targeted synthetic acceptance 2/2 PASS. Cumulative O7 engineering 365/365.
+tests/test_research_statistical_path.py checks the base and provisional Fidelity
+paths against one temporary SQLite O5-D fixture with 120 scheduled sessions,
+114 synthetic captures and six declared gaps. Native capture, benchmark preparation,
+execution, replay and O7-E assessment are exercised without test doubles.
+The tests compare paired confidence limits to a block-sum calculation for all
+four cost scenarios and block sizes 5, 10 and 20. No production code changed.
+O7-E positive integration is covered for this fixture only. This does not
+certify capture-time quarantine, market data, actual costs or profitability.
+No operational observation, collection, training or trading authorized.
+Observation clock stopped. O7-G decision rules remain subject to review.
