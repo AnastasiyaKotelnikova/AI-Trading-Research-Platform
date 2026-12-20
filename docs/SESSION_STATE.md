@@ -384,3 +384,16 @@ Current synthetic external timestamp milestone closed with 188/188 distinct O7-A
 ## 2026-12-19 - O7-A original-byte acquisition ingress
 
 Offline actual-format acquisition ingress closed. 10/10 new, 198/198 distinct O7-A targeted. O6 preserved; no real network or persistent data. Operational collection/execution, economic acceptance and observation clock remain closed. Next: resolve O7-A actual launch gates.
+
+## O7-A bounded real-data rehearsal - 2026-12-19
+Bounded real-data diagnostic completed with partial coverage.
+
+Market batches: 134/134 validated.
+Stock histories: 6449/6564 validated.
+Benchmark histories: 2/2 validated.
+Independent diagnostic timestamp: VERIFIED.
+SEC transfer cap reached.
+
+See docs/O7_DATA_CONTRACT_REVIEW.md for evidence.
+Operational readiness remains pending.
+Observation clock remains stopped.

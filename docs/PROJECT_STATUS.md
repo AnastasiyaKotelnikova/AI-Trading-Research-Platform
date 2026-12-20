@@ -5915,3 +5915,16 @@ O7-A synthetic external timestamp binding accepted: 9/9 new, one compatibility r
 ## 2026-12-19 - O7-A original-byte acquisition ingress
 
 O7-A offline raw acquisition ingress accepted: 10 new tests, 198 distinct accepted. The existing provider and capture workflow now assemble and replay one raw response package. Actual collection, economic acceptance, timestamp trust, source completeness and trading authorization remain closed.
+
+## O7-A bounded real-data rehearsal - 2026-12-19
+Bounded real-data diagnostic completed with partial coverage.
+
+Market batches: 134/134 validated.
+Stock histories: 6449/6564 validated.
+Benchmark histories: 2/2 validated.
+Independent diagnostic timestamp: VERIFIED.
+SEC transfer cap reached.
+
+See docs/O7_DATA_CONTRACT_REVIEW.md for evidence.
+Operational readiness remains pending.
+Observation clock remains stopped.

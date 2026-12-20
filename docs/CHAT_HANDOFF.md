@@ -416,3 +416,16 @@ External timestamp binding completed within synthetic engineering; historical ar
 ## 2026-12-19 - O7-A original-byte acquisition ingress
 
 O7-A raw acquisition ingress accepted (198/198 distinct targeted). Reuse prepare_research_acquisition_plan, assemble_research_acquisition and replay_research_acquisition in the existing capture workflow. Never treat the package as operational eligibility or use a synthetic store for actual observations. Next reconcile remaining actual launch dependencies against the frozen operational contract; do not reopen accepted provider or timestamp work.
+
+## O7-A bounded real-data rehearsal - 2026-12-19
+Bounded real-data diagnostic completed with partial coverage.
+
+Market batches: 134/134 validated.
+Stock histories: 6449/6564 validated.
+Benchmark histories: 2/2 validated.
+Independent diagnostic timestamp: VERIFIED.
+SEC transfer cap reached.
+
+See docs/O7_DATA_CONTRACT_REVIEW.md for evidence.
+Operational readiness remains pending.
+Observation clock remains stopped.

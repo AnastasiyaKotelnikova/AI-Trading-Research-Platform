@@ -383,3 +383,35 @@ The existing Alpaca provider and research capture workflow now derive a raw pric
 Official API references: https://docs.alpaca.markets/us/reference/stockbars and https://docs.alpaca.markets/us/reference/corporateactions-1 (reviewed 2026-12-19). The action endpoint can return incomplete records with data_quality=all and warns that availability can lag announcements. The request date window and completed pagination therefore cannot certify all effective actions. Neither missing bars nor an empty action response authorizes a signal. Candidate action normalization is explicitly unverified; publication, identity, eligibility and corporate-action coverage are not certified.
 
 10/10 new targeted tests passed, 198/198 distinct O7-A targeted acceptance. No existing suite rerun; existing O6 fingerprints verified. No actual transport, credentials, persistent acquisition or independent timing certification. Existing O7 capture and timestamp gates remain intact. Actual venue/identity/classification and action completeness, independent contemporaneous trust and permission to collect remain launch dependencies. Observation clock NOT STARTED.
+
+## O7-A bounded real-data rehearsal - 2026-12-19
+Status: PARTIAL REAL-DATA DIAGNOSTIC COMPLETE.
+Parent checkpoint: 1b4604c.
+Reference session: 2026-12-18.
+
+- Directory inventory: 13312 rows.
+- Candidate securities: 7053.
+- Exact three-source matches: 6564.
+- Unresolved identities: 489.
+- Market batches: 134/134 validated.
+- Stock histories: 6449/6564 validated.
+- Stock bar observations: 322450.
+- Benchmark histories: 2/2 validated.
+- Returned stock corporate actions: 2789.
+- Unresolved corporate-action records: 398.
+- SEC issuers received: 4252/5593.
+- Derived classifications: 4177.
+- SEC transfer limit reached as designed.
+- External diagnostic timestamp: VERIFIED.
+- Diagnostic manifest SHA256: 36bd78c56b948207215bab98cb5e8bbd817f49746b2a8376e42c6ac1ef0853cb
+
+No raw market data retained.
+No economic or operational certification granted.
+O6 frozen configuration preserved.
+Operational authorization remains closed.
+Observation clock remains stopped.
+
+Next: efficient dated classification refresh,
+corporate-action evidence resolution and remaining
+operational data-contract gates.
+Do not repeat the full rehearsal without material reason.

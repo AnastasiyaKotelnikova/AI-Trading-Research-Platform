@@ -6015,3 +6015,16 @@ Fresh FreeTSA request on synthetic chain: certificate/CRL, nonce, digest, exact 
 ## 2026-12-19 - O7-A original-byte acquisition ingress
 
 Actual-format synthetic acquisition ingress acceptance: 10/10 new tests passed; distinct O7-A acceptance 198/198 PASS. Tests cover roster preservation, complete raw receipts and replay, missing observations, all-category action handling, request/page mismatches, chronology, duplicate JSON, tampering, rolling global request budget and closed authorization gates. No previously accepted suites repeated; no network requests, actual observations, production changes, training or trading.
+
+## O7-A bounded real-data rehearsal - 2026-12-19
+Bounded real-data diagnostic completed with partial coverage.
+
+Market batches: 134/134 validated.
+Stock histories: 6449/6564 validated.
+Benchmark histories: 2/2 validated.
+Independent diagnostic timestamp: VERIFIED.
+SEC transfer cap reached.
+
+See docs/O7_DATA_CONTRACT_REVIEW.md for evidence.
+Operational readiness remains pending.
+Observation clock remains stopped.
