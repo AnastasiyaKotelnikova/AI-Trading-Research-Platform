@@ -6303,3 +6303,16 @@ No holdout is allocated. Independent history and external timing proof,
 approved analysis rules, dataset eligibility and O7 validation remain open.
 O8-D stays blocked. Preserve reserved October 2026, the untracked preflight,
 model_v33 and all existing operational restrictions.
+
+## O8-C draft champion comparison
+
+At parent cc56fdb, 29 new isolated synthetic checks passed.
+Cumulative engineering checks reached 143 for O8 and 508 across O7 and O8.
+See O8_C_CHAMPION_COMPARISON_PROPOSAL.md. The proposed model_v33 score
+orders the same candidates before capacity limits. Baseline momentum
+ordering remains intact. Paired interval checks use supplied fixtures only.
+No empirical result or decision follows. Dataset approval remains withheld.
+Next review the predictive diagnostics, independent holdout evidence,
+sample adequacy, decision margin and risk rules before design approval.
+O8-D remains blocked. No model access, training, collection, trading,
+deployment or observation start is authorized.
