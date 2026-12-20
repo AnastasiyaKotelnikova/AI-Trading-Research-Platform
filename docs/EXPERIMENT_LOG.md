@@ -6103,3 +6103,17 @@ The prefix describes this store and does not prove a contemporaneous interim rev
 Synthetic and quarantined records confer zero economic credit. No actual O7-D
 observation, portfolio assessment, operational collection, extension or execution
 is authorized by this check. The observation clock remains stopped.
+
+## O7-E offline economic evidence review
+
+Parent 4f41d86. Targeted synthetic acceptance 18/18 PASS. Cumulative O7 engineering 363/363.
+research_economic_evidence.assess_reconciled is an optional fixture-only entry
+point for previously generated results. Native O5-D replay must match the
+execution manifest, captured dates and missing reasons. Reuses O7-D counting
+logic, not an O7-B monitor fingerprint or an independently signed O7-D report.
+The amendment is checked at review time. Prior application is not certified.
+Both existing assessors remain unchanged. Tests include isolated comparisons,
+real partial and quarantine store rejections and simulated dispatch to both
+assessors. A complete real-store positive integration is still unverified.
+No collection, strategy execution, training, trading or economic acceptance.
+Observation clock stopped.
