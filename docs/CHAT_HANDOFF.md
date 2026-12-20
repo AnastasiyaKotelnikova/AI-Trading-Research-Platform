@@ -553,3 +553,32 @@ Prospective economic acceptance remains outstanding.
 The observation clock has not started.
 Independent assessment remains required.
 All operational restrictions remain in force.
+
+## O8-A Champion Provenance Reconciliation
+
+The protected model_v33 artifact and registry passed
+fingerprint verification.
+
+Static serialized metadata and original Git source establish
+100 estimators and maximum depth 15. This supersedes earlier
+claims of 500 estimators and maximum depth 20 for model_v33.
+
+The original training implementation selected candidates
+using testing F1. Historical predictive performance therefore
+cannot establish independent validation.
+
+The protected working trainer contains a later three-way
+chronological split and matches its governance fingerprint.
+It remains unchanged and outside this commit.
+
+The ordered primary feature schema contains 20 features.
+Runtime compatibility and independent validation remain pending.
+
+Permanent record in docs/O8_A_CHAMPION_PROVENANCE.md.
+
+Next objective is O8-B dataset eligibility, labels and
+leakage protection.
+
+O7 engineering acceptance remains 365/365.
+Prospective economic validation remains outstanding.
+No operational authorization is granted.
