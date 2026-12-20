@@ -6178,3 +6178,31 @@ leakage protection.
 O7 engineering acceptance remains 365/365.
 Prospective economic validation remains outstanding.
 No operational authorization is granted.
+
+## O8-B synthetic label reconciliation
+
+Parent dc224df. Targeted synthetic checks 31/31 passed. O8-B remains open.
+The two historical builders require both fifth-close return above 3 percent
+and minimum next-five closing return above -5 percent. The latter compares
+to the starting close. It is not an intraday or peak-to-trough drawdown.
+The candidate builder can classify 100 to 103 as positive due to floating
+point rounding. An exact decimal comparison flags this discrepancy.
+
+Temporary candidate fixtures reproduced a shifted endpoint after a missing
+feature date, exclusion at +100 percent, a 20-row future dependency and a
+30-clean-row per-symbol minimum that depends on later history. The impact
+on the champion's original training population remains unknown.
+
+app/research_label_reconciliation.py compares an explicit pre-filter
+inventory to candidate rows and independent price and feature close series.
+It checks five subsequent supplied sessions, duplicates, split boundaries
+and label agreement. A missing candidate has no assumed exclusion reason.
+The fixture calendar is caller supplied and has no exchange certification.
+No historical rules changed. No production integration or dataset approval.
+
+Next inspect app/features.py and app/feature_engineering.py for point-in-time
+availability and Momentum_Acceleration consistency. The November report
+flagged a formula difference. Current definitions still require verification.
+Universe provenance, independent calendars, historical label isolation and
+selection bias remain unresolved. Preserve reserved October and model_v33.
+Training, evaluation, trading and operational collection remain unauthorized.
