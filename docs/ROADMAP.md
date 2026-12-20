@@ -4333,3 +4333,9 @@ FreeTSA Version 2 offline capture trust integration accepted: 14/14 PASS. Combin
 
 O8-E registration 16/16, O8-F descriptive comparison 19/19 and O8-G fixture governance 20/20 passed. Cumulative O7-O8 engineering and specification checks 828/828. No training, promotion or rollback. Operational authorization remains NO. Observation clock not started.
 O8 remains open pending independent O7 disposition, eligible prospective evidence, independent timing, licensing, O8-D evaluation and formal governance. No O9 execution.
+
+
+## O9 offline preparation | A-C, E and F
+
+25 targeted synthetic checks passed across two local runs (13 earlier, 12 on retry). O9-D prohibited. O7 and O8 remain open for operational evaluation. No operational acceptance or observation start. See O9_OFFLINE_SAFETY.md.
+Account isolation, independent shutdown and audit anchoring remain unverified. No paper or live execution.

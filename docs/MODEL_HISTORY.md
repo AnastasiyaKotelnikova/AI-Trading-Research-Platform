@@ -1417,3 +1417,9 @@ docs/O8_D_STATISTICAL_CALIBRATION_ACCEPTANCE.md
 
 O8-E registration 16/16, O8-F descriptive comparison 19/19 and O8-G fixture governance 20/20 passed. Cumulative O7-O8 engineering and specification checks 828/828. No training, promotion or rollback. Operational authorization remains NO. Observation clock not started.
 model_v33 preserved. No actual challenger fitted or selected. No registry changes.
+
+
+## O9 offline preparation | A-C, E and F
+
+25 targeted synthetic checks passed across two local runs (13 earlier, 12 on retry). O9-D prohibited. O7 and O8 remain open for operational evaluation. No operational acceptance or observation start. See O9_OFFLINE_SAFETY.md.
+No training, predictions, replacement or registry changes.

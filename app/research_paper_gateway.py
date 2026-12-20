@@ -215,7 +215,7 @@ class SyntheticPaperGateway:
             self._journal.recover()
         )
 
-    def dispatch(self, request):
+    def dispatch(self, request, *, expected_head=None):
 
         validate_policy(self._policy)
 
@@ -248,7 +248,7 @@ class SyntheticPaperGateway:
 
         if (
             type(operation) is not str
-            or operation not in OPERATIONS
+            or (operation not in OPERATIONS and operation != "halt_new_exposure")
         ):
             raise PermissionError(
                 "Operation is not authorized"
@@ -273,11 +273,16 @@ class SyntheticPaperGateway:
             result = self._journal.recover()
 
             validate_recovery(result)
+            if expected_head is not None and (
+                type(expected_head) is not str or expected_head != result["journal_head"]
+            ):
+                raise ValueError("Unexpected recovery head")
 
         else:
 
             if not set(arguments).issubset(
-                COMMAND_FIELDS[operation]
+                {"timestamp", "reason"} if operation == "halt_new_exposure"
+                else COMMAND_FIELDS[operation]
             ):
                 raise ValueError(
                     "Unsupported command arguments"
@@ -292,6 +297,7 @@ class SyntheticPaperGateway:
                 command_id=request_id,
                 command=operation,
                 arguments=arguments,
+                **({} if expected_head is None else {"expected_head": expected_head}),
             )
 
         response = {

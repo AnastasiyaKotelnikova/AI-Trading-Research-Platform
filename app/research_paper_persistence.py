@@ -197,6 +197,7 @@ def new_controller(config):
             **config["cost_config"]
         ),
         as_of=config["as_of"],
+        max_exposure_amount=config.get("o9_cap"),
         fixture_mode=True,
     )
 
@@ -241,6 +242,7 @@ class SyntheticPaperJournal:
         limits,
         cost_config,
         as_of,
+        o9_cap=None,
         fixture_mode=False,
     ):
 
@@ -266,6 +268,9 @@ class SyntheticPaperJournal:
             "as_of": as_of,
         })
 
+        if o9_cap is not None:
+            require(type(o9_cap) is int and o9_cap > 0, "Invalid synthetic dollar cap")
+            config["o9_cap"] = o9_cap
         controller = new_controller(config)
 
         snapshot, reconciliation = (
@@ -435,7 +440,7 @@ class SyntheticPaperJournal:
             command = payload["command"]
 
             require(
-                command in COMMANDS,
+                command in COMMANDS or command == "halt_new_exposure",
                 "Unsupported journal command",
             )
 
@@ -501,6 +506,7 @@ class SyntheticPaperJournal:
         command_id,
         command,
         arguments,
+        expected_head=None,
     ):
 
         command_id = _identifier(
@@ -508,7 +514,7 @@ class SyntheticPaperJournal:
         )
 
         require(
-            command in COMMANDS,
+            command in COMMANDS or command == "halt_new_exposure",
             "Unsupported journal command",
         )
 
@@ -531,6 +537,13 @@ class SyntheticPaperJournal:
                     reconciliation,
                 ) = self._replay(database)
 
+                # Check inside the same write transaction as the append.
+                capped = snapshot["safety"]["max_exposure_amount"] is not None
+                if capped or expected_head is not None:
+                    require(type(expected_head) is str and expected_head == previous,
+                            "Missing or stale journal head")
+                if command == "halt_new_exposure":
+                    require(capped, "Use the bounded fixture for journaled halt")
                 existing = database.execute(
                     """
                     SELECT payload
