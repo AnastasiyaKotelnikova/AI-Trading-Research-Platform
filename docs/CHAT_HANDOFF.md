@@ -641,3 +641,30 @@ models, external providers and historical datasets are outside this test.
 O8-B remains open for input provenance, missing-value handling,
 universe eligibility and historical isolation. No feature formula changes,
 dataset approval, model fitting, deployment or operational authorization.
+
+## O8-B offline input eligibility
+
+Parent 44149a9. New synthetic checks 32/32 passed. O8 cumulative 80/80.
+The offline review compares pre-ranking and post-ranking model inputs by
+symbol, projects the predictor's ordered 20 fields and rejects nonfinite
+values, duplicate keys and unmatched inventories. It verifies the supplied
+daily close, volume, average and RVOL against a synthetic bar sequence.
+The mean includes the latest completed bar and 19 earlier bars. The
+scanner uses raw snapshot RVOL and rounded history-derived mean volume.
+The audit requires quote <= collection <= decision, a stricter diagnostic
+than the existing five-minute clock tolerance. Production rules are unchanged.
+
+The fixtures exercise isolated Yahoo daily arithmetic, provenance validation,
+relative strength and ranking using local substitutes for market data.
+With synthetic SPY and with the empty-response fallback, the 20 inputs
+remained unchanged. The fallback can still affect rank and selection.
+This review does not certify benchmark timing or actual source availability.
+
+Use review_inputs in app/research_input_eligibility.py only on fixtures.
+Supply matching pre/post scanner frames, per-symbol histories with Symbol,
+ISO Date, Close and Volume, snapshots, ordered expected session strings and
+a UTC decision timestamp. The supplied schedule is not an exchange calendar
+certification. Non-liquidity features are compared, not regenerated.
+The review has no production call site. No operational, predictive or
+training authorization. Preserve model_v33 and reserved evaluation data.
+O8-B remains open for dataset eligibility and historical isolation.
