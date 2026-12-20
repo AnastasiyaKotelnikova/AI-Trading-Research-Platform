@@ -397,3 +397,7 @@ SEC transfer cap reached.
 See docs/O7_DATA_CONTRACT_REVIEW.md for evidence.
 Operational readiness remains pending.
 Observation clock remains stopped.
+
+## 2026-12-19 - O7-A bounded SEC compression ingress
+
+SEC compression ingress closed offline. 7/7 new targeted, 205/205 distinct. O6 verified; actual collection/trading not authorized; clock not started.

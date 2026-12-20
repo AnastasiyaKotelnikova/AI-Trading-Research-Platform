@@ -1418,3 +1418,7 @@ External timestamps prove a digest existed by the signer-declared instant. They 
 ## 2026-12-19 - O7-A original-byte acquisition ingress
 
 Use the all-category corporate-action request with data_quality=all; retain unknown, incomplete and future-effective events. A successful page chain or an empty response does not establish action completeness or original publication time. Never convert a provider response into verified CorporateAction or SecurityEvidence merely because local parsing succeeds. Do not silently remap tickers, drop unresolved roster entries, or backdate local receipt times.
+
+## 2026-12-19 - O7-A bounded SEC compression ingress
+
+For SEC submission compression, bind actual encoding, both wire and decoded source fingerprints, and receipt time. Enforce per-response and shared transport limits. Do not weaken the classification, timing or source-identity contract; compression does not authorize stale reuse or persistent collection.

@@ -415,3 +415,11 @@ Next: efficient dated classification refresh,
 corporate-action evidence resolution and remaining
 operational data-contract gates.
 Do not repeat the full rehearsal without material reason.
+
+## 2026-12-19 - O7-A bounded SEC compression ingress
+
+Measured public SEC efficiency probe: bulk archive HEAD reported 1,586,836,656 bytes (1513.33 MiB). Three issuer GET responses (AAPL, MSFT, IBM) negotiated gzip; total 71,288 wire bytes versus 516,804 decoded bytes, 86.21 percent reduction. No ETag or Last-Modified was present in those sample issuer responses. The bulk archive was not downloaded; no datasets were saved. Results are sample measurements, not a full-universe performance certificate. Select explicit gzip/identity transport envelopes; do not assume conditional refresh or reuse stale classification without evidence.
+
+The existing universe reconciliation and acquisition replay accept explicit content_encoding on individual SEC submission evidence. Original wire bytes are retained in the existing evidence package; exact decoded JSON bytes continue into the accepted SEC SIC-to-FF12 adapter. The manifest records both SHA-256 digests, sizes and encoding. Decompression is bounded to 2 MiB wire and 8 MiB decoded per explicit envelope; malformed/truncated/trailing or oversized gzip streams fail closed. Decode once per issuer. Legacy original-JSON evidence and replay schema remain unchanged. No additional application module or persistent storage path. This is offline ingress, not actual daily transport or completeness certification. Shared transport budgets and independent contemporaneous receipt trust still apply.
+
+The previous bounded real-data rehearsal remains partial; no full rehearsal repeated. No operational authorization, raw data retention authorization or observation clock activation. Outstanding identity, corporate-action and actual contemporaneous coverage requirements remain.

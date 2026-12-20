@@ -5928,3 +5928,7 @@ SEC transfer cap reached.
 See docs/O7_DATA_CONTRACT_REVIEW.md for evidence.
 Operational readiness remains pending.
 Observation clock remains stopped.
+
+## 2026-12-19 - O7-A bounded SEC compression ingress
+
+O7-A compressed SEC evidence ingress: 7/7 targeted PASS; 205/205 distinct targeted acceptance. Public sample measurement supports gzip transport. Exact operational data completeness, trust and authorization remain pending.

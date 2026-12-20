@@ -6028,3 +6028,7 @@ SEC transfer cap reached.
 See docs/O7_DATA_CONTRACT_REVIEW.md for evidence.
 Operational readiness remains pending.
 Observation clock remains stopped.
+
+## 2026-12-19 - O7-A bounded SEC compression ingress
+
+Measured SEC probe (3 issuers): 71,288 wire bytes / 516,804 decoded bytes, 86.21% reduction; no bulk archive downloaded. Offline compressed-evidence acceptance 7/7 PASS; distinct O7-A 205/205. Prior suites not repeated. Existing O6 fingerprints verified; no further network, collection, strategy execution or training.

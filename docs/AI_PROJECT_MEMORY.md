@@ -4786,3 +4786,7 @@ The external FreeTSA receipt now binds the existing synthetic SQLite chain manif
 ## 2026-12-19 - O7-A original-byte acquisition ingress
 
 Reuse the existing Alpaca provider and capture workflow. One acquisition plan and original-byte evidence bundle integrates dated roster reconciliation, batched raw SIP histories, all corporate-action categories, receipt chronology, request budget and replay. No second acquisition pipeline or persistent store.
+
+## 2026-12-19 - O7-A bounded SEC compression ingress
+
+O7-A measured SEC gzip transfer reduction was 86.21% over three sample issuers. Existing original-byte ingress and replay extended for bounded gzip evidence; preserve FF12 and O6. Real full coverage and operational readiness remain unverified.

@@ -641,5 +641,125 @@ class AcquisitionIntegrationAcceptance(unittest.TestCase):
         self.assertIs(self.alpaca.NETWORK_ENABLED, False)
         self.assertIs(self.alpaca.PERSISTENT_COLLECTION_ENABLED, False)
 
+    def test_sec_transport_01_gzip_identity_equivalence(self):
+        import gzip
+        from hashlib import sha256
+        from app.research_universe import decode_sec_submission_transport
+        raw = self.inputs["sec_submissions"]["0000000101"]["content"]
+        wire = gzip.compress(raw, mtime=0)
+        decoded, meta = decode_sec_submission_transport(wire_bytes=wire, content_encoding="gzip")
+        self.assertEqual(decoded, raw)
+        self.assertEqual(meta["wire_fingerprint"], sha256(wire).hexdigest())
+        self.assertEqual(meta["source_fingerprint"], sha256(raw).hexdigest())
+        self.assertEqual(meta["wire_byte_count"], len(wire))
+        self.assertEqual(meta["source_byte_count"], len(raw))
+        identity, identity_meta = decode_sec_submission_transport(
+            wire_bytes=raw, content_encoding="identity")
+        self.assertEqual(identity, decoded)
+        self.assertEqual(identity_meta["wire_fingerprint"], meta["source_fingerprint"])
+
+    def test_sec_transport_02_malformed_or_trailing_streams(self):
+        import gzip
+        from app.research_universe import decode_sec_submission_transport as decode
+        good = gzip.compress(b'{"cik":1}', mtime=0)
+        for wire in (good[:-1], good + b"x", good + good, b"not gzip",
+                     good[:-5] + bytes([good[-5] ^ 1]) + good[-4:]):
+            with self.subTest(wire=wire):
+                with self.assertRaises(ValueError):
+                    decode(wire_bytes=wire, content_encoding="gzip")
+
+    def test_sec_transport_03_size_and_encoding_limits(self):
+        import gzip
+        from app.research_universe import (
+            decode_sec_submission_transport as decode,
+            SEC_SUBMISSION_WIRE_LIMIT as wire_limit,
+            SEC_SUBMISSION_DECODED_LIMIT as decoded_limit,
+        )
+        for wire, encoding in (
+            (b"x" * (wire_limit + 1), "identity"),
+            (gzip.compress(b"x" * (decoded_limit + 1), mtime=0), "gzip"),
+            (b"", "identity"),
+            (gzip.compress(b"", mtime=0), "gzip"),
+            (b"{}", "br"),
+            (b"{}", True),
+            (bytearray(b"{}"), "identity"),
+        ):
+            with self.assertRaises(ValueError):
+                decode(wire_bytes=wire, content_encoding=encoding)
+
+    def test_sec_transport_04_compressed_full_package_replay(self):
+        import gzip
+        from hashlib import sha256
+        from app.research_prospective_capture_workflow import replay_research_acquisition
+        original_roster = self.plan["roster"]
+        cik = "0000000101"
+        evidence = self.inputs["sec_submissions"][cik]
+        raw = evidence["content"]
+        wire = gzip.compress(raw, mtime=0)
+        evidence.update(content=wire, content_encoding="gzip")
+        bundle = self.execute()
+        roster = bundle["report"]["plan"]["roster"]
+        self.assertEqual(roster["summary"], original_roster["summary"])
+        self.assertEqual(roster["directory_rows"], original_roster["directory_rows"])
+        self.assertEqual(bundle["artifacts"]["roster_sec_" + cik], wire)
+        self.assertEqual(bundle["report"]["artifact_sha256"]["roster_sec_" + cik],
+                         sha256(wire).hexdigest())
+        meta = roster["submission_manifest"][cik]
+        self.assertEqual(meta["source_fingerprint"], sha256(raw).hexdigest())
+        self.assertEqual(meta["wire_fingerprint"], sha256(wire).hexdigest())
+        result = replay_research_acquisition(
+            bundle, expected_fingerprint=bundle["report_fingerprint"], fixture_mode=True)
+        self.assertTrue(result["acquisition_replay_verified"])
+        self.assertFalse(result["operational_authorization"])
+        self.assertFalse(result["observation_clock_started"])
+
+    def test_sec_transport_05_tamper_and_declared_encoding(self):
+        import gzip
+        from copy import deepcopy
+        from app.research_prospective_capture_workflow import replay_research_acquisition
+        cik = "0000000101"
+        evidence = self.inputs["sec_submissions"][cik]
+        evidence.update(content=gzip.compress(evidence["content"], mtime=0),
+                        content_encoding="gzip")
+        bundle = self.execute()
+        changed = deepcopy(bundle)
+        changed["artifacts"]["roster_sec_" + cik] += b"x"
+        with self.assertRaisesRegex(ValueError, "original-byte inventory mismatch"):
+            replay_research_acquisition(changed,
+                expected_fingerprint=bundle["report_fingerprint"], fixture_mode=True)
+        changed = deepcopy(bundle)
+        changed["report"]["plan"]["roster"]["submission_manifest"][cik]["content_encoding"] = "identity"
+        with self.assertRaisesRegex(ValueError, "anchor mismatch"):
+            replay_research_acquisition(changed,
+                expected_fingerprint=bundle["report_fingerprint"], fixture_mode=True)
+
+    def test_sec_transport_06_reject_late_or_unknown_issuer(self):
+        import gzip
+        from copy import deepcopy
+        from datetime import timedelta
+        cik = "0000000101"
+        inputs = deepcopy(self.inputs)
+        evidence = inputs["sec_submissions"][cik]
+        evidence.update(content=gzip.compress(evidence["content"], mtime=0),
+                        content_encoding="gzip",
+                        received_at=inputs["decision_at"] + timedelta(seconds=1))
+        with self.assertRaisesRegex(ValueError, "receipt outside"):
+            self.prepare(roster_inputs=inputs, fixture_mode=True)
+        evidence["received_at"] = inputs["session_close"]
+        inputs["sec_submissions"]["9999999999"] = inputs["sec_submissions"].pop(cik)
+        with self.assertRaisesRegex(ValueError, "Unexpected SEC submission inventory"):
+            self.prepare(roster_inputs=inputs, fixture_mode=True)
+
+    def test_sec_transport_07_legacy_schema_preserved(self):
+        bundle = self.execute()
+        manifest = bundle["report"]["plan"]["roster"]["submission_manifest"]["0000000101"]
+        self.assertEqual(set(manifest), {"source_fingerprint", "received_at"})
+        self.assertTrue(self.replay_acquisition(bundle,
+            expected_fingerprint=bundle["report_fingerprint"],
+            fixture_mode=True)["acquisition_replay_verified"])
+        self.assertEqual(bundle["report"]["plan"]["roster"], self.plan["roster"])
+        self.assertFalse(bundle["report"]["operational_authorization"])
+        self.assertFalse(bundle["report"]["persistent_collection_authorized"])
+
 if __name__ == "__main__":
     unittest.main()

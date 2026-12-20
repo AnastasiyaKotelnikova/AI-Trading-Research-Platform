@@ -634,36 +634,44 @@ def reconcile_research_sources(
 
     if type(sec_submissions) is not dict:
         raise ValueError("SEC submissions mapping required")
-    matched_ciks = {item["matched_issuer_cik"] for item in matched}
-    submissions = {}
-    for cik, evidence in sec_submissions.items():
-        if (cik not in matched_ciks or type(evidence) is not dict
-                or set(evidence) != {"content", "received_at"}):
-            raise ValueError("Unexpected SEC submission inventory")
-        raw = evidence["content"]
-        if type(raw) is not bytes or not raw:
-            raise ValueError("Original SEC submission bytes required")
-        submissions[cik] = {
-            "source_fingerprint": sha256(raw).hexdigest(),
-            "received_at": receipt(evidence["received_at"]),
-        }
-
-    classified = 0
+    matched_by_cik = defaultdict(list)
     for item in matched:
-        cik = item["matched_issuer_cik"]
-        if cik not in submissions:
+        matched_by_cik[item["matched_issuer_cik"]].append(item)
+    submissions = {}
+    classified = 0
+    for cik, evidence in sec_submissions.items():
+        if (cik not in matched_by_cik or type(evidence) is not dict
+                or set(evidence) not in ({"content", "received_at"},
+                                         {"content", "received_at", "content_encoding"})):
+            raise ValueError("Unexpected SEC submission inventory")
+        wire = evidence["content"]
+        if type(wire) is not bytes or not wire:
+            raise ValueError("Original SEC submission bytes required")
+        received = receipt(evidence["received_at"])
+        if "content_encoding" in evidence:
+            raw, transport = decode_sec_submission_transport(
+                wire_bytes=wire, content_encoding=evidence["content_encoding"])
+        else:
+            # Preserve the exact legacy original-JSON report and replay schema.
+            raw, transport = wire, {"source_fingerprint": sha256(wire).hexdigest()}
+        submissions[cik] = {**transport, "received_at": received}
+        # Decode once per issuer; do not hold every decompressed issuer in RAM.
+        for item in matched_by_cik[cik]:
+            try:
+                item["classification"] = normalize_sec_ff12_submission(
+                    source_bytes=raw,
+                    expected_source_fingerprint=transport["source_fingerprint"],
+                    expected_cik=cik, security_id=item["matched_asset_id"],
+                    expected_ticker=item["symbol"], expected_exchange=item["exchange"],
+                )
+                classified += 1
+            except (ValueError, TypeError, KeyError):
+                item["reasons"].append("SEC_SUBMISSION_IDENTITY_OR_SIC_UNRESOLVED")
+        del raw
+
+    for item in matched:
+        if item["matched_issuer_cik"] not in submissions:
             item["reasons"].append("SEC_SUBMISSION_NOT_SUPPLIED")
-            continue
-        try:
-            item["classification"] = normalize_sec_ff12_submission(
-                source_bytes=sec_submissions[cik]["content"],
-                expected_source_fingerprint=submissions[cik]["source_fingerprint"],
-                expected_cik=cik, security_id=item["matched_asset_id"],
-                expected_ticker=item["symbol"], expected_exchange=item["exchange"],
-            )
-            classified += 1
-        except (ValueError, TypeError, KeyError):
-            item["reasons"].append("SEC_SUBMISSION_IDENTITY_OR_SIC_UNRESOLVED")
 
     excluded = sum(item["explicit_source_exclusion"] for item in reconciled)
     candidate_count = len(reconciled) - excluded
@@ -694,4 +702,46 @@ def reconcile_research_sources(
         "independent_receipt_time_verified": False,
         "operational_classification_verified": False,
         "operational_authorization": False, "observation_clock_started": False,
+    }
+
+# Bounds apply to explicit SEC transport envelopes. The prior uncompressed
+# original-JSON evidence format is unchanged for backward-compatible replay.
+SEC_SUBMISSION_WIRE_LIMIT = 2 * 1024 * 1024
+SEC_SUBMISSION_DECODED_LIMIT = 8 * 1024 * 1024
+
+
+def decode_sec_submission_transport(*, wire_bytes, content_encoding):
+    """Decode a bounded SEC HTTP entity without altering either byte identity.
+
+    This is an offline byte validator, not a transport or a provider trust check.
+    The caller must retain the original wire entity and independently bind the
+    response's declared encoding, receipt time and cumulative request budget.
+    """
+    from hashlib import sha256
+    import zlib
+
+    if type(wire_bytes) is not bytes or not 0 < len(wire_bytes) <= SEC_SUBMISSION_WIRE_LIMIT:
+        raise ValueError("SEC wire byte limit or type violation")
+    if type(content_encoding) is not str or content_encoding not in ("identity", "gzip"):
+        raise ValueError("Unsupported SEC content encoding")
+    if content_encoding == "identity":
+        raw = wire_bytes
+    else:
+        decoder = zlib.decompressobj(16 + zlib.MAX_WBITS)
+        try:
+            raw = decoder.decompress(wire_bytes, SEC_SUBMISSION_DECODED_LIMIT + 1)
+        except zlib.error as exc:
+            raise ValueError("Invalid SEC gzip stream") from exc
+        if len(raw) > SEC_SUBMISSION_DECODED_LIMIT or decoder.unconsumed_tail:
+            raise ValueError("SEC decoded byte limit exceeded")
+        if not decoder.eof or decoder.unused_data:
+            raise ValueError("Incomplete or trailing SEC gzip stream")
+    if not 0 < len(raw) <= SEC_SUBMISSION_DECODED_LIMIT:
+        raise ValueError("SEC decoded byte limit or empty content violation")
+    return raw, {
+        "content_encoding": content_encoding,
+        "wire_fingerprint": sha256(wire_bytes).hexdigest(),
+        "wire_byte_count": len(wire_bytes),
+        "source_fingerprint": sha256(raw).hexdigest(),
+        "source_byte_count": len(raw),
     }

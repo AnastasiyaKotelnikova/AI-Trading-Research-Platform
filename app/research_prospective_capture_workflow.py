@@ -582,7 +582,9 @@ def replay_research_acquisition(bundle, *, expected_fingerprint, fixture_mode=Fa
         "source_receipts": {key: _timestamp(value["received_at"])
                             for key, value in roster["source_manifest"].items()},
         "sec_submissions": {cik: {"content": artifacts["roster_sec_" + cik],
-                                "received_at": _timestamp(value["received_at"])}
+                                "received_at": _timestamp(value["received_at"]),
+                                **({"content_encoding": value["content_encoding"]}
+                                   if "content_encoding" in value else {})}
                             for cik, value in roster["submission_manifest"].items()},
         "signal_session": date.fromisoformat(roster["signal_session"]),
         "session_close": _timestamp(roster["session_close"]), "decision_at": _timestamp(roster["decision_at"]),
