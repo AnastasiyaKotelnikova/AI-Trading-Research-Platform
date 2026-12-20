@@ -6206,3 +6206,34 @@ flagged a formula difference. Current definitions still require verification.
 Universe provenance, independent calendars, historical label isolation and
 selection bias remain unresolved. Preserve reserved October and model_v33.
 Training, evaluation, trading and operational collection remain unauthorized.
+
+## O8-B feature consistency audit
+
+Parent d4ece78. All 17 new offline characterization tests passed.
+O8-B targeted checks to date total 48 including 31 prior label checks.
+
+Both current feature functions calculate Return_5D minus Return_20D.
+The archived step386 backup in the reviewed export divides Return_20D
+by four. The November report remains a historical observation.
+The 20 builder values agree at scanner precision at four synthetic
+cutoffs. Historical prefixes remained stable at three cutoffs after
+appending or perturbing later bars. Scanner output rounds continuous
+features, which can change inputs relative to full precision.
+
+The initial scanner results row takes Volume and RVOL from the snapshot
+and 18 other model inputs from history-derived features. A synthetic
+snapshot demonstrates that these two values can diverge. Volume field
+timestamps, subsequent ranking transformations and actual inference
+inputs have not been independently reconciled. This does not establish
+future-data leakage or its impact on predictions.
+
+The as-of helper accepts an interior date gap when the row minimum is
+met. Zero rolling volume and flat ranges can produce undefined ratios.
+A passing characterization test documents behavior, including limitations.
+The fixtures use weekdays and do not certify exchange session completeness.
+Only extracted computation bodies are evaluated. Breakout, ranking,
+models, external providers and historical datasets are outside this test.
+
+O8-B remains open for input provenance, missing-value handling,
+universe eligibility and historical isolation. No feature formula changes,
+dataset approval, model fitting, deployment or operational authorization.
