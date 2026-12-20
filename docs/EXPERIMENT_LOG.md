@@ -6603,3 +6603,35 @@ rule approval, capture binding and trusted receipt timing.
 Operational trust accepted: NO.
 Observation clock: NOT STARTED.
 Operational authorization: NO.
+
+
+## 2026-12-20 - O7-A offline OCSP verification
+
+Offline OCSP verification accepted.
+
+- Parent checkpoint: 9b2e5ed.
+- Existing timestamp and CRL verifier functions preserved.
+- Locally generated synthetic certificates and OCSP responses used.
+- Response signature and certificate identity checked.
+- Revoked, tampered, stale and expired responses rejected.
+- Signed production, update and expiry times checked.
+- Qualified FreeTSA certificate pins bound in a separate wrapper.
+- Local synthetic signer cannot satisfy qualified FreeTSA verification.
+- Targeted acceptance: 14/14 PASS.
+- Combined O7-O8 acceptance: 729/729 PASS.
+- No external OCSP or timestamp requests performed.
+
+Limitations:
+- Actual FreeTSA OCSP response compatibility remains unverified.
+- SHA-256 certificate identifiers and signed nextUpdate required.
+- Operational freshness threshold remains unapproved.
+- OCSP nonce binding is not established by this offline path.
+- OpenSSL wall-clock checks may restrict historical replay.
+- No current or contemporaneous operational revocation status certified.
+
+Remaining: integrated capture binding, trusted receipt timing,
+operational freshness rule and prospective evidence qualification.
+
+Operational trust accepted: NO.
+Observation clock: NOT STARTED.
+Operational authorization: NO.

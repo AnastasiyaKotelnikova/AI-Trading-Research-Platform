@@ -551,3 +551,8 @@ Signed timestamp accuracy extension accepted: 14/14 PASS. Combined O7-O8 accepta
 ## 2026-12-20 - O7-A CRL freshness verification
 
 Offline pinned-signer CRL freshness verification accepted: 14/14 PASS. Combined O7-O8 acceptance: 715/715. Operational freshness limit unapproved; OCSP and receipt timing remain pending. Operational authorization: NO.
+
+
+## 2026-12-20 - O7-A offline OCSP verification
+
+Offline OCSP verification accepted: 14/14 PASS. Combined O7-O8 acceptance: 729/729. Actual FreeTSA OCSP compatibility, operational freshness limits and capture timing remain pending. Operational authorization: NO.
