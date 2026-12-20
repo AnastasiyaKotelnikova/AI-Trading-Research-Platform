@@ -1423,3 +1423,9 @@ model_v33 preserved. No actual challenger fitted or selected. No registry change
 
 25 targeted synthetic checks passed across two local runs (13 earlier, 12 on retry). O9-D prohibited. O7 and O8 remain open for operational evaluation. No operational acceptance or observation start. See O9_OFFLINE_SAFETY.md.
 No training, predictions, replacement or registry changes.
+
+
+## O10-A through O10-G | Manual synthetic rehearsal
+
+27 new offline checks passed. Previous reported count 853 carried forward, total 880. No scheduler enabled. O9-D and unattended execution remain blocked. See O10_OFFLINE_AUTOMATION.md.
+No fitting, model execution or registry changes.

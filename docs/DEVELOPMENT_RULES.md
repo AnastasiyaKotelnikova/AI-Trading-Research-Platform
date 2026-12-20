@@ -1474,3 +1474,9 @@ Model changes require independent owner authorization. Fixture decisions grant n
 
 25 targeted synthetic checks passed across two local runs (13 earlier, 12 on retry). O9-D prohibited. O7 and O8 remain open for operational evaluation. No operational acceptance or observation start. See O9_OFFLINE_SAFETY.md.
 The offline profile grants no trading, broker, credential or network permission.
+
+
+## O10-A through O10-G | Manual synthetic rehearsal
+
+27 new offline checks passed. Previous reported count 853 carried forward, total 880. No scheduler enabled. O9-D and unattended execution remain blocked. See O10_OFFLINE_AUTOMATION.md.
+Synthetic review confers no scheduling, data, trading or model authority.

@@ -6753,3 +6753,9 @@ Parent a8ca032. Earlier acceptance counts carried forward. O8-G uses synthetic c
 
 25 targeted synthetic checks passed across two local runs (13 earlier, 12 on retry). O9-D prohibited. O7 and O8 remain open for operational evaluation. No operational acceptance or observation start. See O9_OFFLINE_SAFETY.md.
 Parent 7dc33d0. Prior 828 O7-O8 checks carried forward separately. Initial pending-cap fixture hit the duplicate-symbol guard. The corrected case uses two distinct synthetic symbols and verifies atomic rejection. No earlier passes repeated.
+
+
+## O10-A through O10-G | Manual synthetic rehearsal
+
+27 new offline checks passed. Previous reported count 853 carried forward, total 880. No scheduler enabled. O9-D and unattended execution remain blocked. See O10_OFFLINE_AUTOMATION.md.
+Parent 113f248. Manual fixture acceptance only. No prior suites repeated. Provider and model monitoring inputs are synthetic.

@@ -4339,3 +4339,9 @@ O8 remains open pending independent O7 disposition, eligible prospective evidenc
 
 25 targeted synthetic checks passed across two local runs (13 earlier, 12 on retry). O9-D prohibited. O7 and O8 remain open for operational evaluation. No operational acceptance or observation start. See O9_OFFLINE_SAFETY.md.
 Account isolation, independent shutdown and audit anchoring remain unverified. No paper or live execution.
+
+
+## O10-A through O10-G | Manual synthetic rehearsal
+
+27 new offline checks passed. Previous reported count 853 carried forward, total 880. No scheduler enabled. O9-D and unattended execution remain blocked. See O10_OFFLINE_AUTOMATION.md.
+O10 operational acceptance pending. OS isolation, real monitoring, recovery and authorization remain unverified. O7 and O8 operational prerequisites remain open.

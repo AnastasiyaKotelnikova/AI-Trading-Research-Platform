@@ -5493,3 +5493,9 @@ review_governance_fixture replays compare_three_fixtures and assess_governance. 
 
 25 targeted synthetic checks passed across two local runs (13 earlier, 12 on retry). O9-D prohibited. O7 and O8 remain open for operational evaluation. No operational acceptance or observation start. See O9_OFFLINE_SAFETY.md.
 Bounded fixture journals replay the dollar cap and committed halts. Mutations check the previous head inside the transaction.
+
+
+## O10-A through O10-G | Manual synthetic rehearsal
+
+27 new offline checks passed. Previous reported count 853 carried forward, total 880. No scheduler enabled. O9-D and unattended execution remain blocked. See O10_OFFLINE_AUTOMATION.md.
+Deterministic replay integrates O8-G and O9 recovery. Local report backups require retained inputs for replay.
