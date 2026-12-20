@@ -6515,3 +6515,35 @@ publication snapshots were not established.
 - Configuration frozen: NO.
 - Observation clock: NOT STARTED.
 - Operational authorization: NO.
+
+
+## 2026-12-20 - O7-A conditional FreeTSA trust policy
+
+Offline trust policy specification accepted.
+
+- Parent checkpoint: 4e666ee.
+- Policy: docs/O7_FREETSA_TRUST_POLICY_V1.json.
+- Policy fingerprint: 372b7bc32ac405ad283c8b2b915847a27795dd572da8a27cb6c58338a0f288da.
+- Owner-approved conditional provider acceptance.
+- FreeTSA remains independently operated but unaudited.
+- Maximum signed accuracy: 500 milliseconds.
+- Conservative truncation allowance: 1 millisecond.
+- Ten mandatory proof conditions.
+- Missing, invalid, uncertain or late evidence blocks acceptance.
+- Historical CRL evidence alone is insufficient.
+- Synthetic reference decision acceptance: 23/23 PASS.
+- Previous engineering acceptance: 664/664 PASS.
+- Combined O7-O8 engineering and specification acceptance: 687/687 PASS.
+- Existing cryptographic application modules unchanged.
+
+The test-only evaluator uses synthetic proof declarations.
+It does not independently verify actual evidence.
+
+Runtime signed-accuracy extraction, contemporaneous revocation,
+freshness rules and trusted receipt timing remain pending.
+
+Operational trust accepted: NO.
+Timestamp submission authorized: NO.
+Configuration frozen: NO.
+Observation clock: NOT STARTED.
+Operational authorization: NO.

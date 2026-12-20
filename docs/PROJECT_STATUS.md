@@ -6324,3 +6324,8 @@ Local V3 calendar binding accepted offline. Independent verification and operati
 ## 2026-12-20 - Official calendar and timestamp trust review
 
 Official NYSE reference reconciliation completed for the illustrative 480-session interval: 1440/1440 fields PASS. FreeTSA documentation review completed; provider remains provisional because independent audit and availability guarantees are absent. Operational authorization remains NO. See EXPERIMENT_LOG.md.
+
+
+## 2026-12-20 - O7-A conditional FreeTSA trust policy
+
+Conditional FreeTSA trust policy specification accepted: 23/23 synthetic cases PASS. Combined O7-O8 acceptance: 687/687. Runtime trust integration remains pending. Operational authorization: NO. See EXPERIMENT_LOG.md.

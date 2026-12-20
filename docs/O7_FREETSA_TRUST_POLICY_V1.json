@@ -1,0 +1,46 @@
+{
+  "availability_guaranteed": false,
+  "collection_authorized": false,
+  "conditional_provider_acceptance": true,
+  "digest_algorithm": "SHA256",
+  "execution_authorized": false,
+  "failure_disposition": "BLOCKED",
+  "independent_provider_audit": false,
+  "maximum_service_cost_usd": 0,
+  "observation_clock_started": false,
+  "operational_authorization": false,
+  "operational_trust_accepted": false,
+  "parent_git_checkpoint": "4e666ee",
+  "policy_fingerprint": "372b7bc32ac405ad283c8b2b915847a27795dd572da8a27cb6c58338a0f288da",
+  "provider": "FreeTSA",
+  "qualification_fingerprint": "786f68490ceab48466cd208d516a5bf9843d667666aac0b23c711f83042ce58b",
+  "required_proofs": [
+    "signature_verified",
+    "request_nonce_and_imprint_verified",
+    "pinned_signer_verified",
+    "capture_binding_verified",
+    "revocation_at_signing_verified",
+    "contemporaneous_revocation_verified",
+    "proof_inventory_preserved",
+    "capture_bounds_verified",
+    "receipt_arrival_bounds_verified",
+    "deadline_frozen"
+  ],
+  "revocation": {
+    "archived_crl_alone_sufficient": false,
+    "contemporaneous_status_required": true,
+    "prospective_freshness_rule_required": true
+  },
+  "runtime_integration_approved": false,
+  "scope": "OFFLINE_POLICY_SPECIFICATION_ONLY",
+  "timestamp_submission_authorized": false,
+  "timing": {
+    "conservative_bounds_required": true,
+    "maximum_signed_accuracy_ms": 500,
+    "ordering_assertion_relied_upon": false,
+    "retrospective_acceptance": false,
+    "signed_accuracy_required": true,
+    "truncation_allowance_ms": 1
+  },
+  "version": "O7-A-FREETSA-TRUST-V1"
+}
