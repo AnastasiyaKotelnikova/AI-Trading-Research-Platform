@@ -6456,3 +6456,62 @@ Offline calendar-binding integration: ACCEPTED.
 - Configuration frozen: NO.
 - Observation clock: NOT STARTED.
 - Operational authorization: NO.
+
+
+## 2026-12-20 - Official calendar and timestamp trust review
+
+Public-documentation research completed within owner authorization.
+
+### NYSE verification
+
+- Official reference interval: 2027-01-04 through 2028-11-28.
+- Independently constructed calendar reference reconciled locally.
+- Session dates: 480/480 PASS.
+- Opening timestamps: 480/480 PASS.
+- Closing timestamps: 480/480 PASS.
+- Scheduled holiday exclusions: 17.
+- Early closures: 3.
+- Total calendar fields reconciled: 1440/1440 PASS.
+
+Official sources reviewed on 2026-12-20:
+
+https://www.nyse.com/trade/hours-calendars
+
+https://ir.theice.com/press/news-details/2025/NYSE-Group-Announces-2026-2027-and-2028-Holiday-and-Early-Closings-Calendar/
+
+The reviewed interval is illustrative, not an approved O8 window.
+It overlaps the documented O7 evaluation interval.
+Actual evaluation calendars require reconfirmation before launch.
+Unexpected exchange closures remain outside this verification.
+
+### FreeTSA trust assessment
+
+Official service policy updated 2026-12-16:
+
+https://freetsa.org/freetsa.html
+
+Certification practice statement:
+
+https://www.freetsa.org/freetsa_cps.html
+
+- Public service cost: zero.
+- Published certificate file hashes match the existing qualification record.
+- Provider-declared UTC accuracy: plus or minus 500 milliseconds.
+- Certificate revocation information available through OCSP and CRL.
+- No independent third-party audit or formal conformity assessment.
+- No service-level availability guarantee.
+- FreeTSA remains a provisional external timestamp provider.
+- Operational timestamp trust acceptance remains pending.
+
+Source links and review date are recorded; immutable external
+publication snapshots were not established.
+
+### Disposition
+
+- Engineering acceptance remains 664/664 PASS.
+- Calendar reference reconciliation: 1440/1440 PASS.
+- No additional timestamp requests performed.
+- No economic, risk or statistical policy changes.
+- Configuration frozen: NO.
+- Observation clock: NOT STARTED.
+- Operational authorization: NO.
