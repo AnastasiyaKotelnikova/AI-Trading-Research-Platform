@@ -720,3 +720,13 @@ Next review the predictive diagnostics, independent holdout evidence,
 sample adequacy, decision margin and risk rules before design approval.
 O8-D remains blocked. No model access, training, collection, trading,
 deployment or observation start is authorized.
+
+## O8-C draft predictive diagnostics
+
+At parent 6861f3c, 24 new offline synthetic checks passed.
+Cumulative O8 engineering checks reached 167 and combined O7/O8 reached 532.
+See O8_C_PREDICTIVE_DIAGNOSTICS.md for target maturity, missingness,
+calibration, discrimination and limitations. Only fixture scores were used.
+Next review independent holdout evidence, adequacy, decision margins and
+risk rules. The design is a draft. Historical dataset approval remains
+withheld. No O8-D access, training, deployment, trading or observation start.
