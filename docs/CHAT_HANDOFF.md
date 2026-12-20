@@ -495,3 +495,15 @@ Use a fixture store ending by the cutoff. Later evidence is rejected.
 Portfolio drawdown, costs and comparisons remain unavailable pending verified
 interim valuations. O7-C operational review remains pending. No early stopping,
 optimization, extension, collection or execution authorized. Observation clock stopped.
+
+## O7-D offline extended coverage review
+
+Parent 4546428. Targeted synthetic acceptance 12/12 PASS. Cumulative O7 engineering 345/345.
+research_extended_review.review_extended uses O7-B replay through 2027-06-25.
+O7-C session accounting summarizes the first 60 and full 120 sessions.
+For complete inventories, O6 capture_coverage checks both raw thresholds
+(57 and 114). Unrecorded dates leave the joint result undetermined.
+The prefix describes this store and does not prove a contemporaneous interim review.
+Synthetic and quarantined records confer zero economic credit. No actual O7-D
+observation, portfolio assessment, operational collection, extension or execution
+is authorized by this check. The observation clock remains stopped.
