@@ -6635,3 +6635,36 @@ operational freshness rule and prospective evidence qualification.
 Operational trust accepted: NO.
 Observation clock: NOT STARTED.
 Operational authorization: NO.
+
+
+## 2026-12-20 - O7-A integrated timestamp trust review
+
+Offline timestamp trust integration accepted.
+
+- Parent checkpoint: 9e6b77b.
+- Existing capture binding functions preserved.
+- Authentic archived FreeTSA receipt and synthetic SQLite chain reused.
+- Signed metadata verified against reconstructed capture evidence.
+- Timing declarations bound to the query, reply and capture digest.
+- Conservative receipt-time reference boundaries calculated.
+- CRL and OCSP verification paths connected.
+- Missing evidence blocks the trust review.
+- Invalid timing and stale revocation evidence rejected.
+- Targeted acceptance: 16/16 PASS.
+- Combined O7-O8 engineering and specification acceptance: 745/745 PASS.
+- No new external timestamp or OCSP requests.
+
+Limitations:
+- Successful orchestration used a substituted upstream synthetic
+  binding report and deliberately broad synthetic CRL freshness limit.
+- Actual positive operational timing evidence was not established.
+- Actual FreeTSA OCSP response compatibility remains unverified.
+- Operational freshness thresholds remain unapproved.
+- Independently verified capture and receipt timing remain pending.
+- FreeTSA remains conditionally accepted but unaudited.
+
+Offline trust integration is complete within the tested scope.
+No operational trust verdict has been issued.
+
+Observation clock: NOT STARTED.
+Operational authorization: NO.
