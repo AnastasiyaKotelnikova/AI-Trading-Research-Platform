@@ -6329,3 +6329,8 @@ Official NYSE reference reconciliation completed for the illustrative 480-sessio
 ## 2026-12-20 - O7-A conditional FreeTSA trust policy
 
 Conditional FreeTSA trust policy specification accepted: 23/23 synthetic cases PASS. Combined O7-O8 acceptance: 687/687. Runtime trust integration remains pending. Operational authorization: NO. See EXPERIMENT_LOG.md.
+
+
+## 2026-12-20 - O7-A signed timestamp accuracy
+
+Signed timestamp accuracy extension accepted: 14/14 PASS. Combined O7-O8 acceptance: 701/701. Archived proof confirmed 500 ms signed accuracy and a 501 ms conservative uncertainty bound. Contemporaneous revocation and trusted receipt timing pending. Operational authorization: NO.

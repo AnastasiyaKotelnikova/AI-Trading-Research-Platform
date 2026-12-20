@@ -154,3 +154,158 @@ def verify_qualified_timestamp(*, expected_sha256, query, reply, fixture_mode=Fa
         "execution_authorized": False,
         "observation_clock_started": False,
     }
+
+
+
+TRUST_POLICY_V1 = (
+    "372b7bc32ac405ad283c8b2b915847a277"
+    "95dd572da8a27cb6c58338a0f288da"
+)
+
+
+def _validate_trust_policy_v1(policy):
+    from app.research_prospective_protocol import (
+        protocol_fingerprint
+    )
+
+    if type(policy) is not dict:
+        raise ValueError("Missing trust policy")
+
+    payload = {
+        key: value for key, value in policy.items()
+        if key != "policy_fingerprint"
+    }
+
+    if (
+        policy.get("policy_fingerprint") != TRUST_POLICY_V1
+        or protocol_fingerprint(payload) != TRUST_POLICY_V1
+    ):
+        raise ValueError("Trust policy fingerprint mismatch")
+
+
+def _signed_accuracy_metadata(details):
+    """Interpret bounded OpenSSL timestamp display fields.
+
+    This parser alone does not establish signature validity.
+    """
+    rows = re.findall(
+        r"^Accuracy: ([^\r\n]+)$",
+        details,
+        re.MULTILINE
+    )
+
+    if len(rows) != 1:
+        raise ValueError("Missing or ambiguous signed accuracy")
+
+    value = r"(unspecified|0x[0-9A-Fa-f]{1,8})"
+
+    match = re.fullmatch(
+        value + r" seconds, "
+        + value + r" millis, "
+        + value + r" micros",
+        rows[0]
+    )
+
+    if match is None:
+        raise ValueError("Unsupported signed accuracy format")
+
+    seconds, millis, micros = (
+        0 if part == "unspecified" else int(part, 16)
+        for part in match.groups()
+    )
+
+    if millis > 999 or micros > 999:
+        raise ValueError("Invalid signed accuracy component")
+
+    total_us = (
+        seconds * 1000000
+        + millis * 1000
+        + micros
+    )
+
+    if not 0 < total_us <= 500000:
+        raise ValueError("Signed accuracy outside approved bound")
+
+    accuracy_ms = (total_us + 999) // 1000
+
+    if re.findall(
+        r"^Ordering: ([^\r\n]+)$",
+        details,
+        re.MULTILINE
+    ) != ["no"]:
+        raise ValueError("Unsupported ordering profile")
+
+    signed_at = _signed_time(details)
+
+    if signed_at.microsecond % 1000 != 0:
+        raise ValueError("Unsupported timestamp precision")
+
+    return {
+        "signed_timestamp_utc": signed_at.isoformat(),
+        "signed_accuracy_us": total_us,
+        "signed_accuracy_ms": accuracy_ms,
+        "conservative_uncertainty_ms": accuracy_ms + 1,
+        "ordering_asserted": False
+    }
+
+
+def verify_qualified_timestamp_metadata(
+    *, policy, expected_sha256, query, reply,
+    fixture_mode=False
+):
+    """Verify archived qualified proof before accepting signed metadata."""
+    from app.research_prospective_protocol import (
+        protocol_fingerprint
+    )
+
+    if fixture_mode is not True:
+        raise PermissionError("Synthetic fixture mode required")
+
+    _validate_trust_policy_v1(policy)
+
+    verified = verify_qualified_timestamp(
+        expected_sha256=expected_sha256,
+        query=query,
+        reply=reply,
+        fixture_mode=True
+    )
+
+    if (
+        verified["external_timestamp_verified"] is not True
+        or verified["qualified_signer_verified"] is not True
+        or verified["query_sha256"] != sha256(query).hexdigest()
+        or verified["reply_sha256"] != sha256(reply).hexdigest()
+    ):
+        raise ValueError("Timestamp verification binding mismatch")
+
+    exe = _openssl()
+
+    with TemporaryDirectory() as folder:
+        (Path(folder) / "reply.tsr").write_bytes(reply)
+
+        details = _check(
+            exe, folder,
+            "ts", "-reply", "-in", "reply.tsr", "-text"
+        ).decode("ascii").replace("\r\n", "\n")
+
+    metadata = _signed_accuracy_metadata(details)
+
+    if (
+        metadata["signed_timestamp_utc"]
+        != verified["signed_timestamp_utc"]
+    ):
+        raise ValueError("Signed timestamp metadata mismatch")
+
+    result = {
+        **verified,
+        **metadata,
+        "trust_policy": TRUST_POLICY_V1,
+        "signed_metadata_verified": True,
+        "current_revocation_certified": False,
+        "capture_timing_verified": False,
+        "operational_trust_accepted": False,
+        "operational_authorization": False
+    }
+
+    result["report_fingerprint"] = protocol_fingerprint(result)
+    return result

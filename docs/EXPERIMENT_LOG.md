@@ -6547,3 +6547,32 @@ Timestamp submission authorized: NO.
 Configuration frozen: NO.
 Observation clock: NOT STARTED.
 Operational authorization: NO.
+
+
+## 2026-12-20 - O7-A signed timestamp accuracy
+
+Offline signed timestamp accuracy integration accepted.
+
+- Parent checkpoint: bc85554.
+- Existing verifier preserved through additive extension.
+- Approved trust policy fingerprint enforced.
+- Cryptographic verification precedes signed metadata acceptance.
+- Original archived FreeTSA synthetic proof reused.
+- Signed accuracy: 500 milliseconds.
+- Conservative uncertainty: 501 milliseconds.
+- Missing or invalid accuracy rejected.
+- Unsupported ordering and timestamp precision rejected.
+- Wrong timestamp imprint and altered trust policy rejected.
+- Fixture-only operation enforced.
+- Targeted acceptance: 14/14 PASS.
+- Combined O7-O8 acceptance: 701/701 PASS.
+- Initial test fixture newline formatting corrected.
+- No new external timestamp requests.
+
+Contemporaneous revocation, capture binding and trusted
+receipt timing remain pending integration.
+
+Historical CRL validation is not current revocation certification.
+Operational trust accepted: NO.
+Observation clock: NOT STARTED.
+Operational authorization: NO.
