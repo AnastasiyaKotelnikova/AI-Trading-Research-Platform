@@ -6668,3 +6668,44 @@ No operational trust verdict has been issued.
 
 Observation clock: NOT STARTED.
 Operational authorization: NO.
+
+
+## 2026-12-20 - O7-A FreeTSA OCSP Version 2
+
+Provider-specific OCSP compatibility amendment accepted.
+
+- Parent checkpoint: 78b69bd.
+- Version 2 fingerprint: b7b83c3ede6c2b4759002bb04446f9817140dc3e3906497945d2172c0571d2bf.
+- Parent trust policy and strict nextUpdate path preserved.
+- Approved maximum signed status age: 60 seconds.
+- Missing nextUpdate accepted only under the Version 2 path.
+- Signed producedAt and thisUpdate required.
+- Cryptographic signer, certificate identity and status checks retained.
+- Targeted synthetic acceptance: 14/14 PASS.
+- Combined O7-O8 acceptance: 759/759 PASS.
+
+Actual preserved FreeTSA response:
+
+- Provider compatibility: PASS.
+- Signed status age at recorded receipt: 0 seconds.
+- Signed production age at recorded receipt: 0 seconds.
+- nextUpdate: absent.
+- Original one-request qualification preserved.
+- Additional external requests: NONE.
+
+Public qualification evidence archive:
+
+tests/fixtures/o7_freetsa/OCSP_QUALIFICATION_PROOF.zip
+
+SHA256: 73c7c06dcb47ce4f543ec43ece0418ddb18fcf3a65b6443cac9089ac3061fe43
+
+Limitations:
+- No independently certified receipt clock.
+- No signed expiry or request-specific nonce binding.
+- Historical replay remains subject to OpenSSL wall-clock constraints.
+- Version 2 integration into capture trust review remains pending.
+- No current operational revocation status certified.
+
+Operational trust accepted: NO.
+Observation clock: NOT STARTED.
+Operational authorization: NO.

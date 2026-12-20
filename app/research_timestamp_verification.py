@@ -679,3 +679,229 @@ def verify_qualified_ocsp_freshness(
     result["report_fingerprint"] = protocol_fingerprint(result)
 
     return result
+
+
+
+TRUST_POLICY_V2 = "b7b83c3ede6c2b4759002bb04446f9817140dc3e3906497945d2172c0571d2bf"
+
+
+def _validate_trust_policy_v2(parent_policy, amendment):
+    from app.research_prospective_protocol import protocol_fingerprint
+
+    _validate_trust_policy_v1(parent_policy)
+
+    if type(amendment) is not dict:
+        raise ValueError("Missing Version 2 trust amendment")
+
+    payload = {
+        key: value for key, value in amendment.items()
+        if key != "policy_fingerprint"
+    }
+
+    if (
+        amendment.get("policy_fingerprint") != TRUST_POLICY_V2
+        or protocol_fingerprint(payload) != TRUST_POLICY_V2
+        or amendment["parent_policy_fingerprint"] != TRUST_POLICY_V1
+    ):
+        raise ValueError("Version 2 trust policy mismatch")
+
+
+def _verify_ocsp_without_next_update_fixture(
+    *, parent_policy, amendment, ca, certificate,
+    response, reference_utc, fixture_mode=False
+):
+    from datetime import datetime, timezone
+
+    if fixture_mode is not True:
+        raise PermissionError("Synthetic fixture mode required")
+
+    _validate_trust_policy_v2(parent_policy, amendment)
+
+    for blob in (ca, certificate, response):
+        if type(blob) is not bytes or not 0 < len(blob) <= 1048576:
+            raise ValueError("Invalid OCSP evidence bytes")
+
+    if type(reference_utc) is not str:
+        raise ValueError("Invalid reference time")
+
+    try:
+        reference = datetime.strptime(
+            reference_utc, "%Y-%m-%dT%H:%M:%SZ"
+        ).replace(tzinfo=timezone.utc)
+    except ValueError as error:
+        raise ValueError("Invalid reference time") from error
+
+    if reference.strftime("%Y-%m-%dT%H:%M:%SZ") != reference_utc:
+        raise ValueError("Noncanonical reference time")
+
+    exe = _openssl()
+
+    with TemporaryDirectory() as folder:
+        root = Path(folder)
+
+        (root / "ca.pem").write_bytes(ca)
+        (root / "tsa.crt").write_bytes(certificate)
+        (root / "response.der").write_bytes(response)
+
+        _check(
+            exe, folder,
+            "verify",
+            "-attime", str(int(reference.timestamp())),
+            "-no-CApath", "-no-CAstore",
+            "-CAfile", "ca.pem",
+            "-purpose", "timestampsign",
+            "tsa.crt"
+        )
+
+        # The CLI limit is only an additional bounded historical
+        # replay constraint. The approved 60-second decision limit
+        # is enforced below against the supplied reference instant.
+        result = subprocess.run(
+            [
+                exe, "ocsp",
+                "-respin", "response.der",
+                "-issuer", "ca.pem",
+                "-sha256", "-cert", "tsa.crt",
+                "-CAfile", "ca.pem",
+                "-no-CApath", "-no-CAstore",
+                "-no_nonce",
+                "-resp_text",
+                "-attime", str(int(reference.timestamp())),
+                "-validity_period", "0",
+                "-status_age", str(
+                    amendment["historical_replay_cli_maximum_age_seconds"]
+                )
+            ],
+            cwd=folder,
+            capture_output=True,
+            stdin=subprocess.DEVNULL,
+            timeout=20,
+            check=False
+        )
+
+        if (
+            result.returncode != 0
+            or result.stderr.strip() != b"Response verify OK"
+        ):
+            raise ValueError("OCSP cryptographic verification failed")
+
+        text = result.stdout.decode("ascii").replace("\r\n", "\n")
+
+    checks = (
+        (r"^    OCSP Response Status: (.+)$", "successful (0x0)"),
+        (r"^      Hash Algorithm: (.+)$", "sha256"),
+        (r"^    Cert Status: (.+)$", "good"),
+        (r"^tsa\.crt: (.+)$", "good")
+    )
+
+    for pattern, expected in checks:
+        if re.findall(pattern, text, re.MULTILINE) != [expected]:
+            raise ValueError("OCSP identity or status mismatch")
+
+    if len(re.findall(
+        r"^    Certificate ID:$",
+        text, re.MULTILINE
+    )) != 1:
+        raise ValueError("Ambiguous OCSP certificate inventory")
+
+    if re.search(r"^\s*Next Update:", text, re.MULTILINE):
+        raise ValueError("Use the strict nextUpdate verification path")
+
+    times = {}
+
+    for field in ("Produced At", "This Update"):
+        matches = re.findall(
+            rf"^    {field}: ([^\r\n]+)$",
+            text, re.MULTILINE
+        )
+
+        if len(matches) != 1:
+            raise ValueError("Missing signed OCSP time field")
+
+        try:
+            times[field] = datetime.strptime(
+                matches[0], "%b %d %H:%M:%S %Y GMT"
+            ).replace(tzinfo=timezone.utc)
+        except ValueError as error:
+            raise ValueError("Invalid OCSP time") from error
+
+    issued = times["This Update"]
+    produced = times["Produced At"]
+
+    if not issued <= produced <= reference:
+        raise ValueError("Future-dated or inconsistent OCSP status")
+
+    status_age = int((reference - issued).total_seconds())
+    produced_age = int((reference - produced).total_seconds())
+
+    limit = amendment["maximum_status_age_seconds"]
+
+    if not (
+        0 <= status_age <= limit
+        and 0 <= produced_age <= limit
+    ):
+        raise ValueError("Approved 60-second freshness limit exceeded")
+
+    return {
+        "scope": "OFFLINE_OCSP_V2_QUALIFICATION_ONLY",
+        "response_sha256": sha256(response).hexdigest(),
+        "ca_sha256": sha256(ca).hexdigest(),
+        "certificate_sha256": sha256(certificate).hexdigest(),
+        "reference_utc": reference_utc,
+        "produced_at": produced.isoformat(),
+        "this_update": issued.isoformat(),
+        "next_update": None,
+        "status_age_seconds": status_age,
+        "produced_age_seconds": produced_age,
+        "maximum_age_seconds": limit,
+        "signed_expiry_established": False,
+        "request_nonce_binding_established": False,
+        "certificate_status_at_reference_verified": True,
+        "current_revocation_certified": False,
+        "contemporaneous_revocation_verified": False,
+        "operational_trust_accepted": False,
+        "operational_authorization": False,
+        "observation_clock_started": False
+    }
+
+
+def verify_qualified_ocsp_without_next_update_v2(
+    *, parent_policy, amendment, response,
+    expected_response_sha256, reference_utc,
+    fixture_mode=False
+):
+    from app.research_prospective_protocol import protocol_fingerprint
+
+    if fixture_mode is not True:
+        raise PermissionError("Synthetic fixture mode required")
+
+    _validate_trust_policy_v2(parent_policy, amendment)
+
+    if (
+        type(response) is not bytes
+        or not 0 < len(response) <= 1048576
+        or sha256(response).hexdigest() != expected_response_sha256
+    ):
+        raise ValueError("OCSP response anchor mismatch")
+
+    archive = PROOF.read_bytes()
+
+    if sha256(archive).hexdigest() != ARCHIVE_SHA256:
+        raise ValueError("Unrecognized qualification archive")
+
+    with ZipFile(BytesIO(archive)) as source:
+        result = _verify_ocsp_without_next_update_fixture(
+            parent_policy=parent_policy,
+            amendment=amendment,
+            ca=source.read("ca.pem"),
+            certificate=source.read("tsa.crt"),
+            response=response,
+            reference_utc=reference_utc,
+            fixture_mode=True
+        )
+
+    result["trust_policy"] = TRUST_POLICY_V2
+    result["parent_trust_policy"] = TRUST_POLICY_V1
+    result["report_fingerprint"] = protocol_fingerprint(result)
+
+    return result

@@ -1,0 +1,22 @@
+{
+  "allow_absent_next_update": true,
+  "collection_authorized": false,
+  "execution_authorized": false,
+  "historical_replay_cli_maximum_age_seconds": 86400,
+  "independent_provider_audit": false,
+  "maximum_status_age_seconds": 60,
+  "observation_clock_started": false,
+  "operational_authorization": false,
+  "operational_trust_accepted": false,
+  "parent_policy_fingerprint": "372b7bc32ac405ad283c8b2b915847a27795dd572da8a27cb6c58338a0f288da",
+  "policy_fingerprint": "b7b83c3ede6c2b4759002bb04446f9817140dc3e3906497945d2172c0571d2bf",
+  "provider": "FreeTSA",
+  "request_nonce_binding_established": false,
+  "scope": "OFFLINE_PROVIDER_SPECIFIC_AMENDMENT_ONLY",
+  "signed_expiry_established": false,
+  "signed_produced_at_required": true,
+  "signed_this_update_required": true,
+  "strict_next_update_path_preserved": true,
+  "timestamp_submission_authorized": false,
+  "version": "O7-A-FREETSA-TRUST-V2"
+}
