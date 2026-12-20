@@ -6032,3 +6032,24 @@ Observation clock remains stopped.
 ## 2026-12-19 - O7-A bounded SEC compression ingress
 
 Measured SEC probe (3 issuers): 71,288 wire bytes / 516,804 decoded bytes, 86.21% reduction; no bulk archive downloaded. Offline compressed-evidence acceptance 7/7 PASS; distinct O7-A 205/205. Prior suites not repeated. Existing O6 fingerprints verified; no further network, collection, strategy execution or training.
+
+
+## O7-A Quarantine Engineering Acceptance - 296/296
+
+Offline synthetic quarantine engineering accepted.
+
+- Cumulative targeted acceptance: 296/296 PASS.
+- Versioned configuration amendment verified.
+- Original frozen configuration preserved.
+- Transactional quarantine capture and deterministic replay accepted.
+- Legacy capture-workflow evaluation rejection accepted.
+- Direct prospective evaluation quarantine rejection accepted.
+- Quarantined evidence is not an economically valid observation.
+- Independent identity and corporate-action completeness remain blocked.
+- Operational authorization: NO.
+- Observation clock: NOT STARTED.
+
+Permanent acceptance record:
+docs/O7_A_QUARANTINE_ACCEPTANCE.md
+
+Offline quarantine engineering acceptance complete. Operational readiness remains blocked.

@@ -4790,3 +4790,24 @@ Reuse the existing Alpaca provider and capture workflow. One acquisition plan an
 ## 2026-12-19 - O7-A bounded SEC compression ingress
 
 O7-A measured SEC gzip transfer reduction was 86.21% over three sample issuers. Existing original-byte ingress and replay extended for bounded gzip evidence; preserve FF12 and O6. Real full coverage and operational readiness remain unverified.
+
+
+## O7-A Quarantine Engineering Acceptance - 296/296
+
+Offline synthetic quarantine engineering accepted.
+
+- Cumulative targeted acceptance: 296/296 PASS.
+- Versioned configuration amendment verified.
+- Original frozen configuration preserved.
+- Transactional quarantine capture and deterministic replay accepted.
+- Legacy capture-workflow evaluation rejection accepted.
+- Direct prospective evaluation quarantine rejection accepted.
+- Quarantined evidence is not an economically valid observation.
+- Independent identity and corporate-action completeness remain blocked.
+- Operational authorization: NO.
+- Observation clock: NOT STARTED.
+
+Permanent acceptance record:
+docs/O7_A_QUARANTINE_ACCEPTANCE.md
+
+Offline quarantine engineering acceptance complete. Operational readiness remains blocked.

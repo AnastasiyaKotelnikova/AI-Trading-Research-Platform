@@ -87,6 +87,13 @@ def prepare_prospective_evaluation(
 
         record = envelope["payload"]
 
+        if record["provider_provenance"] == (
+            "SYNTHETIC_QUARANTINE_CAPTURE_V1"
+        ):
+            raise PermissionError(
+                "Quarantined evidence cannot enter economic evaluation"
+            )
+
         session = record["session"]
 
         action_status = record["corporate_action_status"]
