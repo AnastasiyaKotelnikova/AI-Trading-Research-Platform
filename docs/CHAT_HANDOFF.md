@@ -668,3 +668,30 @@ certification. Non-liquidity features are compared, not regenerated.
 The review has no production call site. No operational, predictive or
 training authorization. Preserve model_v33 and reserved evaluation data.
 O8-B remains open for dataset eligibility and historical isolation.
+
+## O8-B Dataset Eligibility Assessment
+
+Offline dataset eligibility and leakage assessment completed.
+
+O8 engineering acceptance 80/80.
+Combined O7 and O8 engineering acceptance 445/445.
+
+Accepted synthetic evidence covers label reconciliation,
+feature consistency and prediction input integrity.
+
+Historical dataset approval for retraining is withheld.
+
+Outstanding limitations include historical outcome filtering,
+label isolation, point-in-time universe coverage, original
+dataset reproducibility and independent validation.
+
+Permanent assessment in docs/O8_B_DATASET_ELIGIBILITY.md.
+
+Next roadmap objective is O8-C chronological independent
+validation design, limited to offline preparation.
+
+Preserve model_v33, the registry, historical datasets,
+reserved evaluation data and protected working sources.
+
+No operational authorization is granted.
+The observation clock remains stopped.
