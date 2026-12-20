@@ -6354,3 +6354,8 @@ Integrated offline timestamp trust review accepted: 16/16 PASS. Combined O7-O8 a
 ## 2026-12-20 - O7-A FreeTSA OCSP Version 2
 
 FreeTSA OCSP Version 2 accepted under the approved 60-second status-age limit. Targeted acceptance: 14/14 PASS. Combined O7-O8 acceptance: 759/759. Authentic preserved response compatibility verified. Capture integration and trusted timing remain pending. Operational authorization: NO.
+
+
+## 2026-12-20 - O7-A Version 2 capture trust integration
+
+FreeTSA Version 2 offline capture trust integration accepted: 14/14 PASS. Combined O7-O8 acceptance: 773/773. Provider-specific 60-second OCSP protection integrated. Independent capture and receipt timing assurance remains pending. Operational authorization: NO. See EXPERIMENT_LOG.md.

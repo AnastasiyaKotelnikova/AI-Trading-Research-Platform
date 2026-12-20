@@ -396,3 +396,138 @@ def review_trust_bound_capture(
     result["report_fingerprint"] = protocol_fingerprint(result)
 
     return result
+
+
+
+def review_trust_bound_capture_v2(
+    *, parent_policy, amendment, path,
+    expected_snapshot_fingerprint,
+    expected_head_fingerprint,
+    expected_binding_sha256,
+    qualified_freetsa_proof,
+    timing=None, expected_timing=None,
+    revocation_evidence=None, expected_revocation=None,
+    revocation_bytes=None,
+    fixture_mode=False
+):
+    """Synthetic capture-bound review using the explicit V2 OCSP profile."""
+    from app.research_timestamp_verification import (
+        _validate_trust_policy_v2,
+        verify_qualified_ocsp_without_next_update_v2,
+        TRUST_POLICY_V1, TRUST_POLICY_V2
+    )
+
+    if fixture_mode is not True:
+        raise PermissionError("Synthetic fixture mode required")
+
+    _validate_trust_policy_v2(parent_policy, amendment)
+
+    bound = verify_qualified_binding_metadata(
+        policy=parent_policy,
+        path=path,
+        expected_snapshot_fingerprint=expected_snapshot_fingerprint,
+        expected_head_fingerprint=expected_head_fingerprint,
+        expected_binding_sha256=expected_binding_sha256,
+        qualified_freetsa_proof=qualified_freetsa_proof,
+        fixture_mode=True
+    )
+
+    if (
+        bound["synthetic_binding_verified"] is not True
+        or bound["binding_sha256"] != expected_binding_sha256
+    ):
+        raise ValueError("Capture binding not verified")
+
+    result = {
+        **{key: False for key in AUTHORIZATION_FIELDS},
+        "scope": "SYNTHETIC_TRUST_REVIEW_V2_ONLY",
+        "trust_policy": TRUST_POLICY_V2,
+        "parent_trust_policy": TRUST_POLICY_V1,
+        "binding_report": bound,
+        "fixture_decision": "BLOCKED",
+        "reasons": [],
+        "timing": None,
+        "revocation_reports": [],
+        "signed_expiry_established": False,
+        "request_nonce_binding_established": False,
+        "trusted_timestamp_established": False,
+        "capture_timing_verified": False,
+        "current_revocation_certified": False,
+        "operational_trust_accepted": False,
+        "operational_authorization": False,
+        "observation_clock_started": False
+    }
+
+    if timing is None or expected_timing is None:
+        result["reasons"].append("MISSING_TIMING_EVIDENCE")
+
+    if (
+        revocation_evidence is None
+        or expected_revocation is None
+        or revocation_bytes is None
+    ):
+        result["reasons"].append("MISSING_REVOCATION_EVIDENCE")
+
+    if result["reasons"]:
+        result["report_fingerprint"] = protocol_fingerprint(result)
+        return result
+
+    window = _synthetic_timing_window(bound, timing, expected_timing)
+    metadata = bound["external_timestamp"]
+
+    if (
+        type(revocation_evidence) is not dict
+        or set(revocation_evidence) != {
+            "method", "trust_policy", "binding_sha256",
+            "reply_sha256", "proof_sha256"
+        }
+        or protocol_fingerprint(revocation_evidence)
+        != expected_revocation
+        or revocation_evidence["method"]
+        != "OCSP_WITHOUT_NEXT_UPDATE_V2"
+        or revocation_evidence["trust_policy"] != TRUST_POLICY_V2
+        or revocation_evidence["binding_sha256"]
+        != bound["binding_sha256"]
+        or revocation_evidence["reply_sha256"]
+        != metadata["reply_sha256"]
+    ):
+        raise ValueError("Invalid Version 2 revocation evidence binding")
+
+    reports = []
+
+    for reference in window["reference_instants"]:
+        report = verify_qualified_ocsp_without_next_update_v2(
+            parent_policy=parent_policy,
+            amendment=amendment,
+            response=revocation_bytes,
+            expected_response_sha256=revocation_evidence["proof_sha256"],
+            reference_utc=reference,
+            fixture_mode=True
+        )
+
+        if (
+            report.get("certificate_status_at_reference_verified") is not True
+            or report.get("trust_policy") != TRUST_POLICY_V2
+            or report.get("reference_utc") != reference
+            or report.get("response_sha256")
+            != revocation_evidence["proof_sha256"]
+            or report.get("signed_expiry_established") is not False
+            or report.get("request_nonce_binding_established") is not False
+            or type(report.get("status_age_seconds")) is not int
+            or type(report.get("produced_age_seconds")) is not int
+            or not 0 <= report["status_age_seconds"] <= 60
+            or not 0 <= report["produced_age_seconds"] <= 60
+            or report.get("operational_authorization") is not False
+        ):
+            raise ValueError("Version 2 revocation reference unconfirmed")
+
+        reports.append(report)
+
+    result["timing"] = window
+    result["timing_evidence"] = expected_timing
+    result["revocation_evidence"] = expected_revocation
+    result["revocation_reports"] = reports
+    result["fixture_decision"] = "SYNTHETIC_ELIGIBLE"
+    result["report_fingerprint"] = protocol_fingerprint(result)
+
+    return result

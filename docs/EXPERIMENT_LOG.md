@@ -6709,3 +6709,35 @@ Limitations:
 Operational trust accepted: NO.
 Observation clock: NOT STARTED.
 Operational authorization: NO.
+
+
+## 2026-12-20 - O7-A Version 2 capture trust integration
+
+Offline Version 2 capture trust integration accepted.
+
+- Parent Git checkpoint: f011ee4.
+- Version 2 trust policy fingerprint:
+  b7b83c3ede6c2b4759002bb04446f9817140dc3e3906497945d2172c0571d2bf.
+- Existing Version 1 capture review preserved.
+- Provider-specific OCSP without nextUpdate integrated.
+- Maximum approved status age: 60 seconds.
+- Conservative receipt-bound verification enforced.
+- Timestamp binding, response and policy fingerprints verified.
+- Missing, substituted, stale or unconfirmed evidence rejected.
+- No fallback that bypasses Version 2 protections.
+- Targeted integration acceptance: 14/14 PASS.
+- Combined O7-O8 acceptance: 773/773 PASS.
+- Previous acceptance suites not repeated.
+- No additional external requests.
+
+Archived provider compatibility applies to the preserved response
+at its recorded local receipt reference. It does not certify current
+revocation status or independently establish receipt timing.
+
+Positive integration acceptance uses synthetic timing evidence.
+Independent capture and receipt timing assurance remains pending.
+
+Operational timestamp trust: NOT ACCEPTED.
+Configuration frozen for prospective launch: NO.
+Observation clock: NOT STARTED.
+Operational authorization: NO.
