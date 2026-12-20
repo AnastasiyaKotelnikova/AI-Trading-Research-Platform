@@ -6415,3 +6415,23 @@ docs/O8_D_VALIDATION_POLICY_V3.json
 
 Calibration evidence and engineering acceptance:
 docs/O8_D_STATISTICAL_CALIBRATION_ACCEPTANCE.md
+
+
+## 2026-12-20 - O8-D bounded exchange calendar
+
+Offline bounded XNYS calendar engineering: ACCEPTED.
+
+- Parent checkpoint: 3b003f2.
+- Calendar dependency: exchange_calendars 4.13.3.
+- Default coverage was insufficient for the illustrative 480-session horizon.
+- Explicit calendar bounds implemented in the existing module.
+- Session inventory, opening and closing times, early closures and label maturity checked.
+- Existing calendar functions preserved.
+- Targeted acceptance: 14/14 PASS.
+- Cumulative O7-O8 engineering: 650/650 PASS.
+- Version 3 statistical, economic and risk policies unchanged.
+- Independent exchange-calendar accuracy remains unverified.
+- Operational evaluation-gate integration remains pending.
+- Illustrative dates are not approved evaluation dates.
+- Observation clock: NOT STARTED.
+- Operational authorization: NO.

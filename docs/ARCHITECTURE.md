@@ -5471,3 +5471,8 @@ docs/O8_D_VALIDATION_POLICY_V3.json
 
 Calibration evidence and engineering acceptance:
 docs/O8_D_STATISTICAL_CALIBRATION_ACCEPTANCE.md
+
+
+## 2026-12-20 - O8-D bounded exchange calendar
+
+Existing exchange-calendar module now provides additive explicitly bounded schedule construction and validation. Legacy functions are preserved. Operational binding remains pending.

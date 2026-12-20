@@ -242,3 +242,68 @@ def run_exchange_portfolio(
     result["calendar_verified"] = True
 
     return result
+
+
+
+def get_bounded_exchange_schedule(start, end):
+    """Construct explicit local calendar metadata.
+
+    Both boundaries must be exchange sessions.
+    This does not establish independent exchange accuracy
+    or authorize an operational evaluation schedule.
+    """
+    start_date = canonical_date(start)
+    end_date = canonical_date(end)
+
+    if start_date >= end_date:
+        raise ValueError("Invalid bounded schedule range")
+
+    calendar = xcals.get_calendar(
+        EXCHANGE,
+        start=start,
+        end=end,
+    )
+
+    sessions = calendar.sessions
+
+    if (
+        not len(sessions)
+        or sessions[0].date() != start_date
+        or sessions[-1].date() != end_date
+    ):
+        raise ValueError("Boundaries must be exchange sessions")
+
+    def utc_stamp(value):
+        return value.tz_convert("UTC").isoformat().replace(
+            "+00:00", "Z"
+        )
+
+    return tuple(
+        {
+            "session": session.date().isoformat(),
+            "open_at": utc_stamp(calendar.session_open(session)),
+            "close_at": utc_stamp(calendar.session_close(session)),
+        }
+        for session in sessions
+    )
+
+
+def validate_bounded_exchange_schedule(schedule, start, end):
+    """Reject altered, incomplete or unordered schedule metadata."""
+    if type(schedule) not in (list, tuple):
+        raise ValueError("Invalid schedule inventory")
+
+    expected = get_bounded_exchange_schedule(start, end)
+
+    for row in schedule:
+        if (
+            type(row) is not dict
+            or set(row) != {"session", "open_at", "close_at"}
+            or any(type(value) is not str for value in row.values())
+        ):
+            raise ValueError("Invalid schedule fields")
+
+    if tuple(schedule) != expected:
+        raise ValueError("Bounded exchange schedule mismatch")
+
+    return expected

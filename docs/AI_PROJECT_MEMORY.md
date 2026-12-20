@@ -4906,3 +4906,8 @@ docs/O8_D_VALIDATION_POLICY_V3.json
 
 Calibration evidence and engineering acceptance:
 docs/O8_D_STATISTICAL_CALIBRATION_ACCEPTANCE.md
+
+
+## 2026-12-20 - O8-D bounded exchange calendar
+
+Bounded XNYS calendar extension accepted offline: 14/14 PASS. Cumulative engineering: 650/650. See EXPERIMENT_LOG.md for evidence and limitations.
