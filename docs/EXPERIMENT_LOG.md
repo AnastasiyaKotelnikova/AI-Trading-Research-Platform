@@ -6576,3 +6576,30 @@ Historical CRL validation is not current revocation certification.
 Operational trust accepted: NO.
 Observation clock: NOT STARTED.
 Operational authorization: NO.
+
+
+## 2026-12-20 - O7-A CRL freshness verification
+
+Offline CRL freshness verification accepted.
+
+- Parent checkpoint: 69541dd.
+- Existing verifier functions preserved.
+- Qualification archive and trust policy bound.
+- Caller-supplied CRL bytes fingerprinted.
+- CRL validity window and synthetic freshness limit enforced.
+- Pinned timestamp signer certificate status verified at reference time.
+- Tampered, stale, expired and prematurely effective CRLs rejected.
+- Archived CRL fails the illustrative one-hour freshness limit
+  at the existing timestamp signing instant.
+- Targeted acceptance: 14/14 PASS.
+- Combined O7-O8 acceptance: 715/715 PASS.
+- No operational freshness threshold selected.
+- No current revocation status certified.
+- No new timestamp or network requests performed.
+
+Remaining work: OCSP verification, operational freshness
+rule approval, capture binding and trusted receipt timing.
+
+Operational trust accepted: NO.
+Observation clock: NOT STARTED.
+Operational authorization: NO.

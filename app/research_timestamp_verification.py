@@ -309,3 +309,157 @@ def verify_qualified_timestamp_metadata(
 
     result["report_fingerprint"] = protocol_fingerprint(result)
     return result
+
+
+
+def _crl_validity_window(text):
+    from datetime import datetime, timezone
+
+    values = []
+
+    for field in ("lastUpdate", "nextUpdate"):
+        matches = re.findall(
+            rf"^{field}=([^\r\n]+)$",
+            text,
+            re.MULTILINE
+        )
+
+        if len(matches) != 1:
+            raise ValueError("Missing or ambiguous CRL validity field")
+
+        try:
+            value = datetime.strptime(
+                matches[0],
+                "%b %d %H:%M:%S %Y GMT"
+            ).replace(tzinfo=timezone.utc)
+        except ValueError as error:
+            raise ValueError("Invalid CRL validity time") from error
+
+        values.append(value)
+
+    if values[0] >= values[1]:
+        raise ValueError("Invalid CRL validity window")
+
+    return tuple(values)
+
+
+def verify_qualified_crl_freshness(
+    *, policy, crl, expected_crl_sha256,
+    reference_utc, freshness_rule,
+    expected_freshness_rule, fixture_mode=False
+):
+    """Verify pinned-signer CRL status at a synthetic reference instant.
+
+    No current operational revocation status is certified.
+    """
+    from datetime import datetime, timezone
+    from app.research_prospective_protocol import (
+        protocol_fingerprint
+    )
+
+    if fixture_mode is not True:
+        raise PermissionError("Synthetic fixture mode required")
+
+    _validate_trust_policy_v1(policy)
+
+    if (
+        type(crl) is not bytes
+        or not 0 < len(crl) <= 1048576
+        or sha256(crl).hexdigest() != expected_crl_sha256
+    ):
+        raise ValueError("CRL evidence anchor mismatch")
+
+    if (
+        type(freshness_rule) is not dict
+        or set(freshness_rule) != {
+            "scope", "maximum_age_seconds"
+        }
+        or freshness_rule["scope"] != "SYNTHETIC_ONLY"
+        or type(freshness_rule["maximum_age_seconds"]) is not int
+        or freshness_rule["maximum_age_seconds"] <= 0
+        or protocol_fingerprint(freshness_rule)
+        != expected_freshness_rule
+    ):
+        raise ValueError("Invalid synthetic freshness rule")
+
+    if type(reference_utc) is not str:
+        raise ValueError("Invalid reference time")
+
+    try:
+        reference = datetime.strptime(
+            reference_utc, "%Y-%m-%dT%H:%M:%SZ"
+        ).replace(tzinfo=timezone.utc)
+    except ValueError as error:
+        raise ValueError("Invalid reference time") from error
+
+    if reference.strftime("%Y-%m-%dT%H:%M:%SZ") != reference_utc:
+        raise ValueError("Noncanonical reference time")
+
+    archive = PROOF.read_bytes()
+
+    if sha256(archive).hexdigest() != ARCHIVE_SHA256:
+        raise ValueError("Unrecognized qualification archive")
+
+    exe = _openssl()
+
+    with ZipFile(BytesIO(archive)) as source:
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+
+            for name in ("ca.pem", "tsa.crt"):
+                (root / name).write_bytes(source.read(name))
+
+            (root / "provided.crl").write_bytes(crl)
+
+            details = _check(
+                exe, folder,
+                "crl", "-in", "provided.crl",
+                "-noout", "-lastupdate", "-nextupdate"
+            ).decode("ascii").replace("\r\n", "\n")
+
+            issued, expires = _crl_validity_window(details)
+
+            if not issued <= reference < expires:
+                raise ValueError("CRL outside validity window")
+
+            age = int((reference - issued).total_seconds())
+
+            if age > freshness_rule["maximum_age_seconds"]:
+                raise ValueError("CRL freshness limit exceeded")
+
+            output = _check(
+                exe, folder,
+                "verify",
+                "-attime", str(int(reference.timestamp())),
+                "-no-CApath", "-no-CAstore",
+                "-CAfile", "ca.pem",
+                "-CRLfile", "provided.crl",
+                "-crl_check",
+                "-purpose", "timestampsign",
+                "tsa.crt"
+            )
+
+            if output.strip() != b"tsa.crt: OK":
+                raise ValueError("Certificate status unconfirmed")
+
+    result = {
+        "scope": "SYNTHETIC_CRL_FRESHNESS_ONLY",
+        "trust_policy": TRUST_POLICY_V1,
+        "freshness_rule": expected_freshness_rule,
+        "crl_sha256": expected_crl_sha256,
+        "reference_utc": reference_utc,
+        "crl_issued_utc": issued.isoformat(),
+        "crl_expires_utc": expires.isoformat(),
+        "crl_age_seconds": age,
+        "maximum_age_seconds": freshness_rule["maximum_age_seconds"],
+        "certificate_status_at_reference_verified": True,
+        "synthetic_freshness_rule_satisfied": True,
+        "current_revocation_certified": False,
+        "contemporaneous_revocation_verified": False,
+        "operational_trust_accepted": False,
+        "operational_authorization": False,
+        "observation_clock_started": False
+    }
+
+    result["report_fingerprint"] = protocol_fingerprint(result)
+    return result

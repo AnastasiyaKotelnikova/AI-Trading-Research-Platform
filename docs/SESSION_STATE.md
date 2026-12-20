@@ -546,3 +546,8 @@ Conditional FreeTSA trust policy specification accepted: 23/23 synthetic cases P
 ## 2026-12-20 - O7-A signed timestamp accuracy
 
 Signed timestamp accuracy extension accepted: 14/14 PASS. Combined O7-O8 acceptance: 701/701. Archived proof confirmed 500 ms signed accuracy and a 501 ms conservative uncertainty bound. Contemporaneous revocation and trusted receipt timing pending. Operational authorization: NO.
+
+
+## 2026-12-20 - O7-A CRL freshness verification
+
+Offline pinned-signer CRL freshness verification accepted: 14/14 PASS. Combined O7-O8 acceptance: 715/715. Operational freshness limit unapproved; OCSP and receipt timing remain pending. Operational authorization: NO.
