@@ -730,3 +730,15 @@ calibration, discrimination and limitations. Only fixture scores were used.
 Next review independent holdout evidence, adequacy, decision margins and
 risk rules. The design is a draft. Historical dataset approval remains
 withheld. No O8-D access, training, deployment, trading or observation start.
+
+## O8-C approved offline policy v1
+
+Parent e5d4856. Owner approval covers offline implementation, synthetic
+checks, documentation and scoped Git closure. All 36 new checks passed.
+O8-C offline engineering closed at 123 checks, O8 at 203, O7 plus O8 at 568.
+See O8_C_VALIDATION_POLICY_V1.json and O8_C_POLICY_ACCEPTANCE.md.
+Synthetic decisions carry no operational authority. O8-D is blocked by
+O7 disposition, data eligibility, independent holdout and access evidence,
+power and adequacy review, dated freeze and separate evaluation authorization.
+Preserve model_v33, reserved data and all operating restrictions.
+No observation start, training, promotion, collection, trading or deployment.
