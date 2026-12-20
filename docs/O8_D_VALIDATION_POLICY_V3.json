@@ -1,0 +1,59 @@
+{
+  "calibration": {
+    "confirmation_seed": 20261224,
+    "confirmed_within_synthetic_scope": true,
+    "paths": 12000,
+    "report_sha256": "c13e6f53dfa15a8d80e72b9dd27e1c8e848f1f58bee4cd7a5042611412244ead",
+    "scenario_gates": 18,
+    "simultaneous_endpoints": 54
+  },
+  "configuration_frozen": false,
+  "dataset_approved": false,
+  "evaluation": {
+    "append_only_evidence": true,
+    "checkpoint_skipping": false,
+    "checkpoints": [
+      120,
+      240,
+      480
+    ],
+    "extension_policy": "PRESPECIFIED_ONLY",
+    "final_statistical_shortfall": "INCONCLUSIVE",
+    "maximum_sessions": 480,
+    "minimum_sessions": 120,
+    "same_prospective_window": true,
+    "terminal_decision_reuse": false,
+    "unscheduled_economic_testing": false
+  },
+  "observation_clock_started": false,
+  "operational_authorization": false,
+  "parent_commit": "66aa7b9",
+  "parent_policy_fingerprint": "4e804e312c8182b458e5fbfb85a9655a1c0f32d1b4f29397c2d4e8b604af4b53",
+  "promotion_authorized": false,
+  "scope": "SYNTHETIC_ONLY",
+  "statistical_adequacy_verified": false,
+  "statistical_control": {
+    "confidence": {
+      "denominator": 200,
+      "numerator": 199
+    },
+    "degenerate_interval": "INSUFFICIENT_STATISTICAL_EVIDENCE",
+    "hac_lag": 10,
+    "hac_method": "BARTLETT",
+    "method": "STUDENTIZED_MOVING_BLOCK_BOOTSTRAP",
+    "primary_block_length": 10,
+    "replications": 10000,
+    "seed": 42,
+    "sensitivity_block_lengths": [
+      5,
+      20
+    ],
+    "sensitivity_method": "V2_PERCENTILE_DESCRIPTIVE_ONLY",
+    "tail_probability": {
+      "denominator": 400,
+      "numerator": 1
+    }
+  },
+  "training_authorized": false,
+  "version": "O8-D-V3"
+}

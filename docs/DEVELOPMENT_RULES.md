@@ -1422,3 +1422,43 @@ Use the all-category corporate-action request with data_quality=all; retain unkn
 ## 2026-12-19 - O7-A bounded SEC compression ingress
 
 For SEC submission compression, bind actual encoding, both wire and decoded source fingerprints, and receipt time. Enforce per-response and shared transport limits. Do not weaken the classification, timing or source-identity contract; compression does not authorize stale reuse or persistent collection.
+
+
+## O8-D Version 3 Calibrated Statistical Policy
+
+The existing development-control protocol remains in force.
+Version 3 synthetic acceptance does not provide permission
+for data access, training, promotion, operational evaluation
+or trading. Statistical configuration changes remain subject
+to owner-controlled versioned approval.
+
+- Offline implementation: COMPLETE.
+- Version 3 statistical acceptance: 14/14 PASS.
+- Version 3 integrated acceptance: 20/20 PASS.
+- Unique Version 3 acceptance: 34/34 PASS.
+- Cumulative O7-O8 engineering acceptance: 636/636 PASS.
+- Independent synthetic methodology confirmation: 18/18 PASS.
+- Independent confirmation paths: 12000.
+- Simultaneous false acceptance upper bound: 2.80%.
+- Simultaneous false rejection upper bound: 2.68%.
+- Simultaneous joint coverage lower bound: 95.74%.
+- Method: studentized moving-block bootstrap.
+- Confidence: 99.50%.
+- Primary block length: 10.
+- Bartlett HAC lag: 10.
+- Bootstrap replications: 10000.
+- Bootstrap seed: 42.
+- Evaluation checkpoints: 120, 240, 480.
+- Economic and risk thresholds preserved.
+- Version 1 and Version 2 implementations preserved.
+- Calibration accepted within tested synthetic scope.
+- Actual operational statistical adequacy: NOT ESTABLISHED.
+- Configuration frozen: NO.
+- Observation clock: NOT STARTED.
+- Operational authorization: NO.
+
+Version 3 configuration:
+docs/O8_D_VALIDATION_POLICY_V3.json
+
+Calibration evidence and engineering acceptance:
+docs/O8_D_STATISTICAL_CALIBRATION_ACCEPTANCE.md

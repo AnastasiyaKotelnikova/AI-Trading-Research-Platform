@@ -6270,3 +6270,42 @@ docs/O8_D_VALIDATION_POLICY_V2.json
 
 Detailed acceptance and limitations:
 docs/O8_D_POLICY_ACCEPTANCE.md
+
+
+## O8-D Version 3 Calibrated Statistical Policy
+
+Latest milestone: O8-D Version 3 offline engineering complete.
+Synthetic calibration passed. Operational readiness remains
+blocked pending independent prerequisites and configuration
+freeze. No operational decision has been issued.
+
+- Offline implementation: COMPLETE.
+- Version 3 statistical acceptance: 14/14 PASS.
+- Version 3 integrated acceptance: 20/20 PASS.
+- Unique Version 3 acceptance: 34/34 PASS.
+- Cumulative O7-O8 engineering acceptance: 636/636 PASS.
+- Independent synthetic methodology confirmation: 18/18 PASS.
+- Independent confirmation paths: 12000.
+- Simultaneous false acceptance upper bound: 2.80%.
+- Simultaneous false rejection upper bound: 2.68%.
+- Simultaneous joint coverage lower bound: 95.74%.
+- Method: studentized moving-block bootstrap.
+- Confidence: 99.50%.
+- Primary block length: 10.
+- Bartlett HAC lag: 10.
+- Bootstrap replications: 10000.
+- Bootstrap seed: 42.
+- Evaluation checkpoints: 120, 240, 480.
+- Economic and risk thresholds preserved.
+- Version 1 and Version 2 implementations preserved.
+- Calibration accepted within tested synthetic scope.
+- Actual operational statistical adequacy: NOT ESTABLISHED.
+- Configuration frozen: NO.
+- Observation clock: NOT STARTED.
+- Operational authorization: NO.
+
+Version 3 configuration:
+docs/O8_D_VALIDATION_POLICY_V3.json
+
+Calibration evidence and engineering acceptance:
+docs/O8_D_STATISTICAL_CALIBRATION_ACCEPTANCE.md
