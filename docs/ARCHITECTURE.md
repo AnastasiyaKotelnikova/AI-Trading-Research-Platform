@@ -5305,3 +5305,7 @@ Preserve all original directory rows, exact source-pair conflicts, missing
 classifications, source-only pairs, and hashes. The legacy scanner loader,
 metadata CSV writer and sector cache remain unchanged. Reconciliation does
 not generate an eligible SecurityEvidence or operational authorization.
+
+## 2026-12-19 - O7-A qualified external timestamp chain binding
+
+The existing timestamp modules now accept an explicit qualified FreeTSA proof consisting of RFC3161 query and reply bytes. The verifier checks SHA-256, required nonce, exact qualified signer, granted status, certificate validity and archived CRL at signed time. The binding adapter reconstructs the anchored SQLite manifest before verifying the receipt. The old local-test signer and original fixed-fixture interfaces are preserved. No network client, automatic trust renewal, or operational authorization is added.

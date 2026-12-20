@@ -5,7 +5,9 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from app.research_prospective_protocol import protocol_fingerprint, AUTHORIZATION_FIELDS
-from app.research_timestamp_verification import _openssl, _check, verify_fixture_timestamp
+from app.research_timestamp_verification import (
+    _openssl, _check, verify_fixture_timestamp, verify_qualified_timestamp,
+)
 
 
 def _digest(value):
@@ -55,14 +57,26 @@ def prepare_binding(*, path, expected_snapshot_fingerprint,
 
 
 def verify_binding(*, path, expected_snapshot_fingerprint, expected_head_fingerprint,
-                   expected_binding_sha256, local_test_proof=None, fixture_mode=False):
-    """Reconstruct the manifest from SQLite. Local signer trust is test-only."""
+                   expected_binding_sha256, local_test_proof=None,
+                   qualified_freetsa_proof=None, fixture_mode=False):
+    """Reconstruct SQLite evidence. Both timestamp proof modes are synthetic only."""
+    if local_test_proof is not None and qualified_freetsa_proof is not None:
+        raise ValueError("Multiple timestamp proof modes")
     manifest = _manifest(path, expected_snapshot_fingerprint,
                          expected_head_fingerprint, fixture_mode)
     digest = protocol_fingerprint(manifest)
     if _digest(expected_binding_sha256) != digest:
         raise ValueError("Binding fingerprint mismatch")
-    if local_test_proof is None:
+    external = None
+    if qualified_freetsa_proof is not None:
+        if (type(qualified_freetsa_proof) is not dict
+                or set(qualified_freetsa_proof) != {"query.tsq", "reply.tsr"}):
+            raise ValueError("Invalid qualified timestamp proof inventory")
+        external = verify_qualified_timestamp(
+            expected_sha256=digest, query=qualified_freetsa_proof["query.tsq"],
+            reply=qualified_freetsa_proof["reply.tsr"], fixture_mode=True)
+        source = "QUALIFIED_FREETSA_SIGNER"
+    elif local_test_proof is None:
         # The existing qualification fixture contains a different imprint.
         verify_fixture_timestamp(expected_sha256=digest, fixture_mode=True)
         source = "QUALIFICATION_FIXTURE"
@@ -92,5 +106,7 @@ def verify_binding(*, path, expected_snapshot_fingerprint, expected_head_fingerp
         "operational_authorization": False, "collection_authorized": False,
         "execution_authorized": False, "observation_clock_started": False,
     }
+    if external is not None:
+        report["external_timestamp"] = external
     report["report_fingerprint"] = protocol_fingerprint(report)
     return report

@@ -363,3 +363,13 @@ Actual storage, acquisition coordination, source authenticity, event
 completeness and independent receipt/anchor trust remain O7-A dependencies.
 Next: prepare actual source acquisition and independent operational
 evidence timing under existing authorization gates.
+
+## 2026-12-19 - O7-A qualified external timestamp chain binding
+
+Status: COMPLETE - SYNTHETIC EXTERNAL SIGNATURE BINDING.
+
+A real FreeTSA signature was obtained for the canonical anchored synthetic SQLite manifest on 2026-12-19 EST (signed UTC 2026-12-20T00:36:06.882000+00:00). The one-request diagnostic passed all positive and negative checks. The original qualification archive remains unchanged. The compact new fixture contains only synthetic manifest and public RFC3161 query/reply; no market data or credentials. The existing verification and binding modules now replay that proof offline, including the pinned signer and archived CRL verification at the signed instant. 9/9 new tests and one local-signer compatibility regression passed; 188/188 distinct O7-A targeted tests are accepted.
+
+Limitations: the signer is qualified within the accepted fixture trust scope only. Historical CRL verification is not current revocation status. The signing instant does not authenticate captured source content or local collection timestamps. No actual operational trust or data completeness is certified. No automatic renewal, rotation or persistent timestamp submission is authorized. Remaining rules in Sections 12-13 of the frozen operational research contract still apply.
+
+O6 frozen configuration preserved. Economic acceptance unestablished. Operational authorization closed. Observation clock NOT STARTED.

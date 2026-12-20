@@ -69,3 +69,88 @@ def verify_fixture_timestamp(*, expected_sha256, fixture_mode=False):
         "execution_authorized": False,
         "observation_clock_started": False,
     }
+
+def _signed_time(text):
+    """Read the UTC signing instant from OpenSSL's RFC3161 reply display."""
+    from datetime import datetime, timezone
+    matches = re.findall(r"^Time stamp: (.+) GMT[ \t]*$", text, re.MULTILINE)
+    if len(matches) != 1:
+        raise ValueError("Missing or ambiguous signed timestamp")
+    for fmt in ("%b %d %H:%M:%S %Y", "%b %d %H:%M:%S.%f %Y"):
+        try:
+            return datetime.strptime(matches[0], fmt).replace(tzinfo=timezone.utc)
+        except ValueError:
+            pass
+    raise ValueError("Invalid signed timestamp")
+
+
+def verify_qualified_timestamp(*, expected_sha256, query, reply, fixture_mode=False):
+    """Offline RFC3161 verification against the already qualified FreeTSA pins.
+
+    A historical CRL is checked at the signed instant, not treated as current
+    revocation evidence. No network, operational trust or authority is granted.
+    """
+    if fixture_mode is not True:
+        raise PermissionError("Synthetic fixture mode required")
+    if type(expected_sha256) is not str or not re.fullmatch("[a-f0-9]{64}", expected_sha256):
+        raise ValueError("Expected lowercase SHA-256 digest")
+    for blob in (query, reply):
+        if type(blob) is not bytes or not 0 < len(blob) <= 1048576:
+            raise ValueError("Invalid timestamp proof bytes")
+    archive = PROOF.read_bytes()
+    if sha256(archive).hexdigest() != ARCHIVE_SHA256:
+        raise ValueError("Unrecognized qualification archive")
+    exe = _openssl()
+    with ZipFile(BytesIO(archive)) as source, TemporaryDirectory() as folder:
+        root = Path(folder)
+        for name in ("ca.pem", "tsa.crt", "crl.pem"):
+            (root / name).write_bytes(source.read(name))
+        (root / "query.tsq").write_bytes(query)
+        (root / "reply.tsr").write_bytes(reply)
+        query_text = _check(exe, folder, "ts", "-query", "-in", "query.tsq", "-text").decode("ascii").replace("\r\n", "\n")
+        details = _check(exe, folder, "ts", "-reply", "-in", "reply.tsr", "-text").decode("ascii").replace("\r\n", "\n")
+        for description in (query_text, details):
+            if re.findall(r"^Hash Algorithm: ([^\r\n]+)", description, re.MULTILINE) != ["sha256"]:
+                raise ValueError("Timestamp requires SHA-256")
+        nonces = re.findall(r"^Nonce: 0x([0-9A-Fa-f]+)[ \t]*$", query_text, re.MULTILINE)
+        if len(nonces) != 1 or int(nonces[0], 16) == 0:
+            raise ValueError("Timestamp query nonce required")
+        if re.findall(r"^Status: ([^\r\n]+)", details, re.MULTILINE) != ["Granted."]:
+            raise ValueError("Timestamp must be granted without modifications")
+        signed_at = _signed_time(details)
+        # The instant is untrusted until signature verification succeeds.
+        # Historical replay is possible only within the pinned certificate
+        # and archived CRL validity windows.
+        epoch = str(int(signed_at.timestamp()))
+        _check(exe, folder, "verify", "-attime", epoch, "-CAfile", "ca.pem",
+               "-CRLfile", "crl.pem", "-crl_check", "-purpose", "timestampsign", "tsa.crt")
+        for option, value in (("-queryfile", "query.tsq"), ("-digest", expected_sha256)):
+            output = _check(exe, folder, "ts", "-verify", option, value,
+                            "-in", "reply.tsr", "-CAfile", "ca.pem",
+                            "-untrusted", "tsa.crt", "-attime", epoch)
+            if output.strip() != b"Verification: OK":
+                raise ValueError("Missing OpenSSL verification confirmation")
+        _check(exe, folder, "ts", "-reply", "-in", "reply.tsr", "-token_out", "-out", "token.der")
+        # Ignore embedded signer certificates for this second signature check.
+        # The signer must be the certificate from the fingerprint-bound archive.
+        _check(exe, folder, "cms", "-verify", "-inform", "DER", "-in", "token.der",
+               "-nointern", "-certfile", "tsa.crt", "-CAfile", "ca.pem",
+               "-purpose", "timestampsign", "-attime", epoch, "-out", "tstinfo.der")
+    return {
+        "scope": "SYNTHETIC_EXTERNAL_TIMESTAMP",
+        "sha256": expected_sha256,
+        "query_sha256": sha256(query).hexdigest(),
+        "reply_sha256": sha256(reply).hexdigest(),
+        "proof_archive_sha256": ARCHIVE_SHA256,
+        "signed_timestamp_utc": signed_at.isoformat(),
+        "external_timestamp_verified": True,
+        "qualified_signer_verified": True,
+        "archived_revocation_checked_at_signed_time": True,
+        "current_revocation_certified": False,
+        "capture_timing_verified": False,
+        "operational_trust_accepted": False,
+        "operational_authorization": False,
+        "collection_authorized": False,
+        "execution_authorized": False,
+        "observation_clock_started": False,
+    }

@@ -6007,3 +6007,7 @@ targeted tests passed; 179 distinct O7-A tests accumulated. No previous
 accepted suite repeated; frozen configuration verified.
 
 Pre-existing scanner metadata string parsing changes were preserved in a separate scoped commit before reconciliation.
+
+## 2026-12-19 - O7-A qualified external timestamp chain binding
+
+Fresh FreeTSA request on synthetic chain: certificate/CRL, nonce, digest, exact signer, request-window sanity, wrong-digest rejection, nonce substitution rejection and deterministic replay all passed. Signed UTC: 2026-12-20T00:36:06.882000+00:00. Original diagnostic archive SHA-256: b6f8456ccaeb80ac2bb6559df2f39a31136a33ffbfecb4d9b576907f7d2d7aff. Offline acceptance: 9 new tests and 1 changed-path compatibility regression passed. Distinct O7-A targeted acceptance: 188/188 PASS. No additional external requests. No economic observations were created.

@@ -4778,3 +4778,7 @@ verified security eligibility. Preserve all directory rows, unresolved
 matches and missing FF12 classification; no suffix blacklist, ticker-only
 deduplication or historical backfill. Use the existing metadata builder
 and research universe rather than a parallel pipeline.
+
+## 2026-12-19 - O7-A qualified external timestamp chain binding
+
+The external FreeTSA receipt now binds the existing synthetic SQLite chain manifest through the existing timestamp verifier and binding adapter. No duplicate timestamp pipeline was created. Retain the original pinned qualification archive and the distinct synthetic chain receipt. Operational trust and acquisition remain gated.

@@ -1410,3 +1410,7 @@ Do not silently drop or permanently blacklist unmatched directory rows.
 Matched source pairs are not verified common-stock classification,
 listing history or operational eligibility. Preserve original-byte
 fingerprints, receipt evidence and explicit uncertainties.
+
+## 2026-12-19 - O7-A qualified external timestamp chain binding
+
+External timestamps prove a digest existed by the signer-declared instant. They do not prove source authenticity, completeness, actual capture timing or immutable storage. Do not automatically trust a replacement certificate or CRL. Operational timestamp use requires a separately accepted trust/renewal and failure policy.

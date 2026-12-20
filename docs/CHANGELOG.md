@@ -4591,3 +4591,7 @@ No new modules or scanner pipeline.
 Extended two existing modules and existing universe tests to preserve
 all dated directory rows and report exact-pair, issuer, ID and FF12
 classification availability without network or storage side effects.
+
+## 2026-12-19 - O7-A qualified external timestamp chain binding
+
+Extended the two existing timestamp modules and the existing binding test file for offline replay of a real external signature on synthetic evidence. Stored the distinct query, reply, and synthetic manifest in a compact fixture without duplicate certificates.
