@@ -4282,3 +4282,8 @@ docs/O8_D_STATISTICAL_CALIBRATION_ACCEPTANCE.md
 ## 2026-12-20 - O8-D bounded exchange calendar
 
 O8-D bounded calendar engineering complete. Remaining: independent exchange verification, operational binding, provider licensing, trusted evidence timing, independence audits and O7 disposition.
+
+
+## 2026-12-20 - O8-D V3 calendar binding
+
+O8-D local calendar-binding engineering complete. Proceed with outstanding independence, provider licensing, trusted timing, exchange verification and O7 disposition requirements.

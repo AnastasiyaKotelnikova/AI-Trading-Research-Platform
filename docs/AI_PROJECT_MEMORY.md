@@ -4911,3 +4911,8 @@ docs/O8_D_STATISTICAL_CALIBRATION_ACCEPTANCE.md
 ## 2026-12-20 - O8-D bounded exchange calendar
 
 Bounded XNYS calendar extension accepted offline: 14/14 PASS. Cumulative engineering: 650/650. See EXPERIMENT_LOG.md for evidence and limitations.
+
+
+## 2026-12-20 - O8-D V3 calendar binding
+
+V3 local calendar precondition accepted offline. Cumulative O7-O8 engineering: 664/664 PASS. See EXPERIMENT_LOG.md for scope and limitations.

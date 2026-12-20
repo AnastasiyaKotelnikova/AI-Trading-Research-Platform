@@ -821,3 +821,8 @@ docs/O8_D_STATISTICAL_CALIBRATION_ACCEPTANCE.md
 ## 2026-12-20 - O8-D bounded exchange calendar
 
 Bounded calendar engineering accepted. Cumulative O7-O8 acceptance 650/650. Resolve remaining operational prerequisites. No previous acceptance suites need repetition.
+
+
+## 2026-12-20 - O8-D V3 calendar binding
+
+V3 calendar-binding engineering complete: 14/14 PASS. Cumulative engineering: 664/664. Independent operational prerequisites remain unresolved.

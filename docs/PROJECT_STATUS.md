@@ -6314,3 +6314,8 @@ docs/O8_D_STATISTICAL_CALIBRATION_ACCEPTANCE.md
 ## 2026-12-20 - O8-D bounded exchange calendar
 
 Local 480-session calendar capacity resolved. Independent exchange verification and operational calendar binding remain pending. Operational authorization: NO.
+
+
+## 2026-12-20 - O8-D V3 calendar binding
+
+Local V3 calendar binding accepted offline. Independent verification and operational readiness remain pending.

@@ -526,3 +526,8 @@ docs/O8_D_STATISTICAL_CALIBRATION_ACCEPTANCE.md
 ## 2026-12-20 - O8-D bounded exchange calendar
 
 Bounded calendar amendment accepted: 14/14 PASS. Cumulative engineering: 650/650. Evaluation dates unapproved; observation clock stopped; operational authorization NO.
+
+
+## 2026-12-20 - O8-D V3 calendar binding
+
+Calendar-bound V3 review accepted: 14/14 PASS. Cumulative O7-O8 acceptance: 664/664. Observation clock stopped; operational authorization NO.

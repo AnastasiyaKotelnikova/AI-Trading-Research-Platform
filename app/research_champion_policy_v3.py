@@ -282,3 +282,116 @@ def review_policy_v3(
 
     result["report_fingerprint"] = fp(result)
     return result
+
+
+
+def calendar_binding_v3(
+    *, schedule, expected_schedule,
+    calendar_evidence, expected_calendar,
+    fixture_mode=False
+):
+    """Bind synthetic V3 schedule metadata to the local XNYS calendar."""
+    from importlib.metadata import version
+    from app.research_exchange_calendar import (
+        EXCHANGE, validate_bounded_exchange_schedule
+    )
+
+    _require(fixture_mode is True, "Synthetic fixtures only")
+
+    _require(
+        type(schedule) is list
+        and len(schedule) == CHECKPOINTS[-1],
+        "Invalid maximum schedule"
+    )
+
+    _require(
+        fp(schedule) == expected_schedule,
+        "Schedule anchor mismatch"
+    )
+
+    _require(
+        type(calendar_evidence) is dict
+        and set(calendar_evidence) == {
+            "exchange", "package_version", "rows"
+        },
+        "Invalid calendar evidence inventory"
+    )
+
+    _require(
+        fp(calendar_evidence) == expected_calendar,
+        "Calendar evidence anchor mismatch"
+    )
+
+    _require(
+        calendar_evidence["exchange"] == EXCHANGE
+        and calendar_evidence["package_version"]
+        == version("exchange_calendars"),
+        "Calendar source mismatch"
+    )
+
+    rows = calendar_evidence["rows"]
+
+    _require(type(rows) is list, "Invalid calendar rows")
+
+    verified = validate_bounded_exchange_schedule(
+        rows, schedule[0], schedule[-1]
+    )
+
+    _require(
+        schedule == [row["session"] for row in verified],
+        "Calendar schedule mismatch"
+    )
+
+    result = {
+        "scope": "SYNTHETIC_CALENDAR_BINDING_ONLY",
+        "policy": POLICY_V3,
+        "schedule": expected_schedule,
+        "calendar_evidence": expected_calendar,
+        "exchange": EXCHANGE,
+        "package_version": calendar_evidence["package_version"],
+        "checkpoints": list(CHECKPOINTS),
+        "sessions": len(verified),
+        "independent_exchange_verified": False,
+        "configuration_frozen": False,
+        "observation_clock_started": False,
+        "operational_authorization": False
+    }
+
+    result["report_fingerprint"] = fp(result)
+    return result
+
+
+def review_calendar_bound_policy_v3(
+    *, policy, parent_policy, schedule,
+    expected_schedule, bundles, expected_bundles,
+    calendar_evidence, expected_calendar,
+    fixture_mode=False
+):
+    """Require local calendar binding before the unchanged V3 review."""
+
+    binding = calendar_binding_v3(
+        schedule=schedule,
+        expected_schedule=expected_schedule,
+        calendar_evidence=calendar_evidence,
+        expected_calendar=expected_calendar,
+        fixture_mode=fixture_mode
+    )
+
+    parent = review_policy_v3(
+        policy=policy,
+        parent_policy=parent_policy,
+        schedule=schedule,
+        expected_schedule=expected_schedule,
+        bundles=bundles,
+        expected_bundles=expected_bundles,
+        fixture_mode=fixture_mode
+    )
+
+    result = dict(parent)
+    result["parent_report_fingerprint"] = result.pop(
+        "report_fingerprint"
+    )
+    result["calendar_binding"] = binding
+    result["report_fingerprint"] = fp(result)
+
+    return result

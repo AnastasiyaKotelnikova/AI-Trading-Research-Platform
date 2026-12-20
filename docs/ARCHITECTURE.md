@@ -5476,3 +5476,8 @@ docs/O8_D_STATISTICAL_CALIBRATION_ACCEPTANCE.md
 ## 2026-12-20 - O8-D bounded exchange calendar
 
 Existing exchange-calendar module now provides additive explicitly bounded schedule construction and validation. Legacy functions are preserved. Operational binding remains pending.
+
+
+## 2026-12-20 - O8-D V3 calendar binding
+
+Optional calendar-bound V3 review validates the maximum schedule against local XNYS metadata before delegating to the unchanged statistical policy review.

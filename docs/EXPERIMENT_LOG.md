@@ -6435,3 +6435,24 @@ Offline bounded XNYS calendar engineering: ACCEPTED.
 - Illustrative dates are not approved evaluation dates.
 - Observation clock: NOT STARTED.
 - Operational authorization: NO.
+
+
+## 2026-12-20 - O8-D V3 calendar binding
+
+Offline calendar-binding integration: ACCEPTED.
+
+- Parent checkpoint: e7d2469.
+- Existing V3 implementation preserved through additive extension.
+- Local XNYS schedule, timestamps and package version bound.
+- Invalid calendar evidence prevents parent review.
+- Valid delegation tested using a synthetic parent substitute.
+- Actual parent BLOCKED decision preserved.
+- Targeted acceptance: 14/14 PASS.
+- Cumulative O7-O8 engineering: 664/664 PASS.
+- Statistical, economic and risk policies unchanged.
+- No complete exchange-dated economic evaluation performed.
+- Independent exchange-calendar verification remains pending.
+- Operational calendar and evidence-timing gates remain pending.
+- Configuration frozen: NO.
+- Observation clock: NOT STARTED.
+- Operational authorization: NO.

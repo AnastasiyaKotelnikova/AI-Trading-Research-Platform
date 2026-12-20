@@ -4723,3 +4723,8 @@ docs/O8_D_STATISTICAL_CALIBRATION_ACCEPTANCE.md
 ## 2026-12-20 - O8-D bounded exchange calendar
 
 Added explicit bounded exchange-calendar metadata and 14 targeted acceptance tests. No policy changes.
+
+
+## 2026-12-20 - O8-D V3 calendar binding
+
+Added V3 calendar-binding adapter and 14 targeted tests. Existing policy behavior preserved.
