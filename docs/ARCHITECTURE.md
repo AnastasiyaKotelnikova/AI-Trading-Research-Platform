@@ -5398,3 +5398,36 @@ leakage protection.
 O7 engineering acceptance remains 365/365.
 Prospective economic validation remains outstanding.
 No operational authorization is granted.
+
+
+## O8-D Offline Evaluation Policy Amendment
+
+Version 2 introduces separate statistical, checkpoint,
+frozen-window design and integrated policy modules.
+Version 1 remains intact. The amended controller enforces
+prespecified checkpoints, append-only evidence, deterministic
+replay and prohibition of continuation after terminal decisions.
+
+- Offline implementation: COMPLETE.
+- Unique synthetic acceptance: 34/34 PASS.
+- Final integrated regression: 11/11 PASS.
+- Cumulative O7-O8 acceptance: 602/602 PASS.
+- Minimum observation period: 120 trading sessions.
+- Prespecified checkpoints: 120, 240 and 480 sessions.
+- Maximum observation period: 480 sessions.
+- Nominal familywise alpha: 0.05.
+- Bonferroni per-checkpoint alpha: 1/60.
+- Adjusted two-sided confidence: 59/60.
+- Existing economic and risk thresholds preserved.
+- Final unresolved valid evaluation: INCONCLUSIVE.
+- Statistical adequacy: UNRESOLVED.
+- Operational configuration freeze: BLOCKED.
+- Observation clock: NOT STARTED.
+- Operational authorization: NO.
+- Champion model_v33 and October 2026 holdout protected.
+
+Authoritative amendment specification:
+docs/O8_D_VALIDATION_POLICY_V2.json
+
+Detailed acceptance and limitations:
+docs/O8_D_POLICY_ACCEPTANCE.md

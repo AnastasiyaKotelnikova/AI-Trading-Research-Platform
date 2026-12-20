@@ -742,3 +742,37 @@ O7 disposition, data eligibility, independent holdout and access evidence,
 power and adequacy review, dated freeze and separate evaluation authorization.
 Preserve model_v33, reserved data and all operating restrictions.
 No observation start, training, promotion, collection, trading or deployment.
+
+
+## O8-D Offline Evaluation Policy Amendment
+
+Latest handoff:
+Resume from the O8-D scoped Git closure.
+Review amended statistical adequacy before any operational
+configuration freeze. Preserve all existing restrictions.
+Do not reopen completed synthetic engineering work without
+material evidence.
+
+- Offline implementation: COMPLETE.
+- Unique synthetic acceptance: 34/34 PASS.
+- Final integrated regression: 11/11 PASS.
+- Cumulative O7-O8 acceptance: 602/602 PASS.
+- Minimum observation period: 120 trading sessions.
+- Prespecified checkpoints: 120, 240 and 480 sessions.
+- Maximum observation period: 480 sessions.
+- Nominal familywise alpha: 0.05.
+- Bonferroni per-checkpoint alpha: 1/60.
+- Adjusted two-sided confidence: 59/60.
+- Existing economic and risk thresholds preserved.
+- Final unresolved valid evaluation: INCONCLUSIVE.
+- Statistical adequacy: UNRESOLVED.
+- Operational configuration freeze: BLOCKED.
+- Observation clock: NOT STARTED.
+- Operational authorization: NO.
+- Champion model_v33 and October 2026 holdout protected.
+
+Authoritative amendment specification:
+docs/O8_D_VALIDATION_POLICY_V2.json
+
+Detailed acceptance and limitations:
+docs/O8_D_POLICY_ACCEPTANCE.md

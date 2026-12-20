@@ -4203,3 +4203,37 @@ O7-A raw acquisition ingress engineering complete within offline actual-format t
 ## 2026-12-19 - O7-A bounded SEC compression ingress
 
 O7-A SEC transfer bottleneck mitigation accepted within offline scope. Remaining: actual contemporaneous source/identity and corporate-action evidence, trusted timing and authorized operational collection; no repeated full rehearsal solely to increase test counts.
+
+
+## O8-D Offline Evaluation Policy Amendment
+
+O8-D offline policy amendment engineering is complete.
+The remaining operational gate requires amended statistical
+power and calibration evidence, independent O7 disposition,
+verified eligible prospective data, exposure and independence
+audits, exchange-calendar verification, dated configuration
+freeze and separate explicit operational authorization.
+
+- Offline implementation: COMPLETE.
+- Unique synthetic acceptance: 34/34 PASS.
+- Final integrated regression: 11/11 PASS.
+- Cumulative O7-O8 acceptance: 602/602 PASS.
+- Minimum observation period: 120 trading sessions.
+- Prespecified checkpoints: 120, 240 and 480 sessions.
+- Maximum observation period: 480 sessions.
+- Nominal familywise alpha: 0.05.
+- Bonferroni per-checkpoint alpha: 1/60.
+- Adjusted two-sided confidence: 59/60.
+- Existing economic and risk thresholds preserved.
+- Final unresolved valid evaluation: INCONCLUSIVE.
+- Statistical adequacy: UNRESOLVED.
+- Operational configuration freeze: BLOCKED.
+- Observation clock: NOT STARTED.
+- Operational authorization: NO.
+- Champion model_v33 and October 2026 holdout protected.
+
+Authoritative amendment specification:
+docs/O8_D_VALIDATION_POLICY_V2.json
+
+Detailed acceptance and limitations:
+docs/O8_D_POLICY_ACCEPTANCE.md
