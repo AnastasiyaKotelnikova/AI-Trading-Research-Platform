@@ -695,3 +695,15 @@ reserved evaluation data and protected working sources.
 
 No operational authorization is granted.
 The observation clock remains stopped.
+
+## O8-C offline chronological design review
+
+Parent 1e1ded0. New synthetic design checks 34/34 passed.
+Cumulative O8 engineering checks 114/114. Combined O7 and O8 total 479/479.
+See docs/O8_C_CHAMPION_VALIDATION_DESIGN.md for the review draft.
+The baseline stays model-independent. Declared exposure, prior-use,
+schedule and paired-inventory checks confer no access or eligibility.
+No holdout is allocated. Independent history and external timing proof,
+approved analysis rules, dataset eligibility and O7 validation remain open.
+O8-D stays blocked. Preserve reserved October 2026, the untracked preflight,
+model_v33 and all existing operational restrictions.
