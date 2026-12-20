@@ -6,7 +6,9 @@ def build_metadata():
     # NASDAQ securities
     nasdaq = pd.read_csv(
         "data/universe/nasdaqlisted.txt",
-        sep="|"
+        sep="|",
+        dtype=str,
+        keep_default_na=False
     )
 
     nasdaq = nasdaq[
@@ -25,7 +27,9 @@ def build_metadata():
     # NYSE / AMEX / other listed
     other = pd.read_csv(
         "data/universe/otherlisted.txt",
-        sep="|"
+        sep="|",
+        dtype=str,
+        keep_default_na=False
     )
 
     other = other[
