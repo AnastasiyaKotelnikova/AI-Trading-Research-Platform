@@ -797,6 +797,7 @@ def build_unified_report(
     economic_inputs=None,
     governance_inputs=None,
     desk_sample=None,
+    desk_economics=None,
     ai_case=None,
     fixture_mode=False,
 ):
@@ -926,8 +927,47 @@ def build_unified_report(
 
         _desk_ai_case(report)
 
-    if economic_inputs is None and governance_inputs is None and desk_sample is None and ai_case is None:
+    if economic_inputs is None and governance_inputs is None and desk_sample is None and ai_case is None and desk_economics is None:
         return report
+
+    if desk_economics is not None:
+
+        from app.research_prospective_protocol import (
+            protocol_fingerprint
+        )
+
+        if (
+            fixture_mode is not True
+            or economic_inputs is not None
+            or type(desk_economics) is not dict
+        ):
+            raise ValueError(
+                "Invalid frozen economic inputs"
+            )
+
+        source = _dashboard_copy(desk_economics)
+        payload = dict(source)
+
+        saved = payload.pop(
+            "report_fingerprint", None
+        )
+
+        if (
+            saved != 'a1a6f9a02be22d3865f0865d436715121afe1b97a17154536c5f600242e46bed'
+            or protocol_fingerprint(payload) != saved
+        ):
+            raise ValueError(
+                "Frozen economic report mismatch"
+            )
+
+        if (
+            source["synthetic_backtest_executed"] is not True
+            or source["uncertainty"]["status"]
+            != "NOT_ESTABLISHED"
+        ):
+            raise ValueError(
+                "Unexpected economic scope"
+            )
 
     if economic_inputs is not None:
 
@@ -952,6 +992,7 @@ def build_unified_report(
             fixture_mode=True,
         )
 
+    if economic_inputs is not None or desk_economics is not None:
         _closed_component(
             source,
             ECONOMIC_AUTHORIZATION_FIELDS,
@@ -1164,16 +1205,18 @@ def build_unified_report(
     economic_inputs=None,
     governance_inputs=None,
     desk_sample=None,
+    desk_economics=None,
     ai_case=None,
     archive_project_root=None,
     fixture_mode=False,
 ):
 
-    if (desk_sample is not None or ai_case is not None) and archive_project_root is not None:
+    if (desk_sample is not None or ai_case is not None or desk_economics is not None) and archive_project_root is not None:
         raise ValueError("Cannot mix fixtures and archives")
 
     report = _build_unified_report_research(
         desk_sample=desk_sample,
+        desk_economics=desk_economics,
         ai_case=ai_case,
         monitoring_inputs=monitoring_inputs,
         paper_gateway_response=paper_gateway_response,

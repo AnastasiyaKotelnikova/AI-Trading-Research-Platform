@@ -410,6 +410,7 @@ footer {
 def build_unified_html(
     *,
     desk_sample=None,
+    desk_economics=None,
     ai_case=None,
     monitoring_inputs=None,
     paper_gateway_response=None,
@@ -427,6 +428,7 @@ def build_unified_html(
 
     report = build_unified_report(
         desk_sample=desk_sample,
+        desk_economics=desk_economics,
         ai_case=ai_case,
         monitoring_inputs=monitoring_inputs,
         paper_gateway_response=paper_gateway_response,

@@ -88,3 +88,16 @@ Exposure measures allocated capital.
 Candidate sizing is separate.
 
 No broker or trading authorization.
+
+## Economic Evaluation
+
+All eight sections are connected with synthetic inputs.
+
+The separate benchmark fixture from 134703e remains
+NOT_EVALUABLE.
+
+No live market observations, economic acceptance or
+trading permissions follow.
+
+Frozen economic report fingerprint:
+a1a6f9a02be22d3865f0865d436715121afe1b97a17154536c5f600242e46bed
