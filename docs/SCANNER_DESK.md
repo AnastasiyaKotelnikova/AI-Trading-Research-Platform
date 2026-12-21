@@ -37,3 +37,7 @@ broker, scheduling or trading authority. Independent audit remains pending.
 ## AI Health
 
 Synthetic governance and rolling examples only. Actual health and rollback remain unassessed.
+
+## Decision cards
+
+Synthetic sizing and risk appear on each passing row. Open the row for cost and sector scenarios. Excluded rows receive no allocation.

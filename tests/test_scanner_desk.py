@@ -14,7 +14,7 @@ def test_offline_desk_snapshot():
     )
     if "V4 reference SHA256: " + EXPECTED not in result.stdout.splitlines():
         raise AssertionError("Unexpected synthetic HTML. Review before changing the baseline.")
-    if "AI Health PASS" not in result.stdout: raise AssertionError("Missing panel")
+    if not all(x in result.stdout for x in ("AI Health PASS","Decision cards PASS")): raise AssertionError("Missing panel")
     print(result.stdout.strip())
 
 

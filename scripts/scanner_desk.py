@@ -91,7 +91,7 @@ def policy(parts):
     check(freeze['configuration_frozen'] is True and freeze['operational_authorization'] is False,'Unexpected freeze status')
     return strategy['portfolio'],design['fee_policy']
 
-def capital(config,selected):
+def capital(config,selected,cards=None):
     from app.position_sizing import CapitalProtectionLimits,CapitalCandidate,assess_portfolio_capital
     p,fee=config['desk_policy']
     histories,_,_=sample(config)
@@ -148,6 +148,12 @@ def capital(config,selected):
         n=r['shares']
         extra=(n+1)*(c.entry-c.stop+c.entry_cost_per_share+c.exit_cost_per_share)
         check(extra>cap,'Unexpected sizing constraint')
+        if cards is not None:
+            summary=f'<span class="mint sizing">{n} shares &middot; {money(r["reserved_cash"])} reserved &middot; {risk(r["modeled_stop_risk"])} stop risk</span>'
+            why=f'<p>5% stop at ${c.stop:.4f}. One more share raises estimated risk to {risk(extra)}, above {money(cap)}.</p>'
+            cases=f'<p>Shares at 10 bps: {n} &middot; At 50 bps: {h["shares"]} &middot; In one sector: {g["shares"]}</p>'
+            cards[c.symbol]=(summary,why+cases)
+            continue
         body+=f'''<details class="alloc"><summary>{c.symbol} &nbsp; · &nbsp; {n} shares &nbsp; · &nbsp; {money(r['reserved_cash'])} reserved &nbsp; · &nbsp; {risk(r['modeled_stop_risk'])} stop risk</summary>
         <p>At the fictional close of {money(c.entry)}, the 5% stop reference is ${c.stop:.4f}. One more share would raise estimated risk to {risk(extra)}, above the {money(cap)} limit.</p>
         <div class="tests">{card('Base case',n,'10 bps per side')}{card('Higher costs',h['shares'],'50 bps per side')}{card('One sector',g['shares'],'40% sector limit')}</div></details>'''
@@ -176,9 +182,14 @@ def native(config):
     print('Native synthetic ranking PASS:',', '.join(selected), '| 3 excluded')
     view=scan_view(config,selected,reasons)
     print("Portfolio limits and three synthetic scenarios PASS")
-    return view
+    return view,scan_view(config,selected,reasons,compact=True)
 
-def scan_view(config,selected,reasons,preview=False):
+def scan_view(config,selected,reasons,preview=False,compact=False):
+    cards={} if compact else None
+    portfolio=capital(config,selected,cards)
+    if compact:
+        check(set(cards)==set(selected),"Allocation mismatch")
+        portfolio=portfolio.replace("Open a position to compare share counts under higher costs or a shared sector.","Open a candidate above to compare sizing scenarios.")
     histories,day,_=sample(config)
     parts=[]
     for pos,ticker in enumerate(selected+sorted(reasons)):
@@ -202,11 +213,17 @@ def scan_view(config,selected,reasons,preview=False):
                ('Close vs SMA20',f'{p[-1]:.2f} > {fast:.2f}',p[-1]>fast),
                ('SMA20 vs SMA50',f'{fast:.2f} > {slow:.2f}',fast>slow)]
         audit=''.join(f'<div><small>{k}</small><br>{v.replace(" ≥ "," vs ").replace(" > "," vs ")}<br><b class="{"mint" if ok else "amber"}">{"Pass" if ok else "Fail"}</b></div>' for k,v,ok in tests)
+        line,extra_html="",""
+        if compact:
+            if included:
+                line,extra_html=cards[ticker]
+            else:
+                line=f'<span class="amber sizing">{status} &middot; No allocation</span>'
         parts.append(f'''<details class="stock"><summary><span class="num">{rank}</span><b>{ticker}</b>
         <span class="trend">{chart}</span><span><small>Close</small>${p[-1]:.2f}</span>
         <span class="{"mint" if m>0 else "amber"}"><small>20 sessions</small>{m:+.2f}%</span>
-        <span><small>Worst daily loss</small>{risk}</span><span class="toggle"></span></summary>
-        <div class="explain"><p>{status}</p><div class="tests">{audit}</div></div></details>''')
+        <span><small>Worst daily loss</small>{risk}</span><span class="toggle"></span>{line}</summary>
+        <div class="explain"><p>{status}</p><div class="tests">{audit}</div>{extra_html}</div></details>''')
     return f'''<div class="top"><span>SCANNER &nbsp; / &nbsp; RESEARCH</span><span>Offline · Trading locked</span></div>
     <div class="line"><h1>Candidate review</h1><b class="k">{"Illustrative preview" if preview else "Synthetic scan"} · {day}</b></div>
     <p>Fictional symbols and prices · 50 sessions · No model predictions or orders</p>
@@ -214,7 +231,7 @@ def scan_view(config,selected,reasons,preview=False):
     <p>Open a row to see which rules it passed. Each chart uses its own price scale.</p>
     {''.join(parts[:3])}
     <small>Worst daily loss shows the largest close-to-close drop in the last 20 changes. It does not estimate future risk.</small>
-    </div>{capital(config,selected)}<details><summary>3 excluded symbols · See failed rules</summary>{''.join(parts[3:])}</details>
+    </div>{portfolio}<details><summary>3 excluded symbols · See failed rules</summary>{''.join(parts[3:])}</details>
     <details><summary>How to read this scan</summary><p>The price floor is $5 and average daily dollar volume must reach $1 million over 20 sessions. Momentum must be positive. The close must exceed the 20-session simple moving average, which must exceed the 50-session average.</p><p>One thinly traded example rises more than the top candidate. Its volume keeps it off the list. This demonstration does not certify identity, corporate actions or portfolio eligibility.</p></details>'''
 
 STYLE+="""
@@ -518,12 +535,20 @@ def render(config):
     sys.addaudithook(guard)
     from app.research_unified_dashboard_html import build_unified_html
     base=build_unified_html(fixture_mode=True)
-    scan=native(config)
+    scan,compact=native(config)
     original=desk(base,config,scan)
     print("V4 reference SHA256:",hashlib.sha256(original.encode()).hexdigest())
     args,health=health_panel()
     base=build_unified_html(fixture_mode=True,governance_inputs=args)
-    html=desk(base,config,scan,health)
+    html=desk(base,config,compact,health)
+    css=".stock summary .sizing{grid-column:1/-1;font-size:14px;padding-top:8px;border-top:1px solid #33465c;overflow-wrap:anywhere}"
+    html=html.replace("</style>",css+"</style>",1)
+    check(html.count('class="mint sizing"')==3 and html.count('class="amber sizing"')==3,"Card count")
+    check('class="alloc"' not in html,"Duplicate allocations")
+    for symbol,n,amount,risk in [('SIMA',33,'1,324.62','69.12'),('SIMB',20,'1,323.92','68.95'),('SIMC',49,'1,337.57','69.95')]:
+        row=html.split(f"<b>{symbol}</b>",1)[1].split("</summary>",1)[0]
+        check(f"{n} shares" in row and amount in row and risk in row,"Card mismatch "+symbol)
+    print("Decision cards PASS")
     check("FIXTURE_GOVERNANCE_ASSESSED" in html,"Missing governance")
     check(html.split('Warm-up dates',1)[-1].count('<span class="amber">')==8 and html.count('<div class="dates">')==2,'Date rendering failed')
     check(html.count('<section class="panel unavailable">')==7,'Section count mismatch')
