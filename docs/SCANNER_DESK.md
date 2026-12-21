@@ -58,3 +58,14 @@ to the unified report for revalidation.
 The section records a source fingerprint.
 Market-data certification remains disabled.
 Two pinned dashboard blobs extend the application baseline.
+
+## Unified Market Scanner
+
+The report regenerates synthetic signals from validated
+histories and compares the full result with the decision
+card source.
+
+The panel displays ranked symbols and exclusion reasons.
+Altered rankings and execution authorization are rejected.
+
+No market feed or trading is enabled.

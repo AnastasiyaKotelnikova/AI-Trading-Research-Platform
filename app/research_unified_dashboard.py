@@ -712,10 +712,11 @@ def build_unified_report(
     )
 
     if desk_sample is not None:
-        if fixture_mode is not True or type(desk_sample) is not dict or set(desk_sample) != {"schedule","histories","day","decision"}:
+        if fixture_mode is not True or type(desk_sample) is not dict or set(desk_sample)-{"scanner"} != {"schedule","histories","day","decision"}:
             raise ValueError("Invalid synthetic sample")
 
         sample = _dashboard_copy(desk_sample)
+        submitted = sample.pop("scanner", None)
         histories = sample["histories"]
 
         count = validate_sample(
@@ -741,6 +742,82 @@ def build_unified_report(
                 "NO_MARKET_DATA_CERTIFICATION",
             ],
         )
+
+        if "scanner" in desk_sample:
+
+            from app.research_prospective_signals import (
+                generate_prospective_signals,
+                PRICE_BASIS,
+                LIQUIDITY_BASIS,
+            )
+
+            day, cutoff = sample["day"], sample["decision"]
+
+            result = generate_prospective_signals(
+                histories=histories,
+                signal_session=day,
+                decision_at=cutoff,
+                universe=dict(
+                    as_of=day,
+                    available_at=cutoff,
+                    symbols=sorted(histories),
+                ),
+                price_basis=PRICE_BASIS,
+                liquidity_basis=LIQUIDITY_BASIS,
+                fixture_mode=True,
+            )
+
+            if (
+                type(submitted) is not dict
+                or _fingerprint(submitted) != _fingerprint(result)
+            ):
+                raise ValueError("Scanner replay mismatch")
+
+            _require(
+                result["fixture_mode"] is True
+                and result["research_only"] is True
+                and result["status"] == "SYNTHETIC_SIGNALS_GENERATED"
+                and result["execution_authorized"] is False
+                and all(
+                    v is False
+                    for v in result["authorization_gates"].values()
+                )
+                and all(
+                    v is False
+                    for k,v in result.items()
+                    if k.endswith("_authorized")
+                ),
+                "Invalid scanner boundary",
+            )
+
+            picks = [
+                row["symbol"]
+                for row in result["candidates"]
+            ]
+
+            metrics = {
+                "scope": "Synthetic ranking only",
+                "session": day,
+                "ranked_symbols": ", ".join(picks) or "None",
+                "excluded_count": result["excluded_count"],
+            }
+
+            for row in result["assessments"]:
+                if row["symbol"] not in picks:
+                    metrics[
+                        "excluded_"+row["symbol"]
+                    ] = row["reason"]
+
+            _attach_dashboard_component(
+                report,
+                "market_scanner",
+                dict(result, as_of=cutoff),
+                metrics,
+                [
+                    "SYNTHETIC_ONLY",
+                    "NO_TRADING_AUTHORIZATION",
+                ],
+            )
 
     if economic_inputs is None and governance_inputs is None and desk_sample is None:
         return report

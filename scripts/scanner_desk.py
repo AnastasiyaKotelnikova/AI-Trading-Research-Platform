@@ -192,6 +192,7 @@ def native(config):
     reasons={item['symbol']:item['reason'] for item in result['assessments'] if item['symbol'] not in selected}
     check(set(reasons)==set(histories)-set(selected),'Incomplete exclusions')
     print('Native synthetic ranking PASS:',', '.join(selected), '| 3 excluded')
+    evidence["scanner"]=deepcopy(result)
     view=scan_view(config,selected,reasons)
     print("Portfolio limits and three synthetic scenarios PASS")
     return view,scan_view(config,selected,reasons,compact=True),evidence
@@ -410,7 +411,7 @@ def desk(base,config,scan,health=''):
     page=base['html']
     check(hashlib.sha256(page.encode()).hexdigest()==base['html_sha256'],'Renderer digest mismatch')
     check(page.count('<body>')==page.count('</body>')==1 and "default-src 'none'" in page,'Unexpected HTML boundary')
-    check(base['available_section_count']==(3 if health else 0) and base['unavailable_section_count']==8-(3 if health else 0),'Expected empty fixture inputs')
+    check(base['available_section_count']==(4 if health else 0) and base['unavailable_section_count']==8-(4 if health else 0),'Expected empty fixture inputs')
     def display(day):
         return day.strftime('%b %d, %Y')
     def october(day):
@@ -562,7 +563,7 @@ def monitoring_demo():
 
 
 APP_PIN='72bcc20e8bbcd29862cecf2626b7c1d19fc5a5bf'
-DESK_PINS={'app/research_unified_dashboard.py': 'aaeb41e111fdb7e215fd1bbd0cd0ac9f35fb755d', 'app/research_unified_dashboard_html.py': 'ac413439f184a362fa812d902bbd5111df63fb13'}
+DESK_PINS={'app/research_unified_dashboard.py': 'a3cefc668949c2a6c2930bf2071f38cf764616fe', 'app/research_unified_dashboard_html.py': 'ac413439f184a362fa812d902bbd5111df63fb13'}
 class CommittedApp:
     """Resolve only app modules against pinned Git blobs, never the checkout."""
     def __init__(self, reader):
@@ -640,7 +641,7 @@ def main():
     check(not git('diff','--no-ext-diff','--name-only',APP_PIN,current,'--',*sorted(finder.loaded-set(DESK_PINS))).strip(),
           'An imported module changed since acceptance. Review before updating the snapshot.')
     check(current==git('rev-parse','HEAD').strip(),'Git checkpoint changed during rendering')
-    if current!='f4ea21798e1897721842ee74dcc3cff60cf06176':
+    if current!='5e0ab019dd6b92866b5084c9ccf24586b39d1b10':
         for path,oid in DESK_PINS.items():
             check(
                 git('rev-parse',current+':'+path).strip()==oid,
@@ -692,7 +693,7 @@ def render(config):
     for symbol,n,amount,risk in [('SIMA',33,'1,324.62','69.12'),('SIMB',20,'1,323.92','68.95'),('SIMC',49,'1,337.57','69.95')]:
         row=html.split(f"<b>{symbol}</b>",1)[1].split("</summary>",1)[0]
         check(f"{n} shares" in row and amount in row and risk in row,"Card mismatch "+symbol)
-    check("3 of 8 inputs connected" in html and "MANUAL_CHALLENGER_REVIEW" in html and "MANUAL_RETRAINING_REVIEW" in html,"Monitoring display missing")
+    check("4 of 8 inputs connected" in html and "MANUAL_CHALLENGER_REVIEW" in html and "MANUAL_RETRAINING_REVIEW" in html,"Monitoring display missing")
     panel=html.split("<h2>Data Quality</h2>",1)[1].split("</section>",1)[0]
 
     digest=base["component_fingerprints"]["data_quality"]
@@ -705,12 +706,56 @@ def render(config):
         "Quality evidence missing"
     )
 
-    print("Unified data quality PASS 3/8")
+    print("Unified data quality PASS")
+
+    scanner=html.split(
+        "<h2>Market Scanner</h2>",1
+    )[1].split("</section>",1)[0]
+
+    source=base["component_fingerprints"]["market_scanner"]
+
+    check(
+        len(source)==64
+        and source in scanner
+        and "SIMA, SIMB, SIMC" in scanner
+        and "<td>3</td>" in scanner,
+        "Scanner display mismatch"
+    )
+
+    if "--check" in sys.argv:
+
+        from copy import deepcopy
+
+        for case in ("ranking","authorization"):
+
+            bad=deepcopy(evidence)
+
+            if case=="ranking":
+                bad["scanner"]["candidates"].reverse()
+            else:
+                bad["scanner"]["execution_authorized"]=True
+
+            try:
+                build_unified_html(
+                    fixture_mode=True,
+                    desk_sample=bad
+                )
+            except ValueError as exc:
+                if str(exc)!="Scanner replay mismatch":
+                    raise
+            else:
+                raise AssertionError(
+                    "Accepted altered "+case
+                )
+
+        print("Scanner rejection PASS 2/2")
+
+    print("Market Scanner PASS 4/8")
     print("Monitoring integration PASS")
     print("Decision cards PASS")
     check("FIXTURE_GOVERNANCE_ASSESSED" in html,"Missing governance")
     check(html.split('Warm-up dates',1)[-1].count('<span class="amber">')==8 and html.count('<div class="dates">')==2,'Date rendering failed')
-    check(html.count('<section class="panel unavailable">')==5,'Section count mismatch')
+    check(html.count('<section class="panel unavailable">')==4,'Section count mismatch')
     check(not any(x in html.lower() for x in ('<script','<iframe','<form','<a ','<img','<object')), 'Unexpected active content')
     for key in ('network_requests','broker_connected','production_data_accessed','live_trading_authorized','paper_trading_authorized','operationally_ready','economic_acceptance_established','html'):
         try:
