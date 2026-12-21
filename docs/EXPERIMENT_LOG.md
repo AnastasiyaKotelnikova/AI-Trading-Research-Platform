@@ -6759,3 +6759,21 @@ Parent 7dc33d0. Prior 828 O7-O8 checks carried forward separately. Initial pendi
 
 27 new offline checks passed. Previous reported count 853 carried forward, total 880. No scheduler enabled. O9-D and unattended execution remain blocked. See O10_OFFLINE_AUTOMATION.md.
 Parent 113f248. Manual fixture acceptance only. No prior suites repeated. Provider and model monitoring inputs are synthetic.
+
+
+## 2026-12-20 - O7-A evidence assurance offline acceptance
+
+Synthetic engineering acceptance: policy 20/20, capture interface 9/9, native rejection 1/1. Affected regression: 71 passed and 5 subtests passed. No economic experiment or actual training performed.
+
+Reference: docs/O7_A_EVIDENCE_ASSURANCE_V1.md
+
+Policy fingerprint:
+825248ba7328bbb9f4347f7d6026a9bc863eb646a962ba2d2daea5d1092bd5cb
+
+Cumulative recorded acceptance: 910/910.
+Not a fresh full-suite execution.
+
+Operational authorization: NO.
+Observation clock: NOT STARTED.
+Budget: USD 0.
+Existing operational restrictions remain in force.

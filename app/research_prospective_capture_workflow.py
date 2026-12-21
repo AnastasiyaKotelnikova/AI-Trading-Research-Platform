@@ -600,3 +600,37 @@ def replay_research_acquisition(bundle, *, expected_fingerprint, fixture_mode=Fa
         raise ValueError("Deterministic acquisition replay mismatch")
     return {"report_fingerprint": expected_fingerprint, "acquisition_replay_verified": True,
             "operational_authorization": False, "observation_clock_started": False, **_flags()}
+
+
+def replay_capture_with_assurance_v1(*, path, expected_snapshot_fingerprint,
+        expected_head_fingerprint, assurance_inputs, fixture_mode=False):
+    """Offline replay and assurance review using identical capture anchors."""
+    _require_fixture(fixture_mode)
+    from app.research_timestamp_binding import review_evidence_assurance_v1
+    if type(assurance_inputs) is not dict or set(assurance_inputs) & {
+        "path", "expected_snapshot_fingerprint", "expected_head_fingerprint", "fixture_mode"
+    }:
+        raise ValueError("Assurance inputs must not override replay anchors")
+    anchors = dict(path=path, expected_snapshot_fingerprint=expected_snapshot_fingerprint,
+                   expected_head_fingerprint=expected_head_fingerprint, fixture_mode=True)
+    replay = replay_capture_workflow(**anchors)
+    assurance = review_evidence_assurance_v1(**anchors, **assurance_inputs)
+    manifest = assurance["trust_review"]["binding_report"]["manifest"]
+    if (manifest["snapshot_fingerprint"] != expected_snapshot_fingerprint
+            or manifest["head_fingerprint"] != expected_head_fingerprint
+            or replay["snapshot_fingerprint"] != expected_snapshot_fingerprint
+            or replay["head_fingerprint"] != expected_head_fingerprint):
+        raise ValueError("Capture assurance anchor mismatch")
+    result = {**_flags(), "scope": "SYNTHETIC_CAPTURE_ASSURANCE_ONLY",
+              "snapshot_fingerprint": expected_snapshot_fingerprint,
+              "head_fingerprint": expected_head_fingerprint,
+              "replay_fingerprint": replay["replay_fingerprint"],
+              "assurance_report": assurance,
+              "fixture_decision": assurance["fixture_decision"],
+              "actual_assurance_level": None,
+              "independent_receipt_time_verified": False,
+              "provider_authenticity_verified": False,
+              "operational_authorization": False,
+              "observation_clock_started": False}
+    result["report_fingerprint"] = protocol_fingerprint(result)
+    return result

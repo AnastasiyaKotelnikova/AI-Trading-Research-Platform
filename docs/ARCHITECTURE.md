@@ -5499,3 +5499,21 @@ Bounded fixture journals replay the dollar cap and committed halts. Mutations ch
 
 27 new offline checks passed. Previous reported count 853 carried forward, total 880. No scheduler enabled. O9-D and unattended execution remain blocked. See O10_OFFLINE_AUTOMATION.md.
 Deterministic replay integrates O8-G and O9 recovery. Local report backups require retained inputs for replay.
+
+
+## 2026-12-20 - O7-A evidence assurance offline acceptance
+
+Evidence assurance extends research_timestamp_binding.py and research_prospective_capture_workflow.py. Existing provenance and cryptographic enforcement remain mandatory. No separate capture pipeline introduced.
+
+Reference: docs/O7_A_EVIDENCE_ASSURANCE_V1.md
+
+Policy fingerprint:
+825248ba7328bbb9f4347f7d6026a9bc863eb646a962ba2d2daea5d1092bd5cb
+
+Cumulative recorded acceptance: 910/910.
+Not a fresh full-suite execution.
+
+Operational authorization: NO.
+Observation clock: NOT STARTED.
+Budget: USD 0.
+Existing operational restrictions remain in force.

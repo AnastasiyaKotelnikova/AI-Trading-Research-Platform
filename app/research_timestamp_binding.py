@@ -531,3 +531,63 @@ def review_trust_bound_capture_v2(
     result["report_fingerprint"] = protocol_fingerprint(result)
 
     return result
+
+ASSURANCE_POLICY_V1_FINGERPRINT = '825248ba7328bbb9f4347f7d6026a9bc863eb646a962ba2d2daea5d1092bd5cb'
+
+
+# O7-A versioned assurance classification. No operational authorization.
+def review_evidence_assurance_v1(*, requested_level, declarations,
+                                 expected_declarations, fixture_mode=False,
+                                 **trust_args):
+    """Classify synthetic preparation only; never certify actual evidence."""
+    from hashlib import sha256
+    if fixture_mode is not True:
+        raise PermissionError("Synthetic fixture mode required")
+    if requested_level not in ("LEVEL_1", "LEVEL_2"):
+        raise ValueError("Explicit assurance level required")
+    root = Path(__file__).resolve().parents[1]
+    policy = json.loads((root / "docs/O7_A_EVIDENCE_ASSURANCE_V1.json").read_text(encoding="utf-8"))
+    if protocol_fingerprint(policy) != ASSURANCE_POLICY_V1_FINGERPRINT:
+        raise ValueError("Assurance policy fingerprint mismatch")
+    if sha256((root / "docs/OPERATIONAL_RESEARCH_CONTRACT.md").read_bytes()).hexdigest() != policy["parent_contract_sha256"]:
+        raise ValueError("Parent contract mismatch")
+    common = policy["common_requirements"]
+    strong = policy["level_2_additional_requirements"]
+    if (type(declarations) is not dict
+            or set(declarations) != {"scope", "requested_level", "binding_sha256", "policy_fingerprint", "checks"}
+            or declarations["scope"] != "SYNTHETIC_ASSURANCE_DECLARATIONS_ONLY"
+            or declarations["requested_level"] != requested_level
+            or declarations["policy_fingerprint"] != ASSURANCE_POLICY_V1_FINGERPRINT
+            or declarations["binding_sha256"] != trust_args.get("expected_binding_sha256")
+            or protocol_fingerprint(declarations) != _digest(expected_declarations)):
+        raise ValueError("Assurance declaration binding mismatch")
+    checks = declarations["checks"]
+    if (type(checks) is not dict or set(checks) != set(common + strong)
+            or any(type(value) is not bool for value in checks.values())):
+        raise ValueError("Invalid assurance declaration inventory")
+    trust = review_trust_bound_capture_v2(fixture_mode=True, **trust_args)
+    required = common + (strong if requested_level == "LEVEL_2" else [])
+    reasons = [name for name in required if checks[name] is not True]
+    if trust["fixture_decision"] != "SYNTHETIC_ELIGIBLE":
+        reasons.append("TRUST_REVIEW_BLOCKED")
+    result = {
+        **{key: False for key in AUTHORIZATION_FIELDS},
+        "scope": "SYNTHETIC_ASSURANCE_REVIEW_ONLY",
+        "requested_level": requested_level,
+        "fixture_decision": "BLOCKED" if reasons else "SYNTHETIC_" + requested_level,
+        "reasons": reasons,
+        "policy_fingerprint": ASSURANCE_POLICY_V1_FINGERPRINT,
+        "declarations_fingerprint": expected_declarations,
+        "trust_review": trust,
+        "limitations": ["Declarations are synthetic, not independently verified", "Timestamp does not prove market-data receipt", "No actual assurance level certified"],
+        "actual_assurance_level": None,
+        "independent_receipt_time_verified": False,
+        "provider_authenticity_verified": False,
+        "capture_timing_verified": False,
+        "operational_authorization": False,
+        "observation_clock_started": False,
+        "collection_authorized": False,
+        "execution_authorized": False,
+    }
+    result["report_fingerprint"] = protocol_fingerprint(result)
+    return result

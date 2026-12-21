@@ -1,0 +1,20 @@
+{
+  "schema": "O7_A_EVIDENCE_ASSURANCE_V1",
+  "parent_contract_sha256": "78b5b4a73c8c7a0813ea7fc65b82133a0060b7f6f7bdb1266868c736dbab727a",
+  "common_requirements": [
+    "local_utc_synchronized",
+    "monotonic_timing_recorded",
+    "original_bytes_preserved",
+    "source_fingerprints_verified",
+    "corporate_action_quarantine_enforced",
+    "provider_permission_confirmed"
+  ],
+  "level_2_additional_requirements": [
+    "independent_receipt_witness_verified",
+    "provider_audit_verified",
+    "independent_security_audit_verified"
+  ],
+  "scope": "SYNTHETIC_PREPARATION_ONLY",
+  "operational_authorization": false,
+  "budget_usd": 0
+}
