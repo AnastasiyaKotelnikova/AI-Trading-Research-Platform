@@ -49,3 +49,12 @@ App source 72bcc20. Calendar baseline 26c353c. Governance and monitoring use fix
 ## Synthetic input checks
 
 Scanner Desk validates the six generated histories before ranking. This local check does not certify market data or supply a unified dashboard input.
+
+## Unified data quality
+
+Scanner Desk sends the same six synthetic histories
+to the unified report for revalidation.
+
+The section records a source fingerprint.
+Market-data certification remains disabled.
+Two pinned dashboard blobs extend the application baseline.

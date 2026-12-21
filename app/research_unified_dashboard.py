@@ -584,6 +584,77 @@ def _dashboard_scalar_metrics(values):
     return result
 
 
+def validate_sample(config,histories,day,decision):
+    import math, datetime as dt
+    check = _require
+
+    schedule=config["verified_synthetic_calendar"]["schedule"][:50]
+    dates=[r["session"] for r in schedule]
+
+    check(
+        len(dates)==50
+        and dates==sorted(set(dates))
+        and day==dates[-1],
+        "Calendar mismatch"
+    )
+
+    check(
+        set(histories)=={"SIM"+x for x in "ABCDEF"},
+        "Symbol mismatch"
+    )
+
+    def stamp(value):
+        value=dt.datetime.fromisoformat(
+            value.replace("Z","+00:00")
+        )
+        check(
+            value.utcoffset() is not None,
+            "Missing timezone"
+        )
+        return value
+
+    cutoff=stamp(decision)
+
+    check(
+        cutoff==stamp(schedule[-1]["closes_at"])
+        +dt.timedelta(hours=1),
+        "Decision time mismatch"
+    )
+
+    for symbol,rows in histories.items():
+
+        check(
+            [r["session"] for r in rows]==dates,
+            "Session mismatch "+symbol
+        )
+
+        for r,slot in zip(rows,schedule):
+
+            check(
+                stamp(slot["closes_at"])
+                <=stamp(r["available_at"])
+                <=cutoff,
+                "Availability mismatch"
+            )
+
+            for key in ("raw_close","adjusted_close"):
+                x=r[key]
+
+                check(
+                    type(x) in (int,float)
+                    and math.isfinite(x)
+                    and x>0,
+                    "Invalid price"
+                )
+
+            check(
+                type(r["volume"]) is int
+                and r["volume"]>0,
+                "Invalid volume"
+            )
+
+    return sum(map(len,histories.values()))
+
 def _attach_dashboard_component(
     report,
     name,
@@ -629,6 +700,7 @@ def build_unified_report(
     include_portfolio_risk=False,
     economic_inputs=None,
     governance_inputs=None,
+    desk_sample=None,
     fixture_mode=False,
 ):
 
@@ -639,7 +711,38 @@ def build_unified_report(
         fixture_mode=fixture_mode,
     )
 
-    if economic_inputs is None and governance_inputs is None:
+    if desk_sample is not None:
+        if fixture_mode is not True or type(desk_sample) is not dict or set(desk_sample) != {"schedule","histories","day","decision"}:
+            raise ValueError("Invalid synthetic sample")
+
+        sample = _dashboard_copy(desk_sample)
+        histories = sample["histories"]
+
+        count = validate_sample(
+            {"verified_synthetic_calendar": {"schedule": sample["schedule"]}},
+            histories,
+            sample["day"],
+            sample["decision"],
+        )
+
+        _attach_dashboard_component(
+            report,
+            "data_quality",
+            dict(sample, as_of=sample["decision"]),
+            {
+                "scope": "Scanner Desk synthetic rows only",
+                "validated_rows": count,
+                "symbols": len(histories),
+                "sessions_per_symbol": len(histories["SIMA"]),
+                "market_data_certified": False,
+            },
+            [
+                "SYNTHETIC_ONLY",
+                "NO_MARKET_DATA_CERTIFICATION",
+            ],
+        )
+
+    if economic_inputs is None and governance_inputs is None and desk_sample is None:
         return report
 
     if economic_inputs is not None:
@@ -876,11 +979,16 @@ def build_unified_report(
     include_portfolio_risk=False,
     economic_inputs=None,
     governance_inputs=None,
+    desk_sample=None,
     archive_project_root=None,
     fixture_mode=False,
 ):
 
+    if desk_sample is not None and archive_project_root is not None:
+        raise ValueError("Cannot mix fixtures and archives")
+
     report = _build_unified_report_research(
+        desk_sample=desk_sample,
         monitoring_inputs=monitoring_inputs,
         paper_gateway_response=paper_gateway_response,
         include_portfolio_risk=include_portfolio_risk,

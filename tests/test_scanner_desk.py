@@ -14,7 +14,7 @@ def test_offline_desk_snapshot():
     )
     if "V4 reference SHA256: " + EXPECTED not in result.stdout.splitlines():
         raise AssertionError("Unexpected synthetic HTML. Review before changing the baseline.")
-    if not all(x in result.stdout for x in ("AI Health PASS","Decision cards PASS","Monitoring integration PASS")): raise AssertionError("Missing panel")
+    if not all(x in result.stdout for x in ("AI Health PASS","Decision cards PASS","Monitoring integration PASS","Unified data quality PASS 3/8")): raise AssertionError("Missing panel")
     print(result.stdout.strip())
 
 
@@ -23,6 +23,22 @@ def test_invalid_samples():
     import json,subprocess
 
     ns=runpy.run_path("scripts/scanner_desk.py")
+    import ast
+    from pathlib import Path
+
+    src=Path(
+        "app/research_unified_dashboard.py"
+    ).read_text(encoding="utf-8-sig")
+
+    tree=ast.parse(src)
+
+    tree.body=[
+        n for n in tree.body
+        if isinstance(n,ast.FunctionDef)
+        and n.name in ("_require","validate_sample")
+    ]
+
+    exec(compile(tree,"quality","exec"),ns)
 
     config=json.loads(
         subprocess.check_output([

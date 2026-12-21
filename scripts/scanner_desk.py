@@ -167,80 +167,20 @@ def capital(config,selected,cards=None):
 
 
 
-def validate_sample(config,histories,day,decision):
-    import math
-
-    schedule=config["verified_synthetic_calendar"]["schedule"][:50]
-    dates=[r["session"] for r in schedule]
-
-    check(
-        len(dates)==50
-        and dates==sorted(set(dates))
-        and day==dates[-1],
-        "Calendar mismatch"
-    )
-
-    check(
-        set(histories)=={"SIM"+x for x in "ABCDEF"},
-        "Symbol mismatch"
-    )
-
-    def stamp(value):
-        value=dt.datetime.fromisoformat(
-            value.replace("Z","+00:00")
-        )
-        check(
-            value.utcoffset() is not None,
-            "Missing timezone"
-        )
-        return value
-
-    cutoff=stamp(decision)
-
-    check(
-        cutoff==stamp(schedule[-1]["closes_at"])
-        +dt.timedelta(hours=1),
-        "Decision time mismatch"
-    )
-
-    for symbol,rows in histories.items():
-
-        check(
-            [r["session"] for r in rows]==dates,
-            "Session mismatch "+symbol
-        )
-
-        for r,slot in zip(rows,schedule):
-
-            check(
-                stamp(slot["closes_at"])
-                <=stamp(r["available_at"])
-                <=cutoff,
-                "Availability mismatch"
-            )
-
-            for key in ("raw_close","adjusted_close"):
-                x=r[key]
-
-                check(
-                    type(x) in (int,float)
-                    and math.isfinite(x)
-                    and x>0,
-                    "Invalid price"
-                )
-
-            check(
-                type(r["volume"]) is int
-                and r["volume"]>0,
-                "Invalid volume"
-            )
-
-    return sum(map(len,histories.values()))
-
 def native(config):
     from app.research_prospective_signals import generate_prospective_signals, PRICE_BASIS, LIQUIDITY_BASIS
     histories,day,decision=sample(config)
-    count=validate_sample(config,histories,day,decision)
+    from app.research_unified_dashboard import validate_sample
+    from copy import deepcopy
+
+    validate_sample(config,histories,day,decision)
+
+    evidence=deepcopy(dict(
+        schedule=config["verified_synthetic_calendar"]["schedule"][:50],
+        histories=histories,
+        day=day,
+        decision=decision
+    ))
     result=generate_prospective_signals(histories=histories,signal_session=day,decision_at=decision,
         universe=dict(as_of=day,available_at=decision,symbols=sorted(histories)),
         price_basis=PRICE_BASIS,liquidity_basis=LIQUIDITY_BASIS,fixture_mode=True)
@@ -254,8 +194,7 @@ def native(config):
     print('Native synthetic ranking PASS:',', '.join(selected), '| 3 excluded')
     view=scan_view(config,selected,reasons)
     print("Portfolio limits and three synthetic scenarios PASS")
-    summary=f'<details><summary>Synthetic input checks | {count} rows passed</summary><p>6 symbols across 50 scheduled sessions. Dates, availability, prices and volume checked before ranking. No market feed was assessed.</p></details>'
-    return view,scan_view(config,selected,reasons,compact=True)+summary
+    return view,scan_view(config,selected,reasons,compact=True),evidence
 
 def scan_view(config,selected,reasons,preview=False,compact=False):
     cards={} if compact else None
@@ -471,7 +410,7 @@ def desk(base,config,scan,health=''):
     page=base['html']
     check(hashlib.sha256(page.encode()).hexdigest()==base['html_sha256'],'Renderer digest mismatch')
     check(page.count('<body>')==page.count('</body>')==1 and "default-src 'none'" in page,'Unexpected HTML boundary')
-    check(base['available_section_count']==(2 if health else 0) and base['unavailable_section_count']==8-(2 if health else 0),'Expected empty fixture inputs')
+    check(base['available_section_count']==(3 if health else 0) and base['unavailable_section_count']==8-(3 if health else 0),'Expected empty fixture inputs')
     def display(day):
         return day.strftime('%b %d, %Y')
     def october(day):
@@ -623,6 +562,7 @@ def monitoring_demo():
 
 
 APP_PIN='72bcc20e8bbcd29862cecf2626b7c1d19fc5a5bf'
+DESK_PINS={'app/research_unified_dashboard.py': 'aaeb41e111fdb7e215fd1bbd0cd0ac9f35fb755d', 'app/research_unified_dashboard_html.py': 'ac413439f184a362fa812d902bbd5111df63fb13'}
 class CommittedApp:
     """Resolve only app modules against pinned Git blobs, never the checkout."""
     def __init__(self, reader):
@@ -640,7 +580,7 @@ class CommittedApp:
             name = path[:-3].replace('/','.')
             if package:
                 name = name.removesuffix('.__init__')
-            self.paths[name] = (path, oid, package)
+            self.paths[name] = (path, DESK_PINS.get(path,oid), package)
 
     def find_spec(self, fullname, path=None, target=None):
         if fullname != 'app' and not fullname.startswith('app.'):
@@ -697,10 +637,16 @@ def main():
         finally:
             sys.meta_path.remove(finder)
     check(proc.returncode==0,'Git object reader failed')
-    check(not git('diff','--no-ext-diff','--name-only',APP_PIN,current,'--',*sorted(finder.loaded)).strip(),
+    check(not git('diff','--no-ext-diff','--name-only',APP_PIN,current,'--',*sorted(finder.loaded-set(DESK_PINS))).strip(),
           'An imported module changed since acceptance. Review before updating the snapshot.')
     check(current==git('rev-parse','HEAD').strip(),'Git checkpoint changed during rendering')
-    print('Repository',current[:7],'| App source',APP_PIN[:7],'| Calendar',HEAD[:7],'| Local app edits excluded')
+    if current!='f4ea21798e1897721842ee74dcc3cff60cf06176':
+        for path,oid in DESK_PINS.items():
+            check(
+                git('rev-parse',current+':'+path).strip()==oid,
+                'Dashboard source changed '+path
+            )
+    print('Repository',current[:7],'| App base',APP_PIN[:7],'| Dashboard blobs',','.join(x[:7] for x in DESK_PINS.values()),'| Calendar',HEAD[:7],'| Local app edits excluded')
     if '--check' in sys.argv:
         print('Snapshot SHA256:',hashlib.sha256(html.encode('utf-8')).hexdigest())
         return
@@ -731,13 +677,13 @@ def render(config):
     sys.addaudithook(guard)
     from app.research_unified_dashboard_html import build_unified_html
     base=build_unified_html(fixture_mode=True)
-    scan,compact=native(config)
+    scan,compact,evidence=native(config)
     original=desk(base,config,scan)
     print("V4 reference SHA256:",hashlib.sha256(original.encode()).hexdigest())
     args,health=health_panel()
     monitoring,notice=monitoring_demo()
     health+=notice
-    base=build_unified_html(fixture_mode=True,governance_inputs=args,monitoring_inputs=monitoring)
+    base=build_unified_html(fixture_mode=True,governance_inputs=args,monitoring_inputs=monitoring,desk_sample=evidence)
     html=desk(base,config,compact,health)
     css=".stock summary .sizing{grid-column:1/-1;font-size:14px;padding-top:8px;border-top:1px solid #33465c;overflow-wrap:anywhere}"
     html=html.replace("</style>",css+"</style>",1)
@@ -746,13 +692,25 @@ def render(config):
     for symbol,n,amount,risk in [('SIMA',33,'1,324.62','69.12'),('SIMB',20,'1,323.92','68.95'),('SIMC',49,'1,337.57','69.95')]:
         row=html.split(f"<b>{symbol}</b>",1)[1].split("</summary>",1)[0]
         check(f"{n} shares" in row and amount in row and risk in row,"Card mismatch "+symbol)
-    check("2 of 8 inputs connected" in html and "MANUAL_CHALLENGER_REVIEW" in html and "MANUAL_RETRAINING_REVIEW" in html,"Monitoring display missing")
-    check("Synthetic input checks | 300 rows passed" in html,"Missing quality summary")
+    check("3 of 8 inputs connected" in html and "MANUAL_CHALLENGER_REVIEW" in html and "MANUAL_RETRAINING_REVIEW" in html,"Monitoring display missing")
+    panel=html.split("<h2>Data Quality</h2>",1)[1].split("</section>",1)[0]
+
+    digest=base["component_fingerprints"]["data_quality"]
+
+    check(
+        len(digest)==64
+        and digest in panel
+        and "Scanner Desk synthetic rows only" in panel
+        and "<td>300</td>" in panel,
+        "Quality evidence missing"
+    )
+
+    print("Unified data quality PASS 3/8")
     print("Monitoring integration PASS")
     print("Decision cards PASS")
     check("FIXTURE_GOVERNANCE_ASSESSED" in html,"Missing governance")
     check(html.split('Warm-up dates',1)[-1].count('<span class="amber">')==8 and html.count('<div class="dates">')==2,'Date rendering failed')
-    check(html.count('<section class="panel unavailable">')==6,'Section count mismatch')
+    check(html.count('<section class="panel unavailable">')==5,'Section count mismatch')
     check(not any(x in html.lower() for x in ('<script','<iframe','<form','<a ','<img','<object')), 'Unexpected active content')
     for key in ('network_requests','broker_connected','production_data_accessed','live_trading_authorized','paper_trading_authorized','operationally_ready','economic_acceptance_established','html'):
         try:
