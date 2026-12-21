@@ -235,7 +235,143 @@ STYLE+="""
 @media(max-width:760px){.stock summary{grid-template-columns:1fr 1fr 1fr;padding:12px;font-size:13px;gap:8px}.stock .num{display:none}.stock .toggle{grid-column:3;grid-row:1;text-align:right}.scanbox{padding:12px}.stock summary small{font-size:11px}.stock summary b{font-size:15px}.stock summary span{overflow-wrap:anywhere}}
 """
 
-def desk(base,config,scan):
+
+def health_panel():
+    from app.research_governance_workflow import (
+        EXPECTED_DISPOSITION,
+        assess_governance,
+    )
+    from app.research_model_retraining_policy import (
+        recommend_retraining,
+    )
+    from app.research_model_rolling_performance import (
+        assess_rolling_model_performance,
+    )
+
+    d=dict(
+        status=EXPECTED_DISPOSITION,
+        research_only=True,
+        research_experiment_closed=True,
+        research_model_promotion="REJECTED",
+        production_champion="model_v33",
+        production_champion_revalidated=False,
+        production_champion_replacement=False,
+        production_dataset_replacement=False,
+        additional_model_fitting_authorized=False,
+        additional_experiment_optimization_authorized=False,
+        paper_trading_approved=False,
+        production_promotion=False,
+        live_trading=False,
+        professional_backtesting_production_acceptance=False,
+        october_reserved_evaluation=False,
+        october_holdout_preserved=True,
+        economic_results={"economic_acceptance":False}
+    )
+
+    data=dict(
+        registry=b"Date,Model,Status\n2026-07-28 16:05:09,model_v33,Champion\n",
+        champion=b"synthetic-champion-artifact",
+        disposition=json.dumps(d).encode()
+    )
+
+    args={k+"_bytes":v for k,v in data.items()}
+
+    args["expected_hashes"]={
+        k:hashlib.sha256(v).hexdigest()
+        for k,v in data.items()
+    }
+
+    g=assess_governance(**args)
+
+    check(
+        g["status"]=="FIXTURE_GOVERNANCE_ASSESSED"
+        and g["production_champion_revalidated"] is False,
+        "Governance failed"
+    )
+
+    date="2027-04-01T12:00:00Z"
+
+    r=recommend_retraining(
+        health_reports=[],
+        model_id="FIXTURE_A",
+        as_of=date,
+        fixture_mode=True
+    )
+
+    check(
+        r["recommendation"]=="COLLECT_VALID_EVIDENCE"
+        and r["training_executed"] is False,
+        "Training gate failed"
+    )
+
+    reports=[g,r]
+    cards=""
+
+    for name,probs,score in [
+        ("A",[.2,.8,.7,.3],.315),
+        ("B",[.9,.8,.2,.1],.025)
+    ]:
+        mid="FIXTURE_"+name
+
+        rows=[
+            dict(
+                prediction_id=f"P-{i}",
+                model_id=mid,
+                probability=p,
+                outcome=int(i<2),
+                predicted_at="2027-03-20T12:00:00Z",
+                outcome_available_at="2027-03-21T12:00:00Z"
+            )
+            for i,p in enumerate(probs)
+        ]
+
+        a=assess_rolling_model_performance(
+            records=rows,
+            model_id=mid,
+            as_of=date,
+            windows=(30,),
+            minimum_samples=4,
+            minimum_class_samples=2,
+            fixture_mode=True
+        )
+
+        reports.append(a)
+        m=a["windows"]["30"]["metrics"]
+
+        check(
+            abs(m["brier_score"]-score)<1e-9
+            and m["sample_count"]==4,
+            "Metric mismatch"
+        )
+
+        cards+=f'<p>Example {name} | Accuracy {m["accuracy"]:.0%} | Brier score {score:.3f}</p>'
+
+    for report in reports:
+        check(
+            report["fixture_mode"] is True
+            and all(
+                v is False
+                for k,v in report.items()
+                if k.endswith("_authorized")
+            ),
+            "Unsafe report"
+        )
+
+    print("AI Health PASS")
+
+    return args,(
+        """<section class="box">
+        <h2>AI Health</h2>
+        <p>Protected champion model_v33 | Synthetic registry only</p>
+        <p>Health and drift | Unknown. Rollback unassessed. Promotion locked.</p>
+        <p>Training stays disabled. The policy requires valid health evidence.</p>
+        <details>
+        <summary>Compare two fictional prediction sets</summary>
+        """+cards+
+        "<p>Four invented outcomes. No actual model evaluated. Lower Brier scores indicate smaller probability errors.</p></details></section>"
+    )
+
+def desk(base,config,scan,health=''):
     w,s=dates(config)
     check(base['status']=='SYNTHETIC_UNIFIED_HTML_COMPLETE' and base['research_only'] is True
           and base['fixture_mode'] is True and base['operationally_ready'] is False
@@ -245,7 +381,7 @@ def desk(base,config,scan):
     page=base['html']
     check(hashlib.sha256(page.encode()).hexdigest()==base['html_sha256'],'Renderer digest mismatch')
     check(page.count('<body>')==page.count('</body>')==1 and "default-src 'none'" in page,'Unexpected HTML boundary')
-    check(base['available_section_count']==0 and base['unavailable_section_count']==8,'Expected empty fixture inputs')
+    check(base['available_section_count']==int(bool(health)) and base['unavailable_section_count']==8-int(bool(health)),'Expected empty fixture inputs')
     def display(day):
         return day.strftime('%b %d, %Y')
     def october(day):
@@ -257,7 +393,7 @@ def desk(base,config,scan):
     steps=''.join(f'<div><b class="k">{title}</b><strong>{display(s[n-1])}</strong><small>{desc}</small></div>'
       for n,title,desc in [(1,'01 / Start','First planned session'),(60,'60 / Interim','Minimum captured · 57 of 60'),(120,'120 / Final','Minimum captured · 114 of 120')])
     top=f"""
-{scan}
+{scan}{health}
 <details><summary>Research calendar · Observation off · {HEAD[:7]}</summary>
 <div class="layout"><div class="box"><div class="line"><h2>Evaluation calendar</h2><b class="k">XNYS</b></div>
 <div class="steps">{steps}</div><small>Capture minimums alone do not establish economic acceptance.</small></div>
@@ -269,7 +405,7 @@ def desk(base,config,scan):
 <small>These are calendar dates only. Access to reserved data cannot be determined from this schedule.</small></div>
 <details><summary>Warm-up dates &nbsp; · &nbsp; 50 sessions</summary><p>October dates appear in amber.</p>{grid(w)}</details>
 <details><summary>Evaluation dates &nbsp; · &nbsp; 120 sessions</summary><p>Planned sessions in exchange order.</p>{grid(s)}</details>
-</details><details><summary>Unified dashboard &nbsp; · &nbsp; 0 of 8 inputs connected</summary>
+</details><details><summary>Unified dashboard &nbsp; · &nbsp; {int(bool(health))} of 8 inputs connected</summary>
 <p>This view supplies no account, model or archive inputs. Missing metrics remain unavailable.</p>
 """
     return page.replace('</style>',STYLE+'</style>',1).replace('<body>','<body>'+top,1).replace('</body>',
@@ -383,13 +519,18 @@ def render(config):
     from app.research_unified_dashboard_html import build_unified_html
     base=build_unified_html(fixture_mode=True)
     scan=native(config)
-    html=desk(base,config,scan)
+    original=desk(base,config,scan)
+    print("V4 reference SHA256:",hashlib.sha256(original.encode()).hexdigest())
+    args,health=health_panel()
+    base=build_unified_html(fixture_mode=True,governance_inputs=args)
+    html=desk(base,config,scan,health)
+    check("FIXTURE_GOVERNANCE_ASSESSED" in html,"Missing governance")
     check(html.split('Warm-up dates',1)[-1].count('<span class="amber">')==8 and html.count('<div class="dates">')==2,'Date rendering failed')
-    check(html.count('<section class="panel unavailable">')==8,'Section count mismatch')
+    check(html.count('<section class="panel unavailable">')==7,'Section count mismatch')
     check(not any(x in html.lower() for x in ('<script','<iframe','<form','<a ','<img','<object')), 'Unexpected active content')
     for key in ('network_requests','broker_connected','production_data_accessed','live_trading_authorized','paper_trading_authorized','operationally_ready','economic_acceptance_established','html'):
         try:
-            desk(dict(base,**{key:True if key!='html' else 'changed'}),config,scan)
+            desk(dict(base,**{key:True if key!='html' else 'changed'}),config,scan,health)
         except ValueError:
             continue
         raise ValueError('Failed to reject '+key)

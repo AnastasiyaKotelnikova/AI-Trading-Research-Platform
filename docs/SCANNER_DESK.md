@@ -33,3 +33,7 @@ Windows V4 reference HTML SHA256
 
 This integration grants no collection, observation, promotion, training,
 broker, scheduling or trading authority. Independent audit remains pending.
+
+## AI Health
+
+Synthetic governance and rolling examples only. Actual health and rollback remain unassessed.
