@@ -166,9 +166,81 @@ def capital(config,selected,cards=None):
     <p>Slippage is applied on both sides. The provisional sell assessment includes an extra cent per share as a conservative rounding allowance. Risk displays round up to cents. Totals use unrounded values, so displayed rows may differ by a cent. Cash reservations include entry slippage. Gaps can cause larger losses. This is a sizing illustration with no order submission or performance claim.</p></details></section>'''
 
 
+
+def validate_sample(config,histories,day,decision):
+    import math
+
+    schedule=config["verified_synthetic_calendar"]["schedule"][:50]
+    dates=[r["session"] for r in schedule]
+
+    check(
+        len(dates)==50
+        and dates==sorted(set(dates))
+        and day==dates[-1],
+        "Calendar mismatch"
+    )
+
+    check(
+        set(histories)=={"SIM"+x for x in "ABCDEF"},
+        "Symbol mismatch"
+    )
+
+    def stamp(value):
+        value=dt.datetime.fromisoformat(
+            value.replace("Z","+00:00")
+        )
+        check(
+            value.utcoffset() is not None,
+            "Missing timezone"
+        )
+        return value
+
+    cutoff=stamp(decision)
+
+    check(
+        cutoff==stamp(schedule[-1]["closes_at"])
+        +dt.timedelta(hours=1),
+        "Decision time mismatch"
+    )
+
+    for symbol,rows in histories.items():
+
+        check(
+            [r["session"] for r in rows]==dates,
+            "Session mismatch "+symbol
+        )
+
+        for r,slot in zip(rows,schedule):
+
+            check(
+                stamp(slot["closes_at"])
+                <=stamp(r["available_at"])
+                <=cutoff,
+                "Availability mismatch"
+            )
+
+            for key in ("raw_close","adjusted_close"):
+                x=r[key]
+
+                check(
+                    type(x) in (int,float)
+                    and math.isfinite(x)
+                    and x>0,
+                    "Invalid price"
+                )
+
+            check(
+                type(r["volume"]) is int
+                and r["volume"]>0,
+                "Invalid volume"
+            )
+
+    return sum(map(len,histories.values()))
+
 def native(config):
     from app.research_prospective_signals import generate_prospective_signals, PRICE_BASIS, LIQUIDITY_BASIS
     histories,day,decision=sample(config)
+    count=validate_sample(config,histories,day,decision)
     result=generate_prospective_signals(histories=histories,signal_session=day,decision_at=decision,
         universe=dict(as_of=day,available_at=decision,symbols=sorted(histories)),
         price_basis=PRICE_BASIS,liquidity_basis=LIQUIDITY_BASIS,fixture_mode=True)
@@ -182,7 +254,8 @@ def native(config):
     print('Native synthetic ranking PASS:',', '.join(selected), '| 3 excluded')
     view=scan_view(config,selected,reasons)
     print("Portfolio limits and three synthetic scenarios PASS")
-    return view,scan_view(config,selected,reasons,compact=True)
+    summary=f'<details><summary>Synthetic input checks | {count} rows passed</summary><p>6 symbols across 50 scheduled sessions. Dates, availability, prices and volume checked before ranking. No market feed was assessed.</p></details>'
+    return view,scan_view(config,selected,reasons,compact=True)+summary
 
 def scan_view(config,selected,reasons,preview=False,compact=False):
     cards={} if compact else None
@@ -674,6 +747,7 @@ def render(config):
         row=html.split(f"<b>{symbol}</b>",1)[1].split("</summary>",1)[0]
         check(f"{n} shares" in row and amount in row and risk in row,"Card mismatch "+symbol)
     check("2 of 8 inputs connected" in html and "MANUAL_CHALLENGER_REVIEW" in html and "MANUAL_RETRAINING_REVIEW" in html,"Monitoring display missing")
+    check("Synthetic input checks | 300 rows passed" in html,"Missing quality summary")
     print("Monitoring integration PASS")
     print("Decision cards PASS")
     check("FIXTURE_GOVERNANCE_ASSESSED" in html,"Missing governance")

@@ -18,7 +18,58 @@ def test_offline_desk_snapshot():
     print(result.stdout.strip())
 
 
+def test_invalid_samples():
+    import runpy
+    import json,subprocess
+
+    ns=runpy.run_path("scripts/scanner_desk.py")
+
+    config=json.loads(
+        subprocess.check_output([
+            "git","--no-replace-objects",
+            "show",ns["HEAD"]+":"+ns["CAL"]
+        ])
+    )
+
+    for case in (
+        "missing",
+        "duplicate",
+        "late",
+        "price",
+        "volume"
+    ):
+        h,day,cutoff=ns["sample"](config)
+        rows=h["SIMA"]
+
+        if case=="missing":
+            rows.pop()
+
+        if case=="duplicate":
+            rows[-1]=rows[-2]
+
+        if case=="late":
+            rows[-1]["available_at"]="2099-01-01T00:00:00Z"
+
+        if case=="price":
+            rows[0]["raw_close"]=float("nan")
+
+        if case=="volume":
+            rows[0]["volume"]=True
+
+        try:
+            ns["validate_sample"](config,h,day,cutoff)
+        except ValueError:
+            continue
+
+        raise AssertionError(
+            "Accepted invalid sample "+case
+        )
+
+    print("Synthetic input rejection checks PASS 5/5")
+
+
 if __name__ == "__main__":
+    test_invalid_samples()
     try:
         test_offline_desk_snapshot()
     except subprocess.CalledProcessError as error:

@@ -45,3 +45,7 @@ Synthetic sizing and risk appear on each passing row. Open the row for cost and 
 ## Synthetic monitoring
 
 App source 72bcc20. Calendar baseline 26c353c. Governance and monitoring use fixtures. Critical deterioration and drift are simulated. No training, promotion or rollback is authorized.
+
+## Synthetic input checks
+
+Scanner Desk validates the six generated histories before ranking. This local check does not certify market data or supply a unified dashboard input.
