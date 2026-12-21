@@ -6435,3 +6435,8 @@ Budget: USD 0.
 Next position: outstanding operational qualification requirements.
 Do not reopen accepted offline components without a verified defect
 or a new documented acceptance requirement.
+
+
+## Scanner Desk V4 integration
+
+Scanner Desk presents three ranked synthetic candidates and three portfolio scenarios. See docs/SCANNER_DESK.md. Observation remains off and trading remains disabled.

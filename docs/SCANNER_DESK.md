@@ -1,0 +1,35 @@
+# Scanner Desk
+
+Start from the repository root with the project virtual environment.
+
+    python -I -B scripts/scanner_desk.py
+
+The desktop shortcut uses this same entry point. Each normal run writes one
+temporary HTML report and opens it on Windows. Use --no-open to skip the
+browser. Use --check to render in memory only. To verify the accepted snapshot,
+run the following command.
+
+    python -I -B tests/test_scanner_desk.py
+
+The launcher reads the accepted application modules and frozen configuration
+from commit 26c353c. New commits are allowed when these inputs remain unchanged.
+A changed imported module or frozen input requires review and new acceptance.
+The original commit must remain available locally. Local application edits
+are excluded. The launcher itself runs from the working tree.
+
+Six invented price histories exercise the existing signal generator.
+SIMA, SIMB and SIMC enter the capital comparison. The model-independent
+screen does not use predictions, market archives or account balances.
+The eight unified dashboard sections retain their own input status.
+
+The sizing illustration uses synthetic closes, an empty portfolio, hypothetical
+sectors, 10 and 50 basis points per side and a conservative rounding allowance
+of one cent per share on exits. The third case groups all symbols into one
+sector. No orders or fills are created. Stop risk does not bound gap losses.
+
+Windows V4 reference HTML SHA256
+
+    85bf842b23d50acda2342b1ec3cdd8a0787f640e4a849763e3451b034fa79fcf
+
+This integration grants no collection, observation, promotion, training,
+broker, scheduling or trading authority. Independent audit remains pending.

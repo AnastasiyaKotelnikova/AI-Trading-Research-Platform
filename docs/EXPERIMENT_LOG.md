@@ -6819,3 +6819,8 @@ Budget: USD 0.
 Next position: outstanding operational qualification requirements.
 Do not reopen accepted offline components without a verified defect
 or a new documented acceptance requirement.
+
+
+## Scanner Desk V4 integration
+
+Synthetic dashboard regression reproduces the V4 Windows HTML digest. No economic experiment was run. See docs/SCANNER_DESK.md. Observation remains off and trading remains disabled.

@@ -5559,3 +5559,8 @@ Budget: USD 0.
 Next position: outstanding operational qualification requirements.
 Do not reopen accepted offline components without a verified defect
 or a new documented acceptance requirement.
+
+
+## Scanner Desk V4 integration
+
+The isolated launcher reuses the native signal, sizing and unified HTML modules at 26c353c. See docs/SCANNER_DESK.md. Observation remains off and trading remains disabled.

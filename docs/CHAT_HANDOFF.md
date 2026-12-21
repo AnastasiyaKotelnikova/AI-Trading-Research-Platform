@@ -942,3 +942,8 @@ Budget: USD 0.
 Next position: outstanding operational qualification requirements.
 Do not reopen accepted offline components without a verified defect
 or a new documented acceptance requirement.
+
+
+## Scanner Desk V4 integration
+
+Run python -I -B scripts/scanner_desk.py. Review changed dashboard dependencies before updating the baseline. See docs/SCANNER_DESK.md. Observation remains off and trading remains disabled.

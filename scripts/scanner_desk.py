@@ -1,0 +1,401 @@
+"""Offline Scanner Desk. Run python -I -B scripts/scanner_desk.py from the repository root."""
+import datetime as dt
+import importlib.util
+import hashlib
+from html import escape
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+
+HEAD='26c353c68e43db6fc4e720010a929d140a2e6046'
+CAL='docs/O6_EVALUATION_CALENDAR_CONFIGURATION.json'
+def check(condition,message):
+    if not condition:
+        raise ValueError(message)
+
+def git(*args):
+    return subprocess.check_output(['git','--no-replace-objects',*args],timeout=30).decode('utf-8-sig')
+
+def dates(config):
+    c=config['verified_synthetic_calendar']
+    check(c['scope']=='SYNTHETIC_FIXTURE_ONLY' and c['exchange']=='XNYS','Unexpected scope')
+    for obj in (config,c):
+        for k in ('collection_authorized','execution_authorized','operational_authorization','observation_clock_started'):
+            check(obj[k] is False,'Unexpected state for '+k)
+    w,s=c['warmup_sessions'],c['sessions']
+    all_days=[dt.date.fromisoformat(x) for x in w+s]
+    check((len(w),len(s))==(50,120) and sorted(set(all_days))==all_days,'Calendar order or count changed')
+    check([r['session'] for r in c['schedule']]==s,'Schedule mismatch')
+    check([s[0],s[59],s[-1]]==[c[k] for k in ('start_session','interim_session','final_session')],'Milestone mismatch')
+    check((c['minimum_interim_captured'],c['minimum_final_captured'])==(57,114),'Coverage minimum changed')
+    return all_days[:50],all_days[50:]
+
+STYLE="""
+:root{background:#0a1019;color:#eef4fb;font:15px/1.5 system-ui,sans-serif}
+html,body{background:#0a1019!important;color:#eef4fb!important}h1{color:#eef4fb!important}body{max-width:1160px;padding:28px;margin:auto}
+.top,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.top{padding-bottom:18px;border-bottom:1px solid #2c3645}
+.tag,.top,b.k{font:600 12px/1.5 monospace;letter-spacing:1.3px;text-transform:uppercase;color:#87e4d5}
+.top span:last-child{color:#bac7d9}h1{font-size:clamp(28px,4vw,43px);letter-spacing:-1.3px;margin:20px 0 4px}
+p{margin:6px 0 12px;color:#b6c4d8}h2{margin:0 0 6px;font-size:19px}
+.box,details{background:#111c2a;border:1px solid #29384a;border-radius:13px;padding:20px;margin:16px 0}
+.layout{display:grid;grid-template-columns:1.7fr 1fr;gap:16px}
+.layout .box{margin-bottom:0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:23px 0 10px}
+.steps div{border-top:2px solid #5fbfaf;padding-top:12px}
+strong{display:block;font-size:19px;margin:6px 0}
+small{font-size:13px;color:#b7c6db}
+.amber{color:#ffd298}.review{border-left:3px solid #eeb467}
+summary{font-weight:600;font-size:16px;cursor:pointer;color:#e1ecfa}
+summary:focus-visible{outline:2px solid #83e0cf}
+.dates{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:7px}
+.dates span{font:13px monospace;background:#1e2a39;padding:9px;border-radius:5px}
+details details{background:#0d1722}
+.sections{grid-template-columns:repeat(2,minmax(0,1fr))}
+footer{padding-bottom:20px}code{word-break:break-all}
+@media(max-width:780px){body{padding:14px}.layout,.sections{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.box,details{padding:14px}}
+"""
+
+def sample(config):
+    schedule=config['verified_synthetic_calendar']['schedule'][:50]
+    def at(row,minutes):
+        close=dt.datetime.fromisoformat(row['closes_at'].replace('Z','+00:00'))
+        return (close+dt.timedelta(minutes=minutes)).isoformat()
+    histories={}
+    # Deliberately fictional series. No stored observations or fitted parameters.
+    for symbol,start,step,wave,volume in (
+        ('SIMA',30,.22,.34,200000),('SIMB',54,.25,.06,120000),
+        ('SIMC',24,.07,.08,175000),('SIMD',44,-.13,.05,130000),
+        ('SIME',21,.19,.14,9000),('SIMF',2,.03,.02,900000)):
+        history=[]
+        for i,row in enumerate(schedule):
+            price=round(start+i*step+wave*(0,1,2,-1,-2)[i%5],2)
+            history.append(dict(session=row['session'],adjusted_close=price,raw_close=price,
+                                volume=volume,available_at=at(row,15)))
+        histories[symbol]=history
+    return histories, schedule[-1]['session'], at(schedule[-1],60)
+
+from decimal import Decimal as D, ROUND_CEILING
+
+def policy(parts):
+    strategy, design, freeze=parts
+    def digest(record):
+        payload={k:v for k,v in record.items() if k!='record_fingerprint'}
+        return hashlib.sha256(json.dumps(payload,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+    check(digest(freeze)==freeze['record_fingerprint']=='4488fa83140d76545ce727443310443a8abdd22207ab1a1a074ab63760ecd0c0','Freeze mismatch')
+    check(digest(design)==design['record_fingerprint']==freeze['configuration_fingerprint'],'Design mismatch')
+    check(digest(strategy)==design['component_fingerprints']['O6-A'],'Strategy mismatch')
+    check(freeze['configuration_frozen'] is True and freeze['operational_authorization'] is False,'Unexpected freeze status')
+    return strategy['portfolio'],design['fee_policy']
+
+def capital(config,selected):
+    from app.position_sizing import CapitalProtectionLimits,CapitalCandidate,assess_portfolio_capital
+    p,fee=config['desk_policy']
+    histories,_,_=sample(config)
+    def weight(k):return D(str(p[k]))
+    total=weight('starting_capital')
+    cap=total*weight('max_trade_risk_weight')
+    budget=total*weight('max_portfolio_risk_weight')
+    limits=CapitalProtectionLimits(max_positions=p['max_positions'],
+        max_position_pct=100*weight('max_position_weight'),
+        max_trade_risk_pct=100*weight('max_trade_risk_weight'),
+        max_portfolio_risk_pct=100*weight('max_portfolio_risk_weight'),
+        max_exposure_pct=100*min(weight('max_total_exposure'),1-weight('minimum_cash_weight')),
+        max_sector_pct=100*weight('max_sector_weight'))
+    def scenario(bps,concentrated):
+        orders=[]
+        for i,symbol in enumerate(selected,1):
+            price=D(str(histories[symbol][-1]['raw_close']))
+            stop=price*(1-weight('stop_pct')/100)
+            slip=D(bps)/10000
+            # The extra cent per share bounds rounding of the per-sell fee.
+            sell_fee=stop*(1-slip)*D(fee['sell_assessment_usd_per_1000_executed_notional'])/1000+D('.01')
+            orders.append(CapitalCandidate(symbol=symbol,sector='GROUP_A' if concentrated or i<3 else 'GROUP_B',
+                rank=i,entry=price,stop=stop,requested_allocation_pct=limits.max_position_pct,
+                approved=True,entry_cost_per_share=price*slip,exit_cost_per_share=stop*slip+sell_fee))
+        book=assess_portfolio_capital(cash=total,equity=total,positions=[],candidates=orders,limits=limits)
+        check(book['research_only'] is True and book['status']=='RESEARCH_CAPITAL_ASSESSED'
+              and all(book[k] is False for k in ('execution_authorized','paper_trading_authorized','live_trading_authorized','production_authorized','existing_limit_breach')),'Invalid capital state')
+        rows=book['decisions']
+        check([r['symbol'] for r in rows]==selected and len(set(selected))==len(rows),'Candidate mismatch')
+        check(book['remaining_cash']+sum(r['reserved_cash'] for r in rows)==total and book['remaining_cash']>=total*weight('minimum_cash_weight'),'Cash mismatch')
+        check(sum(r['modeled_stop_risk'] for r in rows)==book['portfolio_stop_risk']<=budget,'Risk mismatch')
+        check(sum(r['market_value'] for r in rows)==book['portfolio_exposure']<=total*weight('max_total_exposure'),'Exposure mismatch')
+        check(max(book['sector_exposure'].values())<=total*weight('max_sector_weight') and book['position_count']<=p['max_positions'],'Sector or position breach')
+        for row,c in zip(rows,orders):
+            n=row['shares']
+            check(type(n) is int and n>=0 and row['execution_authorized'] is False,'Invalid share decision')
+            check(n*c.entry==row['market_value']<=total*weight('max_position_weight'),'Position mismatch')
+            check(n*(c.entry-c.stop+c.entry_cost_per_share+c.exit_cost_per_share)==row['modeled_stop_risk']<=cap,'Position risk mismatch')
+        return book,orders
+    basic=fee['primary_slippage_bps_per_side']
+    stress=max(fee['sensitivity_bps_per_side'])
+    base,inputs=scenario(basic,False)
+    high,_=scenario(stress,False)
+    same,_=scenario(basic,True)
+    rows=base['decisions']
+    check(same['decisions'][-1]['shares']<rows[-1]['shares'],'Sector test failed')
+    check(all(a['shares']<=b['shares'] for a,b in zip(high['decisions'],rows)),'Cost test failed')
+    def money(x):return f'${x:,.2f}'
+    def risk(x):return money(x.quantize(D('.01'),rounding=ROUND_CEILING))
+    def card(title,value,note):
+        return f'<div><small>{title}</small><strong>{value}</strong><small>{note}</small></div>'
+    body=''
+    for r,c,h,g in zip(rows,inputs,high['decisions'],same['decisions']):
+        n=r['shares']
+        extra=(n+1)*(c.entry-c.stop+c.entry_cost_per_share+c.exit_cost_per_share)
+        check(extra>cap,'Unexpected sizing constraint')
+        body+=f'''<details class="alloc"><summary>{c.symbol} &nbsp; · &nbsp; {n} shares &nbsp; · &nbsp; {money(r['reserved_cash'])} reserved &nbsp; · &nbsp; {risk(r['modeled_stop_risk'])} stop risk</summary>
+        <p>At the fictional close of {money(c.entry)}, the 5% stop reference is ${c.stop:.4f}. One more share would raise estimated risk to {risk(extra)}, above the {money(cap)} limit.</p>
+        <div class="tests">{card('Base case',n,'10 bps per side')}{card('Higher costs',h['shares'],'50 bps per side')}{card('One sector',g['shares'],'40% sector limit')}</div></details>'''
+    last=rows[-1]
+    return f'''<section class="scanbox"><div class="line"><h2>Portfolio scenarios</h2><b class="k">Synthetic · {money(total)} starting cash</b></div>
+    <div class="tests">{card('Exposure',money(base['portfolio_exposure']),f"{base['portfolio_exposure']/total:.1%} of capital")}{card('Cash remaining',money(base['remaining_cash']),'10% minimum')}{card('Estimated stop risk',risk(base['portfolio_stop_risk']),'Portfolio limit '+money(budget))}</div>
+    <p>Open a position to compare share counts under higher costs or a shared sector.</p>{body}
+    <p class="amber">If all three share one sector, {last['symbol']} falls from {last['shares']} to {same['decisions'][-1]['shares']} shares. The first two consume most of the {money(total*weight('max_sector_weight'))} sector allowance.</p>
+    <details><summary>Assumptions and limits</summary><p>Empty simulated portfolio. The first two symbols share a fictional sector. The third starts in another. Each scenario starts over. Reference prices are synthetic closes for sizing only. No fills are assumed.</p>
+    <p>Slippage is applied on both sides. The provisional sell assessment includes an extra cent per share as a conservative rounding allowance. Risk displays round up to cents. Totals use unrounded values, so displayed rows may differ by a cent. Cash reservations include entry slippage. Gaps can cause larger losses. This is a sizing illustration with no order submission or performance claim.</p></details></section>'''
+
+
+def native(config):
+    from app.research_prospective_signals import generate_prospective_signals, PRICE_BASIS, LIQUIDITY_BASIS
+    histories,day,decision=sample(config)
+    result=generate_prospective_signals(histories=histories,signal_session=day,decision_at=decision,
+        universe=dict(as_of=day,available_at=decision,symbols=sorted(histories)),
+        price_basis=PRICE_BASIS,liquidity_basis=LIQUIDITY_BASIS,fixture_mode=True)
+    check(result['signal_session']==day,'Signal date mismatch')
+    check(not any(v is not False for k,v in result.items() if k.endswith('_authorized')),
+          'Unexpected signal authorization')
+    selected=[x['symbol'] for x in result['candidates']]
+    check(selected==['SIMA','SIMB','SIMC'],'Unexpected fixture ranking '+str(selected))
+    reasons={item['symbol']:item['reason'] for item in result['assessments'] if item['symbol'] not in selected}
+    check(set(reasons)==set(histories)-set(selected),'Incomplete exclusions')
+    print('Native synthetic ranking PASS:',', '.join(selected), '| 3 excluded')
+    view=scan_view(config,selected,reasons)
+    print("Portfolio limits and three synthetic scenarios PASS")
+    return view
+
+def scan_view(config,selected,reasons,preview=False):
+    histories,day,_=sample(config)
+    parts=[]
+    for pos,ticker in enumerate(selected+sorted(reasons)):
+        rows=histories[ticker]
+        p=[r['adjusted_close'] for r in rows]
+        m=100*(p[-1]/p[-21]-1)
+        fast,slow=sum(p[-20:])/20,sum(p)/50
+        adv=sum(r['volume']*r['raw_close'] for r in rows[-20:])/20
+        down=min(100*(p[i]/p[i-1]-1) for i in range(30,50))
+        line=[100-92*(x-min(p))/(max(p)-min(p)) for x in p]
+        coords=' '.join(f'{i*4},{y:.2f}' for i,y in enumerate(line))
+        chart=f'<svg viewBox="0 0 196 106" aria-label="50 synthetic closes" role="img"><polyline points="{coords}" fill="none" stroke="currentColor" stroke-width="3"/></svg>'
+        included=ticker in selected
+        rank=f'{pos+1:02}' if included else '–'
+        risk=f'{down:.2f}%' if down<0 else 'No decline'
+        status=('Passed the price, liquidity and trend filters.' if included else
+                'Excluded · '+escape(str(reasons[ticker]).replace('_',' ').lower()))
+        tests=[('Price',f'${p[-1]:.2f} ≥ $5',p[-1]>=5),
+               ('Mean daily value',f'${adv:,.0f} ≥ $1M',adv>=1000000),
+               ('20-session change',f'{m:+.2f}% > 0%',m>0),
+               ('Close vs SMA20',f'{p[-1]:.2f} > {fast:.2f}',p[-1]>fast),
+               ('SMA20 vs SMA50',f'{fast:.2f} > {slow:.2f}',fast>slow)]
+        audit=''.join(f'<div><small>{k}</small><br>{v.replace(" ≥ "," vs ").replace(" > "," vs ")}<br><b class="{"mint" if ok else "amber"}">{"Pass" if ok else "Fail"}</b></div>' for k,v,ok in tests)
+        parts.append(f'''<details class="stock"><summary><span class="num">{rank}</span><b>{ticker}</b>
+        <span class="trend">{chart}</span><span><small>Close</small>${p[-1]:.2f}</span>
+        <span class="{"mint" if m>0 else "amber"}"><small>20 sessions</small>{m:+.2f}%</span>
+        <span><small>Worst daily loss</small>{risk}</span><span class="toggle"></span></summary>
+        <div class="explain"><p>{status}</p><div class="tests">{audit}</div></div></details>''')
+    return f'''<div class="top"><span>SCANNER &nbsp; / &nbsp; RESEARCH</span><span>Offline · Trading locked</span></div>
+    <div class="line"><h1>Candidate review</h1><b class="k">{"Illustrative preview" if preview else "Synthetic scan"} · {day}</b></div>
+    <p>Fictional symbols and prices · 50 sessions · No model predictions or orders</p>
+    <div class="scanbox"><div class="line"><h2>3 of 6 passed</h2><small>Ranked by 20-session momentum</small></div>
+    <p>Open a row to see which rules it passed. Each chart uses its own price scale.</p>
+    {''.join(parts[:3])}
+    <small>Worst daily loss shows the largest close-to-close drop in the last 20 changes. It does not estimate future risk.</small>
+    </div>{capital(config,selected)}<details><summary>3 excluded symbols · See failed rules</summary>{''.join(parts[3:])}</details>
+    <details><summary>How to read this scan</summary><p>The price floor is $5 and average daily dollar volume must reach $1 million over 20 sessions. Momentum must be positive. The close must exceed the 20-session simple moving average, which must exceed the 50-session average.</p><p>One thinly traded example rises more than the top candidate. Its volume keeps it off the list. This demonstration does not certify identity, corporate actions or portfolio eligibility.</p></details>'''
+
+STYLE+="""
+.scanbox{padding:22px;background:#101c29;border:1px solid #29384a;border-radius:16px;margin-top:24px}
+.stock{padding:0;margin:14px 0;background:#142235}
+.stock summary{list-style:none;display:grid;grid-template-columns:32px 1fr 1.3fr 1fr 1fr 1.25fr 20px;align-items:center;gap:12px;padding:14px 18px;font-variant-numeric:tabular-nums}
+.stock summary::-webkit-details-marker{display:none}
+.stock summary:hover{background:#203149;border-radius:12px}
+.stock summary small{display:block;font-size:12px;font-weight:400;margin-bottom:3px}
+.stock summary b{letter-spacing:1px;font-size:19px}
+.num{font:14px monospace;color:#adc2d6}
+.toggle:after{content:'+';font-size:22px}
+.stock[open] .toggle:after{content:'−'}
+.trend svg{display:block;width:100%;max-width:120px;height:54px}
+.trend,.mint{color:#77e4cd}
+.explain{padding:10px 18px 18px;border-top:1px solid #34485d}
+.tests{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px;font-size:14px}
+@media(max-width:760px){.stock summary{grid-template-columns:1fr 1fr 1fr;padding:12px;font-size:13px;gap:8px}.stock .num{display:none}.stock .toggle{grid-column:3;grid-row:1;text-align:right}.scanbox{padding:12px}.stock summary small{font-size:11px}.stock summary b{font-size:15px}.stock summary span{overflow-wrap:anywhere}}
+"""
+
+def desk(base,config,scan):
+    w,s=dates(config)
+    check(base['status']=='SYNTHETIC_UNIFIED_HTML_COMPLETE' and base['research_only'] is True
+          and base['fixture_mode'] is True and base['operationally_ready'] is False
+          and base['economic_acceptance_established'] is False,'Unexpected dashboard status')
+    for k in ('production_data_accessed','broker_connected','network_requests','live_trading_authorized','paper_trading_authorized'):
+        check(base[k] is False,'Activity or authorization detected')
+    page=base['html']
+    check(hashlib.sha256(page.encode()).hexdigest()==base['html_sha256'],'Renderer digest mismatch')
+    check(page.count('<body>')==page.count('</body>')==1 and "default-src 'none'" in page,'Unexpected HTML boundary')
+    check(base['available_section_count']==0 and base['unavailable_section_count']==8,'Expected empty fixture inputs')
+    def display(day):
+        return day.strftime('%b %d, %Y')
+    def october(day):
+        return (day.year,day.month)==(2026,10)
+    def grid(days):
+        return '<div class="dates">'+''.join(
+            '<span'+(' class="amber"' if october(d) else '')+'>'+f'{i:03}  {d.isoformat()}</span>'
+            for i,d in enumerate(days,1))+'</div>'
+    steps=''.join(f'<div><b class="k">{title}</b><strong>{display(s[n-1])}</strong><small>{desc}</small></div>'
+      for n,title,desc in [(1,'01 / Start','First planned session'),(60,'60 / Interim','Minimum captured · 57 of 60'),(120,'120 / Final','Minimum captured · 114 of 120')])
+    top=f"""
+{scan}
+<details><summary>Research calendar · Observation off · {HEAD[:7]}</summary>
+<div class="layout"><div class="box"><div class="line"><h2>Evaluation calendar</h2><b class="k">XNYS</b></div>
+<div class="steps">{steps}</div><small>Capture minimums alone do not establish economic acceptance.</small></div>
+<div class="box"><div class="tag">Observation</div><strong>Not started</strong>
+<p>Collection and execution are locked. The planned start requires separate authorization.</p>
+<small>Independent audit pending at this checkpoint.</small></div></div>
+<div class="box review"><h2 class="amber">October holdout review</h2>
+<p>{sum(map(october,w))} of 50 pre-start dates fall in October 2026. A rolling window ending on the first evaluation close includes {sum(map(october,w[1:]+s[:1]))}.</p>
+<small>These are calendar dates only. Access to reserved data cannot be determined from this schedule.</small></div>
+<details><summary>Warm-up dates &nbsp; · &nbsp; 50 sessions</summary><p>October dates appear in amber.</p>{grid(w)}</details>
+<details><summary>Evaluation dates &nbsp; · &nbsp; 120 sessions</summary><p>Planned sessions in exchange order.</p>{grid(s)}</details>
+</details><details><summary>Unified dashboard &nbsp; · &nbsp; 0 of 8 inputs connected</summary>
+<p>This view supplies no account, model or archive inputs. Missing metrics remain unavailable.</p>
+"""
+    return page.replace('</style>',STYLE+'</style>',1).replace('<body>','<body>'+top,1).replace('</body>',
+        '</details><footer>Read-only snapshot from '+escape(CAL)+' and the unified renderer. No automatic refresh.</footer></body>',1)
+
+class CommittedApp:
+    """Resolve only app modules against pinned Git blobs, never the checkout."""
+    def __init__(self, reader):
+        self.reader = reader
+        self.paths = {}
+        self.loaded = set()
+        for line in git('ls-tree','-r',HEAD,'--','app').splitlines():
+            meta, _, path = line.partition('\t')
+            mode, kind, oid = meta.split()
+            if kind != 'blob' or mode not in ('100644','100755'):
+                continue
+            if not path.endswith('.py') or not all(x.isidentifier() for x in path[:-3].split('/')):
+                continue
+            package = path.endswith('/__init__.py')
+            name = path[:-3].replace('/','.')
+            if package:
+                name = name.removesuffix('.__init__')
+            self.paths[name] = (path, oid, package)
+
+    def find_spec(self, fullname, path=None, target=None):
+        if fullname != 'app' and not fullname.startswith('app.'):
+            return None
+        if fullname not in self.paths:
+            raise ModuleNotFoundError('Absent at pinned checkpoint: '+fullname, name=fullname)
+        source, oid, package = self.paths[fullname]
+        return importlib.util.spec_from_loader(fullname, self, origin=source, is_package=package)
+
+    def create_module(self, spec):
+        return None
+
+    def exec_module(self, module):
+        source, oid, package = self.paths[module.__name__]
+        self.loaded.add(source)
+        proc = self.reader
+        proc.stdin.write(oid.encode('ascii') + b'\n')
+        proc.stdin.flush()
+        fields = proc.stdout.readline().split()
+        check(len(fields)==3 and fields[:2]==[oid.encode('ascii'),b'blob'],'Missing committed source '+source)
+        size = int(fields[2])
+        check(0 <= size <= 16000000, 'Unexpected module size')
+        raw = proc.stdout.read(size)
+        check(len(raw)==size and proc.stdout.read(1)==b'\n','Incomplete Git response')
+        module.__file__ = str(Path.cwd()/source)
+        exec(compile(raw, module.__file__, 'exec', dont_inherit=True), module.__dict__)
+
+
+def main():
+    check(sys.flags.isolated, 'Use python -I -B to isolate project imports')
+    os.environ['GIT_NO_LAZY_FETCH']='1'
+    os.environ['GIT_OPTIONAL_LOCKS']='0'
+    check(not git('rev-parse','--show-prefix').strip(),'Run from repository root')
+    current=git('rev-parse','HEAD').strip()
+    git('merge-base','--is-ancestor',HEAD,current)
+    inputs=[CAL,'docs/O6_STRATEGY_PORTFOLIO_CONFIGURATION.json',
+            'docs/O6_FINAL_RESEARCH_CONFIGURATION_CANDIDATE.json',
+            'docs/O6_RESEARCH_CONFIGURATION_FREEZE.json']
+    check(not git('diff','--no-ext-diff','--name-only',HEAD,current,'--',*inputs).strip(),
+          'Configuration changed since acceptance. Review before updating the snapshot.')
+    check(not any(n=='app' or n.startswith('app.') for n in sys.modules),'Preloaded app module')
+    config=json.loads(git('cat-file','blob',HEAD+':'+CAL))
+    dates(config)
+    config['desk_policy']=policy([json.loads(git('cat-file','blob',HEAD+':docs/'+name+'.json'))
+        for name in ('O6_STRATEGY_PORTFOLIO_CONFIGURATION','O6_FINAL_RESEARCH_CONFIGURATION_CANDIDATE','O6_RESEARCH_CONFIGURATION_FREEZE')])
+    sys.dont_write_bytecode=True
+    with subprocess.Popen(['git','--no-replace-objects','cat-file','--batch'],
+                          stdin=subprocess.PIPE,stdout=subprocess.PIPE) as proc:
+        finder=CommittedApp(proc)
+        sys.meta_path.insert(0,finder)
+        try:
+            base,html=render(config)
+        finally:
+            sys.meta_path.remove(finder)
+    check(proc.returncode==0,'Git object reader failed')
+    check(not git('diff','--no-ext-diff','--name-only',HEAD,current,'--',*sorted(finder.loaded)).strip(),
+          'An imported module changed since acceptance. Review before updating the snapshot.')
+    check(current==git('rev-parse','HEAD').strip(),'Git checkpoint changed during rendering')
+    print('Repository',current[:7],'| Accepted source',HEAD[:7],'| Local app edits excluded')
+    if '--check' in sys.argv:
+        print('Snapshot SHA256:',hashlib.sha256(html.encode('utf-8')).hexdigest())
+        return
+    with tempfile.NamedTemporaryFile(mode='w',encoding='utf8',prefix='Scanner_Desk_',suffix='.html',delete=False) as out:
+        out.write(html)
+    print('Offline dashboard:',out.name)
+    print('Original synthetic HTML SHA256:',base['html_sha256'])
+    print('Overview HTML SHA256:',hashlib.sha256(html.encode()).hexdigest())
+    if sys.platform=='win32' and '--no-open' not in sys.argv:
+        os.startfile(out.name)
+
+
+def render(config):
+    active=True
+    def guard(event,args):
+        if not active:
+            return
+        if event.startswith(('socket.','subprocess.')) or event in ('os.system','os.startfile'):
+            raise PermissionError('Offline rendering only')
+        if event=='open':
+            path,mode,flags=args
+            if flags & (os.O_WRONLY|os.O_RDWR|os.O_CREAT|os.O_TRUNC|os.O_APPEND):
+                raise PermissionError('Unexpected write during rendering')
+            if isinstance(path,(str,bytes)):
+                p=Path(os.fsdecode(path))
+                if p.name.lower().startswith('.env') or p.suffix.lower() in ('.csv','.sqlite','.sqlite3','.db','.parquet','.pkl','.joblib','.pem','.key'):
+                    raise PermissionError('Archive, data or key file blocked')
+    sys.addaudithook(guard)
+    from app.research_unified_dashboard_html import build_unified_html
+    base=build_unified_html(fixture_mode=True)
+    scan=native(config)
+    html=desk(base,config,scan)
+    check(html.split('Warm-up dates',1)[-1].count('<span class="amber">')==8 and html.count('<div class="dates">')==2,'Date rendering failed')
+    check(html.count('<section class="panel unavailable">')==8,'Section count mismatch')
+    check(not any(x in html.lower() for x in ('<script','<iframe','<form','<a ','<img','<object')), 'Unexpected active content')
+    for key in ('network_requests','broker_connected','production_data_accessed','live_trading_authorized','paper_trading_authorized','operationally_ready','economic_acceptance_established','html'):
+        try:
+            desk(dict(base,**{key:True if key!='html' else 'changed'}),config,scan)
+        except ValueError:
+            continue
+        raise ValueError('Failed to reject '+key)
+    print('Offline rendering and rejection checks passed')
+    active=False
+    return base,html
+
+if __name__=='__main__':
+    main()
