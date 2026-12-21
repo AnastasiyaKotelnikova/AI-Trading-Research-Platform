@@ -77,3 +77,14 @@ Higher accuracy can accompany worse probability estimates.
 
 The results describe neither stock candidates nor the
 installed model. No promotion is authorized.
+
+## Synthetic account recovery
+
+Paper Simulation and Portfolio Risk share a frozen
+empty recovery fixture from 59ff290.
+
+The $7,000 example has no orders or holdings.
+Exposure measures allocated capital.
+Candidate sizing is separate.
+
+No broker or trading authorization.
