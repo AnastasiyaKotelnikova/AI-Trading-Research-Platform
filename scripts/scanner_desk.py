@@ -411,7 +411,7 @@ def desk(base,config,scan,health=''):
     page=base['html']
     check(hashlib.sha256(page.encode()).hexdigest()==base['html_sha256'],'Renderer digest mismatch')
     check(page.count('<body>')==page.count('</body>')==1 and "default-src 'none'" in page,'Unexpected HTML boundary')
-    check(base['available_section_count']==(4 if health else 0) and base['unavailable_section_count']==8-(4 if health else 0),'Expected empty fixture inputs')
+    check(base['available_section_count']==(5 if health else 0) and base['unavailable_section_count']==8-(5 if health else 0),'Expected empty fixture inputs')
     def display(day):
         return day.strftime('%b %d, %Y')
     def october(day):
@@ -563,7 +563,7 @@ def monitoring_demo():
 
 
 APP_PIN='72bcc20e8bbcd29862cecf2626b7c1d19fc5a5bf'
-DESK_PINS={'app/research_unified_dashboard.py': 'a3cefc668949c2a6c2930bf2071f38cf764616fe', 'app/research_unified_dashboard_html.py': 'ac413439f184a362fa812d902bbd5111df63fb13'}
+DESK_PINS={'app/research_unified_dashboard.py': 'c9756259fa4f8be3d3b48c1d4b589719b6079bfb', 'app/research_unified_dashboard_html.py': '3b3607709244f46789b20ce6edb8d12d47ae3285'}
 class CommittedApp:
     """Resolve only app modules against pinned Git blobs, never the checkout."""
     def __init__(self, reader):
@@ -641,7 +641,7 @@ def main():
     check(not git('diff','--no-ext-diff','--name-only',APP_PIN,current,'--',*sorted(finder.loaded-set(DESK_PINS))).strip(),
           'An imported module changed since acceptance. Review before updating the snapshot.')
     check(current==git('rev-parse','HEAD').strip(),'Git checkpoint changed during rendering')
-    if current!='5e0ab019dd6b92866b5084c9ccf24586b39d1b10':
+    if current!='2cdb1e459672d75b27d9a5eb1fc391686f716137':
         for path,oid in DESK_PINS.items():
             check(
                 git('rev-parse',current+':'+path).strip()==oid,
@@ -684,7 +684,7 @@ def render(config):
     args,health=health_panel()
     monitoring,notice=monitoring_demo()
     health+=notice
-    base=build_unified_html(fixture_mode=True,governance_inputs=args,monitoring_inputs=monitoring,desk_sample=evidence)
+    base=build_unified_html(fixture_mode=True,governance_inputs=args,monitoring_inputs=monitoring,desk_sample=evidence,ai_case="BRIER_DEMO_V1")
     html=desk(base,config,compact,health)
     css=".stock summary .sizing{grid-column:1/-1;font-size:14px;padding-top:8px;border-top:1px solid #33465c;overflow-wrap:anywhere}"
     html=html.replace("</style>",css+"</style>",1)
@@ -693,7 +693,7 @@ def render(config):
     for symbol,n,amount,risk in [('SIMA',33,'1,324.62','69.12'),('SIMB',20,'1,323.92','68.95'),('SIMC',49,'1,337.57','69.95')]:
         row=html.split(f"<b>{symbol}</b>",1)[1].split("</summary>",1)[0]
         check(f"{n} shares" in row and amount in row and risk in row,"Card mismatch "+symbol)
-    check("4 of 8 inputs connected" in html and "MANUAL_CHALLENGER_REVIEW" in html and "MANUAL_RETRAINING_REVIEW" in html,"Monitoring display missing")
+    check("5 of 8 inputs connected" in html and "MANUAL_CHALLENGER_REVIEW" in html and "MANUAL_RETRAINING_REVIEW" in html,"Monitoring display missing")
     panel=html.split("<h2>Data Quality</h2>",1)[1].split("</section>",1)[0]
 
     digest=base["component_fingerprints"]["data_quality"]
@@ -750,12 +750,53 @@ def render(config):
 
         print("Scanner rejection PASS 2/2")
 
-    print("Market Scanner PASS 4/8")
+    print("Market Scanner PASS")
+
+    panel=html.split(
+        "<h2>AI Research</h2>",1
+    )[1].split("</section>",1)[0]
+
+    digest=base["component_fingerprints"]["ai_research"]
+
+    check(
+        len(digest)==64
+        and all(x in panel for x in (
+            digest,
+            "50.0%",
+            "87.5%",
+            "0.7500",
+            "0.8125",
+            "RETAIN_CHAMPION",
+            "BRIER_NON_REGRESSION_FAILED"
+        )),
+        "AI comparison mismatch"
+    )
+
+    if "--check" in sys.argv:
+
+        for invalid in ("LIVE",True):
+
+            try:
+                build_unified_html(
+                    fixture_mode=True,
+                    ai_case=invalid
+                )
+            except ValueError as exc:
+                if str(exc)!="Unknown synthetic AI case":
+                    raise
+            else:
+                raise AssertionError(
+                    "Unexpected AI input accepted"
+                )
+
+        print("AI input rejection PASS 2/2")
+
+    print("AI Research PASS 5/8")
     print("Monitoring integration PASS")
     print("Decision cards PASS")
     check("FIXTURE_GOVERNANCE_ASSESSED" in html,"Missing governance")
     check(html.split('Warm-up dates',1)[-1].count('<span class="amber">')==8 and html.count('<div class="dates">')==2,'Date rendering failed')
-    check(html.count('<section class="panel unavailable">')==4,'Section count mismatch')
+    check(html.count('<section class="panel unavailable">')==3,'Section count mismatch')
     check(not any(x in html.lower() for x in ('<script','<iframe','<form','<a ','<img','<object')), 'Unexpected active content')
     for key in ('network_requests','broker_connected','production_data_accessed','live_trading_authorized','paper_trading_authorized','operationally_ready','economic_acceptance_established','html'):
         try:

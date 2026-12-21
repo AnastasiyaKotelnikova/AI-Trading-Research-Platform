@@ -655,6 +655,102 @@ def validate_sample(config,histories,day,decision):
 
     return sum(map(len,histories.values()))
 
+def _desk_ai_case(report):
+    from app.research_model_version_comparison import compare_model_versions
+
+    rows = []
+
+    for model, values in (
+        ("DEMO_BASE", [.9,.9,.49,.49,.51,.51,.1,.1]),
+        ("DEMO_ALT", [.99,.98,.97,.01,.49,.48,.47,.005]),
+    ):
+        for i, p in enumerate(values):
+            rows.append(dict(
+                prediction_id=f"PAIR-{i}",
+                model_id=model,
+                predicted_at="2027-03-20T12:00:00Z",
+                outcome_available_at="2027-03-21T12:00:00Z",
+                probability=p,
+                outcome=int(i<4),
+            ))
+
+    result = compare_model_versions(
+        records=rows,
+        champion_id="DEMO_BASE",
+        alternative_id="DEMO_ALT",
+        as_of="2027-04-01T12:00:00Z",
+        window_days=30,
+        minimum_samples=8,
+        minimum_class_samples=4,
+        fixture_mode=True,
+    )
+
+    _require(
+        result["fixture_mode"] is True
+        and result["research_only"] is True
+        and result["evidence_complete"] is True
+        and result["paired_matured_count"] == 8,
+        "Incomplete paired fixture"
+    )
+
+    for field in (
+        "training_executed",
+        "model_binaries_loaded",
+        "champion_replaced",
+        "rollback_executed",
+        "registry_modified",
+        "statistical_superiority_established",
+    ):
+        _require(
+            result[field] is False,
+            "Invalid comparison flag "+field
+        )
+
+    _require(
+        all(
+            v is False
+            for k,v in result.items()
+            if k.endswith("_authorized")
+        ),
+        "Unexpected authorization"
+    )
+
+    metrics = {
+        "scope":"Synthetic comparison only. No stock predictions.",
+        "paired_outcomes":result["paired_matured_count"]
+    }
+
+    for label, name in (
+        ("baseline","champion"),
+        ("challenger","alternative")
+    ):
+        m = result[
+            name+"_performance"
+        ]["windows"]["30"]["metrics"]
+
+        metrics[label+"_accuracy"] = f'{m["accuracy"]:.1%}'
+        metrics[label+"_roc_auc"] = f'{m["roc_auc"]:.4f}'
+        metrics[label+"_brier_score"] = f'{m["brier_score"]:.4f}'
+
+    metrics["decision"] = result["recommendation"]
+
+    metrics["failed_checks"] = (
+        ", ".join(result["blockers"]) or "None"
+    )
+
+    metrics["interpretation"] = (
+        "Lower Brier scores mean smaller probability errors."
+    )
+
+    _attach_dashboard_component(
+        report,
+        "ai_research",
+        result,
+        metrics,
+        ["SYNTHETIC_ONLY","NO_MODEL_PROMOTION"],
+    )
+
+
 def _attach_dashboard_component(
     report,
     name,
@@ -701,6 +797,7 @@ def build_unified_report(
     economic_inputs=None,
     governance_inputs=None,
     desk_sample=None,
+    ai_case=None,
     fixture_mode=False,
 ):
 
@@ -819,7 +916,17 @@ def build_unified_report(
                 ],
             )
 
-    if economic_inputs is None and governance_inputs is None and desk_sample is None:
+    if ai_case is not None:
+        if (
+            fixture_mode is not True
+            or type(ai_case) is not str
+            or ai_case != "BRIER_DEMO_V1"
+        ):
+            raise ValueError("Unknown synthetic AI case")
+
+        _desk_ai_case(report)
+
+    if economic_inputs is None and governance_inputs is None and desk_sample is None and ai_case is None:
         return report
 
     if economic_inputs is not None:
@@ -1057,15 +1164,17 @@ def build_unified_report(
     economic_inputs=None,
     governance_inputs=None,
     desk_sample=None,
+    ai_case=None,
     archive_project_root=None,
     fixture_mode=False,
 ):
 
-    if desk_sample is not None and archive_project_root is not None:
+    if (desk_sample is not None or ai_case is not None) and archive_project_root is not None:
         raise ValueError("Cannot mix fixtures and archives")
 
     report = _build_unified_report_research(
         desk_sample=desk_sample,
+        ai_case=ai_case,
         monitoring_inputs=monitoring_inputs,
         paper_gateway_response=paper_gateway_response,
         include_portfolio_risk=include_portfolio_risk,

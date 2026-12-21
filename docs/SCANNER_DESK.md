@@ -69,3 +69,11 @@ The panel displays ranked symbols and exclusion reasons.
 Altered rankings and execution authorization are rejected.
 
 No market feed or trading is enabled.
+
+## AI Research
+
+BRIER_DEMO_V1 compares eight paired fictional predictions.
+Higher accuracy can accompany worse probability estimates.
+
+The results describe neither stock candidates nor the
+installed model. No promotion is authorized.
