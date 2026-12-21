@@ -4363,3 +4363,45 @@ Operational authorization: NO.
 Observation clock: NOT STARTED.
 Budget: USD 0.
 Existing operational restrictions remain in force.
+
+## 2026-12-20 - O11 offline readiness acceptance
+
+Checkpoint identifier: O11-OFFLINE-READINESS-20261220.
+
+O11-A through O11-E offline readiness preparation accepted.
+Targeted synthetic acceptance: 26/26 PASS in 4.48 seconds.
+One non-blocking AnyIO pytest compatibility warning.
+Cumulative recorded operational-development acceptance: 936/936.
+This cumulative total is not a fresh full-suite execution.
+
+Implementation:
+- app/research_o11_offline.py
+- tests/test_research_o11_offline.py
+- docs/O11_OFFLINE_READINESS.md
+
+Existing O9 and O10 safety and automation interfaces reused.
+All sixteen mandatory readiness requirements represented.
+Missing, altered and invalid synthetic evidence rejected or blocked.
+Positive synthetic declarations cannot authorize live trading.
+
+Offline readiness specification: ACCEPTED.
+Actual operational readiness: NOT ESTABLISHED.
+Independent external audit: PENDING AND MANDATORY.
+O7 economic validation: PENDING.
+O8 actual model eligibility: PENDING.
+O9 controlled paper trading: NOT AUTHORIZED.
+O10 production automation: NOT AUTHORIZED.
+O11 live trading: NOT AUTHORIZED.
+
+Frozen research configuration and protected champion preserved.
+No actual market-data collection, credential access, broker connection,
+model training, promotion, production scheduling, unattended execution,
+paper trading or live trading authorized by this acceptance.
+
+Observation clock: NOT STARTED.
+Operational authorization: NO.
+Budget: USD 0.
+
+Next position: outstanding operational qualification requirements.
+Do not reopen accepted offline components without a verified defect
+or a new documented acceptance requirement.
