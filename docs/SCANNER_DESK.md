@@ -41,3 +41,7 @@ Synthetic governance and rolling examples only. Actual health and rollback remai
 ## Decision cards
 
 Synthetic sizing and risk appear on each passing row. Open the row for cost and sector scenarios. Excluded rows receive no allocation.
+
+## Synthetic monitoring
+
+App source 72bcc20. Calendar baseline 26c353c. Governance and monitoring use fixtures. Critical deterioration and drift are simulated. No training, promotion or rollback is authorized.

@@ -380,7 +380,7 @@ def health_panel():
         """<section class="box">
         <h2>AI Health</h2>
         <p>Protected champion model_v33 | Synthetic registry only</p>
-        <p>Health and drift | Unknown. Rollback unassessed. Promotion locked.</p>
+        <p>Actual model health and drift | Unknown. Rollback unassessed. Promotion locked.</p>
         <p>Training stays disabled. The policy requires valid health evidence.</p>
         <details>
         <summary>Compare two fictional prediction sets</summary>
@@ -398,7 +398,7 @@ def desk(base,config,scan,health=''):
     page=base['html']
     check(hashlib.sha256(page.encode()).hexdigest()==base['html_sha256'],'Renderer digest mismatch')
     check(page.count('<body>')==page.count('</body>')==1 and "default-src 'none'" in page,'Unexpected HTML boundary')
-    check(base['available_section_count']==int(bool(health)) and base['unavailable_section_count']==8-int(bool(health)),'Expected empty fixture inputs')
+    check(base['available_section_count']==(2 if health else 0) and base['unavailable_section_count']==8-(2 if health else 0),'Expected empty fixture inputs')
     def display(day):
         return day.strftime('%b %d, %Y')
     def october(day):
@@ -422,19 +422,141 @@ def desk(base,config,scan,health=''):
 <small>These are calendar dates only. Access to reserved data cannot be determined from this schedule.</small></div>
 <details><summary>Warm-up dates &nbsp; · &nbsp; 50 sessions</summary><p>October dates appear in amber.</p>{grid(w)}</details>
 <details><summary>Evaluation dates &nbsp; · &nbsp; 120 sessions</summary><p>Planned sessions in exchange order.</p>{grid(s)}</details>
-</details><details><summary>Unified dashboard &nbsp; · &nbsp; {int(bool(health))} of 8 inputs connected</summary>
+</details><details><summary>Unified dashboard &nbsp; · &nbsp; {base['available_section_count']} of 8 inputs connected</summary>
 <p>This view supplies no account, model or archive inputs. Missing metrics remain unavailable.</p>
 """
     return page.replace('</style>',STYLE+'</style>',1).replace('<body>','<body>'+top,1).replace('</body>',
         '</details><footer>Read-only snapshot from '+escape(CAL)+' and the unified renderer. No automatic refresh.</footer></body>',1)
 
+
+def monitoring_demo():
+    from app.research_model_health import assess_model_health
+    from app.research_model_retraining_policy import recommend_retraining
+    from app.research_model_version_comparison import compare_model_versions
+
+    end="2027-04-01T12:00:00Z"
+    model="FIXTURE_A"
+
+    good=[.9,.8,.2,.1]
+    bad=[.1,.2,.8,.9]
+
+    def rows(month,values,name=model):
+        return [
+            dict(
+                prediction_id=f"P-{month}-{i}",
+                model_id=name,
+                predicted_at=f"2027-{month}-20T12:00:00Z",
+                outcome_available_at=f"2027-{month}-21T12:00:00Z",
+                probability=value,
+                outcome=int(i<2)
+            )
+            for i,value in enumerate(values)
+        ]
+
+    reports=[]
+
+    for month,cutoff in [
+        ("02","2027-03-02T12:00:00Z"),
+        ("03",end)
+    ]:
+        reports.append(assess_model_health(
+            records=rows("01",good)+rows(month,bad),
+            model_id=model,
+            reference_as_of="2027-01-31T12:00:00Z",
+            current_as_of=cutoff,
+            windows=(30,),
+            minimum_samples=4,
+            minimum_class_samples=2,
+            drift_inputs=dict(
+                reference_features={"RSI":[40.0]*100},
+                current_features={"RSI":[70.0]*100},
+                reference_predictions=[.5]*100,
+                current_predictions=[.5]*100,
+                expected_features=["RSI"]
+            ),
+            fixture_mode=True
+        ))
+
+    latest=reports[-1]
+
+    review=recommend_retraining(
+        health_reports=reports,
+        model_id=model,
+        as_of=end,
+        fixture_mode=True
+    )
+
+    def compare(mode):
+        return compare_model_versions(
+            records=rows("03",bad)+rows(
+                "03",good,"FIXTURE_ALTERNATIVE"
+            ),
+            champion_id=model,
+            alternative_id="FIXTURE_ALTERNATIVE",
+            comparison_mode=mode,
+            as_of=end,
+            window_days=30,
+            minimum_samples=4,
+            minimum_class_samples=2,
+            fixture_mode=True
+        )
+
+    challenger=compare("CHALLENGER")
+    rollback=compare("ROLLBACK_CANDIDATE")
+
+    check(
+        latest["health_status"]=="CRITICAL"
+        and latest["drift_report"]["overall_status"]=="CRITICAL",
+        "Drift mismatch"
+    )
+
+    check(
+        review["recommendation"]=="MANUAL_RETRAINING_REVIEW",
+        "Review mismatch"
+    )
+
+    check(
+        challenger["recommendation"]=="MANUAL_CHALLENGER_REVIEW",
+        "Challenger mismatch"
+    )
+
+    check(
+        rollback["recommendation"]=="MANUAL_ROLLBACK_REVIEW"
+        and rollback["rollback_executed"] is False,
+        "Rollback mismatch"
+    )
+
+    for r in reports+[review,challenger,rollback]:
+        check(
+            r["fixture_mode"] is True
+            and all(
+                v is False
+                for k,v in r.items()
+                if k.endswith(("_authorized","_executed"))
+                or k in ("registry_modified","champion_replaced")
+            ),
+            "Activity detected"
+        )
+
+    text="""<details><summary>Synthetic monitoring | Critical test alert</summary>
+    <p>Only FIXTURE_A is under test. Its predictions deteriorated for two periods and the simulated RSI shifted from 40 to 70.</p>
+    <p>The policy requests human review of retraining, a challenger and a rollback candidate. No action was taken. Real champion health remains unknown.</p></details>"""
+
+    return dict(
+        health_report=latest,
+        retraining_report=review,
+        comparison_report=challenger
+    ),text
+
+
+APP_PIN='72bcc20e8bbcd29862cecf2626b7c1d19fc5a5bf'
 class CommittedApp:
     """Resolve only app modules against pinned Git blobs, never the checkout."""
     def __init__(self, reader):
         self.reader = reader
         self.paths = {}
         self.loaded = set()
-        for line in git('ls-tree','-r',HEAD,'--','app').splitlines():
+        for line in git('ls-tree','-r',APP_PIN,'--','app').splitlines():
             meta, _, path = line.partition('\t')
             mode, kind, oid = meta.split()
             if kind != 'blob' or mode not in ('100644','100755'):
@@ -480,6 +602,7 @@ def main():
     os.environ['GIT_OPTIONAL_LOCKS']='0'
     check(not git('rev-parse','--show-prefix').strip(),'Run from repository root')
     current=git('rev-parse','HEAD').strip()
+    git('merge-base','--is-ancestor',APP_PIN,current)
     git('merge-base','--is-ancestor',HEAD,current)
     inputs=[CAL,'docs/O6_STRATEGY_PORTFOLIO_CONFIGURATION.json',
             'docs/O6_FINAL_RESEARCH_CONFIGURATION_CANDIDATE.json',
@@ -501,10 +624,10 @@ def main():
         finally:
             sys.meta_path.remove(finder)
     check(proc.returncode==0,'Git object reader failed')
-    check(not git('diff','--no-ext-diff','--name-only',HEAD,current,'--',*sorted(finder.loaded)).strip(),
+    check(not git('diff','--no-ext-diff','--name-only',APP_PIN,current,'--',*sorted(finder.loaded)).strip(),
           'An imported module changed since acceptance. Review before updating the snapshot.')
     check(current==git('rev-parse','HEAD').strip(),'Git checkpoint changed during rendering')
-    print('Repository',current[:7],'| Accepted source',HEAD[:7],'| Local app edits excluded')
+    print('Repository',current[:7],'| App source',APP_PIN[:7],'| Calendar',HEAD[:7],'| Local app edits excluded')
     if '--check' in sys.argv:
         print('Snapshot SHA256:',hashlib.sha256(html.encode('utf-8')).hexdigest())
         return
@@ -539,7 +662,9 @@ def render(config):
     original=desk(base,config,scan)
     print("V4 reference SHA256:",hashlib.sha256(original.encode()).hexdigest())
     args,health=health_panel()
-    base=build_unified_html(fixture_mode=True,governance_inputs=args)
+    monitoring,notice=monitoring_demo()
+    health+=notice
+    base=build_unified_html(fixture_mode=True,governance_inputs=args,monitoring_inputs=monitoring)
     html=desk(base,config,compact,health)
     css=".stock summary .sizing{grid-column:1/-1;font-size:14px;padding-top:8px;border-top:1px solid #33465c;overflow-wrap:anywhere}"
     html=html.replace("</style>",css+"</style>",1)
@@ -548,10 +673,12 @@ def render(config):
     for symbol,n,amount,risk in [('SIMA',33,'1,324.62','69.12'),('SIMB',20,'1,323.92','68.95'),('SIMC',49,'1,337.57','69.95')]:
         row=html.split(f"<b>{symbol}</b>",1)[1].split("</summary>",1)[0]
         check(f"{n} shares" in row and amount in row and risk in row,"Card mismatch "+symbol)
+    check("2 of 8 inputs connected" in html and "MANUAL_CHALLENGER_REVIEW" in html and "MANUAL_RETRAINING_REVIEW" in html,"Monitoring display missing")
+    print("Monitoring integration PASS")
     print("Decision cards PASS")
     check("FIXTURE_GOVERNANCE_ASSESSED" in html,"Missing governance")
     check(html.split('Warm-up dates',1)[-1].count('<span class="amber">')==8 and html.count('<div class="dates">')==2,'Date rendering failed')
-    check(html.count('<section class="panel unavailable">')==7,'Section count mismatch')
+    check(html.count('<section class="panel unavailable">')==6,'Section count mismatch')
     check(not any(x in html.lower() for x in ('<script','<iframe','<form','<a ','<img','<object')), 'Unexpected active content')
     for key in ('network_requests','broker_connected','production_data_accessed','live_trading_authorized','paper_trading_authorized','operationally_ready','economic_acceptance_established','html'):
         try:
