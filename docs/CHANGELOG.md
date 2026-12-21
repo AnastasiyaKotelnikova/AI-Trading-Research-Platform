@@ -4809,3 +4809,11 @@ or a new documented acceptance requirement.
 ## Scanner Desk V4 integration
 
 Added a repository launcher and one in-memory regression for the synthetic dashboard. See docs/SCANNER_DESK.md. Observation remains off and trading remains disabled.
+
+## Scanner Desk offline closure - 644d4b7
+
+Completed offline Scanner Desk integration covering all eight dashboard sections and thirteen explicit rejection checks. Preserved the desktop launcher and safety gates.
+
+Reference: docs/SCANNER_DESK.md
+Operational authorization remains closed.
+Observation and trading remain disabled.

@@ -11,8 +11,7 @@ run the following command.
 
     python -I -B tests/test_scanner_desk.py
 
-The launcher reads the accepted application modules and frozen configuration
-from commit 26c353c. New commits are allowed when these inputs remain unchanged.
+The launcher pins configuration at 26c353c, application code at 72bcc20 and two dashboard modules by Git object ID. New commits are allowed when these inputs remain unchanged.
 A changed imported module or frozen input requires review and new acceptance.
 The original commit must remain available locally. Local application edits
 are excluded. The launcher itself runs from the working tree.
@@ -48,7 +47,7 @@ App source 72bcc20. Calendar baseline 26c353c. Governance and monitoring use fix
 
 ## Synthetic input checks
 
-Scanner Desk validates the six generated histories before ranking. This local check does not certify market data or supply a unified dashboard input.
+Scanner Desk validates the six generated histories before ranking. The unified Data Quality panel revalidates synthetic records. Market data remains uncertified.
 
 ## Unified data quality
 
@@ -101,3 +100,58 @@ trading permissions follow.
 
 Frozen economic report fingerprint:
 a1a6f9a02be22d3865f0865d436715121afe1b97a17154536c5f600242e46bed
+
+## Scanner Desk offline closure - 644d4b7
+
+All eight unified dashboard sections passed native Windows synthetic acceptance. The launcher uses application base 72bcc20, calendar 26c353c and two individually pinned dashboard modules.
+
+Implementation checkpoint:
+644d4b71def9f5e41d68dee55c688b467aa93f93
+
+Dashboard acceptance:
+- Market Scanner: PASS.
+- AI Research: PASS.
+- Economic Evaluation interface: PASS.
+- Portfolio Risk: PASS.
+- Model Monitoring: PASS.
+- Paper Simulation interface: PASS.
+- Data Quality: PASS.
+- Model Governance: PASS.
+
+Unified synthetic dashboard connectivity: 8/8.
+Explicit rejection checks: 13/13 PASS.
+Acceptance evidence is from the recorded Windows run.
+
+Economic decision: NOT_EVALUABLE.
+Statistical uncertainty: NOT_ESTABLISHED.
+Actual champion health: UNASSESSED.
+Independent external audit: PENDING.
+
+Operational authorization: NO.
+Observation clock: NOT STARTED.
+Market-data collection: NOT AUTHORIZED.
+Model training and promotion: NOT AUTHORIZED.
+Paper and live trading: NOT AUTHORIZED.
+Budget: USD 0.
+
+### Recorded acceptance fingerprints
+
+Overview HTML SHA256
+
+    80a98a7a61c417fcf1044affc0c09e532bdd5f6e41eaeb326593ab4ab56b43de
+
+Economic report fingerprint
+
+    a1a6f9a02be22d3865f0865d436715121afe1b97a17154536c5f600242e46bed
+
+### Remaining calendar review
+
+The planned January 4, 2027 evaluation start includes
+eight October 2026 sessions in the preceding 50-session
+window and seven in the inclusive rolling window.
+
+January 14, 2027 clears October under both calculations.
+
+This is a calendar observation only. No operational start
+date is approved or changed by this documentation.
+Other historical exclusions remain subject to review.

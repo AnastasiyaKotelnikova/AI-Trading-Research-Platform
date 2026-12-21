@@ -6824,3 +6824,58 @@ or a new documented acceptance requirement.
 ## Scanner Desk V4 integration
 
 Synthetic dashboard regression reproduces the V4 Windows HTML digest. No economic experiment was run. See docs/SCANNER_DESK.md. Observation remains off and trading remains disabled.
+
+## Scanner Desk offline closure - 644d4b7
+
+Native Windows dashboard acceptance passed 8/8 sections. Explicit rejection checks passed 13/13. Pre-commit and post-commit overview fingerprints matched. No actual economic experiment or model training occurred.
+
+Implementation checkpoint:
+644d4b71def9f5e41d68dee55c688b467aa93f93
+
+Dashboard acceptance:
+- Market Scanner: PASS.
+- AI Research: PASS.
+- Economic Evaluation interface: PASS.
+- Portfolio Risk: PASS.
+- Model Monitoring: PASS.
+- Paper Simulation interface: PASS.
+- Data Quality: PASS.
+- Model Governance: PASS.
+
+Unified synthetic dashboard connectivity: 8/8.
+Explicit rejection checks: 13/13 PASS.
+Acceptance evidence is from the recorded Windows run.
+
+Economic decision: NOT_EVALUABLE.
+Statistical uncertainty: NOT_ESTABLISHED.
+Actual champion health: UNASSESSED.
+Independent external audit: PENDING.
+
+Operational authorization: NO.
+Observation clock: NOT STARTED.
+Market-data collection: NOT AUTHORIZED.
+Model training and promotion: NOT AUTHORIZED.
+Paper and live trading: NOT AUTHORIZED.
+Budget: USD 0.
+
+### Recorded acceptance fingerprints
+
+Overview HTML SHA256
+
+    80a98a7a61c417fcf1044affc0c09e532bdd5f6e41eaeb326593ab4ab56b43de
+
+Economic report fingerprint
+
+    a1a6f9a02be22d3865f0865d436715121afe1b97a17154536c5f600242e46bed
+
+### Remaining calendar review
+
+The planned January 4, 2027 evaluation start includes
+eight October 2026 sessions in the preceding 50-session
+window and seven in the inclusive rolling window.
+
+January 14, 2027 clears October under both calculations.
+
+This is a calendar observation only. No operational start
+date is approved or changed by this documentation.
+Other historical exclusions remain subject to review.

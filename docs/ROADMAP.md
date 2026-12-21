@@ -4410,3 +4410,11 @@ or a new documented acceptance requirement.
 ## Scanner Desk V4 integration
 
 Scanner Desk integrates the synthetic ranking and capital examples. Operational qualification remains open. See docs/SCANNER_DESK.md. Observation remains off and trading remains disabled.
+
+## Scanner Desk offline closure - 644d4b7
+
+Scanner Desk offline dashboard connectivity complete. Remaining operational requirements include calendar eligibility, holdout independence, evidence timing, source qualification, economic observation and audit.
+
+Reference: docs/SCANNER_DESK.md
+Operational authorization remains closed.
+Observation and trading remain disabled.

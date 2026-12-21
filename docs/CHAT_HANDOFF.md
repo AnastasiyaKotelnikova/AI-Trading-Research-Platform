@@ -947,3 +947,11 @@ or a new documented acceptance requirement.
 ## Scanner Desk V4 integration
 
 Run python -I -B scripts/scanner_desk.py. Review changed dashboard dependencies before updating the baseline. See docs/SCANNER_DESK.md. Observation remains off and trading remains disabled.
+
+## Scanner Desk offline closure - 644d4b7
+
+Scanner Desk offline integration complete. Continue with remaining operational qualification. Resolve October 2026 warm-up eligibility and preserve the deferred O7-A timestamp qualification checkpoint. Do not repeat accepted dashboard work without cause.
+
+Reference: docs/SCANNER_DESK.md
+Operational authorization remains closed.
+Observation and trading remain disabled.

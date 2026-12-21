@@ -652,3 +652,11 @@ or a new documented acceptance requirement.
 ## Scanner Desk V4 integration
 
 Scanner Desk presents three ranked synthetic candidates and three portfolio scenarios. See docs/SCANNER_DESK.md. Observation remains off and trading remains disabled.
+
+## Scanner Desk offline closure - 644d4b7
+
+Resume from completed Scanner Desk integration. Preserve the frozen research configuration, champion model and reserved historical evidence. Observation clock remains stopped.
+
+Reference: docs/SCANNER_DESK.md
+Operational authorization remains closed.
+Observation and trading remain disabled.

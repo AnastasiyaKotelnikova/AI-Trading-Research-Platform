@@ -5564,3 +5564,11 @@ or a new documented acceptance requirement.
 ## Scanner Desk V4 integration
 
 The isolated launcher reuses the native signal, sizing and unified HTML modules at 26c353c. See docs/SCANNER_DESK.md. Observation remains off and trading remains disabled.
+
+## Scanner Desk offline closure - 644d4b7
+
+Scanner Desk integrates the existing signal generator, capital sizing, monitoring, governance, paired model comparison, synthetic recovery, portfolio reconciliation and economic evaluation components. Recovery and evaluation reports are frozen fixtures.
+
+Reference: docs/SCANNER_DESK.md
+Operational authorization remains closed.
+Observation and trading remain disabled.
