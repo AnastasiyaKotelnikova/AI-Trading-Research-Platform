@@ -155,3 +155,9 @@ January 14, 2027 clears October under both calculations.
 This is a calendar observation only. No operational start
 date is approved or changed by this documentation.
 Other historical exclusions remain subject to review.
+
+## Option B v1 conditional calendar
+
+XNYS 2027-01-14 through 2027-07-08. Interim 2027-04-12.
+Minimum 57/60 and 114/120. Original O6 freeze and examples preserved.
+See docs/O6_D_OPTION_B_V1.json. No observation or trading authorized.

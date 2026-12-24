@@ -626,6 +626,11 @@ def main():
     check(not any(n=='app' or n.startswith('app.') for n in sys.modules),'Preloaded app module')
     config=json.loads(git('cat-file','blob',HEAD+':'+CAL))
     dates(config)
+    path="docs/O6_D_OPTION_B_V1.json"
+    b=json.loads(Path(path).read_bytes() if current=="46226ba1a3f3dadee3d82596954a934f04de87f9" else git("show",current+":"+path))
+    check(hashlib.sha256(json.dumps(b,sort_keys=True,separators=(",",":")).encode()).hexdigest()=="5e3641892e665d9fe9e5e391c4ecbe7c7ad7fa8bc18023d69d280d7794bc38c1","Option B changed")
+    check(not git("diff","--no-ext-diff","--name-only","46226ba1a3f3dadee3d82596954a934f04de87f9",current,"--",*b["dependencies"]).strip(),"Dependency drift")
+    config["option_b"]=b
     config['desk_policy']=policy([json.loads(git('cat-file','blob',HEAD+':docs/'+name+'.json'))
         for name in ('O6_STRATEGY_PORTFOLIO_CONFIGURATION','O6_FINAL_RESEARCH_CONFIGURATION_CANDIDATE','O6_RESEARCH_CONFIGURATION_FREEZE')])
     sys.dont_write_bytecode=True
@@ -647,7 +652,7 @@ def main():
                 git('rev-parse',current+':'+path).strip()==oid,
                 'Dashboard source changed '+path
             )
-    print('Repository',current[:7],'| App base',APP_PIN[:7],'| Dashboard blobs',','.join(x[:7] for x in DESK_PINS.values()),'| Calendar',HEAD[:7],'| Local app edits excluded')
+    print('Repository',current[:7],'| App base',APP_PIN[:7],'| Dashboard blobs',','.join(x[:7] for x in DESK_PINS.values()),'| Option B v1 | Fixture base',HEAD[:7],'| Local app edits excluded')
     if '--check' in sys.argv:
         print('Snapshot SHA256:',hashlib.sha256(html.encode('utf-8')).hexdigest())
         return
@@ -689,7 +694,12 @@ def render(config):
     monitoring,notice=monitoring_demo()
     health+=notice
     base=build_unified_html(fixture_mode=True,governance_inputs=args,monitoring_inputs=monitoring,desk_sample=evidence,ai_case="BRIER_DEMO_V1",desk_economics=json.loads(ECONOMIC_DEMO),paper_gateway_response=json.loads(EMPTY_RECOVERY),include_portfolio_risk=True)
-    html=desk(base,config,compact,health)
+    html=desk(base,config["option_b"],compact,health)
+    html=html.replace("Research calendar","Option B v1 conditional calendar",1)
+    html=html.replace("October dates appear in amber.","Indicator initialization only. Holdout and independence rules apply.")
+    html=html.replace("Read-only snapshot from "+CAL,"Option B v1 plan with original synthetic examples from "+CAL)
+    check(all(x in html for x in ("001  2027-01-14","060  2027-04-12","120  2027-07-08")),"Option B display")
+    print("Option B display PASS")
     css=".stock summary .sizing{grid-column:1/-1;font-size:14px;padding-top:8px;border-top:1px solid #33465c;overflow-wrap:anywhere}"
     html=html.replace("</style>",css+"</style>",1)
     check(html.count('class="mint sizing"')==3 and html.count('class="amber sizing"')==3,"Card count")
@@ -909,7 +919,7 @@ def render(config):
     print("Monitoring integration PASS")
     print("Decision cards PASS")
     check("FIXTURE_GOVERNANCE_ASSESSED" in html,"Missing governance")
-    check(html.split('Warm-up dates',1)[-1].count('<span class="amber">')==8 and html.count('<div class="dates">')==2,'Date rendering failed')
+    check(html.split('Warm-up dates',1)[-1].count('<span class="amber">')==0 and html.count('<div class="dates">')==2,'Date rendering failed')
     check(html.count('<section class="panel unavailable">')==0,'Section count mismatch')
     check(not any(x in html.lower() for x in ('<script','<iframe','<form','<a ','<img','<object')), 'Unexpected active content')
     for key in ('network_requests','broker_connected','production_data_accessed','live_trading_authorized','paper_trading_authorized','operationally_ready','economic_acceptance_established','html'):

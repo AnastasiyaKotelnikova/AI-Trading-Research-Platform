@@ -955,3 +955,9 @@ Scanner Desk offline integration complete. Continue with remaining operational q
 Reference: docs/SCANNER_DESK.md
 Operational authorization remains closed.
 Observation and trading remain disabled.
+
+## Option B v1 conditional calendar
+
+XNYS 2027-01-14 through 2027-07-08. Interim 2027-04-12.
+Minimum 57/60 and 114/120. Original O6 freeze and examples preserved.
+See docs/O6_D_OPTION_B_V1.json. No observation or trading authorized.
