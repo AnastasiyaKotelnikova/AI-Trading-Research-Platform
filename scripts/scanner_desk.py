@@ -19,6 +19,132 @@ def check(condition,message):
 def git(*args):
     return subprocess.check_output(['git','--no-replace-objects',*args],timeout=30).decode('utf-8-sig')
 
+
+def launch_panel(b,official,freeze):
+
+    def digest(obj):
+        return hashlib.sha256(
+            json.dumps(
+                obj,
+                sort_keys=True,
+                separators=(",",":"),
+                allow_nan=False
+            ).encode()
+        ).hexdigest()
+
+    pin="c1a046e5078b8ee88be068af5d469deb440101d202ad7edeeb2192f2aab67eb0"
+
+    check(
+        official["record_fingerprint"]==pin
+        and digest({
+            k:v for k,v in official.items()
+            if k!="record_fingerprint"
+        })==pin,
+        "Official record drift"
+    )
+
+    c=b["verified_synthetic_calendar"]
+
+    check(
+        official["published_schedule_verified"] is True
+        and official["amendment_fingerprint"]
+            ==b["record_fingerprint"]
+        and official["calendar_fingerprint"]
+            ==c["calendar_fingerprint"],
+        "Schedule linkage"
+    )
+
+    check(
+        digest(freeze)
+        ==b["dependencies"][
+            "docs/O6_RESEARCH_CONFIGURATION_FREEZE.json"
+        ],
+        "Freeze drift"
+    )
+
+    for k in (
+        "operational_authorization",
+        "collection_authorized",
+        "observation_clock_started",
+        "execution_authorized",
+        "paper_trading_authorized",
+        "live_trading_authorized",
+        "training_authorized",
+        "promotion_authorized",
+    ):
+        check(
+            b[k] is False,
+            "Review changed authority "+k
+        )
+
+    rows={
+        "provider_licensing_resolved":(
+            "Provider licensing",
+            "Owner reports Alpaca permission. Scope and retention remain unconfirmed in the freeze."
+        ),
+
+        "independent_external_evidence_verified":(
+            "Independent evidence",
+            "Synthetic replay passed. Independent receipt timing remains open."
+        ),
+
+        "empirical_execution_costs_verified":(
+            "Execution costs",
+            "Cost assumptions still need empirical validation."
+        ),
+
+        "regulatory_fee_schedule_resolved":(
+            "Regulatory fees",
+            "The applicable fee schedule remains unresolved."
+        ),
+
+        "actual_development_history_verified":(
+            "Development history",
+            "Cutoff attested. Complete inventory and launch reconfirmation remain open."
+        ),
+
+        "operational_data_contract_verified":(
+            "Data contract",
+            "The legacy synthetic binding still uses the original calendar. Option B needs operational binding."
+        ),
+    }
+
+    gates=freeze["remaining_operational_requirements"]
+
+    check(
+        set(gates)==set(rows)
+        and all(v is False for v in gates.values()),
+        "Review revised O6 requirements"
+    )
+
+    items="".join(
+        f'<li data-gate="{k}"><b>{label}</b> &mdash; {note}</li>'
+        for k,(label,note) in rows.items()
+    )
+
+    return f"""<details id="launch-readiness">
+    <summary>Launch Readiness &middot; BLOCKED &middot; {len(rows)} open in O6</summary>
+
+    <p class="mint">
+    Published schedule verified &middot;
+    {escape(c['start_session'])} to {escape(c['final_session'])}
+    </p>
+
+    <p class="amber">
+    Observation off. Collection and trading disabled.
+    Separate authorization required.
+    </p>
+
+    <ul>{items}</ul>
+
+    <small>
+    Frozen O6 requirements with Option B context.
+    Independent audit pending.
+    This view cannot grant access.
+    </small>
+
+    </details>"""
+
 def dates(config):
     c=config['verified_synthetic_calendar']
     check(c['scope']=='SYNTHETIC_FIXTURE_ONLY' and c['exchange']=='XNYS','Unexpected scope')
@@ -631,6 +757,34 @@ def main():
     check(hashlib.sha256(json.dumps(b,sort_keys=True,separators=(",",":")).encode()).hexdigest()=="5e3641892e665d9fe9e5e391c4ecbe7c7ad7fa8bc18023d69d280d7794bc38c1","Option B changed")
     check(not git("diff","--no-ext-diff","--name-only","46226ba1a3f3dadee3d82596954a934f04de87f9",current,"--",*b["dependencies"]).strip(),"Dependency drift")
     config["option_b"]=b
+
+    official=json.loads(git(
+        "show",
+        current+":docs/O6_D_OPTION_B_OFFICIAL_VERIFICATION_V1.json"
+    ))
+
+    freeze=json.loads(git(
+        "show",
+        current+":docs/O6_RESEARCH_CONFIGURATION_FREEZE.json"
+    ))
+
+    config["launch"]=launch_panel(b,official,freeze)
+
+    if "--check" in sys.argv:
+
+        for args in [
+            (dict(b,collection_authorized=True),official,freeze),
+            (b,dict(official,published_schedule_verified=False),freeze),
+            (b,official,dict(freeze,remaining_operational_requirements={})),
+        ]:
+            try:
+                launch_panel(*args)
+            except ValueError:
+                continue
+
+            raise ValueError("Unexpected readiness acceptance")
+
+        print("Readiness rejection PASS 3/3")
     config['desk_policy']=policy([json.loads(git('cat-file','blob',HEAD+':docs/'+name+'.json'))
         for name in ('O6_STRATEGY_PORTFOLIO_CONFIGURATION','O6_FINAL_RESEARCH_CONFIGURATION_CANDIDATE','O6_RESEARCH_CONFIGURATION_FREEZE')])
     sys.dont_write_bytecode=True
@@ -699,6 +853,27 @@ def render(config):
     html=html.replace("October dates appear in amber.","Indicator initialization only. Holdout and independence rules apply.")
     html=html.replace("Read-only snapshot from "+CAL,"Option B v1 plan with original synthetic examples from "+CAL)
     check(all(x in html for x in ("001  2027-01-14","060  2027-04-12","120  2027-07-08")),"Option B display")
+    marker="<details><summary>Option B v1 conditional calendar"
+
+    check(
+        html.count(marker)==1,
+        "Missing calendar panel"
+    )
+
+    html=html.replace(
+        marker,
+        config["launch"]+marker,
+        1
+    )
+
+    check(
+        html.count('id="launch-readiness"')==1
+        and html.count("data-gate=")==6
+        and "BLOCKED" in config["launch"],
+        "Launch panel mismatch"
+    )
+
+    print("Launch Readiness PASS | BLOCKED")
     print("Option B display PASS")
     css=".stock summary .sizing{grid-column:1/-1;font-size:14px;padding-top:8px;border-top:1px solid #33465c;overflow-wrap:anywhere}"
     html=html.replace("</style>",css+"</style>",1)

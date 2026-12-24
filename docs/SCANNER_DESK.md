@@ -161,3 +161,9 @@ Other historical exclusions remain subject to review.
 XNYS 2027-01-14 through 2027-07-08. Interim 2027-04-12.
 Minimum 57/60 and 114/120. Original O6 freeze and examples preserved.
 See docs/O6_D_OPTION_B_V1.json. No observation or trading authorized.
+
+## Launch Readiness
+
+Read-only O6 baseline with verified Option B dates and checkpoint context.
+The six frozen flags describe the original record. New evidence requires
+review. No operational approval or observation start is inferred.
