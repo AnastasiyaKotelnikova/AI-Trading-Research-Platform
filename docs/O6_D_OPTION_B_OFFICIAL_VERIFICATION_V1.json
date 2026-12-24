@@ -1,0 +1,51 @@
+{
+  "amendment_fingerprint": "276a3a1f7a4f3b33a677203d13114cac16ce1d2451aa234e322afbb26e76900f",
+  "budget_usd": 0,
+  "calendar_fingerprint": "cabfe197447212432ca067f0d04fbc6f56d5a584861a369996921b9c40bba90d",
+  "collection_authorized": false,
+  "evaluation_hours_verified": 120,
+  "evaluation_sessions_verified": 120,
+  "evaluation_start": "2027-01-14",
+  "exchange": "XNYS",
+  "final_session": "2027-07-08",
+  "historical_availability_verified": false,
+  "holdout_eligibility_verified": false,
+  "independent_external_audit_completed": false,
+  "interim_session": "2027-04-12",
+  "live_trading_authorized": false,
+  "method": "OFFLINE_RECONSTRUCTION_FROM_OFFICIAL_PUBLICATIONS",
+  "observation_clock_started": false,
+  "operational_authorization": false,
+  "paper_trading_authorized": false,
+  "parent_commit": "f23aac9f673416448ebda63664f4d92f96de0641",
+  "promotion_authorized": false,
+  "published_schedule_verified": true,
+  "record_fingerprint": "c1a046e5078b8ee88be068af5d469deb440101d202ad7edeeb2192f2aab67eb0",
+  "scheduled_closures": [
+    "2026-11-26",
+    "2026-12-25",
+    "2027-01-01",
+    "2027-01-18",
+    "2027-02-15",
+    "2027-03-26",
+    "2027-05-31",
+    "2027-06-18",
+    "2027-07-05"
+  ],
+  "schema_version": "1.0",
+  "segment": "O6-D-OPTION-B",
+  "sources": [
+    "https://www.nyse.com/trade/hours-calendars",
+    "https://ir.theice.com/press/news-details/2026/NYSE-Group-Announces-2027-2028-and-2029-Holiday-and-Early-Closings-Calendar/default.aspx",
+    "https://ir.theice.com/press/news-details/2025/NYSE-Group-Announces-2026-2027-and-2028-Holiday-and-Early-Closings-Calendar/"
+  ],
+  "status": "OFFICIAL_PUBLISHED_SCHEDULE_MATCH",
+  "training_authorized": false,
+  "unscheduled_closures_guaranteed": false,
+  "verification_date": "2026-12-24",
+  "warmup_early_closes_eastern": {
+    "2026-11-27": "13:00",
+    "2026-12-24": "13:00"
+  },
+  "warmup_sessions_verified": 50
+}
