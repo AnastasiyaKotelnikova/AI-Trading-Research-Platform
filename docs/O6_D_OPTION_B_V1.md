@@ -50,3 +50,51 @@ The synthetic configuration preserves the original strategy,
 execution assumptions, uncertainty requirements and random seeds.
 Operational data-contract qualification remains outstanding.
 Observation off. No collection or trading authorized.
+
+## Option B Fidelity synthetic portfolio adapter v1
+
+The permanent Option B Fidelity portfolio adapter was
+accepted against the existing synthetic execution engine.
+
+Implementation
+- app/research_option_b_fidelity.py
+- tests/test_research_option_b_fidelity.py
+
+Conditional evaluation calendar
+- Start 2027-01-14
+- Interim 2027-04-12
+- Final 2027-07-08
+- Fixed evaluation inventory of 120 sessions
+
+Targeted synthetic acceptance
+- Native execution scenarios 4/4 PASS
+- Distinct scenario fingerprints 4/4 PASS
+- Configuration rejection 11/11 PASS
+- Fee tampering rejection 6/6 PASS
+- Authorization restrictions PASS
+
+The primary execution assumption remains 10 bps per side.
+Sensitivity scenarios remain 5, 10, 25 and 50 bps.
+The provisional Fidelity sell assessment remains unchanged.
+
+Option B binding fingerprint
+0788bcc9c8419fcd35e1278fdda461df75eeebc88318c6b0603d88bdd404f645
+
+Fidelity configuration fingerprint
+afc8c36b7c8c56ecfe035b3d638cd6fd28cb1e02129f9179d30f45493afad76d
+
+The adapter verifies synthetic portfolio execution and fee
+accounting. Its summary fingerprint covers the summary only.
+
+End-to-end evidence replay, matched benchmark integration
+and Option B economic assessment remain outstanding.
+
+Actual regulatory fee qualification and empirical execution
+cost calibration remain unresolved.
+
+Original freeze and protected implementation preserved.
+Operational authorization remains disabled.
+Observation clock remains unstarted.
+No market-data acquisition, model training, promotion,
+broker connection, paper trading or live trading authorized.
+Budget USD 0.

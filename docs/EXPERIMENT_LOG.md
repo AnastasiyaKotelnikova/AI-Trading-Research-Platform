@@ -6895,3 +6895,9 @@ See docs/O6_D_OPTION_B_V1.md. Observation and trading remain disabled.
 
 Scanner Desk verifies the 120-session synthetic binding. Operational qualification remains open.
 Observation off. No collection or trading authorized.
+
+## Option B Fidelity synthetic portfolio adapter v1
+
+Synthetic engineering acceptance passed 4 execution scenarios, 11 configuration rejection cases and 6 fee tampering cases.
+Reference: docs/O6_D_OPTION_B_V1.md
+Synthetic scope only. Operational authorization disabled.
