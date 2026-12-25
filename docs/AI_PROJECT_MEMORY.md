@@ -5067,3 +5067,9 @@ Observation off. No collection or trading authorized.
 Permanent Option B Fidelity synthetic portfolio adapter accepted.
 Reference: docs/O6_D_OPTION_B_V1.md
 Synthetic scope only. Operational authorization disabled.
+
+## Option B evidence-bound synthetic pipeline v1
+
+Option B evidence-bound synthetic execution and economic evaluation integration accepted.
+Reference: docs/OPTION_B_SYNTHETIC_PIPELINE.md
+Operational authorization disabled.

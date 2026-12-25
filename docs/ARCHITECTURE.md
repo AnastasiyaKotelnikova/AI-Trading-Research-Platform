@@ -5594,3 +5594,9 @@ Observation off. No collection or trading authorized.
 Option B now delegates synthetic portfolio execution to the existing Fidelity fixed evaluation engine.
 Reference: docs/O6_D_OPTION_B_V1.md
 Synthetic scope only. Operational authorization disabled.
+
+## Option B evidence-bound synthetic pipeline v1
+
+Option B connects native O5-D evidence replay to Fidelity execution, matched benchmarks and economic assessment.
+Reference: docs/OPTION_B_SYNTHETIC_PIPELINE.md
+Operational authorization disabled.

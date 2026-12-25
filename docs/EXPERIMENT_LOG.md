@@ -6901,3 +6901,9 @@ Observation off. No collection or trading authorized.
 Synthetic engineering acceptance passed 4 execution scenarios, 11 configuration rejection cases and 6 fee tampering cases.
 Reference: docs/O6_D_OPTION_B_V1.md
 Synthetic scope only. Operational authorization disabled.
+
+## Option B evidence-bound synthetic pipeline v1
+
+Synthetic 120-session pipeline passed engineering acceptance across four cost scenarios and twenty random seeds per scenario. Synthetic economic rule decision FAIL.
+Reference: docs/OPTION_B_SYNTHETIC_PIPELINE.md
+Operational authorization disabled.

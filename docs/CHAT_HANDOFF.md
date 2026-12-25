@@ -977,3 +977,9 @@ Observation off. No collection or trading authorized.
 Continue with Option B evidence replay, matched benchmarks and economic assessment integration.
 Reference: docs/O6_D_OPTION_B_V1.md
 Synthetic scope only. Operational authorization disabled.
+
+## Option B evidence-bound synthetic pipeline v1
+
+Continue with Scanner Desk integration of the accepted Option B synthetic evaluation. Preserve the negative synthetic decision.
+Reference: docs/OPTION_B_SYNTHETIC_PIPELINE.md
+Operational authorization disabled.

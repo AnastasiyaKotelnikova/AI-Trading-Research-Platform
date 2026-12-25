@@ -98,3 +98,53 @@ Observation clock remains unstarted.
 No market-data acquisition, model training, promotion,
 broker connection, paper trading or live trading authorized.
 Budget USD 0.
+
+## Option B evidence-bound synthetic pipeline v1
+
+Option B synthetic evidence replay, Fidelity execution,
+matched benchmark comparison and economic assessment
+integration completed.
+
+Engineering acceptance
+- Synthetic evidence generation 120/120 PASS
+- Execution and history rejection 9/9 PASS
+- Four execution-cost scenarios PASS
+- Twenty random benchmark seeds per scenario PASS
+- Six portfolio comparisons per scenario
+- Economic assessment rejection 5/5 PASS
+- Native synthetic pipeline PASS
+- Temporary evidence cleanup PASS
+
+Conditional research calendar
+- Start 2027-01-14
+- Interim 2027-04-12
+- Final 2027-07-08
+
+Execution fingerprint
+bd6cecf40ec6a94a0b5fca53baa2c3e3568929d925e8ae20bb2d1376f56b1dfd
+
+Report fingerprint
+c5787b7958c258007ebafab5782d247c5a9de4d79cba9964fe97d1ea0c635154
+
+Synthetic rule decision: FAIL
+Operational decision: NOT_EVALUABLE_OPERATIONALLY
+
+The negative synthetic economic decision is preserved.
+No economic acceptance or profitability claim is established.
+No strategy thresholds or frozen configurations were changed.
+
+The integration uses synthetic O5-D research evidence.
+Independent historical verification and external receipt
+timing remain outstanding.
+
+Actual regulatory fees and empirical execution costs
+remain unresolved. Independent external audit and separate
+operational authorization remain mandatory.
+
+Observation clock remains unstarted.
+Market-data acquisition, model training, promotion,
+broker access, paper trading and live trading remain disabled.
+Budget USD 0.
+
+Implementation reference
+docs/OPTION_B_SYNTHETIC_PIPELINE.md

@@ -4839,3 +4839,9 @@ Observation off. No collection or trading authorized.
 Added Option B Fidelity execution adapter with calendar, fee and configuration enforcement.
 Reference: docs/O6_D_OPTION_B_V1.md
 Synthetic scope only. Operational authorization disabled.
+
+## Option B evidence-bound synthetic pipeline v1
+
+Added integrated Option B synthetic execution, benchmark comparison and economic assessment modules.
+Reference: docs/OPTION_B_SYNTHETIC_PIPELINE.md
+Operational authorization disabled.

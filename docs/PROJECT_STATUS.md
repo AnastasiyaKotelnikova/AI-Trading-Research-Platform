@@ -6517,3 +6517,9 @@ Observation off. No collection or trading authorized.
 Option B synthetic Fidelity portfolio execution accepted. Operational qualification remains open.
 Reference: docs/O6_D_OPTION_B_V1.md
 Synthetic scope only. Operational authorization disabled.
+
+## Option B evidence-bound synthetic pipeline v1
+
+Option B synthetic evaluation pipeline complete. Economic acceptance remains unestablished.
+Reference: docs/OPTION_B_SYNTHETIC_PIPELINE.md
+Operational authorization disabled.

@@ -1,0 +1,10 @@
+# Option B synthetic execution and assessment
+
+This route uses the O5-D research evidence store with security IDs, point-in-time sectors and signal requests. The prospective workflow's signal_inputs format is separate and cannot be substituted. Use a temporary synthetic database with the Option B snapshot. No application entry point or production scheduling is changed.
+
+1. Use the Option B binding and fee fingerprints, the final capture head, the native fixture input fingerprint and a separate fingerprint for the history declarations. Supply the expected values from the caller's retained evidence. The fixture generates its own anchors for testing.
+2. Call run_bound_execution in app/research_option_b_execution.py with fixture_mode=True. The declarations map session date to security ID to each of 50 observation dates to the Boolean independent and holdout fields. The engine replays stored requests, checks eligibility using the existing Option B review and compares raw closes to available execution bars. Missing sessions require native missing records and no history declarations. The integration fixture covers a complete 120-session inventory with no gaps.
+3. The execution adapter processes momentum, liquidity and 20 random selections at each of 5, 10, 25 and 50 bps. The primary random portfolio uses seed 42. SPY and QQQ use the native fee-aware market reference calculation. Cash stays flat. The primary cost assumption remains 10 bps.
+4. Pass the result and separately retained result, history, head, input and fee fingerprints to assess_bound_execution in app/research_option_b_assessment.py. This applies the existing O6-E synthetic rules and bootstrap. It does not qualify the later O8 validation checkpoints or authorize an extension.
+
+The test uses invented prices, declarations and identities. No independent receipt times or historical independence are proven. No provider, broker, training, promotion, observation, paper trading or live trading is authorized. Actual costs and regulatory fees remain unresolved. An independent external audit and separate authorization remain required. The existing dashboard is unchanged.

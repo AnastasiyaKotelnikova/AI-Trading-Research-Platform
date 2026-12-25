@@ -4440,3 +4440,9 @@ Observation off. No collection or trading authorized.
 Option B synthetic portfolio adapter complete. Retain evidence replay, benchmark comparison and economic assessment integration as open work.
 Reference: docs/O6_D_OPTION_B_V1.md
 Synthetic scope only. Operational authorization disabled.
+
+## Option B evidence-bound synthetic pipeline v1
+
+Option B synthetic pipeline complete. Continue with dashboard integration and outstanding operational qualification.
+Reference: docs/OPTION_B_SYNTHETIC_PIPELINE.md
+Operational authorization disabled.
