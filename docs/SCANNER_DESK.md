@@ -172,3 +172,12 @@ review. No operational approval or observation start is inferred.
 
 Scanner Desk verifies the 120-session synthetic binding. Operational qualification remains open.
 Observation off. No collection or trading authorized.
+
+## Option B synthetic results
+
+Scanner Desk checks the saved Option B report and execution fingerprints against
+the accepted synthetic run at 68b9d92. The comparison shows simulated returns,
+drawdowns, costs and uncertainty. The failed synthetic decision is preserved.
+The original unified demonstration remains separate. The daily display reads
+only the saved report and never triggers the Option B evaluation.
+Operational qualification remains open. No observation, collection or trading.

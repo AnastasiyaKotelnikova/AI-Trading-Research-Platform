@@ -736,6 +736,104 @@ class CommittedApp:
         exec(compile(raw, module.__file__, 'exec', dont_inherit=True), module.__dict__)
 
 
+def option_b_economics(raw):
+    """Show the accepted synthetic report without executing research code."""
+    def unique(pairs):
+        obj = dict(pairs)
+        check(len(obj) == len(pairs), "Duplicate report key")
+        return obj
+    r = json.loads(raw, object_pairs_hook=unique)
+    pin = r.pop("report_fingerprint", None)
+    body = json.dumps(r, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False)
+    check(pin == "c5787b7958c258007ebafab5782d247c5a9de4d79cba9964fe97d1ea0c635154"
+          and hashlib.sha256(body.encode()).hexdigest() == pin, "Option B report drift")
+    check(r["source_execution_fingerprint"] == "bd6cecf40ec6a94a0b5fca53baa2c3e3568929d925e8ae20bb2d1376f56b1dfd"
+          and r["binding_fingerprint"] == "0788bcc9c8419fcd35e1278fdda461df75eeebc88318c6b0603d88bdd404f645"
+          and r["synthetic_rule_decision"] == "FAIL"
+          and r["economic_decision"] == "NOT_EVALUABLE_OPERATIONALLY"
+          and r["observation_clock_started"] is False and r["operational_authorization"] is False
+          and r["economic_acceptance"] is False and r["primary_scenario"] == "10"
+          and len(r["execution_sessions"]) == 120, "Unexpected Option B status")
+    def table(head, rows):
+        return ('<div class="ob-scroll"><table><thead><tr>' +
+                ''.join('<th scope="col">'+escape(h)+'</th>' for h in head) +
+                '</tr></thead><tbody>' +
+                ''.join('<tr>'+''.join('<td>'+escape(str(x))+'</td>' for x in row)+'</tr>' for row in rows) +
+                '</tbody></table></div>')
+    def pct(v):
+        return "Unavailable" if v is None else f"{v:.2f}%"
+    def number(k, v):
+        if v is None:
+            return "Unavailable"
+        if k == "trade_count":
+            return f"{v:g}"
+        if k == "profit_factor":
+            return f"{v:.3f}"
+        if k in ("spy_excess_return", "qqq_excess_return"):
+            return f"{100*v:.3f} pp"
+        return f"{100*v:.3f}%"
+    names = {"MOMENTUM":"Momentum", "SPY":"SPY", "QQQ":"QQQ", "LIQUIDITY_RANKING":"Liquidity",
+             "RANDOM_SELECTION":"Random (seed 42)", "CASH":"Cash"}
+    labels = {"net_return":"Net return", "drawdown":"Maximum drawdown", "profit_factor":"Profit factor",
+              "trade_count":"Completed trades", "spy_excess_return":"Excess over SPY",
+              "qqq_excess_return":"Excess over QQQ", "profit_concentration":"Largest winner share",
+              "data_coverage":"Data coverage"}
+    scenarios = r["scenarios"]
+    p = scenarios["10"]
+    m = p["portfolios"]["MOMENTUM"]
+    n = p["numerical_assessment"]
+    u = p["uncertainty"]
+    rules, failed = [], []
+    for group, values in (("Threshold", n["existing_threshold_assessment"]["checks"]),
+                          ("Strict", n["strict_positive_checks"])):
+        for key, row in values.items():
+            label = labels.get(key,key.replace("_"," "))
+            rules.append((group, label, number(key,row["value"]),
+                          row["operator"]+" "+number(key,row["threshold"]), row["status"]))
+            if row["status"]=="FAIL" and label not in failed:
+                failed.append(label)
+    bounds = []
+    for key, label in (("MOMENTUM","Momentum"),("MOMENTUM_MINUS_SPY","Momentum minus SPY"),
+                       ("MOMENTUM_MINUS_QQQ","Momentum minus QQQ")):
+        v = u["results"]["10"]["intervals"][key]
+        status = u["primary_positive_lower_bound_checks"][key]["status"]
+        if status == "FAIL":
+            failed.append(label+" lower bound")
+        def bp(x):
+            return "Unavailable" if x is None else f"{10000*x:.3f}"
+        bounds.append((label,bp(v["mean_daily_return"]),bp(v["lower_bound"]),bp(v["upper_bound"]),status))
+    for key,label in (("interim_coverage_met","Interim coverage"),("final_coverage_met","Final coverage")):
+        if not r["capture_coverage"][key]:
+            failed.append(label)
+    check(failed, "No failed rule found for negative decision")
+    benchmarks, costs = [], []
+    for key, label in names.items():
+        v=p["portfolios"][key]
+        benchmarks.append((label,pct(v["net_return_pct"]),pct(v["maximum_drawdown_pct"]),
+                           f'${v["transaction_costs_usd"]:,.2f}',
+                           "Baseline" if key=="MOMENTUM" else f'{p["benchmarks"][key]["momentum_excess_return_pp"]:+.3f} pp'))
+    for key in ("5","10","25","50"):
+        v=scenarios[key]["portfolios"]["MOMENTUM"]
+        costs.append((key+(" (primary)" if key=="10" else ""),pct(v["net_return_pct"]),
+                      pct(v["maximum_drawdown_pct"]),f'${v["transaction_costs_usd"]:,.2f}',
+                      f'${v["sell_side_assessment_usd"]:,.2f}'))
+    ensemble=p["random_ensemble"]
+    return f"""<details id="ob-results" open><summary>Option B &middot; Synthetic evaluation &middot; FAIL</summary>
+    <div class="ob-content"><p>Jan 14 &ndash; Jul 8, 2027 &middot; 120 simulated sessions &middot; 10 bps per side</p>
+    <p class="ob-reason"><strong>Failed checks</strong> &nbsp; {escape(" / ".join(failed))}</p>
+    <p>Invented prices and security histories. Operational evaluation remains blocked. Observation has not started.</p>
+    <h3>Portfolio comparison</h3>
+    {table(["Portfolio","Net return","Max drawdown","Total costs","Momentum minus peer"],benchmarks)}
+    <p>Random benchmark across 20 seeds &middot; median {pct(ensemble["median_net_return_pct"])} &middot; range {pct(ensemble["minimum_net_return_pct"])} to {pct(ensemble["maximum_net_return_pct"])}. Differences use percentage points (pp).</p>
+    <details><summary>Economic checks</summary>{table(["Rule","Measure","Observed","Required","Status"],rules)}</details>
+    <details><summary>Momentum cost sensitivity</summary>{table(["Bps per side","Net return","Max drawdown","Total costs","Sell fee included"],costs)}
+    <p>Costs include the provisional sell assessment. Actual charges and slippage remain unverified.</p></details>
+    <details><summary>Statistical uncertainty</summary><p>Daily returns in basis points. Each 95% interval uses 10,000 moving-block samples of length 10. Each lower bound must exceed zero. No multiple-comparison adjustment.</p>
+    {table(["Series","Mean","Lower","Upper","Status"],bounds)}</details>
+    <details><summary>Verified report</summary><p>Execution &middot; {r["source_execution_fingerprint"]}</p><p>Report &middot; {pin}</p>
+    <p>Fixed offline fixture. The unified dashboard retains its separate original example.</p></details></div></details>"""
+
+
 def main():
     check(sys.flags.isolated, 'Use python -I -B to isolate project imports')
     os.environ['GIT_NO_LAZY_FETCH']='1'
@@ -825,6 +923,21 @@ def main():
 
         print("Binding rejection PASS 3/3")
 
+    report_path="docs/OPTION_B_SYNTHETIC_REPORT_V1.json"
+    ref="" if current=="68b9d92f2921c0ac25babfaef2c468a0ec9092c8" else current
+    raw_report=git("show",ref+":"+report_path)
+    config["option_b_results"]=option_b_economics(raw_report)
+    if "--check" in sys.argv:
+        for key, value in (("economic_acceptance",True),("synthetic_rule_decision","PASS"),
+                           ("source_execution_fingerprint","0"*64),("report_fingerprint","0"*64)):
+            bad=json.loads(raw_report)
+            bad[key]=value
+            try:
+                option_b_economics(json.dumps(bad))
+            except ValueError:
+                continue
+            raise ValueError("Accepted modified report "+key)
+        print("Option B report rejection PASS 4/4")
     config["launch"]=launch_panel(b,official,freeze)
 
     if "--check" in sys.argv:
@@ -937,6 +1050,14 @@ def render(config):
 
     print("Option B binding display PASS")
     print("Launch Readiness PASS | BLOCKED")
+    boundary='<details id="launch-readiness"'
+    check(html.count(boundary)==1,"Readiness position changed")
+    html=html.replace(boundary,config["option_b_results"]+boundary,1)
+    html=html.replace("</style>",'#ob-results .ob-content{padding:0 20px 18px;overflow-wrap:anywhere}#ob-results .ob-scroll{overflow-x:auto}#ob-results table{width:100%;font-size:14px;border-collapse:collapse;font-variant-numeric:tabular-nums}#ob-results td,#ob-results th{text-align:right;white-space:nowrap;padding:10px;border-bottom:1px solid #33465c}#ob-results th{color:#81e2d7}#ob-results th:first-child,#ob-results td:first-child{text-align:left}#ob-results .ob-reason{color:#ffcb8a;border-left:3px solid;padding-left:12px}#ob-results details{margin:10px 0}'+ "</style>",1)
+    check(html.count('id="ob-results"')==1 and "Failed checks" in html
+          and "Statistical uncertainty" in html and "Momentum cost sensitivity" in html,
+          "Option B results display missing")
+    print("Verified Option B results PASS | synthetic FAIL | operational BLOCKED")
     print("Option B display PASS")
     css=".stock summary .sizing{grid-column:1/-1;font-size:14px;padding-top:8px;border-top:1px solid #33465c;overflow-wrap:anywhere}"
     html=html.replace("</style>",css+"</style>",1)

@@ -29,6 +29,10 @@ def test_offline_desk_snapshot():
         if label not in result.stdout:
             raise AssertionError(label)
 
+    for message in ("Verified Option B results PASS | synthetic FAIL | operational BLOCKED",
+                    "Option B report rejection PASS 4/4"):
+        if message not in result.stdout:
+            raise AssertionError(message)
     print(result.stdout.strip())
 
 
