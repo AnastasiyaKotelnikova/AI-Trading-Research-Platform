@@ -32,3 +32,21 @@ and a digest. Legacy routes remain unchanged. Independent evidence
 and durable retention of declarations remain open. The original
 freeze and conditional calendar are preserved. No operational
 authorization, observation, training, promotion or trading. Budget USD 0.
+
+## Option B synthetic configuration binding v1
+
+Native reconstruction passed for January 14 through July 8, 2027.
+All 22 altered manifest fields were rejected. Nine authority and status checks passed.
+The original O6 engine and frozen records are unchanged.
+
+Manifest in docs/O6_OPTION_B_SYNTHETIC_BINDING_V1.json
+
+Binding fingerprint
+0788bcc9c8419fcd35e1278fdda461df75eeebc88318c6b0603d88bdd404f645
+
+Scanner Desk checks the manifest against the freeze, amendment and schedule verification.
+
+The synthetic configuration preserves the original strategy,
+execution assumptions, uncertainty requirements and random seeds.
+Operational data-contract qualification remains outstanding.
+Observation off. No collection or trading authorized.

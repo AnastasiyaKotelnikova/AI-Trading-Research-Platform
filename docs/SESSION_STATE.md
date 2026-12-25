@@ -671,3 +671,8 @@ See docs/O6_D_OPTION_B_V1.json. No observation or trading authorized.
 
 Explicit Option B capture and replay passed targeted synthetic checks.
 See docs/O6_D_OPTION_B_V1.md. Observation and trading remain disabled.
+
+## Option B synthetic configuration binding v1
+
+Scanner Desk verifies the 120-session synthetic binding. Operational qualification remains open.
+Observation off. No collection or trading authorized.

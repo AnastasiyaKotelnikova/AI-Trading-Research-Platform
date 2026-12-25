@@ -167,3 +167,8 @@ See docs/O6_D_OPTION_B_V1.json. No observation or trading authorized.
 Read-only O6 baseline with verified Option B dates and checkpoint context.
 The six frozen flags describe the original record. New evidence requires
 review. No operational approval or observation start is inferred.
+
+## Option B synthetic configuration binding v1
+
+Scanner Desk verifies the 120-session synthetic binding. Operational qualification remains open.
+Observation off. No collection or trading authorized.

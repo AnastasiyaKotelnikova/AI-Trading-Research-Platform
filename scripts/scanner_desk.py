@@ -105,7 +105,7 @@ def launch_panel(b,official,freeze):
 
         "operational_data_contract_verified":(
             "Data contract",
-            "The legacy synthetic binding still uses the original calendar. Option B needs operational binding."
+            "Option B synthetic binding verified for 120 sessions. Operational data contract pending."
         ),
     }
 
@@ -768,6 +768,63 @@ def main():
         current+":docs/O6_RESEARCH_CONFIGURATION_FREEZE.json"
     ))
 
+    path="docs/O6_OPTION_B_SYNTHETIC_BINDING_V1.json"
+
+    ref="" if current=="cf52e0730e01e3f762befee36c2a7eaa2c91869d" else current
+
+    manifest=json.loads(git("show",ref+":"+path))
+
+    def verify_binding(m):
+
+        encoded=json.dumps(
+            m,
+            sort_keys=True,
+            separators=(",",":"),
+            ensure_ascii=False,
+            allow_nan=False,
+        ).encode()
+
+        check(
+            hashlib.sha256(encoded).hexdigest()
+            =="0788bcc9c8419fcd35e1278fdda461df75eeebc88318c6b0603d88bdd404f645",
+            "Binding drift"
+        )
+
+        c=b["verified_synthetic_calendar"]
+
+        check(
+            m["calendar"]==c["calendar_fingerprint"]
+            and m["evaluation_sessions"]==c["sessions"]
+            and m["parent_freeze"]==freeze["record_fingerprint"]
+            and m["amendment"]==b["record_fingerprint"]
+            and m["official_verification"]==official["record_fingerprint"]
+            and m["synthetic_only"] is True
+            and m["operational_data_contract_verified"] is False,
+            "Option B linkage"
+        )
+
+    verify_binding(manifest)
+
+    if "--check" in sys.argv:
+
+        for key in (
+            "operational_authorization",
+            "collection_authorized",
+            "operational_data_contract_verified",
+        ):
+
+            try:
+                verify_binding(
+                    dict(manifest,**{key:True})
+                )
+
+            except ValueError:
+                continue
+
+            raise ValueError("Unsafe binding accepted")
+
+        print("Binding rejection PASS 3/3")
+
     config["launch"]=launch_panel(b,official,freeze)
 
     if "--check" in sys.argv:
@@ -873,6 +930,12 @@ def render(config):
         "Launch panel mismatch"
     )
 
+    check(
+        "Option B synthetic binding verified for 120 sessions" in html,
+        "Missing binding status"
+    )
+
+    print("Option B binding display PASS")
     print("Launch Readiness PASS | BLOCKED")
     print("Option B display PASS")
     css=".stock summary .sizing{grid-column:1/-1;font-size:14px;padding-top:8px;border-top:1px solid #33465c;overflow-wrap:anywhere}"

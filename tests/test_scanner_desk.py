@@ -22,6 +22,13 @@ def test_offline_desk_snapshot():
         if marker not in result.stdout:
             raise AssertionError(marker)
 
+    for label in (
+        "Binding rejection PASS 3/3",
+        "Option B binding display PASS",
+    ):
+        if label not in result.stdout:
+            raise AssertionError(label)
+
     print(result.stdout.strip())
 
 
