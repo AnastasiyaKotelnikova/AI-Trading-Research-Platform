@@ -1,0 +1,28 @@
+{
+  "schema": "O7_A_RESTRICTED_LEVEL_1_V1",
+  "parent_commit": "6629add7b23d421338351e8d60b586f3b17d7e1d",
+  "parent_contract_sha256": "78b5b4a73c8c7a0813ea7fc65b82133a0060b7f6f7bdb1266868c736dbab727a",
+  "parent_assurance": "825248ba7328bbb9f4347f7d6026a9bc863eb646a962ba2d2daea5d1092bd5cb",
+  "trust_policy_v2": "b7b83c3ede6c2b4759002bb04446f9817140dc3e3906497945d2172c0571d2bf",
+  "scope": "PERSONAL_NONCOMMERCIAL",
+  "assurance": "LEVEL_1",
+  "purposes": ["PERSONAL_RESEARCH", "PROSPECTIVE_ECONOMIC_EVALUATION"],
+  "additional_checks": [
+    "provider_retention_confirmed", "history_independence_verified",
+    "holdout_exclusions_verified", "calendar_eligibility_verified",
+    "point_in_time_data_integrity_verified", "frozen_configuration_verified",
+    "economic_rules_preserved", "statistical_rules_preserved",
+    "operational_technical_acceptance_verified"
+  ],
+  "external_audit_deferred_for_restricted_research_only": true,
+  "external_audit_required_before": [
+    "CHAMPION_PROMOTION", "OPERATIONAL_PAPER_TRADING",
+    "PRODUCTION_AUTOMATION", "LIVE_TRADING"
+  ],
+  "automatic_downgrade": false,
+  "level_2_unchanged": true,
+  "separate_operational_approval_required": true,
+  "implementation_scope": "OFFLINE_SYNTHETIC_ONLY",
+  "operational_authorization": false,
+  "budget_usd": 0
+}
