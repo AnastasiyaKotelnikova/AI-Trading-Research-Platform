@@ -1,0 +1,33 @@
+{
+  "schema": "O7_A_OPTION_B_OWNER_ATTESTATION_V1",
+  "as_of_date": "2026-12-26",
+  "parent_commit": "e8ffb9764e53afd662df5b4c6f2b8e1bc57e69df",
+  "scope": "OWNER_DECLARED_DEVELOPMENT_HISTORY_ONLY",
+  "source": "Owner statement in project conversation",
+  "owner_attestation": "I confirm that no actual market observations dated after December 19, 2026, have been used for model development, training, selection, validation, backtesting or strategy research. Subsequent project work has been limited to offline engineering, documentation and synthetic acceptance.",
+  "development_observation_cutoff": "2026-12-19",
+  "original_exclusion_record_fingerprint": "41508d81850f8d71ff1770e9003ab21329b0c380741af8950c12dee07129bcfc",
+  "option_b_report_fingerprint": "c26611bcc5d31037c19022cc415d001ab725d332c55c9cb0a7c74073cd1c51f7",
+  "option_b_calendar_fingerprint": "cabfe197447212432ca067f0d04fbc6f56d5a584861a369996921b9c40bba90d",
+  "conditional_evaluation_period": [
+    "2027-01-14",
+    "2027-07-08"
+  ],
+  "status": "CUTOFF_RECONFIRMED_BY_OWNER_AS_OF_STATEMENT",
+  "limitations": [
+    "Owner declaration only. No independent certification or approval of individual historical inputs.",
+    "Reconfirm at launch and reassess if development history changes. Preserve holdouts and point-in-time availability rules.",
+    "No launch, backfill, calendar change or operational permission."
+  ],
+  "complete_historical_inventory_verified": false,
+  "independent_external_verification": false,
+  "launch_reconfirmation_required": true,
+  "history_independence_verified": false,
+  "holdout_exclusions_verified": false,
+  "calendar_eligibility_verified": false,
+  "operational_authorization": false,
+  "observation_clock_started": false,
+  "collection_authorized": false,
+  "execution_authorized": false,
+  "record_fingerprint": "17967a8dbed8725410268a4a81b62bcbdf7934ea0f7ea4f510a9918bd05af456"
+}
