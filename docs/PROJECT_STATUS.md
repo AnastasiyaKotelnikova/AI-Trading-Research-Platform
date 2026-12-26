@@ -6593,3 +6593,42 @@ Budget: USD 0.
 
 This entry supersedes earlier pending dashboard integration
 statements without altering historical acceptance records.
+
+## O7-A archived capture compatibility - 238c54e
+
+Review date: 2026-12-26.
+Diagnostic execution: PASS, 1 test, 4.67 seconds.
+One non-blocking AnyIO compatibility warning.
+
+Archived manifest integrity: PASS.
+Archived native workflow replay: REJECTED.
+Reason: Unsupported capture workflow provenance.
+
+Archived binding:
+11a6e1d31b0af7f7b4eea02c2eff2dd0904e1aaa504087edcf39570374942747
+
+Native binding:
+cfdb37bb3d3fc8cd747c0a596a33f86461f862a0079036ea23063477cd1420c4
+
+Session, sequence, captured_at, schema, status and snapshot match.
+Head fingerprints and binding fingerprints differ.
+
+The archived capture cannot qualify the current native workflow.
+Preserve the archive and all provenance verification requirements.
+No application defect established by this diagnostic.
+Archived compatibility investigation complete.
+
+Native Level 1 and Level 2 successful end-to-end verification
+remains outstanding. Matching timestamp, timing and revocation
+evidence remains necessary.
+
+The diagnostic does not increase cumulative acceptance counts.
+Existing offline acceptance remains preserved.
+
+No external timestamp submission authorized.
+No automatic assurance downgrade.
+Original freeze and protected champion preserved.
+Operational authorization: NO.
+Observation clock: NOT STARTED.
+Market collection, training and trading: DISABLED.
+Budget: USD 0.
