@@ -84,3 +84,40 @@ Operational authorization: NO.
 Observation clock: NOT STARTED.
 Market collection, training and trading: DISABLED.
 Budget: USD 0.
+
+## O7-A synthetic receipt rehearsal - b389901
+
+Date: 2026-12-26
+
+Accepted source checkpoint:
+b389901945fb16ca8810d904a45627e2189df7e2
+
+Standalone rehearsal utility SHA256:
+
+    43a0bf7b6708d9141e15f5c4d1534979bc01447bc3edbbfce380c91abfbb83ba
+
+Offline receipt consistency rehearsal completed against
+isolated committed application sources.
+
+- Synthetic matching receipt: PASS.
+- Conservative timing endpoint rounding: PASS.
+- Targeted invalid evidence rejections: 13/13 PASS.
+- Original response-byte consistency exercised.
+- Capture, query and reply fingerprint matching exercised.
+- Receipt ordering and monotonic timing checks exercised.
+- Temporary source copy removed.
+- Existing application edits preserved.
+
+The nested receipt interval condition was a rehearsal assumption.
+No new operational timing policy was approved.
+The rehearsal utility remains external to the application.
+No production receipt verification implementation is claimed.
+No cumulative acceptance count adjustment.
+
+Independent receipt witness: UNVERIFIED.
+Native Level 1 and Level 2 qualification: OUTSTANDING.
+Operational authorization: NO.
+Observation clock: NOT STARTED.
+External submissions: NONE.
+Trading: DISABLED.
+Budget: USD 0.
