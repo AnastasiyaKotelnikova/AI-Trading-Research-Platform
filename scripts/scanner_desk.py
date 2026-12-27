@@ -135,11 +135,86 @@ def launch_panel(b,official,freeze):
     Separate authorization required.
     </p>
 
+
+    <div id="restricted-research"
+         style="padding:16px;border-left:3px solid #dda743;line-height:1.6">
+
+    <h3>Restricted Level 1 &middot; UNQUALIFIED</h3>
+
+    <p>
+    Personal non-commercial research and prospective economic
+    evaluation only. Separate operational approval required.
+    </p>
+
+    <p class="mint">
+    <b>85/85 recorded synthetic tests passed</b>
+    </p>
+
+    <ul>
+    <li>Restricted Level 1 policy - 17/17</li>
+    <li>Historical date reconciliation - 12/12</li>
+    <li>Clock evidence - 25/25</li>
+    <li>Historical inventory - 16/16</li>
+    <li>Pre-start continuity - 15/15</li>
+    </ul>
+
+    <h3>Historical independence</h3>
+
+    <p>
+    Owner reconfirmation recorded December 26, 2026.
+    Development observation cutoff December 19, 2026.
+    The two 50-session windows share 49 sessions.
+    November 12 inventory remains incomplete.
+    Launch reconfirmation required.
+    </p>
+
+    <details>
+    <summary>Restricted research requirements &middot; 9 checks</summary>
+
+    <ol>
+    <li>Confirm provider retention rights.</li>
+    <li>Verify historical independence.</li>
+    <li>Verify holdout exclusions.</li>
+    <li>Confirm calendar eligibility.</li>
+    <li>Verify point-in-time data integrity.</li>
+    <li>Verify frozen configuration.</li>
+    <li>Preserve economic rules.</li>
+    <li>Preserve statistical rules.</li>
+    <li>Complete operational technical acceptance.</li>
+    </ol>
+
+    <p>
+    Native clock synchronization, monotonic timing,
+    independent timing evidence, timestamp verification
+    and revocation qualification remain outstanding.
+    </p>
+
+    </details>
+
+    <h3>Production and trading &middot; BLOCKED</h3>
+
+    <p>
+    O11 has 16 unverified operational requirements.
+    Independent external audit remains mandatory before
+    champion promotion, operational paper trading,
+    production automation or live trading.
+    Level 2 requirements remain unchanged.
+    </p>
+
+    <small>
+    Engineering snapshot at 7f289de.
+    Historical test results only.
+    No operational approval or trading authorization.
+    </small>
+
+    </div>
+
+    <h3>Frozen O6 requirements</h3>
     <ul>{items}</ul>
 
     <small>
     Frozen O6 requirements with Option B context.
-    Independent audit pending.
+    Audit deferred only for restricted research.
     This view cannot grant access.
     </small>
 
@@ -938,6 +1013,27 @@ def main():
                 continue
             raise ValueError("Accepted modified report "+key)
         print("Option B report rejection PASS 4/4")
+
+    readiness_sources = [
+        "docs/O7_A_RESTRICTED_LEVEL_1_V1.json",
+        "docs/O7_A_OPTION_B_OWNER_ATTESTATION_V1.json",
+        "docs/O6_CONDITIONAL_EXPERIMENT_APPROVAL.json",
+        "app/research_clock_evidence.py",
+        "app/research_o11_offline.py",
+        "app/research_option_b_exclusion.py",
+        "app/research_option_b_inventory.py",
+        "app/research_option_b_prestart.py",
+        "app/research_restricted_level_1.py"
+    ]
+
+    check(
+        not git(
+            "diff", "--no-ext-diff", "--name-only",
+            "7f289de943ac6357b13ce74b0b4e87394df4404b", current, "--", *readiness_sources
+        ).strip(),
+        "Readiness sources changed. Review required."
+    )
+
     config["launch"]=launch_panel(b,official,freeze)
 
     if "--check" in sys.argv:
@@ -1049,6 +1145,13 @@ def render(config):
     )
 
     print("Option B binding display PASS")
+    check(
+        html.count('id="restricted-research"') == 1
+        and "O11 has 16 unverified" in html
+        and "85/85 recorded synthetic tests passed" in html,
+        "Restricted readiness display mismatch"
+    )
+    print("Restricted Level 1 UNQUALIFIED | O11 BLOCKED")
     print("Launch Readiness PASS | BLOCKED")
     boundary='<details id="launch-readiness"'
     check(html.count(boundary)==1,"Readiness position changed")

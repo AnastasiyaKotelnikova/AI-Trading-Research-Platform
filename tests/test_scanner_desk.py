@@ -18,6 +18,7 @@ def test_offline_desk_snapshot():
     for marker in (
         "Readiness rejection PASS 3/3",
         "Launch Readiness PASS | BLOCKED",
+        "Restricted Level 1 UNQUALIFIED | O11 BLOCKED",
     ):
         if marker not in result.stdout:
             raise AssertionError(marker)

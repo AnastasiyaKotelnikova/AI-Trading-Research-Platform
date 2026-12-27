@@ -181,3 +181,7 @@ drawdowns, costs and uncertainty. The failed synthetic decision is preserved.
 The original unified demonstration remains separate. The daily display reads
 only the saved report and never triggers the Option B evaluation.
 Operational qualification remains open. No observation, collection or trading.
+
+## Restricted Level 1 readiness
+
+Engineering snapshot at 7f289de. 85 recorded synthetic checks passed across five suites. O6, Level 1 and O11 requirements overlap. Operational qualification remains blocked. History must be reconfirmed at launch. Independent audit deferral applies only to restricted research. No collection, observation, training or trading authorized.
