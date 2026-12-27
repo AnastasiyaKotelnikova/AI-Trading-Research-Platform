@@ -6632,3 +6632,87 @@ Operational authorization: NO.
 Observation clock: NOT STARTED.
 Market collection, training and trading: DISABLED.
 Budget: USD 0.
+
+## 2026-12-26 - Restricted Level 1 and Scanner Desk consolidation
+
+Baseline e58914763f408b166b071f3e31bc74e2cbb689bd.
+
+### Completed offline engineering
+
+- f93d703 - Restricted Level 1 policy, 17/17.
+- e8ffb97 - Historical cutoff reconciliation, 12/12.
+- d0ff41b - Owner development cutoff reconfirmation.
+- 6fc9eff - Synthetic clock evidence review, 25/25.
+- df17246 - Historical session inventory, 16/16.
+- 7f289de - Pre-start inventory continuity, 15/15.
+- e589147 - Scanner Desk restricted readiness integration.
+
+Five targeted synthetic suites passed 85/85 in total.
+These counts are separate from earlier cumulative acceptance records.
+
+### Dashboard integrity
+
+Scanner Desk integration and offline rendering passed.
+Restricted Level 1, engineering acceptance, O11 safeguards,
+launch readiness and Option B results verified 5/5.
+
+Normalized overview HTML SHA256
+cee9a14c2c8f449254bed17e87cc9f25c575478dd41247c08b449a64adb571f6
+
+The saved Windows HTML contained 320 CRLF endings.
+LF normalization reproduced the accepted snapshot exactly.
+The accepted economic report was not regenerated.
+
+### Evidence and historical controls
+
+The original unsubmitted timestamp request package was recovered.
+Local and USB evidence copies passed fingerprint verification.
+
+Original package SHA256
+4c79464c0932c87e0b9ae62cd9cfd5f4480b313db038678ac4d65bc7ee19bf2b
+
+Development observation cutoff remains 2026-12-19.
+Owner reconfirmation recorded 2026-12-26.
+The two initial 50-session windows share 49 sessions.
+All 51 distinct dates are represented in synthetic continuity checks.
+Actual historical independence remains unverified.
+November 12 inventory and launch reconfirmation remain outstanding.
+
+### Restricted research policy
+
+Personal non-commercial research and prospective economic
+evaluation may seek separate Level 1 operational approval.
+Independent external audit is deferred only for these purposes.
+
+Audit remains mandatory before champion promotion,
+operational paper trading, production automation or live trading.
+Level 2 requirements and O11 safeguards remain unchanged.
+
+### Remaining qualification requirements
+
+- Confirm provider retention evidence and permitted scope.
+- Verify actual historical independence and holdout exclusions.
+- Reconfirm calendar eligibility and development history at launch.
+- Establish actual point-in-time data integrity.
+- Verify native clock and monotonic timing evidence.
+- Complete native timestamp and revocation qualification.
+- Preserve frozen configuration, economic and statistical rules.
+- Resolve applicable operational contract and cost requirements.
+- Complete operational technical acceptance.
+- Obtain separate explicit operational authorization.
+
+### Current disposition
+
+Option B conditional period 2027-01-14 through 2027-07-08.
+Original O6 freeze and champion protections preserved.
+Synthetic economic decision FAIL preserved.
+Prospective economic performance NOT_EVALUABLE.
+Restricted Level 1 UNQUALIFIED.
+O11 operational readiness BLOCKED.
+
+No observation start, collection, external submission,
+training, promotion, deployment, automation or trading
+authorized by this closure. Budget USD 0.
+
+Preserve unrelated local application and test edits.
+Refresh the incremental USB backup after documentation closure.
