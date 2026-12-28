@@ -210,6 +210,10 @@ def launch_panel(b,official,freeze):
     </div>
 
     <h3>Frozen O6 requirements</h3>
+    <div id="eligibility-v2">
+    <h3>Acquisition eligibility V2 &middot; OFFLINE ONLY</h3>
+    <p>Only complete synthetic examples can enter ranking. Native V1 acquisitions
+    remain quarantined. No fixture counts toward economic coverage.</p></div>
     <ul>{items}</ul>
 
     <small>
@@ -1152,6 +1156,8 @@ def render(config):
         "Restricted readiness display mismatch"
     )
     print("Restricted Level 1 UNQUALIFIED | O11 BLOCKED")
+    check(html.count('id="eligibility-v2"') == 1, "Missing V2 eligibility notice")
+    print("Acquisition V2 fixture only | native BLOCKED")
     print("Launch Readiness PASS | BLOCKED")
     boundary='<details id="launch-readiness"'
     check(html.count(boundary)==1,"Readiness position changed")
