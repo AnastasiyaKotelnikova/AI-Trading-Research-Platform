@@ -5031,3 +5031,9 @@ O9-D remains prohibited. Operations remain blocked. See [O9-K](O9_K_FINAL_CLOSUR
 
 Recorded seven offline integration packages and a verified 21-file Git inventory.
 See [offline integration record](O7_A_OFFLINE_INTEGRATION.md).
+
+
+## O7-A | Historical evidence snapshot
+
+Recorded Desk coverage, dated SIC provenance and three synthetic Desk scenarios through c51b0aa.
+See [consolidated closure](O7_A_CONSOLIDATED_CLOSURE.md).

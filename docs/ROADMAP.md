@@ -4679,3 +4679,9 @@ See [owner confirmation](ALPACA_OWNER_CONFIRMATION.md).
 
 Retain the conditional Option B calendar. Resolve native coverage and independent timing before launch review.
 See [offline integration record](O7_A_OFFLINE_INTEGRATION.md).
+
+
+## O7-A | Historical evidence snapshot
+
+Keep Option B conditional. Resolve native source coverage, historical independence, receipt timing and the operational data contract before launch review.
+See [consolidated closure](O7_A_CONSOLIDATED_CLOSURE.md).

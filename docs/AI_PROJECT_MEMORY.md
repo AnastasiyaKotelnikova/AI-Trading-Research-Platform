@@ -5267,3 +5267,9 @@ See [owner confirmation](ALPACA_OWNER_CONFIRMATION.md).
 
 The optional scanner reads verified temporary SQLite fixtures. Real data remains blocked.
 See [offline integration record](O7_A_OFFLINE_INTEGRATION.md).
+
+
+## O7-A | Historical evidence snapshot
+
+Alpaca permission including retention is complete. Only the bounded 2024 pilot was authorized. No launch.
+See [consolidated closure](O7_A_CONSOLIDATED_CLOSURE.md).

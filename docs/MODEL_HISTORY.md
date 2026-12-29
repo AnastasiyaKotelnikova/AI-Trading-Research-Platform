@@ -1435,3 +1435,9 @@ No fitting, model execution or registry changes.
 
 No model training, selection, promotion or replacement. The scanner exercise uses deterministic indicators.
 See [offline integration record](O7_A_OFFLINE_INTEGRATION.md).
+
+
+## O7-A | Historical evidence snapshot
+
+The historical review produced no model input, training, promotion, ranking or economic credit.
+See [consolidated closure](O7_A_CONSOLIDATED_CLOSURE.md).

@@ -921,3 +921,9 @@ See [owner confirmation](ALPACA_OWNER_CONFIRMATION.md).
 
 Continue with native acquisition eligibility and evidence requirements. No launch.
 See [offline integration record](O7_A_OFFLINE_INTEGRATION.md).
+
+
+## O7-A | Historical evidence snapshot
+
+Resume at the native evidence boundary. Pilot paused before request one. No credential setup or permission prompts.
+See [consolidated closure](O7_A_CONSOLIDATED_CLOSURE.md).

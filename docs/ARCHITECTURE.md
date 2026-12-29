@@ -5612,3 +5612,9 @@ O9-D remains prohibited. Operations remain blocked. See [O9-K](O9_K_FINAL_CLOSUR
 
 Raw windows, separate hypothetical action scenarios and read-only scanner replay share SQLite. No change to Desk or the Yahoo archive.
 See [offline integration record](O7_A_OFFLINE_INTEGRATION.md).
+
+
+## O7-A | Historical evidence snapshot
+
+Scanner Desk reads a pinned synthetic JSON snapshot from Git. Dated classification uses the existing coverage and SEC SIC to FF12 adapters.
+See [consolidated closure](O7_A_CONSOLIDATED_CLOSURE.md).

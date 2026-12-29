@@ -1216,3 +1216,9 @@ See [owner confirmation](ALPACA_OWNER_CONFIRMATION.md).
 
 Owner-confirmed permission is closed. Do not repeat the accepted synthetic phases.
 See [offline integration record](O7_A_OFFLINE_INTEGRATION.md).
+
+
+## O7-A | Historical evidence snapshot
+
+Preserve the original evidence directory and shared 20-request ceiling. The v2 pilot checkpoint is stale. Do not reset Git or retry collection.
+See [consolidated closure](O7_A_CONSOLIDATED_CLOSURE.md).

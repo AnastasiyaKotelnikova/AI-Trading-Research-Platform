@@ -7132,3 +7132,9 @@ O9-D remains prohibited. Operations remain blocked. See [O9-K](O9_K_FINAL_CLOSUR
 
 Separate synthetic checks covered receipt binding, rollback, history gaps, adjustments and ranking. No economic or operational credit.
 See [offline integration record](O7_A_OFFLINE_INTEGRATION.md).
+
+
+## O7-A | Historical evidence snapshot
+
+Windows logs record 16 timing self-checks, 18 classification tests and 9 Desk checks. No native observations.
+See [consolidated closure](O7_A_CONSOLIDATED_CLOSURE.md).

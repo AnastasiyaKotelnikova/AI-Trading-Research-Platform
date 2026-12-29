@@ -1486,3 +1486,9 @@ Synthetic review confers no scheduling, data, trading or model authority.
 
 Scope clarification for the offline adapter. Fixture rankings confer no operational approval. Preserve native quarantine and existing controls.
 See [offline integration record](O7_A_OFFLINE_INTEGRATION.md).
+
+
+## O7-A | Historical evidence snapshot
+
+Retain the distinction between recorded synthetic acceptance and native evidence. Keep the existing V1 quarantine and frozen configuration.
+See [consolidated closure](O7_A_CONSOLIDATED_CLOSURE.md).
