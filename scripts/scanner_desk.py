@@ -369,6 +369,78 @@ def policy(parts):
     check(freeze['configuration_frozen'] is True and freeze['operational_authorization'] is False,'Unexpected freeze status')
     return strategy['portfolio'],design['fee_policy']
 
+def explain_selection(result, ticker, included):
+    """Explain the original ranking even after display sorting or filtering."""
+    check(result["fixture_mode"] is True and result["status"]=="SYNTHETIC_SIGNALS_GENERATED",
+          "Synthetic explanation input required")
+    cfg=result["configuration"]
+    matches=[a for a in result["assessments"] if a["symbol"]==ticker]
+    check(len(matches)==1 and matches[0]["eligible"] is included,"Decision mismatch")
+    a=matches[0]
+    floor=cfg["minimum_price"]
+    minimum=cfg["minimum_average_dollar_volume"]
+    value=a["average_dollar_volume_20"]
+    m=a["momentum_20"]
+    close,fast,slow=a["adjusted_close"],a["sma20"],a["sma50"]
+    passed=cfg["ranking_rule"]=="MOMENTUM_DESC_SYMBOL_ASC" and cfg["momentum_sessions"]==20
+    check(passed and cfg["liquidity_sessions"]==20,"Review explanation rules")
+    failures=[]
+    if a["raw_close"]<floor:
+        failures.append(("PRICE_BELOW_MINIMUM",f'Close ${a["raw_close"]:.2f} is below the ${floor:.2f} minimum.'))
+    if value<minimum:
+        failures.append(("INSUFFICIENT_LIQUIDITY",f'Average daily dollar volume was ${value:,.0f}, below the ${minimum:,.0f} minimum.'))
+    if m<=0:
+        failures.append(("NONPOSITIVE_MOMENTUM",f'The 20-session return was {m:+.2%}. It must be positive.'))
+    if not close>fast>slow:
+        failures.append(("TREND_NOT_CONFIRMED","The close must exceed SMA 20 and SMA 20 must exceed SMA 50."))
+    reason=failures[0][0] if failures else "STRATEGY_ELIGIBLE"
+    check(a["reason"]==reason and included==(not failures),"Reason conflicts with signals")
+    ranked=result["candidates"]
+    ranks=[x["rank"] for x in ranked if x["symbol"]==ticker]
+    check(len(ranks)==int(included),"Rank mismatch")
+    if included:
+        title=f'Why it passed · Original rank {ranks[0]} of {len(ranked)}'
+        text=(f'{m:+.2%} over 20 sessions. Close ${close:.2f} exceeded SMA 20 (${fast:.4f}), '
+              f'which exceeded SMA 50 (${slow:.4f}). Daily dollar volume averaged ${value:,.0f}.')
+    else:
+        title='Why it was excluded'
+        text=" ".join(x[1] for x in failures)
+        if m>0:
+            text+=f" A {m:+.2%} return cannot override a failed filter."
+    style="ok" if included else "blocked"
+    return f'<div class="why {style}"><b>{title}</b><p>{text}</p></div>'
+
+
+def loss_examples(c, row, fee, cap):
+    """Display-only exits relative to the synthetic close, with unchanged size."""
+    n=row["shares"]
+    slip=D(str(fee["primary_slippage_bps_per_side"]))/10000
+    levy=D(fee["sell_assessment_usd_per_1000_executed_notional"])/1000
+    check(n>0 and c.entry_cost_per_share==c.entry*slip and c.entry>c.stop>0,"Unexpected risk basis")
+    def cost(px):
+        return n*(c.entry+c.entry_cost_per_share-px+px*slip+px*(1-slip)*levy+D(".01"))
+    baseline=cost(c.stop)
+    check(baseline==row["modeled_stop_risk"] and baseline<=cap,"Risk basis mismatch")
+    def dollars(v):
+        return f'${v.quantize(D(".01"),rounding=ROUND_CEILING):,.2f}'
+    def case(label,px):
+        loss=cost(px)
+        over=loss>cap
+        state=("Over limit" if over else "Within limit")
+        kind="over" if over else "within"
+        return (f'<div class="{kind}"><small>{label} · ${px:.4f}</small>'
+                f'<strong>{dollars(loss)} loss</strong><small>{state}</small></div>')
+    cases=case("At stop",c.stop)
+    for drop in (2,5):
+        cases+=case(f"{drop}% below stop",c.stop*(1-D(drop)/100))
+    return (f'<div class="stress"><b>What if the price gaps below the stop?</b>'
+            f'<p>Same {n} shares · Per-trade risk limit {dollars(cap)} · Hypothetical exits</p>'
+            f'<div class="lossgrid">{cases}</div>'
+            f'<small>Exit references are before slippage. Estimates include {slip*10000:g} bps per side, '
+            'the provisional sell assessment and a $0.01 allowance per share. '
+            'These examples do not cap losses or change the simulation.</small></div>')
+
+
 def capital(config,selected,cards=None):
     from app.position_sizing import CapitalProtectionLimits,CapitalCandidate,assess_portfolio_capital
     p,fee=config['desk_policy']
@@ -430,7 +502,7 @@ def capital(config,selected,cards=None):
             summary=f'<span class="mint sizing">{n} shares &middot; {money(r["reserved_cash"])} reserved &middot; {risk(r["modeled_stop_risk"])} stop risk</span>'
             why=f'<p>5% stop at ${c.stop:.4f}. One more share raises estimated risk to {risk(extra)}, above {money(cap)}.</p>'
             cases=f'<p>Shares at 10 bps: {n} &middot; At 50 bps: {h["shares"]} &middot; In one sector: {g["shares"]}</p>'
-            cards[c.symbol]=(summary,why+cases)
+            cards[c.symbol]=(summary,why+cases+loss_examples(c,r,fee,cap))
             continue
         body+=f'''<details class="alloc"><summary>{c.symbol} &nbsp; · &nbsp; {n} shares &nbsp; · &nbsp; {money(r['reserved_cash'])} reserved &nbsp; · &nbsp; {risk(r['modeled_stop_risk'])} stop risk</summary>
         <p>At the fictional close of {money(c.entry)}, the 5% stop reference is ${c.stop:.4f}. One more share would raise estimated risk to {risk(extra)}, above the {money(cap)} limit.</p>
@@ -473,9 +545,9 @@ def native(config):
     evidence["scanner"]=deepcopy(result)
     view=scan_view(config,selected,reasons)
     print("Portfolio limits and three synthetic scenarios PASS")
-    return view,scan_view(config,selected,reasons,compact=True),evidence
+    return view,scan_view(config,selected,reasons,compact=True,signals=result),evidence
 
-def scan_view(config,selected,reasons,preview=False,compact=False):
+def scan_view(config,selected,reasons,preview=False,compact=False,signals=None):
     cards={} if compact else None
     portfolio=capital(config,selected,cards)
     if compact:
@@ -503,6 +575,9 @@ def scan_view(config,selected,reasons,preview=False,compact=False):
                ('20-session change',f'{m:+.2f}% > 0%',m>0),
                ('Close vs SMA20',f'{p[-1]:.2f} > {fast:.2f}',p[-1]>fast),
                ('SMA20 vs SMA50',f'{fast:.2f} > {slow:.2f}',fast>slow)]
+        if compact:
+            tests[-2]=('Close vs SMA20',f'{p[-1]:.2f} > {fast:.4f}',p[-1]>fast)
+            tests[-1]=('SMA20 vs SMA50',f'{fast:.4f} > {slow:.4f}',fast>slow)
         audit=''.join(f'<div><small>{k}</small><br>{v.replace(" ≥ "," vs ").replace(" > "," vs ")}<br><b class="{"mint" if ok else "amber"}">{"Pass" if ok else "Fail"}</b></div>' for k,v,ok in tests)
         line,extra_html="",""
         if compact:
@@ -510,11 +585,12 @@ def scan_view(config,selected,reasons,preview=False,compact=False):
                 line,extra_html=cards[ticker]
             else:
                 line=f'<span class="amber sizing">{status} &middot; No allocation</span>'
+        message=explain_selection(signals,ticker,included) if compact else "<p>"+status+"</p>"
         parts.append(f'''<details class="stock"><summary><span class="num">{rank}</span><b>{ticker}</b>
         <span class="trend">{chart}</span><span><small>Close</small>${p[-1]:.2f}</span>
         <span class="{"mint" if m>0 else "amber"}"><small>20 sessions</small>{m:+.2f}%</span>
         <span><small>Worst daily loss</small>{risk}</span><span class="toggle"></span>{line}</summary>
-        <div class="explain"><p>{status}</p><div class="tests">{audit}</div>{extra_html}</div></details>''')
+        <div class="explain">{message}<div class="tests">{audit}</div>{extra_html}</div></details>''')
     return f'''<div class="top"><span>SCANNER &nbsp; / &nbsp; RESEARCH</span><span>Offline · Trading locked</span></div>
     <div class="line"><h1>Candidate review</h1><b class="k">{"Illustrative preview" if preview else "Synthetic scan"} · {day}</b></div>
     <p>Fictional symbols and prices · 50 sessions · No model predictions or orders</p>
@@ -1373,7 +1449,7 @@ def filter_desk(html, config):
     """Filter only the displayed rows. Original rankings and simulation inputs stay intact."""
     from base64 import b64encode
     import re
-    logic = '(() => {\n  "use strict";\n  const root = document.getElementById("view-scanner-page");\n  const by = key => document.getElementById("filter-" + key);\n  const fields = ["query","low","high","volume","rvol","momentum","sort"].map(by);\n  const rows = Array.from(root.querySelectorAll("details.qrow"));\n  const groups = ["pass","skip"].map(kind => rows.filter(r => r.dataset.group === kind));\n  const excluded = groups[1][0].parentElement;\n  const title = excluded.querySelector("summary");\n  const original = title.textContent;\n  let prior = null;\n  function update() {\n    const term = by("query").value.trim().toUpperCase();\n    const limits = fields.slice(1,6).map(f => f.value === "" ? null : f.valueAsNumber);\n    const [lo,hi,volume,rvol,momentum] = limits;\n    const invalid = fields.slice(1,6).some(f => !f.validity.valid) ||\n                    (lo !== null && hi !== null && lo > hi);\n    const active = Boolean(term) || limits.some(x => x !== null) || invalid;\n    const [key,dir] = by("sort").value.split(":");\n    const matches = row => {\n      const d = row.dataset;\n      return !invalid && d.symbol.includes(term) &&\n             (lo === null || +d.price >= lo) && (hi === null || +d.price <= hi) &&\n             (volume === null || +d.volume >= volume) && (rvol === null || +d.rvol >= rvol) &&\n             (momentum === null || +d.momentum >= momentum);\n    };\n    const counts = groups.map(group => {\n      const sorted = group.slice().sort((a,b) => {\n        const x = a.dataset[key], y = b.dataset[key];\n        const diff = key === "symbol" ? x.localeCompare(y) : Number(x)-Number(y);\n        return diff * Number(dir);\n      });\n      const parent = group[0].parentElement;\n      const marker = parent.querySelector(".qhead");\n      let last = marker, count = 0;\n      for (const row of sorted) {\n        row.hidden = !matches(row);\n        if (!row.hidden) count++;\n        if (last.nextElementSibling !== row) parent.insertBefore(row,last.nextSibling);\n        last = row;\n      }\n      marker.hidden = count === 0;\n      return count;\n    });\n    if (active && prior === null) prior = excluded.open;\n    if (active && counts[1] && (term || !counts[0])) excluded.open = true;\n    if (!active && prior !== null) { excluded.open = prior; prior = null; }\n    title.textContent = active ? counts[1]+" of "+groups[1].length+" excluded symbols match" : original;\n    by("status").textContent = invalid ? "Check your values. Minimum price must not exceed maximum." :\n      counts[0]+" of "+groups[0].length+" candidates shown · "+counts[1]+" of "+groups[1].length+" excluded match";\n    by("status").classList.toggle("amber",invalid);\n    by("empty").hidden = counts[0] > 0 || invalid;\n    by("empty").textContent = counts[1] ? "Only excluded symbols match. See their failed rules below." :\n      "No symbols match. Try a wider range or reset the filters.";\n  }\n  fields.forEach(f => f.addEventListener(f.tagName === "SELECT" ? "change" : "input",update));\n  by("reset").addEventListener("click",() => {\n    fields.forEach(f => f.value = f.tagName === "SELECT" ? "rank:1" : "");\n    update();\n    by("query").focus();\n  });\n  update();\n  by("bar").hidden = false;\n})();\n(() => {\n  "use strict";\n  const usd = x => x == null ? "—" : "$" + x.toFixed(2);\n  const fmt = n => n.toLocaleString("en-US");\n  const svgNode = (tag, attrs, text) => {\n    const node = document.createElementNS("http://www.w3.org/2000/svg",tag);\n    for (const [k,v] of Object.entries(attrs)) node.setAttribute(k,v);\n    if (text !== undefined) node.textContent=text;\n    return node;\n  };\n  function mount(chart) {\n    const source=JSON.parse(chart.dataset.series);\n    const name=chart.closest(".qrow").dataset.symbol;\n    const series=source.map(([date,price,volume],i) => {\n      const mean=n => i+1<n ? null : source.slice(i+1-n,i+1).reduce((sum,d)=>sum+d[1],0)/n;\n      return {date,price,volume,fast:mean(20),slow:mean(50)};\n    });\n    const box=document.createElement("div");\n    box.className="plot";\n    function add(tag,cls,text,parent=box) {\n      const el=document.createElement(tag);\n      el.className=cls;\n      if(text) el.textContent=text;\n      parent.append(el);\n      return el;\n    }\n    const top=add("div","plotbar");\n    add("b","",name+" · Synthetic closes",top);\n    const period=add("div","period",null,top);\n    const buttons=[10,20,50].map(n=>{\n      const btn=add("button","",n+" sessions",period);\n      btn.type="button";\n      btn.addEventListener("click",()=>draw(n));\n      return btn;\n    });\n    const legend=add("div","plotlegend");\n    const readouts=["Session","Close","Volume","SMA 20","SMA 50"].map(title=>{\n      const cell=add("span","",null,legend);\n      add("small","",title,cell);\n      return add("b","",null,cell);\n    });\n    const svg=svgNode("svg",{viewBox:"0 0 640 252",role:"img"});\n    box.append(svg);\n    const cursor=add("input","scrub");\n    cursor.type="range"; cursor.step="1";\n    cursor.setAttribute("aria-label",name+" session");\n    add("small","hint","Move across the plot or use the slider. Volume uses a separate scale. SMA 50 has one point in this sample.");\n    let shown, select;\n    function draw(n) {\n      shown=series.slice(-n);\n      buttons.forEach((b,i)=>b.setAttribute("aria-pressed",String([10,20,50][i]===n)));\n      const values=shown.flatMap(d=>[d.price,d.fast,d.slow]).filter(x=>x!==null);\n      const min=Math.min(...values),max=Math.max(...values);\n      const pad=Math.max((max-min)*0.06,0.005), low=min-pad, high=max+pad;\n      const peak=Math.max(1,...shown.map(d=>d.volume));\n      const x=i=>18+534*i/(n-1), y=v=>16+144*(high-v)/(high-low);\n      svg.replaceChildren();\n      svg.setAttribute("aria-label",name+" · "+n+" sessions · "+shown[0].date+" to "+shown[n-1].date);\n      function put(tag,attrs,text) {\n        const el=svgNode(tag,attrs,text);\n        svg.append(el);\n        return el;\n      }\n      const label=(x,y,text,align="start")=>put("text",{x,y,fill:"#bfd0e2","text-anchor":align},text);\n      for(let i=0;i<5;i++) {\n        const row=16+i*36;\n        put("line",{x1:18,x2:552,y1:row,y2:row,stroke:"#32465a"});\n        label(562,row+5,usd(high-i*(high-low)/4));\n      }\n      shown.forEach((d,i)=>{\n        const w=Math.min(19,360/n),h=38*d.volume/peak;\n        put("rect",{x:x(i)-w/2,y:219-h,width:w,height:h,rx:2,fill:"#416382"});\n      });\n      label(562,200,fmt(peak));\n      for(const i of [0,Math.floor((n-1)/2),n-1]) label(x(i),243,shown[i].date.slice(5),i===0?"start":i===n-1?"end":"middle");\n      for(const [key,color] of [["fast","#ffca79"],["slow","#c2a7ff"],["price","#81e7d2"]]) {\n        const pts=shown.flatMap((d,i)=>d[key]===null?[]:[[x(i),y(d[key])]]);\n        if(pts.length===1) put("circle",{cx:pts[0][0],cy:pts[0][1],r:5,fill:color});\n        else if(pts.length>1) put("polyline",{points:pts.map(p=>p.join(",")).join(" "),fill:"none",stroke:color,"stroke-width":key==="price"?3:2,"stroke-linejoin":"round"});\n      }\n      const line=put("line",{y1:8,y2:219,stroke:"#a7bfd4","stroke-dasharray":"4 4"});\n      const dot=put("circle",{r:5,fill:"#81e7d2",stroke:"#102030","stroke-width":2});\n      cursor.min="0"; cursor.max=String(n-1);\n      select=i=>{\n        const d=shown[i];\n        cursor.value=String(i);\n        const text=[d.date,usd(d.price),fmt(d.volume),usd(d.fast),usd(d.slow)];\n        text.forEach((v,j)=>readouts[j].textContent=v);\n        cursor.setAttribute("aria-valuetext",d.date+", close "+text[1]+", volume "+text[2]+", SMA 20 "+text[3]+", SMA 50 "+text[4]);\n        line.setAttribute("x1",x(i));line.setAttribute("x2",x(i));\n        dot.setAttribute("cx",x(i));dot.setAttribute("cy",y(d.price));\n      };\n      select(n-1);\n    }\n    cursor.addEventListener("input",()=>select(Number(cursor.value)));\n    function point(e) {\n      const rect=svg.getBoundingClientRect();\n      if(!rect.width) return;\n      const f=((e.clientX-rect.left)*640/rect.width-18)/534;\n      select(Math.round(Math.max(0,Math.min(1,f))*(shown.length-1)));\n    }\n    svg.addEventListener("pointermove",point);\n    svg.addEventListener("pointerdown",point);\n    draw(50);\n    chart.replaceChildren(box);\n  }\n  document.querySelectorAll(".qchart[data-series]").forEach(mount);\n})();'
+    logic = '(() => {\n  "use strict";\n  const root = document.getElementById("view-scanner-page");\n  const by = key => document.getElementById("filter-" + key);\n  const fields = ["query","low","high","volume","rvol","momentum","sort"].map(by);\n  const rows = Array.from(root.querySelectorAll("details.qrow"));\n  const groups = ["pass","skip"].map(kind => rows.filter(r => r.dataset.group === kind));\n  const excluded = groups[1][0].parentElement;\n  const title = excluded.querySelector("summary");\n  const original = title.textContent;\n  let prior = null;\n  function update() {\n    const term = by("query").value.trim().toUpperCase();\n    const limits = fields.slice(1,6).map(f => f.value === "" ? null : f.valueAsNumber);\n    const [lo,hi,volume,rvol,momentum] = limits;\n    const invalid = fields.slice(1,6).some(f => !f.validity.valid) ||\n                    (lo !== null && hi !== null && lo > hi);\n    const active = Boolean(term) || limits.some(x => x !== null) || invalid;\n    const [key,dir] = by("sort").value.split(":");\n    const matches = row => {\n      const d = row.dataset;\n      return !invalid && d.symbol.includes(term) &&\n             (lo === null || +d.price >= lo) && (hi === null || +d.price <= hi) &&\n             (volume === null || +d.volume >= volume) && (rvol === null || +d.rvol >= rvol) &&\n             (momentum === null || +d.momentum >= momentum);\n    };\n    const counts = groups.map(group => {\n      const sorted = group.slice().sort((a,b) => {\n        const x = a.dataset[key], y = b.dataset[key];\n        const diff = key === "symbol" ? x.localeCompare(y) : Number(x)-Number(y);\n        return diff * Number(dir);\n      });\n      const parent = group[0].parentElement;\n      const marker = parent.querySelector(".qhead");\n      let last = marker, count = 0;\n      for (const row of sorted) {\n        row.hidden = !matches(row);\n        if (!row.hidden) count++;\n        if (last.nextElementSibling !== row) parent.insertBefore(row,last.nextSibling);\n        last = row;\n      }\n      marker.hidden = count === 0;\n      return count;\n    });\n    if (active && prior === null) prior = excluded.open;\n    if (active && counts[1] && (term || !counts[0])) excluded.open = true;\n    if (!active && prior !== null) { excluded.open = prior; prior = null; }\n    title.textContent = active ? counts[1]+" of "+groups[1].length+" excluded symbols match" : original;\n    by("status").textContent = invalid ? "Check your values. Minimum price must not exceed maximum." :\n      counts[0]+" of "+groups[0].length+" candidates shown · "+counts[1]+" of "+groups[1].length+" excluded match";\n    by("status").classList.toggle("amber",invalid);\n    by("empty").hidden = counts[0] > 0 || invalid;\n    by("empty").textContent = counts[1] ? "Only excluded symbols match. See their failed rules below." :\n      "No symbols match. Try a wider range or reset the filters.";\n  }\n  fields.forEach(f => f.addEventListener(f.tagName === "SELECT" ? "change" : "input",update));\n  by("reset").addEventListener("click",() => {\n    fields.forEach(f => f.value = f.tagName === "SELECT" ? "rank:1" : "");\n    update();\n    by("query").focus();\n  });\n  update();\n  by("bar").hidden = false;\n})();\n(() => {\n  "use strict";\n  const usd = x => x == null ? "—" : "$" + x.toFixed(2);\n  const fmt = n => n.toLocaleString("en-US");\n  const svgNode = (tag, attrs, text) => {\n    const node = document.createElementNS("http://www.w3.org/2000/svg",tag);\n    for (const [k,v] of Object.entries(attrs)) node.setAttribute(k,v);\n    if (text !== undefined) node.textContent=text;\n    return node;\n  };\n  function mount(chart) {\n    const source=JSON.parse(chart.dataset.series);\n    const name=chart.closest(".qrow").dataset.symbol;\n    const series=source.map(([date,price,volume],i) => {\n      const mean=n => i+1<n ? null : source.slice(i+1-n,i+1).reduce((sum,d)=>sum+d[1],0)/n;\n      return {date,price,volume,fast:mean(20),slow:mean(50)};\n    });\n    const box=document.createElement("div");\n    box.className="plot";\n    function add(tag,cls,text,parent=box) {\n      const el=document.createElement(tag);\n      el.className=cls;\n      if(text) el.textContent=text;\n      parent.append(el);\n      return el;\n    }\n    const top=add("div","plotbar");\n    add("b","",name+" · Synthetic closes",top);\n    const period=add("div","period",null,top);\n    const buttons=[10,20,50].map(n=>{\n      const btn=add("button","",n+" sessions",period);\n      btn.type="button";\n      btn.addEventListener("click",()=>draw(n));\n      return btn;\n    });\n    const legend=add("div","plotlegend");\n    const readouts=["Session","Close","Volume","SMA 20","SMA 50"].map(title=>{\n      const cell=add("span","",null,legend);\n      add("small","",title,cell);\n      return add("b","",null,cell);\n    });\n    const svg=svgNode("svg",{viewBox:"0 0 640 252",role:"img"});\n    box.append(svg);\n    const cursor=add("input","scrub");\n    cursor.type="range"; cursor.step="1";\n    cursor.setAttribute("aria-label",name+" session");\n    add("small","hint","Move across the plot or use the slider. Volume uses a separate scale. SMA 50 has one point in this sample.");\n    let shown, select;\n    function draw(n) {\n      shown=series.slice(-n);\n      buttons.forEach((b,i)=>b.setAttribute("aria-pressed",String([10,20,50][i]===n)));\n      const values=shown.flatMap(d=>[d.price,d.fast,d.slow]).filter(x=>x!==null);\n      const min=Math.min(...values),max=Math.max(...values);\n      const pad=Math.max((max-min)*0.06,0.005), low=min-pad, high=max+pad;\n      const peak=Math.max(1,...shown.map(d=>d.volume));\n      const x=i=>18+534*i/(n-1), y=v=>16+144*(high-v)/(high-low);\n      svg.replaceChildren();\n      svg.setAttribute("aria-label",name+" · "+n+" sessions · "+shown[0].date+" to "+shown[n-1].date);\n      function put(tag,attrs,text) {\n        const el=svgNode(tag,attrs,text);\n        svg.append(el);\n        return el;\n      }\n      const label=(x,y,text,align="start")=>put("text",{x,y,fill:"#bfd0e2","text-anchor":align},text);\n      for(let i=0;i<5;i++) {\n        const row=16+i*36;\n        put("line",{x1:18,x2:552,y1:row,y2:row,stroke:"#32465a"});\n        label(562,row+5,usd(high-i*(high-low)/4));\n      }\n      shown.forEach((d,i)=>{\n        const w=Math.min(19,360/n),h=38*d.volume/peak;\n        put("rect",{x:x(i)-w/2,y:219-h,width:w,height:h,rx:2,fill:"#416382"});\n      });\n      label(562,200,fmt(peak));\n      for(const i of [0,Math.floor((n-1)/2),n-1]) label(x(i),243,shown[i].date.slice(5),i===0?"start":i===n-1?"end":"middle");\n      for(const [key,color] of [["fast","#ffca79"],["slow","#c2a7ff"],["price","#81e7d2"]]) {\n        const pts=shown.flatMap((d,i)=>d[key]===null?[]:[[x(i),y(d[key])]]);\n        if(pts.length===1) put("circle",{cx:pts[0][0],cy:pts[0][1],r:5,fill:color});\n        else if(pts.length>1) put("polyline",{points:pts.map(p=>p.join(",")).join(" "),fill:"none",stroke:color,"stroke-width":key==="price"?3:2,"stroke-linejoin":"round"});\n      }\n      const line=put("line",{y1:8,y2:219,stroke:"#a7bfd4","stroke-dasharray":"4 4"});\n      const dot=put("circle",{r:5,fill:"#81e7d2",stroke:"#102030","stroke-width":2});\n      cursor.min="0"; cursor.max=String(n-1);\n      select=i=>{\n        const d=shown[i];\n        cursor.value=String(i);\n        const text=[d.date,usd(d.price),fmt(d.volume),d.fast==null?"—":"$"+d.fast.toFixed(4),d.slow==null?"—":"$"+d.slow.toFixed(4)];\n        text.forEach((v,j)=>readouts[j].textContent=v);\n        cursor.setAttribute("aria-valuetext",d.date+", close "+text[1]+", volume "+text[2]+", SMA 20 "+text[3]+", SMA 50 "+text[4]);\n        line.setAttribute("x1",x(i));line.setAttribute("x2",x(i));\n        dot.setAttribute("cx",x(i));dot.setAttribute("cy",y(d.price));\n      };\n      select(n-1);\n    }\n    cursor.addEventListener("input",()=>select(Number(cursor.value)));\n    function point(e) {\n      const rect=svg.getBoundingClientRect();\n      if(!rect.width) return;\n      const f=((e.clientX-rect.left)*640/rect.width-18)/534;\n      select(Math.round(Math.max(0,Math.min(1,f))*(shown.length-1)));\n    }\n    svg.addEventListener("pointermove",point);\n    svg.addEventListener("pointerdown",point);\n    draw(50);\n    chart.replaceChildren(box);\n  }\n  document.querySelectorAll(".qchart[data-series]").forEach(mount);\n})();'
     logic += '\n(() => {\n  "use strict";\n  document.querySelectorAll(".deskcurve").forEach(box => {\n    const [dates, values]=JSON.parse(box.dataset.readings);\n    const slider=box.querySelector("input");\n    const svg=box.querySelector("svg");\n    const line=svg.querySelector("line");\n    const cells=box.querySelectorAll(".readings b");\n    function show(i) {\n      const x=16+674*i/(dates.length-1);\n      line.setAttribute("x1",x);line.setAttribute("x2",x);\n      box.querySelector("time").textContent=dates[i];\n      cells.forEach((cell,k)=>cell.textContent=values[k][i]);\n      slider.value=String(i);\n      slider.setAttribute("aria-valuetext",[dates[i],...values.map(v=>v[i])].join(", "));\n    }\n    function move(event) {\n      const rect=svg.getBoundingClientRect();\n      if(!rect.width) return;\n      const fraction=((event.clientX-rect.left)*800/rect.width-16)/674;\n      show(Math.round(Math.max(0,Math.min(1,fraction))*(dates.length-1)));\n    }\n    svg.addEventListener("pointermove",move);\n    svg.addEventListener("pointerdown",move);\n    slider.addEventListener("input",()=>show(Number(slider.value)));\n    show(dates.length-1);\n    slider.hidden=false;\n  });\n})();\n'
     bar = """<div id="filter-bar" hidden>
     <div class="filters">
@@ -1435,6 +1511,16 @@ def filter_desk(html, config):
     #o9-cycle .loss{color:#ff999e}
     @media(max-width:630px){.deskcurve{padding:10px}.deskcurve text{font-size:18px}
     .readings{grid-template-columns:repeat(2,1fr)}.readings b{font-size:16px}}
+    .why,.stress{padding:14px 16px;margin:16px 0;background:#0c1928;border-radius:10px}
+    .why{border-left:3px solid #83e6ce}
+    .why.blocked{border-color:#ffce8e}
+    .why.ok b,.lossgrid .within strong{color:#83e6ce}
+    .why.blocked b{color:#ffce8e}
+    .why p{margin:6px 0 0}
+    .lossgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(185px,100%),1fr));gap:10px;margin:10px 0}
+    .lossgrid>div{background:#172b40;padding:12px;border-radius:8px;font-variant-numeric:tabular-nums}
+    .lossgrid .over strong{color:#ffaaa9}
+    .lossgrid strong{font-size:17px}
     #view-scanner-page [hidden]{display:none!important}
     #filter-bar{margin:16px 0 6px;font-size:13px}
     .filters{display:grid;grid-template-columns:1.35fr repeat(5,1fr);gap:10px}
@@ -1492,6 +1578,10 @@ def filter_desk(html, config):
     html = html.replace(policy,policy+" script-src 'sha256-"+pin+"';",1)
     html = html.replace(marker,bar+marker,1).replace('</style>',css+'</style>',1)
     html = html.replace('Ranked by 20-session momentum','Original rank · 20-session momentum',1)
+    check(html.count('class="why ok"')==html.count('class="why blocked"')==3
+          and html.count('class="stress"')==3 and html.count('class="over"')==6,
+          'Decision and loss panel mismatch')
+    print("Decision evidence 6/6 | loss cases 9/9")
     print("Interactive price charts ready | display only | 6 symbols")
     return html.replace('</body>','<script>'+logic+'</script></body>',1)
 
