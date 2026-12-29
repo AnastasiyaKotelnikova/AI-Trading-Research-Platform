@@ -20,6 +20,64 @@ def git(*args):
     return subprocess.check_output(['git','--no-replace-objects',*args],timeout=30).decode('utf-8-sig')
 
 
+HISTORY_PIN = "6772c561b43022bdc71d18c157d7ff9bee28126dd3bf7c0f369b4e86103c4ecf"
+HISTORY_FILE = "docs/O7_A_DESK_HISTORY.json"
+
+
+def history_panel(raw):
+    check(hashlib.sha256(raw).hexdigest() == HISTORY_PIN, "History snapshot changed")
+    cases = json.loads(raw)
+    check(set(cases) == {"opening", "comparison", "revision"}, "Missing history case")
+    reports = {}
+    for name, case in cases.items():
+        r = case["report"]
+        check(r["operational_decision"] == "BLOCKED" and r["eligible_symbols"] == []
+              and r["ranking"] is None and r["checked_rows"] == 100 and r["issues"] == []
+              and all(r[k] is False for k in ("historical_identity_verified",
+                      "provider_authenticity_verified", "economic_session_valid",
+                      "signal_eligibility_certified", "observation_clock_started",
+                      "operational_authorization", "independent_receipt_time_verified"))
+              and all(v is False for k,v in r.items() if k.endswith("_authorized")),
+              "Unexpected historical authority")
+        reports[name] = r
+    first, clean, change = (reports[k] for k in ("opening", "comparison", "revision"))
+    pending = first["pending_dates"]
+    check(first["fixture_status"] == change["fixture_status"] == "REVIEW_REQUIRED"
+          and clean["fixture_status"] == "DATED_DECLARATIONS_MATCH_ONLY"
+          and not clean["pending_dates"] and not change["pending_dates"]
+          and not first["differences"] and not clean["differences"]
+          and len(pending) == 33 and pending == sorted(set(pending))
+          and pending[0] == "2026-11-03" and pending[-1] == "2026-12-18"
+          and clean["source_anchor"] == change["source_anchor"] != first["source_anchor"]
+          and clean["coverage_anchor"] == change["coverage_anchor"]
+          and clean["manifest_anchor"] != change["manifest_anchor"]
+          and change["differences"] == [dict(symbol="SIMA", session="2027-03-04",
+                                              sic="2002", snapshot_sic="2001")],
+          "Unexpected history comparison")
+    diff = change["differences"][0]
+    return f"""<details id="o7-dated-history">
+    <summary>Historical identity &amp; sector &middot; Synthetic only &middot; BLOCKED</summary>
+    <div style="padding:12px 18px 18px;line-height:1.55">
+    <p>Fictional SEC submissions &middot; SIMA and SIMB &middot; 50 sessions each.
+    Each case checks {clean['checked_rows']} dated records against the listing and FF12 sector.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:16px">
+    <div><b>Jan 14, 2027 &middot; Review</b><br>{len(pending)} dates fall within the development cutoff.
+    This count is separate from Yahoo archive gaps.</div>
+    <div><b>Mar 4, 2027 &middot; Match</b><br>All synthetic declarations agree.
+    This example cannot establish historical eligibility.</div>
+    <div><b>Mar 4, 2027 &middot; Review</b><br>{escape(diff['symbol'])} has SIC {escape(diff['sic'])}
+    versus {escape(diff['snapshot_sic'])} in the snapshot. Both map to the same FF12 group.</div>
+    </div>
+    <p>V1 QUARANTINED &middot; No ranking or economic credit. Native identity and receipt time remain unverified.</p>
+    <small>Offline snapshot from 90cfabd &middot; March 4 is a test date only.</small></div></details>"""
+
+
+def insert_history(html, raw):
+    marker = '<div id="o7-history-gap"'
+    check(html.count(marker) == 1 and 'id="o7-dated-history"' not in html, "History placement")
+    return html.replace(marker, history_panel(raw) + marker, 1)
+
+
 def launch_panel(b,official,freeze):
 
     def digest(obj):
@@ -1233,6 +1291,9 @@ def main():
                 'Dashboard source changed '+path
             )
     print('Repository',current[:7],'| App base',APP_PIN[:7],'| Dashboard blobs',','.join(x[:7] for x in DESK_PINS.values()),'| Option B v1 | Fixture base',HEAD[:7],'| Local app edits excluded')
+    history_raw = git('show', current+':'+HISTORY_FILE).strip().encode('utf-8')
+    html = insert_history(html, history_raw)
+    print('Dated history snapshot | synthetic only | V1 QUARANTINED')
     if '--clock' in sys.argv:
         module = Path('app/research_windows_clock_v1.py').read_bytes().replace(b'\r\n',b'\n')
         check(hashlib.sha256(module).hexdigest()=='eab511a1a5ae03901dc03b222c2d4f1410d2e1fba24675a02bf48301a7fd8a14','Local diagnostic changed')
