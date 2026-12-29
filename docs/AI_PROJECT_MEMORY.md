@@ -5273,3 +5273,8 @@ See [offline integration record](O7_A_OFFLINE_INTEGRATION.md).
 
 Alpaca permission including retention is complete. Only the bounded 2024 pilot was authorized. No launch.
 See [consolidated closure](O7_A_CONSOLIDATED_CLOSURE.md).
+
+## Scanner Desk | Offline UI acceptance (2026-12-29)
+
+The Desk presents deterministic synthetic decisions with gap examples. No active model predictions, native acquisition or automatic execution.
+See [Scanner Desk acceptance](SCANNER_DESK.md).

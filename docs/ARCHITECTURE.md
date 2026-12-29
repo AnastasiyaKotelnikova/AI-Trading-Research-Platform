@@ -5618,3 +5618,8 @@ See [offline integration record](O7_A_OFFLINE_INTEGRATION.md).
 
 Scanner Desk reads a pinned synthetic JSON snapshot from Git. Dated classification uses the existing coverage and SEC SIC to FF12 adapters.
 See [consolidated closure](O7_A_CONSOLIDATED_CLOSURE.md).
+
+## Scanner Desk | Offline UI acceptance (2026-12-29)
+
+The Git-backed renderer emits a local HTML snapshot with embedded, hash-pinned interaction code. Filtering, sorting and chart cursors affect the display only.
+See [Scanner Desk acceptance](SCANNER_DESK.md).

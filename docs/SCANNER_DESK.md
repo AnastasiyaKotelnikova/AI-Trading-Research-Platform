@@ -185,3 +185,45 @@ Operational qualification remains open. No observation, collection or trading.
 ## Restricted Level 1 readiness
 
 Engineering snapshot at 7f289de. 85 recorded synthetic checks passed across five suites. O6, Level 1 and O11 requirements overlap. Operational qualification remains blocked. History must be reconfirmed at launch. Independent audit deferral applies only to restricted research. No collection, observation, training or trading authorized.
+
+## Scanner Desk | Offline UI acceptance (2026-12-29)
+
+Windows source dfbc1e1dc3ea62a587dbfe025d297d2cf8336676. Previous portfolio and performance checkpoint 02f95a7.
+Decision explanations passed 6/6 and gap loss examples passed 9/9.
+The installer reported the original V4 reference preserved.
+
+### Using the four views
+
+- Scanner shows original momentum ranks. Search and filters affect displayed rows
+  only. Reset restores the original order. Open a row for the chart and rules.
+  The synthetic sample has constant volume. SMA 50 has one defined point.
+  The extra loss examples use prices 2% and 5% below the stop with fixed size.
+  They place no orders and do not establish a maximum possible loss.
+- Portfolio separates close-based sizing from simulated next-open fills.
+  Its ten-session cash and equity example includes provisional costs.
+- Performance plots the saved 120-session synthetic Option B comparison.
+  The synthetic decision remains FAIL. No actual model performance is claimed.
+- System retains diagnostic examples, calendar, launch restrictions and the
+  pinned historical evidence snapshot. There is no automatic refresh.
+
+### Browser evidence
+
+Results supplied by the owner for the Windows offline preview.
+
+| Viewport width | Original layout review | Focused initial-row review |
+| --- | --- | --- |
+| 1139 px | 72 passed, initial rows flagged | 3/3 PASS |
+| 768 px | 72 passed, initial rows flagged | 3/3 PASS |
+| 390 px | 72 passed, initial rows flagged | 3/3 PASS |
+
+The first probe used element dimensions alone. The corrected probe checked
+the six-symbol inventory, the collapsed exclusion group and the visible
+SIMA, SIMB, SIMC summaries in order. It resolved the only reported finding
+at all three widths. The 216 unaffected checks were retained. The targeted
+9/9 replaces the flagged checks and is not a full rerun of the original suite.
+No Scanner Desk source changes were required for the focused check.
+
+These are browser viewport checks. Physical-device compatibility and a
+pixel-by-pixel visual audit were outside the test scope. No operational
+acceptance, observation start, model update or trading authorization follows.
+See [the outstanding evidence requirements](O7_A_CONSOLIDATED_CLOSURE.md).

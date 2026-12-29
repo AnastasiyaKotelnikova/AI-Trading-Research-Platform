@@ -1222,3 +1222,8 @@ See [offline integration record](O7_A_OFFLINE_INTEGRATION.md).
 
 Preserve the original evidence directory and shared 20-request ceiling. The v2 pilot checkpoint is stale. Do not reset Git or retry collection.
 See [consolidated closure](O7_A_CONSOLIDATED_CLOSURE.md).
+
+## Scanner Desk | Offline UI acceptance (2026-12-29)
+
+Keep the Windows layout results and focused row verification. Do not repeat accepted UI checks without a relevant change or regression.
+See [Scanner Desk acceptance](SCANNER_DESK.md).

@@ -927,3 +927,8 @@ See [offline integration record](O7_A_OFFLINE_INTEGRATION.md).
 
 Resume at the native evidence boundary. Pilot paused before request one. No credential setup or permission prompts.
 See [consolidated closure](O7_A_CONSOLIDATED_CLOSURE.md).
+
+## Scanner Desk | Offline UI acceptance (2026-12-29)
+
+The four-view interface is closed offline. Resume from the open evidence items in O7_A_CONSOLIDATED_CLOSURE.md. The pilot remains paused.
+See [Scanner Desk acceptance](SCANNER_DESK.md).

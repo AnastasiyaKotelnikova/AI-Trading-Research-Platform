@@ -7138,3 +7138,8 @@ See [offline integration record](O7_A_OFFLINE_INTEGRATION.md).
 
 Windows logs record 16 timing self-checks, 18 classification tests and 9 Desk checks. No native observations.
 See [consolidated closure](O7_A_CONSOLIDATED_CLOSURE.md).
+
+## Scanner Desk | Offline UI acceptance (2026-12-29)
+
+Windows evidence at dfbc1e1 covers 6/6 explanations, 9/9 loss scenarios and 216 unaffected layout checks. A separate 9/9 focused review resolved the three initial-row findings.
+See [Scanner Desk acceptance](SCANNER_DESK.md).

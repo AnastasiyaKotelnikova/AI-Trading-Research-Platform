@@ -6762,3 +6762,8 @@ See [offline integration record](O7_A_OFFLINE_INTEGRATION.md).
 
 Historical evidence display accepted offline. Native V1 remains quarantined.
 See [consolidated closure](O7_A_CONSOLIDATED_CLOSURE.md).
+
+## Scanner Desk | Offline UI acceptance (2026-12-29)
+
+Offline interface accepted at dfbc1e1 for three viewport widths. Native V1 stays quarantined. Observation has not started.
+See [Scanner Desk acceptance](SCANNER_DESK.md).

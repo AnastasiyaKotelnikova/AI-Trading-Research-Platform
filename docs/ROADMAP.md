@@ -4685,3 +4685,8 @@ See [offline integration record](O7_A_OFFLINE_INTEGRATION.md).
 
 Keep Option B conditional. Resolve native source coverage, historical independence, receipt timing and the operational data contract before launch review.
 See [consolidated closure](O7_A_CONSOLIDATED_CLOSURE.md).
+
+## Scanner Desk | Offline UI acceptance (2026-12-29)
+
+Offline Desk interface accepted. Keep the conditional Option B calendar and the open native source, timing, independence and operational data-contract requirements.
+See [Scanner Desk acceptance](SCANNER_DESK.md).

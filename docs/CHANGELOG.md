@@ -5037,3 +5037,8 @@ See [offline integration record](O7_A_OFFLINE_INTEGRATION.md).
 
 Recorded Desk coverage, dated SIC provenance and three synthetic Desk scenarios through c51b0aa.
 See [consolidated closure](O7_A_CONSOLIDATED_CLOSURE.md).
+
+## Scanner Desk | Offline UI acceptance (2026-12-29)
+
+Recorded four views, display filters, session charts, risk meters, comparative performance and selection explanations. Documentation-only closure.
+See [Scanner Desk acceptance](SCANNER_DESK.md).
