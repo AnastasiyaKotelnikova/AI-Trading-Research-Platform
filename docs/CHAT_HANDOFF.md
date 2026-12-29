@@ -1227,3 +1227,8 @@ See [consolidated closure](O7_A_CONSOLIDATED_CLOSURE.md).
 
 Keep the Windows layout results and focused row verification. Do not repeat accepted UI checks without a relevant change or regression.
 See [Scanner Desk acceptance](SCANNER_DESK.md).
+
+## O7-A | 2024 Alpaca pilot (2026-12-29)
+
+The local key setup succeeded and the manual pilot ran. Skip credential setup and collection. The SPY boundary check passed.
+V1 remains quarantined. Observation is off. See [pilot record](O7_A_NATIVE_PILOT_2024.md).

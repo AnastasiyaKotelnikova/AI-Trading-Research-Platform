@@ -7143,3 +7143,8 @@ See [consolidated closure](O7_A_CONSOLIDATED_CLOSURE.md).
 
 Windows evidence at dfbc1e1 covers 6/6 explanations, 9/9 loss scenarios and 216 unaffected layout checks. A separate 9/9 focused review resolved the three initial-row findings.
 See [Scanner Desk acceptance](SCANNER_DESK.md).
+
+## O7-A | 2024 Alpaca pilot (2026-12-29)
+
+Windows pilot recorded 1,008 bars, 16 in-year cash dividends and the NVDA split after SPY reconciliation. No strategy outcome was measured.
+V1 remains quarantined. Observation is off. See [pilot record](O7_A_NATIVE_PILOT_2024.md).

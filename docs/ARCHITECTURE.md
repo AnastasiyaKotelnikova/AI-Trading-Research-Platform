@@ -5623,3 +5623,8 @@ See [consolidated closure](O7_A_CONSOLIDATED_CLOSURE.md).
 
 The Git-backed renderer emits a local HTML snapshot with embedded, hash-pinned interaction code. Filtering, sorting and chart cursors affect the display only.
 See [Scanner Desk acceptance](SCANNER_DESK.md).
+
+## O7-A | 2024 Alpaca pilot (2026-12-29)
+
+The supplemental receipt binds a separate SPY response to the original capture. The reconciliation selects 2024 ex-dates in memory. The fixture store remains isolated.
+V1 remains quarantined. Observation is off. See [pilot record](O7_A_NATIVE_PILOT_2024.md).

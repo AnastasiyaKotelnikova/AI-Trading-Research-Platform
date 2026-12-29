@@ -5278,3 +5278,8 @@ See [consolidated closure](O7_A_CONSOLIDATED_CLOSURE.md).
 
 The Desk presents deterministic synthetic decisions with gap examples. No active model predictions, native acquisition or automatic execution.
 See [Scanner Desk acceptance](SCANNER_DESK.md).
+
+## O7-A | 2024 Alpaca pilot (2026-12-29)
+
+This entry supersedes earlier paused pilot notes. The owner approved one extra January 2025 SPY dividend query, now consumed.
+V1 remains quarantined. Observation is off. See [pilot record](O7_A_NATIVE_PILOT_2024.md).

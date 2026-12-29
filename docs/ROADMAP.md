@@ -4690,3 +4690,8 @@ See [consolidated closure](O7_A_CONSOLIDATED_CLOSURE.md).
 
 Offline Desk interface accepted. Keep the conditional Option B calendar and the open native source, timing, independence and operational data-contract requirements.
 See [Scanner Desk acceptance](SCANNER_DESK.md).
+
+## O7-A | 2024 Alpaca pilot (2026-12-29)
+
+Review the action inventory and adjustment evidence offline. Keep the Option B dates and holdouts unchanged.
+V1 remains quarantined. Observation is off. See [pilot record](O7_A_NATIVE_PILOT_2024.md).

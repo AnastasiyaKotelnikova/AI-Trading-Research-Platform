@@ -932,3 +932,8 @@ See [consolidated closure](O7_A_CONSOLIDATED_CLOSURE.md).
 
 The four-view interface is closed offline. Resume from the open evidence items in O7_A_CONSOLIDATED_CLOSURE.md. The pilot remains paused.
 See [Scanner Desk acceptance](SCANNER_DESK.md).
+
+## O7-A | 2024 Alpaca pilot (2026-12-29)
+
+The pilot used 3 of 20 GETs. Preserve both captures. Continue offline with dividend completeness and adjustment provenance.
+V1 remains quarantined. Observation is off. See [pilot record](O7_A_NATIVE_PILOT_2024.md).

@@ -6767,3 +6767,8 @@ See [consolidated closure](O7_A_CONSOLIDATED_CLOSURE.md).
 
 Offline interface accepted at dfbc1e1 for three viewport widths. Native V1 stays quarantined. Observation has not started.
 See [Scanner Desk acceptance](SCANNER_DESK.md).
+
+## O7-A | 2024 Alpaca pilot (2026-12-29)
+
+The bounded historical integration passed its SPY check. Coverage beyond this sample and launch eligibility remain open.
+V1 remains quarantined. Observation is off. See [pilot record](O7_A_NATIVE_PILOT_2024.md).

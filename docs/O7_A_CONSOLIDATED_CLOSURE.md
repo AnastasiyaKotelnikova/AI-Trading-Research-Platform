@@ -53,3 +53,8 @@ sector evidence, action completeness, adjustments, point-in-time availability,
 independent timing and data-contract verification. Historical independence,
 holdout exclusions and launch eligibility remain open. Local Windows time
 synchronization does not establish independent receipt or absolute accuracy.
+
+## O7-A | 2024 Alpaca pilot (2026-12-29)
+
+The Windows pilot supersedes the paused status above. Its original review flag remains intact. The supplemental check resolved the SPY year boundary.
+V1 remains quarantined. Observation is off. See [pilot record](O7_A_NATIVE_PILOT_2024.md).

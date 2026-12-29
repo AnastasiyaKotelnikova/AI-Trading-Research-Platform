@@ -5042,3 +5042,8 @@ See [consolidated closure](O7_A_CONSOLIDATED_CLOSURE.md).
 
 Recorded four views, display filters, session charts, risk meters, comparative performance and selection explanations. Documentation-only closure.
 See [Scanner Desk acceptance](SCANNER_DESK.md).
+
+## O7-A | 2024 Alpaca pilot (2026-12-29)
+
+Recorded the limited 2024 pilot and SPY reconciliation. The Desk snapshot retains its historical labels.
+V1 remains quarantined. Observation is off. See [pilot record](O7_A_NATIVE_PILOT_2024.md).
