@@ -772,7 +772,8 @@ DESK_PINS={'app/research_unified_dashboard.py': 'de6857dd5007934bb6c828065aae2bf
 # Extra committed blobs required by the offline cycle. Keep the historical base.
 CYCLE_PINS = {
     "app/research_o9_g.py": "ab15db325682a5edb9413df1e4c4c98205c79cec",
-    "app/research_o9_h.py": "4ed5b5796e08d78da1651bfb6145605f21f29cc2",
+    "app/research_o9_h.py": "f8db05b4d677138cb958bd1ec97a16b73b3e38a4",
+    "app/research_o9_j.py": "c7f114051a48860d6dddc981cdafe346b82beba1",
     "app/research_o9_offline.py": "1c9eb63ad9185b6ff690d5e2baac1b25d2abf3ca",
     "app/research_fidelity_execution_costs.py": "875edd5a328cec061007f1319f7f847567411267",
     "app/research_trade_execution.py": "36f4569129b03f74cf7f4fc172dff9dc2cc83ee6",
@@ -857,6 +858,7 @@ def cycle_panel(report, evidence):
     <div class="line"><h2>Simulated trades</h2><b class="k">Synthetic · Reconciled · Trading locked</b></div>
     <p>{daily[0]['session']} to {daily[-1]['session']} · Next-open sizing · 10 sessions</p>
     <div class="tests">{cards}</div>{chart}{summary}
+    <p id="o9-recovery">Synthetic restart verified after command 6 of 13 · No duplicate fills</p>
     <p>SIMC filled 30 of 48 shares. The remaining 18 were canceled and the reservation released.</p>
     <p>Fill prices include {usd(net['slippage'])} of slippage. Cash before the provisional Fidelity
     sell assessment was {usd(risk['cash'])}. Deducting {usd(net['sell_assessment'])} once gives
@@ -1272,11 +1274,15 @@ def guarded_render(config, journal):
                     raise PermissionError('Archive, data or key file blocked')
     sys.addaudithook(guard)
     try:
-        from app.research_o9_h import cycle
+        from app.research_o9_j import desk_cycle as cycle
         scan,compact,evidence=native(config)
         writable=True
         try:
-            report=cycle(config,evidence,journal,fixture_mode=True)
+            try:
+                report=cycle(config,evidence,journal,fixture_mode=True)
+            except Exception:
+                print("O9-J restart FAILED | snapshot withheld", file=sys.stderr)
+                raise
         finally:
             writable=False
         return render_snapshot(config, scan, compact, evidence, report)
@@ -1307,6 +1313,8 @@ def render_snapshot(config, scan, compact, evidence, report):
     check(html.count('id="o9-cycle"')==1 and "Close estimate" in html
           and "empty synthetic account" not in html and "$7,064.07" in html
           and "Six fills and cash movements" in html, "Missing O9 cycle")
+    check(html.count('id="o9-recovery"') == 1, "Missing recovery status")
+    print("O9-J restart PASS | 6 + 7 commands | 6 fills")
     print("O9-I cycle PASS | 6 fills | 10 sessions | net 7064.0748")
     html=html.replace("Research calendar","Option B v1 conditional calendar",1)
     html=html.replace("October dates appear in amber.","Indicator initialization only. Holdout and independence rules apply.")

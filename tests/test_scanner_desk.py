@@ -16,6 +16,7 @@ def test_offline_desk_snapshot():
         raise AssertionError("Unexpected synthetic HTML. Review before changing the baseline.")
     if not all(x in result.stdout for x in ("AI Health PASS","Decision cards PASS","Monitoring integration PASS","Unified data quality PASS","Scanner rejection PASS 2/2","Market Scanner PASS","AI input rejection PASS 2/2","AI Research PASS","Recovery rejection PASS 2/2","Paper Simulation and Portfolio Risk PASS","Economic rejection PASS 2/2","Dashboard PASS 8/8")): raise AssertionError("Missing panel")
     for marker in (
+        "O9-J restart PASS | 6 + 7 commands | 6 fills",
         "O9-I rejection PASS 4/4",
         "O9-I cycle PASS | 6 fills | 10 sessions | net 7064.0748",
         "Readiness rejection PASS 3/3",

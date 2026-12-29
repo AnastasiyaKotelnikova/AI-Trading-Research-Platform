@@ -97,9 +97,6 @@ def _day(snapshot, close, marks, costs):
 def cycle(config, evidence, path, *, fixture_mode=False):
     profile = g.offline_profile(fixture_mode=fixture_mode)
     initial, anchor, _ = g.reserve(config, evidence, path, fixture_mode=True)
-    policy, fee = config["desk_policy"]
-    costs = g.scenario_costs(fee["primary_slippage_bps_per_side"])
-    schedule = config["verified_synthetic_calendar"]["schedule"][50:50+policy["holding_sessions"]]
     journal = g.SyntheticPaperJournal(path, fixture_mode=True)
     gw = g.gateway(journal, profile)
     head, count = anchor["journal_head"], anchor["command_count"]
@@ -115,6 +112,15 @@ def cycle(config, evidence, path, *, fixture_mode=False):
         head = state["journal_head"]
         return state["snapshot"]
 
+    return _finish(config, evidence, path, profile, initial, anchor, send,
+                   lambda: (head, count))
+
+
+def _finish(config, evidence, path, profile, initial, anchor, send, checkpoint):
+    """Shared deterministic calculations for fresh and resumed fixture runs."""
+    policy, fee = config["desk_policy"]
+    costs = g.scenario_costs(fee["primary_slippage_bps_per_side"])
+    schedule = config["verified_synthetic_calendar"]["schedule"][50:50+policy["holding_sessions"]]
     def execute(oid, symbol, qty, price, at):
         at = _after(at)
         return send("F"+oid, "execute", order_id=oid, symbol=symbol, reference_price=str(price),
@@ -165,6 +171,7 @@ def cycle(config, evidence, path, *, fixture_mode=False):
         net = _day(snapshot, cutoff, marks, costs)
         history.append(dict(session=session["session"], **{k:v for k,v in net.items() if k != "transactions"}))
 
+    head, count = checkpoint()
     reopened = g.SyntheticPaperJournal(path, fixture_mode=True)
     response = g.gateway(reopened, profile).dispatch(
         dict(mode=g.MODE, operation="recover", request_id="HREC", arguments={}), expected_head=head)
