@@ -164,8 +164,23 @@ def launch_panel(b,official,freeze):
     Owner reconfirmation recorded December 26, 2026.
     Development observation cutoff December 19, 2026.
     The two 50-session windows share 49 sessions.
-    November 12 inventory remains incomplete.
     Launch reconfirmation required.
+    </p>
+
+    <div id="o7-history-gap" style="background:#121f30;padding:16px;border-radius:10px">
+    <b style="color:#ffcf80">Option B &middot; Local archive incomplete</b>
+    <p>Yahoo date inventory through Dec 18, 2026 &middot; 0 of 4,211 files cover all 34 sessions.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(195px,100%),1fr));gap:12px">
+    <div><b>Nov 12</b><br>261 files with this date</div>
+    <div><b>Nov 13 &ndash; Dec 18</b><br>25 sessions absent</div>
+    <div><b>Jan 14 &ndash; Mar 3, 2027</b><br>33 signal windows overlap the gap</div>
+    </div>
+    <p>Both initial 50-session windows include all 25 missing dates.
+    On Mar 4 this gap leaves the rolling signal window. Other data and eligibility checks still apply.</p>
+    <small>Recorded inventory only. No prices evaluated. No launch date change.</small>
+    </div>
+    <p>Alpaca SQLite scanner integration verified on synthetic fixtures only.
+    Native 2024 pilot paused before the first request. No native coverage credited.
     </p>
 
     <details>
@@ -184,9 +199,9 @@ def launch_panel(b,official,freeze):
     </ol>
 
     <p>
-    Native clock synchronization, monotonic timing,
-    independent timing evidence, timestamp verification
-    and revocation qualification remain outstanding.
+    Windows synchronization and restart recovery were observed locally.
+    Absolute UTC accuracy, monotonic timing, independent receipt evidence,
+    timestamp verification and revocation qualification remain open.
     </p>
 
     </details>
@@ -202,7 +217,7 @@ def launch_panel(b,official,freeze):
     </p>
 
     <small>
-    Engineering snapshot at 7f289de. Alpaca status updated 2026-12-29.
+    Historical snapshot at 7f289de. Archive and pilot status as of 2026-12-29.
     Historical test results only.
     No operational approval or trading authorization.
     </small>
