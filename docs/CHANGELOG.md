@@ -5025,3 +5025,9 @@ No observation, market-data collection, training, promotion, deployment, paper t
 
 Recorded the O9-G through J integration and Windows recovery acceptance. No runtime changes in O9-K.
 O9-D remains prohibited. Operations remain blocked. See [O9-K](O9_K_FINAL_CLOSURE.md).
+
+
+## O7-A | Alpaca offline integration
+
+Recorded seven offline integration packages and a verified 21-file Git inventory.
+See [offline integration record](O7_A_OFFLINE_INTEGRATION.md).

@@ -1429,3 +1429,9 @@ No training, predictions, replacement or registry changes.
 
 27 new offline checks passed. Previous reported count 853 carried forward, total 880. No scheduler enabled. O9-D and unattended execution remain blocked. See O10_OFFLINE_AUTOMATION.md.
 No fitting, model execution or registry changes.
+
+
+## O7-A | Alpaca offline integration
+
+No model training, selection, promotion or replacement. The scanner exercise uses deterministic indicators.
+See [offline integration record](O7_A_OFFLINE_INTEGRATION.md).

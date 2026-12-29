@@ -6750,3 +6750,9 @@ The owner confirmed permission for the existing personal research scope,
 including local retention. Treat this requirement as complete. Do not ask
 again for the permission email or screenshot for this scope.
 See [owner confirmation](ALPACA_OWNER_CONFIRMATION.md).
+
+
+## O7-A | Alpaca offline integration
+
+Offline Alpaca integration complete. Native V1 remains quarantined.
+See [offline integration record](O7_A_OFFLINE_INTEGRATION.md).

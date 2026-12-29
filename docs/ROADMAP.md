@@ -4673,3 +4673,9 @@ The owner confirmed permission for the existing personal research scope,
 including local retention. Treat this requirement as complete. Do not ask
 again for the permission email or screenshot for this scope.
 See [owner confirmation](ALPACA_OWNER_CONFIRMATION.md).
+
+
+## O7-A | Alpaca offline integration
+
+Retain the conditional Option B calendar. Resolve native coverage and independent timing before launch review.
+See [offline integration record](O7_A_OFFLINE_INTEGRATION.md).

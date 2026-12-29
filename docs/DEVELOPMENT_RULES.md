@@ -1480,3 +1480,9 @@ The offline profile grants no trading, broker, credential or network permission.
 
 27 new offline checks passed. Previous reported count 853 carried forward, total 880. No scheduler enabled. O9-D and unattended execution remain blocked. See O10_OFFLINE_AUTOMATION.md.
 Synthetic review confers no scheduling, data, trading or model authority.
+
+
+## O7-A | Alpaca offline integration
+
+Scope clarification for the offline adapter. Fixture rankings confer no operational approval. Preserve native quarantine and existing controls.
+See [offline integration record](O7_A_OFFLINE_INTEGRATION.md).

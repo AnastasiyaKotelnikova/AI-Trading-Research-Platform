@@ -7126,3 +7126,9 @@ No observation, market-data collection, training, promotion, deployment, paper t
 
 O9-J passed 20/20 tests. All 13 resumed reports matched the uninterrupted synthetic control. No economic acceptance.
 O9-D remains prohibited. Operations remain blocked. See [O9-K](O9_K_FINAL_CLOSURE.md).
+
+
+## O7-A | Alpaca offline integration
+
+Separate synthetic checks covered receipt binding, rollback, history gaps, adjustments and ranking. No economic or operational credit.
+See [offline integration record](O7_A_OFFLINE_INTEGRATION.md).

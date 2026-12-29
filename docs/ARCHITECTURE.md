@@ -5606,3 +5606,9 @@ Operational authorization disabled.
 
 O9-J shares O9-H calculations and reopens one temporary journal using a separately retained head. Desk discards the journal on exit.
 O9-D remains prohibited. Operations remain blocked. See [O9-K](O9_K_FINAL_CLOSURE.md).
+
+
+## O7-A | Alpaca offline integration
+
+Raw windows, separate hypothetical action scenarios and read-only scanner replay share SQLite. No change to Desk or the Yahoo archive.
+See [offline integration record](O7_A_OFFLINE_INTEGRATION.md).
