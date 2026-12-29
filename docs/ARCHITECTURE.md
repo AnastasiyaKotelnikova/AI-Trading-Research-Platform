@@ -5600,3 +5600,9 @@ Synthetic scope only. Operational authorization disabled.
 Option B connects native O5-D evidence replay to Fidelity execution, matched benchmarks and economic assessment.
 Reference: docs/OPTION_B_SYNTHETIC_PIPELINE.md
 Operational authorization disabled.
+
+
+## O9-K | Offline integration closed
+
+O9-J shares O9-H calculations and reopens one temporary journal using a separately retained head. Desk discards the journal on exit.
+O9-D remains prohibited. Operations remain blocked. See [O9-K](O9_K_FINAL_CLOSURE.md).

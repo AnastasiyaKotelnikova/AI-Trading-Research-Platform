@@ -6736,3 +6736,9 @@ Native acquisition eligibility, provider retention evidence, historical independ
 Original freeze and champion preserved. Option B January 14 through July 8, 2027 remains conditional. Synthetic economic decision FAIL preserved. Operational evaluation remains blocked.
 
 No observation, market-data collection, training, promotion, deployment, paper trading or live trading authorized. Budget USD 0.
+
+
+## O9-K | Offline integration closed
+
+Scanner Desk completed the fixed synthetic cycle after a controlled restart.
+O9-D remains prohibited. Operations remain blocked. See [O9-K](O9_K_FINAL_CLOSURE.md).
