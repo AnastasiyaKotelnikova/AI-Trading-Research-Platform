@@ -4665,3 +4665,11 @@ No observation, market-data collection, training, promotion, deployment, paper t
 
 Keep O10-A through G and O11-A through E offline acceptance on record. Operational gates remain open.
 O9-D remains prohibited. Operations remain blocked. See [O9-K](O9_K_FINAL_CLOSURE.md).
+
+
+## Alpaca permission | DONE | 2026-12-29
+
+The owner confirmed permission for the existing personal research scope,
+including local retention. Treat this requirement as complete. Do not ask
+again for the permission email or screenshot for this scope.
+See [owner confirmation](ALPACA_OWNER_CONFIRMATION.md).

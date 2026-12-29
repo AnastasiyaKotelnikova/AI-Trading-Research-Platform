@@ -101,3 +101,11 @@ O5 - Operational Research Integration.
 Provider acceptance permits offline integration preparation.
 Persistent collection and operational execution require
 separate authorization and applicable licensing confirmation.
+
+
+## Alpaca permission | DONE | 2026-12-29
+
+The owner confirmed permission for the existing personal research scope,
+including local retention. Treat this requirement as complete. Do not ask
+again for the permission email or screenshot for this scope.
+See [owner confirmation](ALPACA_OWNER_CONFIRMATION.md).

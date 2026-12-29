@@ -5253,3 +5253,11 @@ No observation, market-data collection, training, promotion, deployment, paper t
 
 Windows acceptance covered all 13 command boundaries and the pinned Scanner Desk checks.
 O9-D remains prohibited. Operations remain blocked. See [O9-K](O9_K_FINAL_CLOSURE.md).
+
+
+## Alpaca permission | DONE | 2026-12-29
+
+The owner confirmed permission for the existing personal research scope,
+including local retention. Treat this requirement as complete. Do not ask
+again for the permission email or screenshot for this scope.
+See [owner confirmation](ALPACA_OWNER_CONFIRMATION.md).

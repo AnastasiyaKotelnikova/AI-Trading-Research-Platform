@@ -80,7 +80,7 @@ def launch_panel(b,official,freeze):
     rows={
         "provider_licensing_resolved":(
             "Provider licensing",
-            "Owner reports Alpaca permission. Scope and retention remain unconfirmed in the freeze."
+            "Alpaca permission DONE (owner confirmed). Personal research and local retention. Original O6 snapshot preserved."
         ),
 
         "independent_external_evidence_verified":(
@@ -123,7 +123,7 @@ def launch_panel(b,official,freeze):
     )
 
     return f"""<details id="launch-readiness">
-    <summary>Launch Readiness &middot; BLOCKED &middot; {len(rows)} open in O6</summary>
+    <summary>Launch Readiness &middot; BLOCKED &middot; {len(rows)} historical O6 requirements</summary>
 
     <p class="mint">
     Published schedule verified &middot;
@@ -172,7 +172,7 @@ def launch_panel(b,official,freeze):
     <summary>Restricted research requirements &middot; 9 checks</summary>
 
     <ol>
-    <li>Confirm provider retention rights.</li>
+    <li><b>Alpaca permission DONE (owner confirmed)</b> &middot; Personal research and local retention.</li>
     <li>Verify historical independence.</li>
     <li>Verify holdout exclusions.</li>
     <li>Confirm calendar eligibility.</li>
@@ -202,7 +202,7 @@ def launch_panel(b,official,freeze):
     </p>
 
     <small>
-    Engineering snapshot at 7f289de.
+    Engineering snapshot at 7f289de. Alpaca status updated 2026-12-29.
     Historical test results only.
     No operational approval or trading authorization.
     </small>
