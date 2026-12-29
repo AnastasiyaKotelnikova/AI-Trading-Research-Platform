@@ -5227,3 +5227,23 @@ authorized by this closure. Budget USD 0.
 
 Preserve unrelated local application and test edits.
 Refresh the incremental USB backup after documentation closure.
+
+
+## 2026-12-28 - O7-A restricted research integration
+
+Engineering checkpoint 5c4aae509ffd87bb9c9d8d61d9e15adf4f3bd9e0.
+
+- 265bee2 - Restricted Level 1 provisional execution costs. Synthetic acceptance 16/16.
+- cda22a2 - Synthetic acquisition eligibility V2 and preserved native quarantine.
+- 8494c1f - Provider-format synthetic acquisition integration. Acceptance 17/17.
+- 5c4aae5 - Read-only Windows clock and Scanner Desk integration. Diagnostic checks 18/18 and integration tests 8/8.
+
+Windows Time configuration uses delayed automatic startup and 1800-second polling. Automatic synchronization and restart recovery observed. Local diagnostics report synchronization. Absolute UTC accuracy and independent receipt remain unverified.
+
+Restricted personal research may use provisional frozen costs. Empirical calibration and actual fee verification remain mandatory before economic certification, champion promotion, operational paper trading, production automation or live trading. Personal brokerage records remain excluded.
+
+Native acquisition eligibility, provider retention evidence, historical independence, independent timing and operational data-contract verification remain outstanding. Launch reconfirmation and separate operational approval required.
+
+Original freeze and champion preserved. Option B January 14 through July 8, 2027 remains conditional. Synthetic economic decision FAIL preserved. Operational evaluation remains blocked.
+
+No observation, market-data collection, training, promotion, deployment, paper trading or live trading authorized. Budget USD 0.
