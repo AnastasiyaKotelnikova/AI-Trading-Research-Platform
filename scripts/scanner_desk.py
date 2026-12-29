@@ -1299,6 +1299,82 @@ def tabbed_desk(page, config):
     return html
 
 
+def filter_desk(html, config):
+    """Filter only the displayed rows. Original rankings and simulation inputs stay intact."""
+    from base64 import b64encode
+    import re
+    logic = '(() => {\n  "use strict";\n  const root = document.getElementById("view-scanner-page");\n  const by = key => document.getElementById("filter-" + key);\n  const fields = ["query","low","high","volume","rvol","momentum","sort"].map(by);\n  const rows = Array.from(root.querySelectorAll("details.qrow"));\n  const groups = ["pass","skip"].map(kind => rows.filter(r => r.dataset.group === kind));\n  const excluded = groups[1][0].parentElement;\n  const title = excluded.querySelector("summary");\n  const original = title.textContent;\n  let prior = null;\n  function update() {\n    const term = by("query").value.trim().toUpperCase();\n    const limits = fields.slice(1,6).map(f => f.value === "" ? null : f.valueAsNumber);\n    const [lo,hi,volume,rvol,momentum] = limits;\n    const invalid = fields.slice(1,6).some(f => !f.validity.valid) ||\n                    (lo !== null && hi !== null && lo > hi);\n    const active = Boolean(term) || limits.some(x => x !== null) || invalid;\n    const [key,dir] = by("sort").value.split(":");\n    const matches = row => {\n      const d = row.dataset;\n      return !invalid && d.symbol.includes(term) &&\n             (lo === null || +d.price >= lo) && (hi === null || +d.price <= hi) &&\n             (volume === null || +d.volume >= volume) && (rvol === null || +d.rvol >= rvol) &&\n             (momentum === null || +d.momentum >= momentum);\n    };\n    const counts = groups.map(group => {\n      const sorted = group.slice().sort((a,b) => {\n        const x = a.dataset[key], y = b.dataset[key];\n        const diff = key === "symbol" ? x.localeCompare(y) : Number(x)-Number(y);\n        return diff * Number(dir);\n      });\n      const parent = group[0].parentElement;\n      const marker = parent.querySelector(".qhead");\n      let last = marker, count = 0;\n      for (const row of sorted) {\n        row.hidden = !matches(row);\n        if (!row.hidden) count++;\n        if (last.nextElementSibling !== row) parent.insertBefore(row,last.nextSibling);\n        last = row;\n      }\n      marker.hidden = count === 0;\n      return count;\n    });\n    if (active && prior === null) prior = excluded.open;\n    if (active && counts[1] && (term || !counts[0])) excluded.open = true;\n    if (!active && prior !== null) { excluded.open = prior; prior = null; }\n    title.textContent = active ? counts[1]+" of "+groups[1].length+" excluded symbols match" : original;\n    by("status").textContent = invalid ? "Check your values. Minimum price must not exceed maximum." :\n      counts[0]+" of "+groups[0].length+" candidates shown · "+counts[1]+" of "+groups[1].length+" excluded match";\n    by("status").classList.toggle("amber",invalid);\n    by("empty").hidden = counts[0] > 0 || invalid;\n    by("empty").textContent = counts[1] ? "Only excluded symbols match. See their failed rules below." :\n      "No symbols match. Try a wider range or reset the filters.";\n  }\n  fields.forEach(f => f.addEventListener(f.tagName === "SELECT" ? "change" : "input",update));\n  by("reset").addEventListener("click",() => {\n    fields.forEach(f => f.value = f.tagName === "SELECT" ? "rank:1" : "");\n    update();\n    by("query").focus();\n  });\n  update();\n  by("bar").hidden = false;\n})();'
+    bar = """<div id="filter-bar" hidden>
+    <div class="filters">
+    <label>Symbol<input id="filter-query" type="search" autocomplete="off" placeholder="Find ticker" maxlength="32"></label>
+    <label>Min price<input id="filter-low" type="number" min="0" step="any" placeholder="$0"></label>
+    <label>Max price<input id="filter-high" type="number" min="0" step="any" placeholder="Any"></label>
+    <label>Min volume<input id="filter-volume" type="number" min="0" step="1" placeholder="Shares"></label>
+    <label>Min RVOL<input id="filter-rvol" type="number" min="0" step="any" placeholder="Any ×"></label>
+    <label>Min 20-day %<input id="filter-momentum" type="number" step="any" placeholder="Any %"></label>
+    </div>
+    <div class="sortline"><span class="mint" id="filter-status" role="status"></span>
+    <label>Sort by <select id="filter-sort">
+    <option value="rank:1">Original rank</option><option value="symbol:1">Symbol A–Z</option>
+    <option value="symbol:-1">Symbol Z–A</option><option value="price:1">Price ↑</option>
+    <option value="price:-1">Price ↓</option><option value="momentum:-1">Momentum ↓</option>
+    <option value="momentum:1">Momentum ↑</option><option value="volume:-1">Volume ↓</option>
+    <option value="volume:1">Volume ↑</option><option value="rvol:-1">RVOL ↓</option>
+    <option value="rvol:1">RVOL ↑</option></select></label>
+    <button id="filter-reset" type="button">Reset</button></div>
+    <div id="filter-empty" hidden></div></div>"""
+    css = """
+    #view-scanner-page [hidden]{display:none!important}
+    #filter-bar{margin:16px 0 6px;font-size:13px}
+    .filters{display:grid;grid-template-columns:1.35fr repeat(5,1fr);gap:10px}
+    .filters label,.sortline label{color:#c0d0e6;font-size:13px;min-width:0}
+    #filter-bar :is(input,select,button){box-sizing:border-box;font:inherit;color:#eff7ff;
+      background:#0a1422;border:1px solid #3c526b;border-radius:7px;padding:9px;min-height:40px}
+    #filter-bar input{display:block;width:100%;margin-top:5px;font-size:15px}
+    #filter-bar input::placeholder{color:#93a6bd}
+    #filter-bar :is(input,select,button):focus-visible{outline:2px solid #89e8d6;outline-offset:1px}
+    #filter-bar button{color:#92edda;cursor:pointer;padding-inline:17px}
+    #filter-bar button:hover{background:#203d49}
+    .sortline{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:12px}
+    #filter-status{margin-right:auto}
+    #filter-status.amber,#filter-empty{color:#ffcf87}
+    #filter-empty{padding:12px 0}
+    @media(max-width:880px){.filters{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media(max-width:570px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+      #filter-status{width:100%}#filter-bar select{max-width:145px}}
+    """
+    histories,_,_ = sample(config)
+    found = set()
+    def decorate(m):
+        kind, symbol, momentum = m.groups()
+        check(symbol in histories and symbol not in found, "Filter symbol mismatch")
+        series = histories[symbol]
+        ref = series[-1]["raw_close"]
+        vol = series[-1]["volume"]
+        avg = sum(r["volume"] for r in series[-21:-1])/20
+        check(avg>0 and f'${ref:.2f}' in m[0], "Filter data mismatch")
+        found.add(symbol)
+        attrs = (f'data-group="{kind}" data-symbol="{symbol}" data-rank="{len(found)}" '
+                 f'data-price="{ref:.2f}" data-volume="{vol}" data-rvol="{vol/avg:.2f}" '
+                 f'data-momentum="{float(momentum):.2f}"')
+        return m[0].replace('<details class="qrow">',f'<details class="qrow" {attrs}>',1)
+    pattern = (r'<details class="qrow"><summary class="qgrid (pass|skip)"><span><small>Symbol</small>'
+               r'<em>[^<]+</em>([A-Z]+)</span><span><small>Close</small>[^<]+</span>'
+               r'<span><small>20 sessions</small><b class="(?:mint|amber)">([+0-9.-]+)%')
+    html = re.sub(pattern,decorate,html)
+    marker = '<div class="qgrid qhead pass"'
+    policy = "default-src 'none';"
+    check(found==set(histories) and len(found)==6 and html.count(marker)==1
+          and html.count(policy)==1 and html.count('</body>')==1 and '<script' not in html.lower(),
+          "Unexpected filter layout")
+    pin = b64encode(hashlib.sha256(logic.encode()).digest()).decode()
+    html = html.replace(policy,policy+" script-src 'sha256-"+pin+"';",1)
+    html = html.replace(marker,bar+marker,1).replace('</style>',css+'</style>',1)
+    html = html.replace('Ranked by 20-session momentum','Original rank · 20-session momentum',1)
+    print("Scanner filters ready | display only | 6 symbols")
+    return html.replace('</body>','<script>'+logic+'</script></body>',1)
+
+
 def main():
     check(sys.flags.isolated, 'Use python -I -B to isolate project imports')
     os.environ['GIT_NO_LAZY_FETCH']='1'
@@ -1480,6 +1556,7 @@ def main():
         html = html.replace(target,detail+target,1)
         print('Windows Time diagnostic only | Level 1 UNQUALIFIED | Operations BLOCKED')
     html = tabbed_desk(html, config)
+    html = filter_desk(html, config)
     if '--check' in sys.argv:
         print('Snapshot SHA256:',hashlib.sha256(html.encode('utf-8')).hexdigest())
         return
