@@ -641,7 +641,7 @@ def desk(base,config,scan,health=''):
 <details><summary>Warm-up dates &nbsp; · &nbsp; 50 sessions</summary><p>October dates appear in amber.</p>{grid(w)}</details>
 <details><summary>Evaluation dates &nbsp; · &nbsp; 120 sessions</summary><p>Planned sessions in exchange order.</p>{grid(s)}</details>
 </details><details><summary>Unified dashboard &nbsp; · &nbsp; {base['available_section_count']} of 8 inputs connected</summary>
-<p>{'The $7,000 balance is an empty synthetic account. Candidate sizes are examples only. Economic results use a separate synthetic fixture. Profitability remains unassessed. No orders or positions exist.' if health else 'This view supplies no account, model or archive inputs. Missing metrics remain unavailable.'}</p>
+<p>{'Account metrics below show the journal before the provisional sell assessment. See Simulated trades for net results. Economic evaluation uses a separate fixture.' if health else 'This view supplies no account, model or archive inputs. Missing metrics remain unavailable.'}</p>
 """
     return page.replace('</style>',STYLE+'</style>',1).replace('<body>','<body>'+top,1).replace('</body>',
         '</details><footer>Read-only snapshot from '+escape(CAL)+' and the unified renderer. No automatic refresh.</footer></body>',1)
@@ -769,6 +769,140 @@ def monitoring_demo():
 
 APP_PIN='72bcc20e8bbcd29862cecf2626b7c1d19fc5a5bf'
 DESK_PINS={'app/research_unified_dashboard.py': 'de6857dd5007934bb6c828065aae2bf763df592c', 'app/research_unified_dashboard_html.py': '34a58cebdff4c3abf2f5c8eddb03e6f139cfbfa2'}
+# Extra committed blobs required by the offline cycle. Keep the historical base.
+CYCLE_PINS = {
+    "app/research_o9_g.py": "ab15db325682a5edb9413df1e4c4c98205c79cec",
+    "app/research_o9_h.py": "4ed5b5796e08d78da1651bfb6145605f21f29cc2",
+    "app/research_o9_offline.py": "1c9eb63ad9185b6ff690d5e2baac1b25d2abf3ca",
+    "app/research_fidelity_execution_costs.py": "875edd5a328cec061007f1319f7f847567411267",
+    "app/research_trade_execution.py": "36f4569129b03f74cf7f4fc172dff9dc2cc83ee6",
+}
+DESK_PINS.update(CYCLE_PINS)
+
+
+def cycle_panel(report, evidence):
+    from app.research_o9_g import digest
+    from app.research_o9_h import _net
+    from app.research_unified_portfolio_dashboard import build_portfolio_risk_section
+    check(report["report_fingerprint"] == digest({k:v for k,v in report.items()
+          if k != "report_fingerprint"}), "Cycle fingerprint mismatch")
+    check(report["status"] == "SYNTHETIC_CYCLE_RECONCILED" and report["fixture_mode"] is True
+          and report["research_only"] is True and all(report[k] is False for k in (
+              "operational_authorization", "economic_acceptance", "observation_clock_started",
+              "broker_connected", "paper_trading_authorized", "live_trading_authorized")),
+          "Cycle authority mismatch")
+    check(report["scanner"] == evidence["scanner"]["input_fingerprint"]
+          and digest({k:report[k] for k in ("scanner","entry","daily","exits","net")})
+          == "f549164120a411f307d852070c2607967d67f6af007793f0582a7bd79b5a35b1",
+          "Unexpected cycle fixture")
+    response = report["gateway_before_sell_assessment"]
+    risk = build_portfolio_risk_section(gateway_response=response, fixture_mode=True)
+    result = response["result"]
+    state = result["snapshot"]
+    net = report["net"]
+    check(result["journal_head"] == report["journal_head"]
+          and result["command_count"] == report["command_count"] == 13
+          and not state["reservations"] and _net(state["ledger"]) == net
+          and D(risk["equity"]) == D(net["equity"]) + D(net["sell_assessment"]),
+          "Cycle journal mismatch")
+    orders = {o["order_id"]:o for o in state["order_book"]["orders"]}
+    trades = net["transactions"]
+    check(len(orders) == len(trades) == 6 and
+          [t["symbol"] for t in trades[:3]] == [c["symbol"] for c in evidence["scanner"]["candidates"]],
+          "Cycle selection mismatch")
+
+    def usd(v):
+        x = D(v)
+        return ("−" if x < 0 else "") + f"${abs(x):,.2f}"
+
+    def table(labels, rows):
+        head = "".join('<th scope="col">'+escape(k)+'</th>' for k in labels.split("|"))
+        body = "".join("<tr>"+"".join("<td>"+escape(str(c))+"</td>" for c in row)+"</tr>" for row in rows)
+        return '<div class="scroll"><table><thead><tr>'+head+'</tr></thead><tbody>'+body+'</tbody></table></div>'
+
+    reasons = {"TARGET":"Target", "STOP_GAP":"Gap below stop", "TIME_EXIT":"Time exit"}
+    pairs = []
+    for buy, sell, event in zip(trades[:3], trades[3:], report["exits"]):
+        order = orders[buy["order_id"]]
+        check(buy["symbol"] == sell["symbol"] == event["symbol"] == order["symbol"]
+              and buy["quantity"] == sell["quantity"] == order["filled_quantity"], "Trade mismatch")
+        pairs.append((buy["symbol"],order["quantity"],buy["quantity"],buy["price"],sell["price"],
+                      reasons[event["reason"]] + " · Day " + str(event["session"]), usd(sell["net_realized"])))
+    summary = table("Symbol|Ordered|Filled|Buy USD|Sell USD|Exit|Net P&L", pairs)
+    daily = report["daily"]
+    days = table("Close|Open positions|Cash|Realized|Unrealized|Equity",
+                 [(d["session"],d["open_positions"],usd(d["cash"]),usd(d["realized_pnl"]),
+                   usd(d["unrealized_pnl"]),usd(d["equity"])) for d in daily])
+    fills = table("UTC|Order|Side|Shares|Fill USD|Assessment|Net cash",
+                  [(t["timestamp"][:19].replace("T"," "),t["order_id"],t["side"],t["quantity"],
+                    t["price"],usd(t["assessment"]),usd(t["net_cash_after"])) for t in trades])
+    metrics = [("Starting cash", usd(state["ledger"]["initial_cash"])),
+               ("Final cash", usd(net["cash"])), ("Net realized P&L", usd(net["realized_pnl"])),
+               ("Unrealized P&L", usd(net["unrealized_pnl"])), ("Open positions", net["open_positions"])]
+    cards = "".join(f"<div><small>{k}</small><strong>{v}</strong></div>" for k,v in metrics)
+    canceled = orders["GSIMC"]
+    check(canceled["status"] == "CANCELED" and canceled["remaining_quantity"] == 18,
+          "Cancellation mismatch")
+    values = [D(state["ledger"]["initial_cash"])] + [D(x["equity"]) for x in daily]
+    lo, hi = min(values), max(values)
+    coords = [(i*60, 55-48*float((v-lo)/(hi-lo))) for i,v in enumerate(values)]
+    points = " ".join(f"{x},{y:.2f}" for x,y in coords)
+    dots = "".join(f'<circle cx="{x}" cy="{y:.2f}" r="3"><title>Day {i} · {usd(values[i])}</title></circle>'
+                   for i,(x,y) in enumerate(coords))
+    chart = f'''<div class="line"><small>Net equity · Start to day 10</small><small>Peak {usd(hi)} · Low {usd(lo)}</small></div>
+    <svg viewBox="-6 0 612 62" role="img" aria-label="Net equity peaks on day one and ends above starting cash" width="100%">
+    <path d="M0 55H600" stroke="#475971" stroke-dasharray="3 4"/>
+    <polyline points="{points}" fill="none" stroke="#77e4cd" stroke-width="2"/><g fill="#77e4cd">{dots}</g></svg>'''
+    return f"""<section id="o9-cycle" class="scanbox">
+    <div class="line"><h2>Simulated trades</h2><b class="k">Synthetic · Reconciled · Trading locked</b></div>
+    <p>{daily[0]['session']} to {daily[-1]['session']} · Next-open sizing · 10 sessions</p>
+    <div class="tests">{cards}</div>{chart}{summary}
+    <p>SIMC filled 30 of 48 shares. The remaining 18 were canceled and the reservation released.</p>
+    <p>Fill prices include {usd(net['slippage'])} of slippage. Cash before the provisional Fidelity
+    sell assessment was {usd(risk['cash'])}. Deducting {usd(net['sell_assessment'])} once gives
+    <b>{usd(net['cash'])}</b>. Figures are rounded for display.</p>
+    <details><summary>Six fills and cash movements</summary>{fills}</details>
+    <details><summary>Daily equity and open positions</summary>{days}</details>
+    <small>Fictional price paths exercise the exit rules. This example does not measure strategy performance.</small>
+    </section>"""
+
+
+def check_cycle_rejections(report, evidence):
+    from copy import deepcopy
+    from app.research_o9_g import digest
+    for key, expected in (("net","Unexpected cycle fixture"), ("day","Unexpected cycle fixture"),
+                          ("authority","Cycle authority mismatch"), ("head","Cycle journal mismatch")):
+        changed = deepcopy(report)
+        if key == "net":
+            changed["net"]["sell_assessment"] = "0"
+        elif key == "day":
+            changed["daily"][1]["equity"] = "9000"
+        elif key == "authority":
+            changed["paper_trading_authorized"] = True
+        else:
+            changed["journal_head"] = "0"*64
+        del changed["report_fingerprint"]
+        changed["report_fingerprint"] = digest(changed)
+        try:
+            cycle_panel(changed, evidence)
+        except ValueError as exc:
+            if str(exc) != expected:
+                raise
+        else:
+            raise AssertionError("Accepted altered O9 "+key)
+    print("O9-I rejection PASS 4/4")
+
+
+CYCLE_CSS = """
+#o9-cycle .tests{margin-bottom:18px}#o9-cycle svg{display:block;margin:8px 0}
+#o9-cycle .scroll{overflow-x:auto}#o9-cycle table{width:100%;border-collapse:collapse;font-size:14px}
+#o9-cycle td,#o9-cycle th{white-space:nowrap;text-align:right;padding:11px 8px;border-bottom:1px solid #324559}
+#o9-cycle td:first-child,#o9-cycle th:first-child{text-align:left}#o9-cycle th{color:#8ce3d6}
+#o9-cycle .tests div{background:#192c40;padding:14px;border-radius:10px}
+#o9-cycle strong{display:block;font-size:21px}#o9-cycle{font-variant-numeric:tabular-nums}
+"""
+
+
 class CommittedApp:
     """Resolve only app modules against pinned Git blobs, never the checkout."""
     def __init__(self, reader):
@@ -787,6 +921,9 @@ class CommittedApp:
             if package:
                 name = name.removesuffix('.__init__')
             self.paths[name] = (path, DESK_PINS.get(path,oid), package)
+
+        for source, oid in CYCLE_PINS.items():
+            self.paths[source[:-3].replace("/", ".")] = (source, oid, False)
 
     def find_spec(self, fullname, path=None, target=None):
         if fullname != 'app' and not fullname.startswith('app.'):
@@ -1055,6 +1192,8 @@ def main():
             raise ValueError("Unexpected readiness acceptance")
 
         print("Readiness rejection PASS 3/3")
+    for source, oid in CYCLE_PINS.items():
+        check(git("rev-parse", current+":"+source).strip() == oid, "Cycle dependency drift "+source)
     config['desk_policy']=policy([json.loads(git('cat-file','blob',HEAD+':docs/'+name+'.json'))
         for name in ('O6_STRATEGY_PORTFOLIO_CONFIGURATION','O6_FINAL_RESEARCH_CONFIGURATION_CANDIDATE','O6_RESEARCH_CONFIGURATION_FREEZE')])
     sys.dont_write_bytecode=True
@@ -1100,19 +1239,31 @@ def main():
         os.startfile(out.name)
 
 
-EMPTY_RECOVERY='{"authorization_policy":{"broker_connection_authorized":false,"broker_credentials_authorized":false,"capital_deployment_authorized":false,"champion_promotion_authorized":false,"economic_acceptance":false,"execution_authorized":false,"external_execution_authorized":false,"live_trading_authorized":false,"model_execution_authorized":false,"paper_trading_authorized":false,"production_authorized":false,"production_pipeline_authorized":false,"retraining_authorized":false,"rollback_authorized":false,"training_authorized":false},"broker_connected":false,"broker_connection_authorized":false,"capital_deployment_authorized":false,"champion_promotion_authorized":false,"economic_acceptance":false,"external_orders_submitted":false,"fixture_mode":true,"limitations":["LOCAL_SYNTHETIC_INTERFACE_ONLY","NO_EXTERNAL_BROKER_IMPLEMENTATION","NO_CREDENTIAL_HANDLING","NO_EXTERNAL_TRADING_AUTHORIZATION","NO_PROCESS_LEVEL_SANDBOX","NO_CALLER_AUTHENTICATION","NO_ECONOMIC_CERTIFICATION"],"live_trading_authorized":false,"mode":"SYNTHETIC_FIXTURE","model_execution_authorized":false,"operation":"recover","paper_trading_authorized":false,"production_data_accessed":false,"production_pipeline_authorized":false,"report_fingerprint":"6c8c9794e88589d3c78068f151c12dec8ea04ba930950587cbb11b54de5366a1","request_id":"REQUEST1","research_only":true,"result":{"broker_connected":false,"broker_connection_authorized":false,"capital_deployment_authorized":false,"champion_promotion_authorized":false,"command_count":0,"economic_acceptance":false,"external_orders_submitted":false,"fixture_mode":true,"journal_head":"53a71993ec5066fba2dd304dce185481c0f62d597c7852d954342f0e4c4181bc","limitations":["TEMPORARY_SYNTHETIC_STORAGE_ONLY","FULL_HISTORY_REPLAY_ON_EACH_COMMAND","SQLITE_SINGLE_WRITER_TRANSACTION","NO_INDEPENDENT_IMMUTABLE_ANCHOR","NO_TAIL_TRUNCATION_AUTHENTICATION","NO_SCHEMA_MIGRATION","NO_CROSS_VERSION_REPLAY_GUARANTEE","NO_PHYSICAL_POWER_LOSS_CERTIFICATION","NO_EXTERNAL_TRADING_AUTHORIZATION","NO_ECONOMIC_CERTIFICATION"],"live_trading_authorized":false,"model_execution_authorized":false,"paper_trading_authorized":false,"production_data_accessed":false,"production_pipeline_authorized":false,"reconciliation":{"as_of":"2027-01-04T14:30:00.000000Z","attempt_count":0,"available_cash":"7000","broker_connected":false,"broker_connection_authorized":false,"capital_deployment_authorized":false,"cash":"7000","champion_promotion_authorized":false,"economic_acceptance":false,"equity":"7000","external_orders_submitted":false,"fill_count":0,"fixture_mode":true,"holdings":{},"limitations":["SYNTHETIC_SNAPSHOT_ONLY","NO_INDEPENDENT_MARK_PROVENANCE","LEDGER_REPLAY_REUSES_ACCEPTED_ACCOUNTING","FINGERPRINTS_NOT_AUTHENTICATION","NO_FULL_ORDER_EVENT_REPLAY","NO_INDEPENDENT_RISK_POLICY_REASSESSMENT","NO_PERSISTENT_STATE_CERTIFICATION","NO_EXTERNAL_TRADING_AUTHORIZATION","NO_ECONOMIC_CERTIFICATION"],"live_trading_authorized":false,"model_execution_authorized":false,"open_position_count":0,"order_count":0,"paper_trading_authorized":false,"production_data_accessed":false,"production_pipeline_authorized":false,"reconciled":true,"report_fingerprint":"6befe86717babed092d8fddcd58147ee235b4f4f716fbc827e3caa02bf1c480e","research_only":true,"reservation_count":0,"reserved_cash":"0","reserved_shares":{},"retraining_authorized":false,"rollback_authorized":false,"schema_version":"1.0","source_controller_fingerprint":"4b71f878e866d51e8a0cece17aa877b770dc6230fd11345c0f69967cd9b911dc","source_execution_fingerprint":"ccbb7c7f2ef42592af4a532f9dd7f1cb8dfbaf76033e7b6b9a9e3b773e4234e6","source_ledger_fingerprint":"843190a32b5c862d6a8c1bb3717e29882e28f122f4124753565fa3c7949ed15a","source_order_book_fingerprint":"c1dcefeac108261ddd9404e9115287135ca577c0d0b4bc6e2aa032251c79fe53","status":"SYNTHETIC_PAPER_RECONCILED","training_authorized":false},"report_fingerprint":"f85fe6ce15a3ff11338eb0320be35b8cf1c9ece137921dbf563a621fbd074a5f","research_only":true,"retraining_authorized":false,"rollback_authorized":false,"schema_version":"1.0","snapshot":{"as_of":"2027-01-04T14:30:00.000000Z","available_cash":"7000","broker_connected":false,"broker_connection_authorized":false,"capital_deployment_authorized":false,"capital_protection_integrated":true,"champion_promotion_authorized":false,"economic_acceptance":false,"execution":{"attempt_count":0,"attempts":[],"broker_connected":false,"broker_connection_authorized":false,"capital_deployment_authorized":false,"capital_protection_integrated":false,"champion_promotion_authorized":false,"cost_config":{"buy_slippage_bps":"10","commission_bps":"0","commission_per_share":"0.01","fixed_order_fee":"0","minimum_order_fee":"0","sell_slippage_bps":"10"},"economic_acceptance":false,"external_orders_submitted":false,"fill_count":0,"filled_quantity":0,"fixture_mode":true,"limitations":["SYNTHETIC_INPUTS_ONLY","CALLER_SUPPLIED_LIQUIDITY","CALLER_SUPPLIED_TIMESTAMPS","NO_INDEPENDENT_MARKET_PROVENANCE","NO_EXCHANGE_SESSION_VALIDATION","NO_ORDER_QUEUE_OR_MARKET_IMPACT","NO_CASH_OR_POSITION_VALIDATION","NO_ORDER_LEVEL_FIXED_OR_MINIMUM_FEES","EXACT_DECIMAL_PRECISION_REQUIRED","IN_MEMORY_SINGLE_WRITER","OBSERVATION_IDENTITY_NOT_AUTHENTICATED","NO_PERSISTENT_RESTART_RECOVERY","NO_ECONOMIC_CERTIFICATION"],"live_trading_authorized":false,"model_execution_authorized":false,"no_fill_count":0,"observation_count":0,"observations":[],"order_book_fingerprint":"c1dcefeac108261ddd9404e9115287135ca577c0d0b4bc6e2aa032251c79fe53","paper_trading_authorized":false,"portfolio_accounting_integrated":false,"production_data_accessed":false,"production_pipeline_authorized":false,"report_fingerprint":"ccbb7c7f2ef42592af4a532f9dd7f1cb8dfbaf76033e7b6b9a9e3b773e4234e6","research_only":true,"retraining_authorized":false,"rollback_authorized":false,"schema_version":"1.0","status":"SYNTHETIC_EXECUTION_REPORT_COMPLETE","totals":{"cash_flow":"0","commission":"0","execution_notional":"0","reference_notional":"0","slippage_cost":"0","total_execution_cost":"0"},"training_authorized":false},"external_orders_submitted":false,"fixture_mode":true,"ledger":{"accounting_method":"WEIGHTED_AVERAGE_COST","active_cost_basis":"0","as_of":"2027-01-04T14:30:00.000000Z","broker_connected":false,"broker_connection_authorized":false,"capital_deployment_authorized":false,"capital_protection_integrated":false,"cash":"7000","champion_promotion_authorized":false,"commission_total":"0","economic_acceptance":false,"equity":"7000","external_orders_submitted":false,"fixture_mode":true,"initial_cash":"7000","limitations":["SYNTHETIC_INPUTS_ONLY","LONG_ONLY_WHOLE_SHARES","WEIGHTED_AVERAGE_NOT_TAX_LOT_ACCOUNTING","REPLAY_ACCOUNTING_NOT_PRETRADE_GATE","NO_CASH_OR_SHARE_RESERVATIONS","NO_SETTLEMENT_DELAY_MODEL","NO_CORPORATE_ACTION_ACCOUNTING","NO_EXTERNAL_DEPOSITS_OR_WITHDRAWALS","CALLER_SUPPLIED_MARKS","MARK_PROVENANCE_NOT_VERIFIED","REPORT_HASHES_NOT_AUTHENTICATION","NO_PERSISTENT_STATE","NO_ECONOMIC_CERTIFICATION"],"live_trading_authorized":false,"market_value":"0","model_execution_authorized":false,"open_position_count":0,"paper_trading_authorized":false,"positions":[],"pretrade_cash_reservation":false,"pretrade_share_reservation":false,"production_data_accessed":false,"production_pipeline_authorized":false,"realized_pnl":"0","reconciliation_difference":"0","report_fingerprint":"843190a32b5c862d6a8c1bb3717e29882e28f122f4124753565fa3c7949ed15a","research_only":true,"retraining_authorized":false,"rollback_authorized":false,"schema_version":"1.0","slippage_total":"0","source_execution_fingerprint":"ccbb7c7f2ef42592af4a532f9dd7f1cb8dfbaf76033e7b6b9a9e3b773e4234e6","status":"SYNTHETIC_PAPER_LEDGER_COMPLETE","total_pnl":"0","total_return_pct":"0","training_authorized":false,"transaction_count":0,"transactions":[],"unrealized_pnl":"0"},"limitations":["SYNTHETIC_INPUTS_ONLY","SINGLE_WRITER_IN_MEMORY_CONTROLLER","STAGED_COPY_NOT_DATABASE_TRANSACTION","NO_POSITION_PYRAMIDING","LAST_EXECUTION_REFERENCE_VALUATION","NO_INDEPENDENT_MARK_PROVENANCE","CONSERVATIVE_ORIGINAL_STOP_RISK","STOP_LOSS_NOT_GUARANTEED","RESERVATION_ADJUSTED_PROJECTED_EQUITY","NO_SETTLEMENT_DELAY_MODEL","NO_CORPORATE_ACTION_ACCOUNTING","NO_PERSISTENT_RESTART_RECOVERY","OPTIONAL_SYNTHETIC_ACCEPTED_TRANSITION_JOURNAL","JOURNAL_HEAD_REQUIRES_INDEPENDENT_RETENTION","NO_IMMUTABLE_STORAGE_OR_COMPLETE_DECISION_AUDIT","IN_PROCESS_POLICY_INTEGRITY_ONLY","NO_AUTHENTICATED_ADMINISTRATIVE_AUTHORITY","NO_EXTERNAL_TRADING_AUTHORIZATION","NO_ECONOMIC_CERTIFICATION"],"live_trading_authorized":false,"model_execution_authorized":false,"order_book":{"active_order_count":0,"broker_connected":false,"broker_connection_authorized":false,"capital_deployment_authorized":false,"capital_protection_integrated":false,"champion_promotion_authorized":false,"economic_acceptance":false,"event_count":0,"events":[],"external_orders_submitted":false,"fixture_mode":true,"limitations":["SYNTHETIC_INPUTS_ONLY","IN_MEMORY_STATE_ONLY","SINGLE_PROCESS_SINGLE_WRITER","CALLER_SUPPLIED_FILL_EVENTS","NO_MARKET_EXECUTION_MODEL","NO_CASH_OR_POSITION_VALIDATION","NO_BROKER_CONNECTION","NO_PERSISTENT_RESTART_RECOVERY","EVENT_HASHES_NOT_AUTHENTICATION","NO_ECONOMIC_CERTIFICATION"],"live_trading_authorized":false,"model_execution_authorized":false,"order_count":0,"orders":[],"paper_trading_authorized":false,"portfolio_accounting_integrated":false,"production_data_accessed":false,"production_pipeline_authorized":false,"report_fingerprint":"c1dcefeac108261ddd9404e9115287135ca577c0d0b4bc6e2aa032251c79fe53","research_only":true,"retraining_authorized":false,"rollback_authorized":false,"schema_version":"1.0","status":"SYNTHETIC_ORDER_BOOK_COMPLETE","terminal_order_count":0,"training_authorized":false},"order_metadata":{},"paper_trading_authorized":false,"pretrade_cash_reservation":true,"pretrade_share_reservation":true,"production_data_accessed":false,"production_pipeline_authorized":false,"report_fingerprint":"4b71f878e866d51e8a0cece17aa877b770dc6230fd11345c0f69967cd9b911dc","research_only":true,"reservations":[],"reserved_cash":"0","retraining_authorized":false,"rollback_authorized":false,"safety":{"block_reason":null,"halt_event":null,"halt_persistence_failed":false,"journal_configured":false,"journal_head":null,"max_exposure_amount":null,"new_exposure_blocked":false,"policy_fingerprint":"e85d0ed5dd7ed263f4e8fcb1166810383a8a8029058eac16bab9bfe072d896dc","restart_requires_reconciliation":false},"schema_version":"1.0","status":"SYNTHETIC_CAPITAL_CONTROLLER_COMPLETE","training_authorized":false},"status":"SYNTHETIC_PAPER_RECOVERY_COMPLETE","training_authorized":false},"retraining_authorized":false,"rollback_authorized":false,"schema_version":"1.0","status":"SYNTHETIC_GATEWAY_COMPLETE","training_authorized":false}'
 
 ECONOMIC_DEMO='{"authorization_gates":{"A":false,"B":false,"C":false,"D":false,"E":false,"F":false,"G":false},"benchmarks":{"CASH":{"comparison_scope":"DESCRIPTIVE_MARKET_REFERENCE","cost_matched":false,"momentum_excess_return_pp":-0.06571428571429117,"return_pct":0.0},"LIQUIDITY_RANKING":{"comparison_scope":"COMPARABLE_SYNTHETIC_PORTFOLIO","cost_matched":true,"momentum_excess_return_pp":0.0,"return_pct":-0.06571428571429117},"QQQ":{"comparison_scope":"DESCRIPTIVE_MARKET_REFERENCE","cost_matched":false,"momentum_excess_return_pp":-0.06571428571429117,"return_pct":0.0},"RANDOM_SELECTION":{"comparison_scope":"COMPARABLE_SYNTHETIC_PORTFOLIO","cost_matched":true,"momentum_excess_return_pp":0.0,"return_pct":-0.06571428571429117},"SPY":{"comparison_scope":"DESCRIPTIVE_MARKET_REFERENCE","cost_matched":false,"momentum_excess_return_pp":-0.06571428571429117,"return_pct":0.0}},"champion_promotion_authorized":false,"collection_authorized":false,"comparison_fingerprint":"26b9e09f44c87a44773bdd075b43cc17b0aaaa3aece5456518585c3534c1d228","configuration_frozen":false,"coverage":{"all_sessions_recorded":false,"captured_session_count":1,"extended_capture_count_reached":false,"minimum_capture_count_reached":false,"missing_session_count":0,"planned_coverage":0.006944444444444444,"planned_session_count":144,"recorded_coverage":1.0,"recorded_session_count":1,"required_coverage":0.95,"structural_blockers":["MINIMUM_CAPTURE_COUNT_NOT_REACHED","EXTENDED_CAPTURE_COUNT_NOT_REACHED","PLANNED_COVERAGE_BELOW_THRESHOLD","EVALUATION_WINDOW_NOT_FULLY_RECORDED"],"structural_observation_checks_passed":false,"unknown_action_sessions":[],"unrecorded_session_count":143},"data_contract_approved":false,"decision_rule":"All fixture thresholds required","decision_rule_interpreted":false,"economic_acceptance":false,"economic_decision":"NOT_EVALUABLE","evaluation_complete":false,"evidence_head_fingerprint":"4145c24a15f6b8b48394e80e0463fad61c3131fbba15f161a2f9fd787870ab9d","evidence_scope":"SYNTHETIC_FIXTURE_ONLY","execution_authorized":false,"execution_sessions":["2027-01-04","2027-01-05","2027-01-06","2027-01-07","2027-01-08","2027-01-11"],"external_data_acquired":false,"fixture_mode":true,"historical_backtest_executed":false,"historical_data_certified":false,"historical_execution_authorized":false,"hypothesis_approved":false,"limitations":["SYNTHETIC_FLAT_EXECUTION_PRICES","NO_EXTERNAL_MARKET_DATA","DERIVED_CHAINS_NOT_ORIGINAL_CAPTURES","BENCHMARK_MANIFEST_HASHES_NOT_PERSISTED","SINGLE_SNAPSHOT_RANDOM_SEED","NO_RANDOM_ENSEMBLE_UNCERTAINTY","SECTOR_METADATA_NOT_CERTIFIED","MARKET_REFERENCES_DESCRIPTIVE_ONLY","NO_ECONOMIC_ACCEPTANCE","INCLUSIVE_NUMERICAL_COMPARISONS_ONLY","PLANNED_COVERAGE_USED_FOR_THRESHOLD","EXPOSURE_MEASURED_AT_SESSION_END","COSTS_FROM_COMPLETED_TRADES_ONLY","SYNTHETIC_NO_DIVIDEND_ACCOUNTING_SCOPE","UNDEFINED_PROFIT_FACTOR_REMAINS_UNAVAILABLE","UNCERTAINTY_NOT_ESTABLISHED","FREE_TEXT_DECISION_RULE_NOT_INTERPRETED","NO_OPERATIONAL_ECONOMIC_DECISION"],"live_trading_authorized":false,"normalized_economic_metrics":{"data_coverage":0.006944444444444444,"drawdown":0.0006571428571429117,"net_return":-0.0006571428571429117,"profit_concentration":null,"profit_factor":0.0,"qqq_excess_return":-0.0006571428571429117,"spy_excess_return":-0.0006571428571429117,"trade_count":1},"numerical_assessment":{"assessment_fingerprint":"4511d1fb69501d0a933c67a29848096d910fae1d75aaac53cb38f0b2daddc717","authorization_gates":{"A":false,"B":false,"C":false,"D":false,"E":false,"F":false,"G":false},"champion_promotion_authorized":false,"checks":{"data_coverage":{"operator":">=","status":"FAIL","threshold":0.95,"value":0.006944444444444444},"drawdown":{"operator":"<=","status":"PASS","threshold":0.15,"value":0.0006571428571429117},"net_return":{"operator":">=","status":"FAIL","threshold":0.01,"value":-0.0006571428571429117},"profit_concentration":{"operator":"<=","status":"UNAVAILABLE","threshold":0.4,"value":null},"profit_factor":{"operator":">=","status":"FAIL","threshold":1.1,"value":0.0},"qqq_excess_return":{"operator":">=","status":"FAIL","threshold":0,"value":-0.0006571428571429117},"spy_excess_return":{"operator":">=","status":"FAIL","threshold":0,"value":-0.0006571428571429117},"trade_count":{"operator":">=","status":"FAIL","threshold":30,"value":1}},"collection_authorized":false,"configuration_frozen":false,"data_contract_approved":false,"economic_acceptance":false,"evaluation_complete":false,"execution_authorized":false,"fixture_mode":true,"historical_data_certified":false,"historical_execution_authorized":false,"hypothesis_approved":false,"limitations":["SYNTHETIC_ASSESSMENT_ONLY","CALLER_SUPPLIED_METRICS","THRESHOLDS_NOT_APPROVED","UNCERTAINTY_NOT_ESTABLISHED","NO_ECONOMIC_ACCEPTANCE"],"live_trading_authorized":false,"operationally_ready":false,"paper_trading_authorized":false,"production_pipeline_authorized":false,"research_only":true,"source_evidence_verified":false,"status":"FAIL","strategy_execution_authorized":false,"technical_execution_accepted":false,"thresholds_approved":false,"training_authorized":false,"uncertainty_assessed":false},"observation_manifest_fingerprint":"d538328f2d9fa038e719aa56ace94310f7eee9ae231ca7e324c546089c295361","operational_blockers":["SYNTHETIC_EVIDENCE_ONLY","HYPOTHESIS_AND_DATA_CONTRACT_NOT_APPROVED","ACTUAL_CONFIGURATION_NOT_FROZEN","PROVIDER_USAGE_NOT_AUTHORIZED","SOURCE_ARTIFACTS_NOT_INDEPENDENTLY_VERIFIED","IMMUTABLE_STORAGE_NOT_ESTABLISHED","TRUSTED_TIMESTAMPS_NOT_ESTABLISHED","DEVELOPMENT_HISTORY_NOT_INDEPENDENTLY_VERIFIED","EXECUTION_COST_CALIBRATION_PENDING","ECONOMIC_THRESHOLDS_NOT_APPROVED","EXECUTION_AUTHORIZATION_NOT_GRANTED"],"operationally_ready":false,"paper_trading_authorized":false,"portfolios":{"LIQUIDITY_RANKING":{"average_session_end_exposure_pct":12.385021745240103,"breakeven_trade_count":0,"completed_trade_costs_usd":4.6,"completed_trade_count":1,"dollar_profit_factor":0.0,"execution_session_count":6,"final_equity_usd":6995.4,"gross_loss_usd":4.6,"gross_profit_usd":0.0,"initial_capital_usd":7000.0,"largest_winner_concentration":null,"losing_trade_count":1,"maximum_drawdown_pct":0.06571428571429117,"maximum_session_end_exposure_pct":18.577532617860154,"net_profit_loss_usd":-4.600000000000364,"net_return_pct":-0.06571428571429117,"win_rate_pct":0.0,"winning_trade_count":0},"MOMENTUM":{"average_session_end_exposure_pct":12.385021745240103,"breakeven_trade_count":0,"completed_trade_costs_usd":4.6,"completed_trade_count":1,"dollar_profit_factor":0.0,"execution_session_count":6,"final_equity_usd":6995.4,"gross_loss_usd":4.6,"gross_profit_usd":0.0,"initial_capital_usd":7000.0,"largest_winner_concentration":null,"losing_trade_count":1,"maximum_drawdown_pct":0.06571428571429117,"maximum_session_end_exposure_pct":18.577532617860154,"net_profit_loss_usd":-4.600000000000364,"net_return_pct":-0.06571428571429117,"win_rate_pct":0.0,"winning_trade_count":0},"RANDOM_SELECTION":{"average_session_end_exposure_pct":12.385021745240103,"breakeven_trade_count":0,"completed_trade_costs_usd":4.6,"completed_trade_count":1,"dollar_profit_factor":0.0,"execution_session_count":6,"final_equity_usd":6995.4,"gross_loss_usd":4.6,"gross_profit_usd":0.0,"initial_capital_usd":7000.0,"largest_winner_concentration":null,"losing_trade_count":1,"maximum_drawdown_pct":0.06571428571429117,"maximum_session_end_exposure_pct":18.577532617860154,"net_profit_loss_usd":-4.600000000000364,"net_return_pct":-0.06571428571429117,"win_rate_pct":0.0,"winning_trade_count":0}},"production_pipeline_authorized":false,"report_fingerprint":"a1a6f9a02be22d3865f0865d436715121afe1b97a17154536c5f600242e46bed","research_only":true,"schema_version":"1.0","snapshot_economic_thresholds":{"decision_rule":"All fixture thresholds required","maximum_drawdown":0.15,"maximum_profit_concentration":0.4,"minimum_data_coverage":0.95,"minimum_net_return":0.01,"minimum_profit_factor":1.1,"minimum_qqq_excess_return":0,"minimum_spy_excess_return":0,"minimum_trade_count":30,"uncertainty_method":"Fixture uncertainty method"},"snapshot_fingerprint":"b4361c011ed4000d1df4dfb372159c65afb9e2389862a3ad2e95cc8d25286e1d","status":"SYNTHETIC_EVALUATION_REPORT_COMPLETE","strategy_execution_authorized":false,"synthetic_backtest_executed":true,"technical_execution_accepted":false,"training_authorized":false,"uncertainty":{"confidence_interval":null,"method_requested":"Fixture uncertainty method","random_seed_count":1,"status":"NOT_ESTABLISHED"}}'
 
 def render(config):
+    with tempfile.TemporaryDirectory(prefix="Scanner_O9_") as root:
+        path = Path(root).resolve() / "desk.synthetic.sqlite3"
+        return guarded_render(config, path)
+
+
+def guarded_render(config, journal):
     active=True
+    writable=False
     def guard(event,args):
         if not active:
             return
         if event.startswith(('socket.','subprocess.')) or event in ('os.system','os.startfile'):
             raise PermissionError('Offline rendering only')
+        if event=="sqlite3.connect":
+            if not writable or args[0] != journal.as_uri()+"?mode=rw":
+                raise PermissionError("Only the temporary O9 journal is permitted")
         if event=='open':
             path,mode,flags=args
+            if (writable and isinstance(path,str) and path == str(journal)
+                    and flags & os.O_CREAT and flags & os.O_EXCL):
+                return
             if flags & (os.O_WRONLY|os.O_RDWR|os.O_CREAT|os.O_TRUNC|os.O_APPEND):
                 raise PermissionError('Unexpected write during rendering')
             if isinstance(path,(str,bytes)):
@@ -1120,16 +1271,43 @@ def render(config):
                 if p.name.lower().startswith('.env') or p.suffix.lower() in ('.csv','.sqlite','.sqlite3','.db','.parquet','.pkl','.joblib','.pem','.key'):
                     raise PermissionError('Archive, data or key file blocked')
     sys.addaudithook(guard)
+    try:
+        from app.research_o9_h import cycle
+        scan,compact,evidence=native(config)
+        writable=True
+        try:
+            report=cycle(config,evidence,journal,fixture_mode=True)
+        finally:
+            writable=False
+        return render_snapshot(config, scan, compact, evidence, report)
+    finally:
+        active=False
+
+
+def render_snapshot(config, scan, compact, evidence, report):
     from app.research_unified_dashboard_html import build_unified_html
     base=build_unified_html(fixture_mode=True)
-    scan,compact,evidence=native(config)
     original=desk(base,config,scan)
     print("V4 reference SHA256:",hashlib.sha256(original.encode()).hexdigest())
+    panel=cycle_panel(report,evidence)
+    if "--check" in sys.argv:
+        check_cycle_rejections(report,evidence)
+    compact=compact.replace("No model predictions or orders","No model predictions or external orders")
+    compact=compact.replace('class="mint sizing">','class="mint sizing">Close estimate · ')
+    compact+=panel
     args,health=health_panel()
     monitoring,notice=monitoring_demo()
     health+=notice
-    base=build_unified_html(fixture_mode=True,governance_inputs=args,monitoring_inputs=monitoring,desk_sample=evidence,ai_case="BRIER_DEMO_V1",desk_economics=json.loads(ECONOMIC_DEMO),paper_gateway_response=json.loads(EMPTY_RECOVERY),include_portfolio_risk=True)
+    base=build_unified_html(fixture_mode=True,governance_inputs=args,monitoring_inputs=monitoring,desk_sample=evidence,ai_case="BRIER_DEMO_V1",desk_economics=json.loads(ECONOMIC_DEMO),paper_gateway_response=report["gateway_before_sell_assessment"],include_portfolio_risk=True)
     html=desk(base,config["option_b"],compact,health)
+    html=html.replace("</style>",CYCLE_CSS+"</style>",1)
+    for title in ("Paper Simulation","Portfolio Risk"):
+        marker="<h2>"+title+"</h2>"
+        html=html.replace(marker,marker+"<p>Journal amounts before the $0.12 sell assessment.</p>",1)
+    check(html.count('id="o9-cycle"')==1 and "Close estimate" in html
+          and "empty synthetic account" not in html and "$7,064.07" in html
+          and "Six fills and cash movements" in html, "Missing O9 cycle")
+    print("O9-I cycle PASS | 6 fills | 10 sessions | net 7064.0748")
     html=html.replace("Research calendar","Option B v1 conditional calendar",1)
     html=html.replace("October dates appear in amber.","Indicator initialization only. Holdout and independence rules apply.")
     html=html.replace("Read-only snapshot from "+CAL,"Option B v1 plan with original synthetic examples from "+CAL)
@@ -1299,7 +1477,7 @@ def render(config):
         check(
             len(fp)==64
             and fp in part
-            and "$7,000.00" in part,
+            and "$7,064.19" in part,
             "Missing "+title
         )
 
@@ -1307,7 +1485,7 @@ def render(config):
 
         for field in ("cash","broker"):
 
-            bad=json.loads(EMPTY_RECOVERY)
+            bad=deepcopy(report["gateway_before_sell_assessment"])
 
             if field=="cash":
                 bad["result"]["snapshot"]["ledger"]["cash"]="7001"
@@ -1408,7 +1586,6 @@ def render(config):
             continue
         raise ValueError('Failed to reject '+key)
     print('Offline rendering and rejection checks passed')
-    active=False
     return base,html
 
 if __name__=='__main__':
