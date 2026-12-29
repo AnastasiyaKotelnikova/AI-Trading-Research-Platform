@@ -1125,6 +1125,84 @@ def option_b_economics(raw):
     <p>Fixed offline fixture. The unified dashboard retains its separate original example.</p></details></div></details>"""
 
 
+def compact_candidates(scan, excluded, config):
+    import re
+    histories, day, _ = sample(config)
+    policy = config["desk_policy"][0]
+    stop, target = (D(str(policy[k])) / 100 for k in ("stop_pct", "target_pct"))
+    check(stop > 0 and target > 0 and day in scan, "Missing price context")
+    labels = ("Symbol", "Close", "20 sessions", "Volume", "RVOL", "Stop", "Target", "Shares", "Risk USD")
+    seen = set()
+
+    def graph(rows):
+        values = [float(r["adjusted_close"]) for r in rows]
+        low, high = min(values), max(values)
+        def y(v):
+            return 16 + 96 * (high-v)/(high-low) if high > low else 64
+        points = " ".join(f"{12+i*8},{y(v):.2f}" for i,v in enumerate(values))
+        guides = "".join(f'<path d="M12 {h}H404" stroke="#32465a"/><text x="414" y="{h+4}" fill="#becddd">${v:.2f}</text>'
+                         for h,v in ((16,high),(64,(high+low)/2),(112,low)))
+        dates = escape(rows[0]["session"])+" – "+escape(rows[-1]["session"])
+        return (f'<div class="qchart"><small>50 synthetic closes · {dates}</small>'
+                f'<svg viewBox="0 0 482 128" role="img" aria-label="Range ${low:.2f} to ${high:.2f}">'
+                f'{guides}<polyline points="{points}" stroke="#82e6cf" stroke-width="2.5" fill="none"/>'
+                f'<circle cx="404" cy="{y(values[-1]):.2f}" r="4" fill="#82e6cf"/></svg></div>')
+
+    def group(source, passed):
+        columns = labels if passed else labels[:5]+("Excluded because",)
+        kind = "pass" if passed else "skip"
+        header = '<div class="qgrid qhead '+kind+'" aria-hidden="true">'+''.join(
+            '<span>'+k+'</span>' for k in columns)+'<span></span></div>'
+        def row(match):
+            summary = match[1]
+            def grab(pattern):
+                found = re.findall(pattern, summary)
+                check(len(found)==1, "Unexpected candidate field")
+                return found[0]
+            symbol = grab(r'<b>([A-Z]+)</b>')
+            check(symbol in histories and symbol not in seen, "Unexpected symbol")
+            seen.add(symbol)
+            rows = histories[symbol]
+            ref = D(str(rows[-1]["raw_close"]))
+            vol = rows[-1]["volume"]
+            mean = sum(r["volume"] for r in rows[-21:-1])/20
+            check(len(rows)==50 and mean>0 and f'${ref:.2f}' in summary,"Candidate source mismatch")
+            momentum = grab(r'20 sessions</small>([+0-9.%-]+)</span>')
+            worst = grab(r'Worst daily loss</small>([^<]+)</span>')
+            color = "amber" if momentum.startswith("-") else "mint"
+            rank = grab(r'class="num">([^<]+)</span>')
+            compact_vol = f"{vol//1000}K" if vol%1000==0 else f"{vol:,}"
+            cells = [f'<em>{rank}</em>{symbol}',f'${ref:.2f}',f'<b class="{color}">{momentum}</b>',
+                     compact_vol,f'{vol/mean:.2f}×']
+            if passed:
+                shares, cash, risk = grab(r'Close estimate · ([0-9]+) shares &middot; ([$0-9.,]+) reserved &middot; ([$0-9.,]+) stop risk')
+                sl, tp = ref*(1-stop), ref*(1+target)
+                cells.extend([f'${sl:.2f}',f'${tp:.2f}',shares,risk])
+                sizing = (f'<p class="mint">{shares} shares · {cash} reserved · {risk} stop risk</p>'
+                          f'<p>Stop ${sl:.4f} · Target ${tp:.4f} · Reward / risk {target/stop:.1f}× before costs</p>')
+            else:
+                reason = grab(r'Excluded · ([^<]+?) &middot; No allocation')
+                cells.append('<span class="amber">'+reason+'</span>')
+                sizing = '<p class="amber">Excluded · No allocation</p>'
+            cells_html = ''.join(f'<span><small>{key}</small>{val}</span>' for key,val in zip(columns,cells,strict=True))
+            return (f'<details class="qrow"><summary class="qgrid {kind}">{cells_html}<span class="qplus" aria-hidden="true"></span></summary>'
+                    f'<div class="explain"><div class="qextra">{graph(rows)}<div>{sizing}'
+                    f'<p>Volume {vol:,} · Prior 20-session mean {mean:,.0f}<br>Worst daily loss · {worst}</p></div></div>')
+        result, count = re.subn(r'<details class="stock"><summary>(.*?)</summary>\s*<div class="explain">',row,source,flags=re.S)
+        check(count==3, "Unexpected candidate count")
+        return result.replace('<details class="qrow">',header+'<details class="qrow">',1)
+
+    scan = group(scan, True)
+    excluded = group(excluded, False)
+    check(seen==set(histories), "Missing candidate")
+    scan = scan.replace('Candidate review','Candidates',1).replace(
+        'Open a row to see which rules it passed. Each chart uses its own price scale.',
+        f'Close-based estimates · Reward / risk {target/stop:.1f}× before costs. Open a row for the chart and rules.')
+    scan = scan.replace('<small>Worst daily loss shows','<small class="qnote">Worst daily loss shows')
+    scan += '<p class="desk-note">RVOL uses the previous 20 sessions. Sample volumes are constant. Simulated orders are sized at the next open.</p>'
+    return scan, excluded
+
+
 def tabbed_desk(page, config):
     """Keep the offline CSP. Native radio controls work with no scripts or storage."""
     labels = ("Scanner", "Portfolio", "Performance", "System")
@@ -1139,32 +1217,7 @@ def tabbed_desk(page, config):
     check(pos==sorted(pos) and 'id="desk-tabs"' not in page, "Unexpected Desk order")
     head = page[:pos[0]]
     scan,book,excluded,cycle,health,results,system,foot = [page[i:j] for i,j in zip(pos,pos[1:])]
-    histories,day,_ = sample(config)
-    p = config["desk_policy"][0]
-    stop,target = (D(str(p[k]))/100 for k in ("stop_pct","target_pct"))
-    check(day in scan and stop>0 and target>0,"Missing scan context")
-    for symbol, rows in histories.items():
-        key = '<b>'+escape(symbol)+'</b>'
-        block = scan if key in scan else excluded
-        check(block.count(key)==1 and len(rows)==50,"Unexpected symbol card")
-        offset = block.index(key)
-        end = block.index('</summary>',offset)
-        ref = D(str(rows[-1]["raw_close"]))
-        volume = rows[-1]["volume"]
-        avg = sum(x["volume"] for x in rows[-21:-1])/20
-        check(avg>0 and f'${ref:.2f}' in block[offset:end],"Missing close or volume")
-        info = f'<span class="vol"><small>Volume / RVOL</small>{volume:,} · {volume/avg:.2f}×</span>'
-        idx = block.index('<span class="toggle">',offset,end)
-        block = block[:idx]+info+block[idx:]
-        if key in scan:
-            line = block.index('</summary>',offset)
-            levels = (f'<span class="levels">Close-based illustration · Stop ${ref*(1-stop):.4f}'
-                      f' · Target ${ref*(1+target):.4f} · Reward / risk {target/stop:.1f}× before costs</span>')
-            scan = block[:line]+levels+block[line:]
-        else:
-            excluded = block
-    scan = scan.replace("Candidate review","Candidates",1)
-    scan += '<p class="desk-note">RVOL compares volume with the prior 20 sessions. Fictional volumes are constant. The simulation sizes at the next open.</p>'
+    scan, excluded = compact_candidates(scan, excluded, config)
     book = book.replace("Open a candidate above to compare sizing scenarios.",
                         "Open a candidate in Scanner to compare sizing scenarios. Entry slippage explains the gap between exposure and reserved cash.")
     panels = (scan+excluded,
@@ -1182,28 +1235,43 @@ def tabbed_desk(page, config):
     .d-panel{display:none;min-width:0}
     .d-flags{display:flex;flex-wrap:wrap;gap:6px 18px;color:#ffcf96;font:600 12px/1.6 system-ui}
     .d-flags span:first-child{color:#95e6d8}
-    #desk-tabs .stock summary{grid-template-columns:28px .8fr 1.1fr .8fr 1fr 1.1fr 1.6fr 18px;gap:9px}
-    #desk-tabs .stock .levels{grid-column:1/-1;font-size:13px;font-weight:400;color:#bbcae0}
-    #desk-tabs .stock .vol{font-size:14px}
-    #desk-tabs .stock[open]{border-color:#4b9f98}
+    #desk-tabs .qgrid{display:grid;grid-template-columns:1.4fr 1fr 1.25fr 1fr .85fr 1fr 1fr .85fr 1fr 18px;
+      gap:8px;align-items:center;text-align:right;padding:0 12px;font-variant-numeric:tabular-nums}
+    #desk-tabs .qgrid.skip{grid-template-columns:1.4fr 1fr 1.25fr 1fr .85fr 3.85fr 18px}
+    #desk-tabs .qgrid>span:first-child{text-align:left}
+    #desk-tabs .qhead{color:#a4bad0;font-size:12px;border-bottom:1px solid #405066;margin-top:14px;min-height:36px}
+    #desk-tabs .qrow{margin:0;padding:0;border:none;border-bottom:1px solid #293b50;border-radius:0;background:transparent}
+    #desk-tabs .qrow>summary{list-style:none;min-height:56px;cursor:pointer;color:#e5edf8;font-size:14px}
+    #desk-tabs .qrow>summary::-webkit-details-marker{display:none}
+    #desk-tabs .qrow>summary:hover,#desk-tabs .qrow[open]>summary{background:#1b3043}
+    #desk-tabs .qrow[open]{background:#122131}
+    .qrow em{display:inline-block;width:30px;color:#99aec4;font:12px monospace}
+    .qrow summary>span:first-child{font-size:16px;letter-spacing:.5px}
+    .qplus:after{content:'+';font-size:19px;color:#8fe2d2}
+    .qrow[open] .qplus:after{content:'−'}
+    .qgrid small{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+    .qextra{display:grid;grid-template-columns:1.05fr 1fr;gap:22px;align-items:center;margin:8px 0 14px;font-size:14px}
+    .qchart svg{display:block;width:100%;font:13px system-ui}
+    .qnote{display:block;margin-top:14px}
     #desk-tabs .desk-note{font-size:13px;margin:12px 3px}
-    #desk-tabs .stock summary{cursor:pointer}
-    #desk-tabs .stock summary span{min-width:0}
     #desk-tabs h1{font-size:clamp(25px,3vw,34px)}
     #desk-tabs .scanbox{margin-top:14px}
-    @media(max-width:960px){
-      #desk-tabs .stock summary{grid-template-columns:repeat(3,minmax(0,1fr));padding:12px;font-size:14px}
-      #desk-tabs .stock .num{display:none}
-      #desk-tabs .stock .toggle{grid-column:3;grid-row:1;text-align:right}
-      #desk-tabs .stock .vol{grid-column:1/-1}
-      #desk-tabs .stock .vol small{display:inline;margin-right:8px}
+    @media(max-width:940px){
+      #desk-tabs .qhead{display:none}
+      #desk-tabs .qrow>summary.qgrid{grid-template-columns:repeat(3,minmax(0,1fr));text-align:left;
+        position:relative;padding:13px 22px 13px 8px;gap:9px}
+      .qgrid small{display:block;position:static;clip-path:none;width:auto;height:auto;font-size:11px;font-weight:400}
+      .qplus{position:absolute;top:16px;right:4px}
+      .qrow em{display:none}
+      #desk-tabs .qrow .skip>span:nth-child(6){grid-column:1/-1}
+      .qextra{grid-template-columns:1fr;gap:8px}
       #desk-tabs .scanbox{padding:12px}
       .d-nav label{font-size:13px}
     }
     @media(max-width:520px){.d-nav{grid-template-columns:1fr 1fr}
-      #desk-tabs .stock summary small{font-size:11px}
       #desk-tabs .tests{grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr))}
-      #desk-tabs .stock summary .sizing{font-size:13px}}
+      #desk-tabs .qrow .explain{padding:8px}
+      #desk-tabs .qrow>summary.qgrid{font-size:13px}}
     @media print{#desk-tabs .d-panel{display:block!important}.d-nav{display:none}}
     """
     controls, nav, content = [], [], []
@@ -1214,7 +1282,7 @@ def tabbed_desk(page, config):
         content.append(f'<div class="d-panel" id="{id_}-page" role="region" aria-labelledby="{id_}-label">{body}</div>')
         css += f'#{id_}:checked ~ #{id_}-page{{display:block}}'
         css += f'#{id_}:checked ~ .d-nav label[for="{id_}"]{{color:#09232a;background:#85e3ce}}'
-        css += f'#{id_}:focus ~ .d-nav label[for="{id_}"]{{outline:3px solid #ffcf96;outline-offset:2px}}'
+        css += f'#{id_}:focus-visible ~ .d-nav label[for="{id_}"]{{outline:3px solid #ffcf96;outline-offset:2px}}'
     html = (head.replace('</style>',css+'</style>',1)+
             '<div id="desk-tabs" role="group" aria-label="Research views">'+''.join(controls)+
             '<div class="d-nav">'+''.join(nav)+'</div>'+
@@ -1222,12 +1290,12 @@ def tabbed_desk(page, config):
             '<span>Observation off · Launch blocked</span><span>Option B · Synthetic FAIL</span>'
             '<span>Monitoring · Critical test alert</span></div>'+''.join(content)+'</div>'+foot+page[pos[-1]:])
     check("default-src 'none'" in html and '<script' not in html.lower() and
-          html.count('class="stock"')==6 and html.count('class="levels"')==3 and
-          html.count('class="vol"')==6 and html.count('class="d-panel"')==4 and
+          html.count('class="qrow"')==6 and html.count('class="qgrid pass"')==3 and
+          html.count('class="qchart"')==6 and html.count('class="d-panel"')==4 and
           html.count('id="o7-dated-history"')==html.count('id="o9-recovery"')==1 and
           'Trading locked' in head and 'Launch Readiness' in system and 'FAIL' in results,
           'Desk navigation validation failed')
-    print('Desk navigation PASS | 4 views | 6 symbols | 3 sizing examples')
+    print('Compact Desk PASS | 4 views | 6 symbols | 3 sizing examples')
     return html
 
 
