@@ -1077,6 +1077,17 @@ def main():
                 'Dashboard source changed '+path
             )
     print('Repository',current[:7],'| App base',APP_PIN[:7],'| Dashboard blobs',','.join(x[:7] for x in DESK_PINS.values()),'| Option B v1 | Fixture base',HEAD[:7],'| Local app edits excluded')
+    if '--clock' in sys.argv:
+        module = Path('app/research_windows_clock_v1.py').read_bytes().replace(b'\r\n',b'\n')
+        check(hashlib.sha256(module).hexdigest()=='eab511a1a5ae03901dc03b222c2d4f1410d2e1fba24675a02bf48301a7fd8a14','Local diagnostic changed')
+        detail = subprocess.check_output(
+            [sys.executable,'-I','-B','-X','utf8','-','--panel'],
+            input=module,timeout=45).decode('utf-8').replace('\r\n','\n').strip()
+        target = '<details id="launch-readiness"'
+        check(detail.startswith('<details id="windows-clock">') and detail.endswith('</details>')
+              and 'Operations BLOCKED' in detail and html.count(target)==1,'Clock display mismatch')
+        html = html.replace(target,detail+target,1)
+        print('Windows Time diagnostic only | Level 1 UNQUALIFIED | Operations BLOCKED')
     if '--check' in sys.argv:
         print('Snapshot SHA256:',hashlib.sha256(html.encode('utf-8')).hexdigest())
         return
