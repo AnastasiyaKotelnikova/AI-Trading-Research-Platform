@@ -5628,3 +5628,28 @@ See [Scanner Desk acceptance](SCANNER_DESK.md).
 
 The supplemental receipt binds a separate SPY response to the original capture. The reconciliation selects 2024 ex-dates in memory. The fixture store remains isolated.
 V1 remains quarantined. Observation is off. See [pilot record](O7_A_NATIVE_PILOT_2024.md).
+
+
+## O7-A Limited Pilot Sensitivity Closure
+
+Recorded: 2026-12-29
+
+Limited offline sensitivity diagnostic completed.
+
+Detailed results:
+docs/O7_A_NATIVE_PILOT_2024.md
+docs/O7_A_CONSOLIDATED_CLOSURE.md
+
+- Indicator analysis: COMPLETE.
+- Mathematical signal and score analysis: COMPLETE.
+- Limited candidate comparison: COMPLETE.
+- Quarantine component consistency: PASS.
+- Top 5 stability: NOT ASSESSABLE.
+- Historical availability: UNVERIFIED.
+- Verified operational eligibility: 0.
+- Operational authorization: NO.
+- Observation clock: NOT STARTED.
+- Budget: USD 0.
+
+No new functional quarantine acceptance is claimed.
+No existing configuration or authorization is changed.
