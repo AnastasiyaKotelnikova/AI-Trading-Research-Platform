@@ -438,7 +438,7 @@ def capital(config,selected,cards=None):
     last=rows[-1]
     return f'''<section class="scanbox"><div class="line"><h2>Portfolio scenarios</h2><b class="k">Synthetic · {money(total)} starting cash</b></div>
     <div class="tests">{card('Exposure',money(base['portfolio_exposure']),f"{base['portfolio_exposure']/total:.1%} of capital")}{card('Cash remaining',money(base['remaining_cash']),'10% minimum')}{card('Estimated stop risk',risk(base['portfolio_stop_risk']),'Portfolio limit '+money(budget))}</div>
-    <p>Open a position to compare share counts under higher costs or a shared sector.</p>{body}
+    {capital_meters(base,total,budget) if cards is not None else ""}<p>Open a position to compare share counts under higher costs or a shared sector.</p>{body}
     <p class="amber">If all three share one sector, {last['symbol']} falls from {last['shares']} to {same['decisions'][-1]['shares']} shares. The first two consume most of the {money(total*weight('max_sector_weight'))} sector allowance.</p>
     <details><summary>Assumptions and limits</summary><p>Empty simulated portfolio. The first two symbols share a fictional sector. The third starts in another. Each scenario starts over. Reference prices are synthetic closes for sizing only. No fills are assumed.</p>
     <p>Slippage is applied on both sides. The provisional sell assessment includes an extra cent per share as a conservative rounding allowance. Risk displays round up to cents. Totals use unrounded values, so displayed rows may differ by a cent. Cash reservations include entry slippage. Gaps can cause larger losses. This is a sizing illustration with no order submission or performance claim.</p></details></section>'''
@@ -854,6 +854,73 @@ CYCLE_PINS = {
 DESK_PINS.update(CYCLE_PINS)
 
 
+def desk_curve(name, dates, lines, money=False):
+    """Render all points even when scripting is unavailable."""
+    check(len(dates)==(11 if money else 121) and len(set(dates))==len(dates)
+          and all(len(vals)==len(dates) for _,_,vals in lines), "Curve length mismatch")
+    data=[float(x) for _,_,vals in lines for x in vals]
+    lo,hi=min(data),max(data)
+    pad=max((hi-lo)*.08,.001)
+    lo-=pad
+    hi+=pad
+    def x(i): return 16+674*i/(len(dates)-1)
+    def y(v): return 12+184*(hi-float(v))/(hi-lo)
+    def display(v): return f"${v:,.2f}" if money else f"{v:.2f}%"
+    grid="".join(f'<path d="M16 {12+46*i}H690" stroke="#334860"/>'
+                 f'<text x="702" y="{17+46*i}">{display(hi-(hi-lo)*i/4)}</text>' for i in range(5))
+    if not money:
+        grid+=f'<path d="M16 {y(0):.2f}H690" stroke="#8795a9" stroke-dasharray="3 5"/>'
+    for i in (0,2,5,8,10) if money else (0,30,60,90,120):
+        label = "Start" if i==0 else dates[i][5:]
+        align = "start" if not i else "end" if i==len(dates)-1 else "middle"
+        grid+=f'<text x="{x(i):.2f}" y="221" text-anchor="{align}">{escape(label)}</text>'
+    legend,paths,values=[],[],[]
+    for label,color,vals in lines:
+        pts=[f"{x(i):.2f},{y(v):.2f}" for i,v in enumerate(vals)]
+        dash=' stroke-dasharray="6 5"' if label=="Cash" else ""
+        paths.append(f'<polyline stroke="{color}"{dash} stroke-width="2.7" fill="none" points="{" ".join(pts)}"/>')
+        if money:
+            paths.extend(f'<circle r="4" fill="{color}" cx="{x(i):.2f}" cy="{y(v):.2f}"><title>{escape(dates[i])} · {display(v)}</title></circle>' for i,v in enumerate(vals))
+        legend.append(f'<div><span style="color:{color}">{escape(label)}</span><b>{display(vals[-1])}</b></div>')
+        values.append([display(v) for v in vals])
+    rows=escape(json.dumps([dates,values],separators=(",",":")),quote=True)
+    return (f'<div class="deskcurve" data-readings="{rows}"><div class="line"><h3>{escape(name)}</h3>'
+            f'<small>{len(dates)-1} synthetic sessions · <time>{escape(dates[-1])}</time></small></div>'
+            f'<div class="readings">{"".join(legend)}</div>'
+            f'<svg viewBox="0 0 800 232" role="img" aria-label="{escape(name)} by synthetic session">'
+            f'{grid}{"".join(paths)}<line x1="690" x2="690" y1="8" y2="201" stroke="#dbeafe" stroke-dasharray="3 4"/></svg>'
+            f'<input hidden type="range" min="0" max="{len(dates)-1}" value="{len(dates)-1}" aria-label="{escape(name)} session"></div>')
+
+
+def desk_comparison(r,p):
+    series=[]
+    for k,name,color in (("MOMENTUM","Momentum","#84ebcf"),("SPY","SPY","#80baff"),
+                         ("QQQ","QQQ","#c8a3ff"),("CASH","Cash","#c2cbd9")):
+        curve=[0.]
+        factor=1.
+        for v in p["daily_returns"][k]:
+            factor*=1+v
+            curve.append(100*(factor-1))
+        check(abs(curve[-1]-p["portfolios"][k]["net_return_pct"])<1e-7,"Return series disagreement")
+        series.append((name,color,curve))
+    chart=desk_curve("Cumulative net return",["Start"]+r["execution_sessions"],series)
+    trades=p["numerical_assessment"]["existing_threshold_assessment"]["checks"]["trade_count"]
+    gaps=p["benchmarks"]
+    return chart + (f'<div class="pfmetrics"><div>Momentum minus SPY<strong>{gaps["SPY"]["momentum_excess_return_pp"]:+.3f} pp</strong></div>'
+                    f'<div>Momentum minus QQQ<strong>{gaps["QQQ"]["momentum_excess_return_pp"]:+.3f} pp</strong></div>'
+                    f'<div>Completed trades<strong>{trades["value"]} / {trades["threshold"]} minimum</strong></div></div>')
+
+
+def capital_meters(base,total,budget):
+    def meter(label,used,cap):
+        ratio=used/cap*100
+        check(0<=ratio<=100,"Display limit exceeded")
+        return (f'<div>{label} · {ratio:.1f}%<div class="meter"><span style="width:{ratio:.3f}%"></span></div>'
+                f'<small>${used:,.2f} of ${cap:,.2f}</small></div>')
+    return ('<div class="pfmetrics">'+meter("Capital reserved",total-base["remaining_cash"],total)
+            +meter("Stop risk budget",base["portfolio_stop_risk"],budget)+'</div>')
+
+
 def cycle_panel(report, evidence):
     from app.research_o9_g import digest
     from app.research_o9_h import _net
@@ -913,20 +980,23 @@ def cycle_panel(report, evidence):
     metrics = [("Starting cash", usd(state["ledger"]["initial_cash"])),
                ("Final cash", usd(net["cash"])), ("Net realized P&L", usd(net["realized_pnl"])),
                ("Unrealized P&L", usd(net["unrealized_pnl"])), ("Open positions", net["open_positions"])]
-    cards = "".join(f"<div><small>{k}</small><strong>{v}</strong></div>" for k,v in metrics)
+    initial=D(state["ledger"]["initial_cash"])
+    ret=(D(net["equity"])/initial-1)*100
+    metrics.insert(3,("Net return",f"{ret:+.2f}%"))
+    def tone(v):
+        return "loss" if v<0 else "gain" if v>0 else "flat"
+    cards = "".join(f'<div><small>{k}</small><strong class="{tone(ret) if k in ("Net realized P&L","Net return") else "flat"}">{v}</strong></div>' for k,v in metrics)
+    for sell in trades[3:]:
+        amount = usd(sell["net_realized"])
+        summary=summary.replace("<td>"+amount+"</td>",f'<td class="{tone(D(sell["net_realized"]))}">{amount}</td>',1)
     canceled = orders["GSIMC"]
     check(canceled["status"] == "CANCELED" and canceled["remaining_quantity"] == 18,
           "Cancellation mismatch")
     values = [D(state["ledger"]["initial_cash"])] + [D(x["equity"]) for x in daily]
     lo, hi = min(values), max(values)
-    coords = [(i*60, 55-48*float((v-lo)/(hi-lo))) for i,v in enumerate(values)]
-    points = " ".join(f"{x},{y:.2f}" for x,y in coords)
-    dots = "".join(f'<circle cx="{x}" cy="{y:.2f}" r="3"><title>Day {i} · {usd(values[i])}</title></circle>'
-                   for i,(x,y) in enumerate(coords))
-    chart = f'''<div class="line"><small>Net equity · Start to day 10</small><small>Peak {usd(hi)} · Low {usd(lo)}</small></div>
-    <svg viewBox="-6 0 612 62" role="img" aria-label="Net equity peaks on day one and ends above starting cash" width="100%">
-    <path d="M0 55H600" stroke="#475971" stroke-dasharray="3 4"/>
-    <polyline points="{points}" fill="none" stroke="#77e4cd" stroke-width="2"/><g fill="#77e4cd">{dots}</g></svg>'''
+    chart=desk_curve("Net equity",["Start"]+[d["session"] for d in daily],
+                     [("Equity","#81e7d2",values)],money=True)
+    chart+=f"<small>Peak {usd(hi)} · Low {usd(lo)} · Session closes and starting cash</small>"
     return f"""<section id="o9-cycle" class="scanbox">
     <div class="line"><h2>Simulated trades</h2><b class="k">Synthetic · Reconciled · Trading locked</b></div>
     <p>{daily[0]['session']} to {daily[-1]['session']} · Next-open sizing · 10 sessions</p>
@@ -1113,7 +1183,7 @@ def option_b_economics(raw):
     <div class="ob-content"><p>Jan 14 &ndash; Jul 8, 2027 &middot; 120 simulated sessions &middot; 10 bps per side</p>
     <p class="ob-reason"><strong>Failed checks</strong> &nbsp; {escape(" / ".join(failed))}</p>
     <p>Invented prices and security histories. Operational evaluation remains blocked. Observation has not started.</p>
-    <h3>Portfolio comparison</h3>
+    {desk_comparison(r,p)}<h3>Portfolio comparison</h3>
     {table(["Portfolio","Net return","Max drawdown","Total costs","Momentum minus peer"],benchmarks)}
     <p>Random benchmark across 20 seeds &middot; median {pct(ensemble["median_net_return_pct"])} &middot; range {pct(ensemble["minimum_net_return_pct"])} to {pct(ensemble["maximum_net_return_pct"])}. Differences use percentage points (pp).</p>
     <details><summary>Economic checks</summary>{table(["Rule","Measure","Observed","Required","Status"],rules)}</details>
@@ -1304,6 +1374,7 @@ def filter_desk(html, config):
     from base64 import b64encode
     import re
     logic = '(() => {\n  "use strict";\n  const root = document.getElementById("view-scanner-page");\n  const by = key => document.getElementById("filter-" + key);\n  const fields = ["query","low","high","volume","rvol","momentum","sort"].map(by);\n  const rows = Array.from(root.querySelectorAll("details.qrow"));\n  const groups = ["pass","skip"].map(kind => rows.filter(r => r.dataset.group === kind));\n  const excluded = groups[1][0].parentElement;\n  const title = excluded.querySelector("summary");\n  const original = title.textContent;\n  let prior = null;\n  function update() {\n    const term = by("query").value.trim().toUpperCase();\n    const limits = fields.slice(1,6).map(f => f.value === "" ? null : f.valueAsNumber);\n    const [lo,hi,volume,rvol,momentum] = limits;\n    const invalid = fields.slice(1,6).some(f => !f.validity.valid) ||\n                    (lo !== null && hi !== null && lo > hi);\n    const active = Boolean(term) || limits.some(x => x !== null) || invalid;\n    const [key,dir] = by("sort").value.split(":");\n    const matches = row => {\n      const d = row.dataset;\n      return !invalid && d.symbol.includes(term) &&\n             (lo === null || +d.price >= lo) && (hi === null || +d.price <= hi) &&\n             (volume === null || +d.volume >= volume) && (rvol === null || +d.rvol >= rvol) &&\n             (momentum === null || +d.momentum >= momentum);\n    };\n    const counts = groups.map(group => {\n      const sorted = group.slice().sort((a,b) => {\n        const x = a.dataset[key], y = b.dataset[key];\n        const diff = key === "symbol" ? x.localeCompare(y) : Number(x)-Number(y);\n        return diff * Number(dir);\n      });\n      const parent = group[0].parentElement;\n      const marker = parent.querySelector(".qhead");\n      let last = marker, count = 0;\n      for (const row of sorted) {\n        row.hidden = !matches(row);\n        if (!row.hidden) count++;\n        if (last.nextElementSibling !== row) parent.insertBefore(row,last.nextSibling);\n        last = row;\n      }\n      marker.hidden = count === 0;\n      return count;\n    });\n    if (active && prior === null) prior = excluded.open;\n    if (active && counts[1] && (term || !counts[0])) excluded.open = true;\n    if (!active && prior !== null) { excluded.open = prior; prior = null; }\n    title.textContent = active ? counts[1]+" of "+groups[1].length+" excluded symbols match" : original;\n    by("status").textContent = invalid ? "Check your values. Minimum price must not exceed maximum." :\n      counts[0]+" of "+groups[0].length+" candidates shown · "+counts[1]+" of "+groups[1].length+" excluded match";\n    by("status").classList.toggle("amber",invalid);\n    by("empty").hidden = counts[0] > 0 || invalid;\n    by("empty").textContent = counts[1] ? "Only excluded symbols match. See their failed rules below." :\n      "No symbols match. Try a wider range or reset the filters.";\n  }\n  fields.forEach(f => f.addEventListener(f.tagName === "SELECT" ? "change" : "input",update));\n  by("reset").addEventListener("click",() => {\n    fields.forEach(f => f.value = f.tagName === "SELECT" ? "rank:1" : "");\n    update();\n    by("query").focus();\n  });\n  update();\n  by("bar").hidden = false;\n})();\n(() => {\n  "use strict";\n  const usd = x => x == null ? "—" : "$" + x.toFixed(2);\n  const fmt = n => n.toLocaleString("en-US");\n  const svgNode = (tag, attrs, text) => {\n    const node = document.createElementNS("http://www.w3.org/2000/svg",tag);\n    for (const [k,v] of Object.entries(attrs)) node.setAttribute(k,v);\n    if (text !== undefined) node.textContent=text;\n    return node;\n  };\n  function mount(chart) {\n    const source=JSON.parse(chart.dataset.series);\n    const name=chart.closest(".qrow").dataset.symbol;\n    const series=source.map(([date,price,volume],i) => {\n      const mean=n => i+1<n ? null : source.slice(i+1-n,i+1).reduce((sum,d)=>sum+d[1],0)/n;\n      return {date,price,volume,fast:mean(20),slow:mean(50)};\n    });\n    const box=document.createElement("div");\n    box.className="plot";\n    function add(tag,cls,text,parent=box) {\n      const el=document.createElement(tag);\n      el.className=cls;\n      if(text) el.textContent=text;\n      parent.append(el);\n      return el;\n    }\n    const top=add("div","plotbar");\n    add("b","",name+" · Synthetic closes",top);\n    const period=add("div","period",null,top);\n    const buttons=[10,20,50].map(n=>{\n      const btn=add("button","",n+" sessions",period);\n      btn.type="button";\n      btn.addEventListener("click",()=>draw(n));\n      return btn;\n    });\n    const legend=add("div","plotlegend");\n    const readouts=["Session","Close","Volume","SMA 20","SMA 50"].map(title=>{\n      const cell=add("span","",null,legend);\n      add("small","",title,cell);\n      return add("b","",null,cell);\n    });\n    const svg=svgNode("svg",{viewBox:"0 0 640 252",role:"img"});\n    box.append(svg);\n    const cursor=add("input","scrub");\n    cursor.type="range"; cursor.step="1";\n    cursor.setAttribute("aria-label",name+" session");\n    add("small","hint","Move across the plot or use the slider. Volume uses a separate scale. SMA 50 has one point in this sample.");\n    let shown, select;\n    function draw(n) {\n      shown=series.slice(-n);\n      buttons.forEach((b,i)=>b.setAttribute("aria-pressed",String([10,20,50][i]===n)));\n      const values=shown.flatMap(d=>[d.price,d.fast,d.slow]).filter(x=>x!==null);\n      const min=Math.min(...values),max=Math.max(...values);\n      const pad=Math.max((max-min)*0.06,0.005), low=min-pad, high=max+pad;\n      const peak=Math.max(1,...shown.map(d=>d.volume));\n      const x=i=>18+534*i/(n-1), y=v=>16+144*(high-v)/(high-low);\n      svg.replaceChildren();\n      svg.setAttribute("aria-label",name+" · "+n+" sessions · "+shown[0].date+" to "+shown[n-1].date);\n      function put(tag,attrs,text) {\n        const el=svgNode(tag,attrs,text);\n        svg.append(el);\n        return el;\n      }\n      const label=(x,y,text,align="start")=>put("text",{x,y,fill:"#bfd0e2","text-anchor":align},text);\n      for(let i=0;i<5;i++) {\n        const row=16+i*36;\n        put("line",{x1:18,x2:552,y1:row,y2:row,stroke:"#32465a"});\n        label(562,row+5,usd(high-i*(high-low)/4));\n      }\n      shown.forEach((d,i)=>{\n        const w=Math.min(19,360/n),h=38*d.volume/peak;\n        put("rect",{x:x(i)-w/2,y:219-h,width:w,height:h,rx:2,fill:"#416382"});\n      });\n      label(562,200,fmt(peak));\n      for(const i of [0,Math.floor((n-1)/2),n-1]) label(x(i),243,shown[i].date.slice(5),i===0?"start":i===n-1?"end":"middle");\n      for(const [key,color] of [["fast","#ffca79"],["slow","#c2a7ff"],["price","#81e7d2"]]) {\n        const pts=shown.flatMap((d,i)=>d[key]===null?[]:[[x(i),y(d[key])]]);\n        if(pts.length===1) put("circle",{cx:pts[0][0],cy:pts[0][1],r:5,fill:color});\n        else if(pts.length>1) put("polyline",{points:pts.map(p=>p.join(",")).join(" "),fill:"none",stroke:color,"stroke-width":key==="price"?3:2,"stroke-linejoin":"round"});\n      }\n      const line=put("line",{y1:8,y2:219,stroke:"#a7bfd4","stroke-dasharray":"4 4"});\n      const dot=put("circle",{r:5,fill:"#81e7d2",stroke:"#102030","stroke-width":2});\n      cursor.min="0"; cursor.max=String(n-1);\n      select=i=>{\n        const d=shown[i];\n        cursor.value=String(i);\n        const text=[d.date,usd(d.price),fmt(d.volume),usd(d.fast),usd(d.slow)];\n        text.forEach((v,j)=>readouts[j].textContent=v);\n        cursor.setAttribute("aria-valuetext",d.date+", close "+text[1]+", volume "+text[2]+", SMA 20 "+text[3]+", SMA 50 "+text[4]);\n        line.setAttribute("x1",x(i));line.setAttribute("x2",x(i));\n        dot.setAttribute("cx",x(i));dot.setAttribute("cy",y(d.price));\n      };\n      select(n-1);\n    }\n    cursor.addEventListener("input",()=>select(Number(cursor.value)));\n    function point(e) {\n      const rect=svg.getBoundingClientRect();\n      if(!rect.width) return;\n      const f=((e.clientX-rect.left)*640/rect.width-18)/534;\n      select(Math.round(Math.max(0,Math.min(1,f))*(shown.length-1)));\n    }\n    svg.addEventListener("pointermove",point);\n    svg.addEventListener("pointerdown",point);\n    draw(50);\n    chart.replaceChildren(box);\n  }\n  document.querySelectorAll(".qchart[data-series]").forEach(mount);\n})();'
+    logic += '\n(() => {\n  "use strict";\n  document.querySelectorAll(".deskcurve").forEach(box => {\n    const [dates, values]=JSON.parse(box.dataset.readings);\n    const slider=box.querySelector("input");\n    const svg=box.querySelector("svg");\n    const line=svg.querySelector("line");\n    const cells=box.querySelectorAll(".readings b");\n    function show(i) {\n      const x=16+674*i/(dates.length-1);\n      line.setAttribute("x1",x);line.setAttribute("x2",x);\n      box.querySelector("time").textContent=dates[i];\n      cells.forEach((cell,k)=>cell.textContent=values[k][i]);\n      slider.value=String(i);\n      slider.setAttribute("aria-valuetext",[dates[i],...values.map(v=>v[i])].join(", "));\n    }\n    function move(event) {\n      const rect=svg.getBoundingClientRect();\n      if(!rect.width) return;\n      const fraction=((event.clientX-rect.left)*800/rect.width-16)/674;\n      show(Math.round(Math.max(0,Math.min(1,fraction))*(dates.length-1)));\n    }\n    svg.addEventListener("pointermove",move);\n    svg.addEventListener("pointerdown",move);\n    slider.addEventListener("input",()=>show(Number(slider.value)));\n    show(dates.length-1);\n    slider.hidden=false;\n  });\n})();\n'
     bar = """<div id="filter-bar" hidden>
     <div class="filters">
     <label>Symbol<input id="filter-query" type="search" autocomplete="off" placeholder="Find ticker" maxlength="32"></label>
@@ -1347,6 +1418,23 @@ def filter_desk(html, config):
     @media(max-width:600px){.plot{padding:9px}.period{gap:4px}.period button{font-size:12px;padding:8px 6px}
       .plotlegend b{font-size:14px}#desk-tabs .plot svg{font-size:18px}.plot .hint{font-size:12px}}
 
+    .deskcurve{margin:20px 0 14px;padding:16px;border:1px solid #30465d;border-radius:13px;background:#0b1725}
+    .deskcurve h3{margin:0;font-size:17px}
+    .readings,.pfmetrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr));gap:12px;margin:14px 0;font-variant-numeric:tabular-nums}
+    .readings b{display:block;font-size:19px}
+    .readings span,.pfmetrics{font-size:14px}
+    .deskcurve svg{display:block;width:100%;cursor:crosshair;touch-action:pan-y}
+    .deskcurve text{font:14px system-ui;fill:#b9cadf}
+    .deskcurve input{width:85%;margin:4px 0 0 1.5%;accent-color:#86e2ce}
+    .pfmetrics>div{background:#182a3e;border-radius:10px;padding:12px 14px}
+    .pfmetrics strong{color:#ffce98}
+    .meter{height:8px;border-radius:6px;background:#33465b;overflow:hidden;margin:10px 0}
+    .meter span{display:block;height:100%;background:#7fdfcb}
+    .pfmetrics>div:nth-child(2) .meter span{background:#88baff}
+    #o9-cycle .gain{color:#89ead1}
+    #o9-cycle .loss{color:#ff999e}
+    @media(max-width:630px){.deskcurve{padding:10px}.deskcurve text{font-size:18px}
+    .readings{grid-template-columns:repeat(2,1fr)}.readings b{font-size:16px}}
     #view-scanner-page [hidden]{display:none!important}
     #filter-bar{margin:16px 0 6px;font-size:13px}
     .filters{display:grid;grid-template-columns:1.35fr repeat(5,1fr);gap:10px}
