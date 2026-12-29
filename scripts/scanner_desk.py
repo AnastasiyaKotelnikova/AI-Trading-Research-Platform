@@ -1125,6 +1125,112 @@ def option_b_economics(raw):
     <p>Fixed offline fixture. The unified dashboard retains its separate original example.</p></details></div></details>"""
 
 
+def tabbed_desk(page, config):
+    """Keep the offline CSP. Native radio controls work with no scripts or storage."""
+    labels = ("Scanner", "Portfolio", "Performance", "System")
+    start = '<div class="line"><h1>Candidate review</h1>'
+    markers = [start, '<section class="scanbox"><div class="line"><h2>Portfolio scenarios',
+               '<details><summary>3 excluded symbols', '<section id="o9-cycle"',
+               '<section class="box">\n        <h2>AI Health', '<details id="ob-results"',
+               '<details id="windows-clock"' if 'id="windows-clock"' in page else '<details id="launch-readiness"',
+               '<footer>Option B v1 plan', '</body>']
+    check(all(page.count(m)==1 for m in markers), "Desk panel missing or duplicated")
+    pos = [page.index(m) for m in markers]
+    check(pos==sorted(pos) and 'id="desk-tabs"' not in page, "Unexpected Desk order")
+    head = page[:pos[0]]
+    scan,book,excluded,cycle,health,results,system,foot = [page[i:j] for i,j in zip(pos,pos[1:])]
+    histories,day,_ = sample(config)
+    p = config["desk_policy"][0]
+    stop,target = (D(str(p[k]))/100 for k in ("stop_pct","target_pct"))
+    check(day in scan and stop>0 and target>0,"Missing scan context")
+    for symbol, rows in histories.items():
+        key = '<b>'+escape(symbol)+'</b>'
+        block = scan if key in scan else excluded
+        check(block.count(key)==1 and len(rows)==50,"Unexpected symbol card")
+        offset = block.index(key)
+        end = block.index('</summary>',offset)
+        ref = D(str(rows[-1]["raw_close"]))
+        volume = rows[-1]["volume"]
+        avg = sum(x["volume"] for x in rows[-21:-1])/20
+        check(avg>0 and f'${ref:.2f}' in block[offset:end],"Missing close or volume")
+        info = f'<span class="vol"><small>Volume / RVOL</small>{volume:,} · {volume/avg:.2f}×</span>'
+        idx = block.index('<span class="toggle">',offset,end)
+        block = block[:idx]+info+block[idx:]
+        if key in scan:
+            line = block.index('</summary>',offset)
+            levels = (f'<span class="levels">Close-based illustration · Stop ${ref*(1-stop):.4f}'
+                      f' · Target ${ref*(1+target):.4f} · Reward / risk {target/stop:.1f}× before costs</span>')
+            scan = block[:line]+levels+block[line:]
+        else:
+            excluded = block
+    scan = scan.replace("Candidate review","Candidates",1)
+    scan += '<p class="desk-note">RVOL compares volume with the prior 20 sessions. Fictional volumes are constant. The simulation sizes at the next open.</p>'
+    book = book.replace("Open a candidate above to compare sizing scenarios.",
+                        "Open a candidate in Scanner to compare sizing scenarios. Entry slippage explains the gap between exposure and reserved cash.")
+    panels = (scan+excluded,
+              '<h1>Portfolio</h1><p>Close estimates and simulated fills use different prices.</p>'+book+cycle,
+              '<h1>Performance</h1><p>Separate 120-session experiment. The ten-session trade example is in Portfolio.</p>'+results,
+              '<h1>System</h1><p>Diagnostic examples only. Observation has not started.</p>'+health+system)
+    css = """
+    #desk-tabs{min-width:0;overflow-wrap:anywhere}
+    .d-radio{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+    .d-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:5px;
+      background:#111e2e;border:1px solid #2c4057;border-radius:13px;margin:16px 0}
+    .d-nav label{text-align:center;font-weight:650;padding:11px 4px;border-radius:9px;
+      color:#b4c6dd;cursor:pointer;line-height:1.5}
+    .d-nav label:hover{background:#22354a;color:white}
+    .d-panel{display:none;min-width:0}
+    .d-flags{display:flex;flex-wrap:wrap;gap:6px 18px;color:#ffcf96;font:600 12px/1.6 system-ui}
+    .d-flags span:first-child{color:#95e6d8}
+    #desk-tabs .stock summary{grid-template-columns:28px .8fr 1.1fr .8fr 1fr 1.1fr 1.6fr 18px;gap:9px}
+    #desk-tabs .stock .levels{grid-column:1/-1;font-size:13px;font-weight:400;color:#bbcae0}
+    #desk-tabs .stock .vol{font-size:14px}
+    #desk-tabs .stock[open]{border-color:#4b9f98}
+    #desk-tabs .desk-note{font-size:13px;margin:12px 3px}
+    #desk-tabs .stock summary{cursor:pointer}
+    #desk-tabs .stock summary span{min-width:0}
+    #desk-tabs h1{font-size:clamp(25px,3vw,34px)}
+    #desk-tabs .scanbox{margin-top:14px}
+    @media(max-width:960px){
+      #desk-tabs .stock summary{grid-template-columns:repeat(3,minmax(0,1fr));padding:12px;font-size:14px}
+      #desk-tabs .stock .num{display:none}
+      #desk-tabs .stock .toggle{grid-column:3;grid-row:1;text-align:right}
+      #desk-tabs .stock .vol{grid-column:1/-1}
+      #desk-tabs .stock .vol small{display:inline;margin-right:8px}
+      #desk-tabs .scanbox{padding:12px}
+      .d-nav label{font-size:13px}
+    }
+    @media(max-width:520px){.d-nav{grid-template-columns:1fr 1fr}
+      #desk-tabs .stock summary small{font-size:11px}
+      #desk-tabs .tests{grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr))}
+      #desk-tabs .stock summary .sizing{font-size:13px}}
+    @media print{#desk-tabs .d-panel{display:block!important}.d-nav{display:none}}
+    """
+    controls, nav, content = [], [], []
+    for i,(name,body) in enumerate(zip(labels,panels)):
+        id_ = "view-"+name.lower()
+        controls.append(f'<input type="radio" name="desk-view" class="d-radio" id="{id_}" aria-controls="{id_}-page"'+(' checked' if not i else '')+'>')
+        nav.append(f'<label for="{id_}" id="{id_}-label">{name}</label>')
+        content.append(f'<div class="d-panel" id="{id_}-page" role="region" aria-labelledby="{id_}-label">{body}</div>')
+        css += f'#{id_}:checked ~ #{id_}-page{{display:block}}'
+        css += f'#{id_}:checked ~ .d-nav label[for="{id_}"]{{color:#09232a;background:#85e3ce}}'
+        css += f'#{id_}:focus ~ .d-nav label[for="{id_}"]{{outline:3px solid #ffcf96;outline-offset:2px}}'
+    html = (head.replace('</style>',css+'</style>',1)+
+            '<div id="desk-tabs" role="group" aria-label="Research views">'+''.join(controls)+
+            '<div class="d-nav">'+''.join(nav)+'</div>'+
+            '<div class="d-flags"><span>Synthetic data · AI predictions off</span>'
+            '<span>Observation off · Launch blocked</span><span>Option B · Synthetic FAIL</span>'
+            '<span>Monitoring · Critical test alert</span></div>'+''.join(content)+'</div>'+foot+page[pos[-1]:])
+    check("default-src 'none'" in html and '<script' not in html.lower() and
+          html.count('class="stock"')==6 and html.count('class="levels"')==3 and
+          html.count('class="vol"')==6 and html.count('class="d-panel"')==4 and
+          html.count('id="o7-dated-history"')==html.count('id="o9-recovery"')==1 and
+          'Trading locked' in head and 'Launch Readiness' in system and 'FAIL' in results,
+          'Desk navigation validation failed')
+    print('Desk navigation PASS | 4 views | 6 symbols | 3 sizing examples')
+    return html
+
+
 def main():
     check(sys.flags.isolated, 'Use python -I -B to isolate project imports')
     os.environ['GIT_NO_LAZY_FETCH']='1'
@@ -1305,6 +1411,7 @@ def main():
               and 'Operations BLOCKED' in detail and html.count(target)==1,'Clock display mismatch')
         html = html.replace(target,detail+target,1)
         print('Windows Time diagnostic only | Level 1 UNQUALIFIED | Operations BLOCKED')
+    html = tabbed_desk(html, config)
     if '--check' in sys.argv:
         print('Snapshot SHA256:',hashlib.sha256(html.encode('utf-8')).hexdigest())
         return
