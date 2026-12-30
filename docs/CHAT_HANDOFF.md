@@ -1,5 +1,17 @@
 # Handoff | O7-A and conditional Option B
 
+## 2026-12-30 | Q3-Q5 recovery evidence
+
+**Resume from the [Recovery roadmap](Q3_Q5_OFFLINE_REMEDIATION_ROADMAP_V1.md) and its two follow-ups.**
+The [November inventory](Q3_Q5_NOVEMBER_RECOVERY_REVIEW_V1.md) and [Quarantine reconciliation](Q3_Q5_QUARANTINE_RECONCILIATION_V1.md) resolve the inventory and grouping questions.
+Preserve earlier snapshots. Do not repeat the same scans.
+
+Only reopen a specific finding with new dated evidence. Prioritize
+execution records linking exact historical inputs to use, original source
+archives and dated hold decisions for BTOC, CTNT and GRML. A request
+count cannot identify CSAI, ONFO or SMXT. Keep absent records unknown.
+No acquisition, training, quarantine release, rescheduling or launch.
+
 ## 2026-12-30 | Q2-F4-F feasibility decision
 
 **Current handoff.** The [F4-F decision](Q2_F4F_FEASIBILITY_DECISION_V1.md) closes the offline study.

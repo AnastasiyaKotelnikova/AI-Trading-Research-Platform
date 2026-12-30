@@ -1,5 +1,18 @@
 # AI Trading Research Platform roadmap
 
+## 2026-12-30 | Q3-Q5 recovery evidence
+
+| Gate | Evidence retained | What remains open |
+| --- | --- | --- |
+| Q3 | [Quarantine reconciliation](Q3_Q5_QUARANTINE_RECONCILIATION_V1.md) | Establish dated prior use, label dependencies, source identity and holdout exclusions |
+| Q4 | [November inventory](Q3_Q5_NOVEMBER_RECOVERY_REVIEW_V1.md) | Verify contemporaneous roster, prices, availability, classification and corporate actions |
+| Q5 | Prior 13/13 configuration match | Reconcile 50 warmup sessions and 49 common rows per asset after applicable evidence becomes available |
+
+The [Recovery roadmap](Q3_Q5_OFFLINE_REMEDIATION_ROADMAP_V1.md) sets priorities. The linked follow-ups supersede its pending
+file-identity and membership comparisons only. Q3 and Q4 evidence can be
+reviewed in parallel. Q5 depends on applicable Q2-Q4 evidence. Preserve
+the conditional calendar and require separate Q6 approval. No backfill.
+
 ## 2026-12-30 | Q2-F4-F feasibility decision
 
 | Work | Disposition |

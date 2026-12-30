@@ -1,5 +1,24 @@
 # Q-Phase Consolidated Launch Blockers V1
 
+## 2026-12-30 | Q3-Q5 recovery evidence
+
+**No gate cleared by this review.** See the [Recovery roadmap](Q3_Q5_OFFLINE_REMEDIATION_ROADMAP_V1.md).
+
+- Q2 retains the native timing block from F4-F.
+- Q3 needs actual label endpoints, dated per-security use and holdout
+  evidence, plus resolution of the historical source references.
+- Q4 retains native V1 quarantine. The [November inventory](Q3_Q5_NOVEMBER_RECOVERY_REVIEW_V1.md) leaves 3,797 November
+  roster names without a November 12 row. The earlier 25 absent sessions
+  affecting 33 windows are a separate finding. Preserve both.
+- The [Quarantine reconciliation](Q3_Q5_QUARANTINE_RECONCILIATION_V1.md) leaves all 17,081 original rows quarantined. Preliminary
+  recovery status grants no release. The three held preliminary passes
+  lack documented reasons in the reviewed records.
+- Q5 requires authorized actual warmup coverage and exact continuity
+  of 49 shared rows and prior-use labels per security. Reconfirm
+  applicable permissions, governing configuration and technical readiness.
+
+Q6 remains a separate owner decision. No backfill, extension or launch.
+
 ## 2026-12-30 | Q2-F4-F feasibility decision
 
 The [F4-F decision](Q2_F4F_FEASIBILITY_DECISION_V1.md) closes the offline comparison. The native

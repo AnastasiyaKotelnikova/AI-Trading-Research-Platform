@@ -1,5 +1,13 @@
 # Session state | 30 December 2026
 
+## 2026-12-30 | Q3-Q5 recovery evidence
+
+**Offline recovery assessment complete. Qualification remains open.**
+See the [Recovery roadmap](Q3_Q5_OFFLINE_REMEDIATION_ROADMAP_V1.md), [November inventory](Q3_Q5_NOVEMBER_RECOVERY_REVIEW_V1.md) and [Quarantine reconciliation](Q3_Q5_QUARANTINE_RECONCILIATION_V1.md).
+The earlier timing decision remains in force. Preserve all 34 quarantined
+symbols, holdouts, model_v33, trainer and O6 freeze. No Q6 authority,
+no observation credit and no trading. Observation 0/120. Budget USD 0.
+
 ## 2026-12-30 | Q2-F4-F feasibility decision
 
 **Offline F4 review complete. Native Q2 blocked.** Read the [F4-F decision](Q2_F4F_FEASIBILITY_DECISION_V1.md).

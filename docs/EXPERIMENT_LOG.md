@@ -8031,3 +8031,26 @@ and precision. D can check consistency but cannot bound short excursions.
 E avoids a rate estimate only with verified event order. The existing
 records establish no complete native proof set at USD 0.
 No new measurements or requests. Independent receipt remains unverified.
+
+## 2026-12-30 | Q3-Q5 recovery evidence
+
+Source checkpoint `378fb25101f6d32b4f666b4b74f1f609a69e088c`.
+The [Recovery roadmap](Q3_Q5_OFFLINE_REMEDIATION_ROADMAP_V1.md) records the starting questions. The two subsequent reports
+incorporate the owner's read-only Windows findings.
+
+- [November inventory](Q3_Q5_NOVEMBER_RECOVERY_REVIEW_V1.md). Five file digests matched. Four staging files matched the
+  current universe files. All 261 November 12 tags split into 110 additions,
+  150 retained names and PIM, which was removed. Only 260 of 4,057 November
+  roster names were covered. All 3,797 uncovered names were retained.
+  The 191 cache tags partition into 153 retry, 37 targeted and SQFTW.
+  Neither file dates nor these intersections establish execution time.
+- [Quarantine reconciliation](Q3_Q5_QUARANTINE_RECONCILIATION_V1.md). The 31 available original digest references agreed across
+  manifests. All 25 reconstructed source references matched recovery.
+  The 17,081 original candidate rows partition by symbol into 12,332
+  associated with reconstruction, 3,614 held and 1,135 without a result.
+  No individual row migration or historical use was verified.
+  Current KIDZ history matched the quarantined original. The candidate
+  and cache are separate versions.
+
+No acceptance results were added. No quarantine release or eligibility
+decision followed. The original reports remain unchanged.

@@ -152,3 +152,9 @@ Q2 native qualification and launch remain blocked.
 
 Closed the Q2-F4-A through F offline study. The [F4-F decision](Q2_F4F_FEASIBILITY_DECISION_V1.md)
 retains the native block. No implementation, policy or operational change.
+
+## 2026-12-30 | Q3-Q5 recovery evidence
+
+Preserved the [Recovery roadmap](Q3_Q5_OFFLINE_REMEDIATION_ROADMAP_V1.md), [November inventory](Q3_Q5_NOVEMBER_RECOVERY_REVIEW_V1.md) and [Quarantine reconciliation](Q3_Q5_QUARANTINE_RECONCILIATION_V1.md).
+Closed the inventory and manifest comparisons only. All 34 symbols
+remain in research quarantine. Native timing and launch stay blocked.

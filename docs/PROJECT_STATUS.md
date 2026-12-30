@@ -1,5 +1,16 @@
 # Project status | 30 December 2026
 
+## 2026-12-30 | Q3-Q5 recovery evidence
+
+**Assessment recorded. Q2-Q5 open. Q6 unapproved. Launch blocked.**
+
+The [November inventory](Q3_Q5_NOVEMBER_RECOVERY_REVIEW_V1.md) explains the composition of 261 current tags.
+Q3 still lacks complete dated use, endpoint and holdout evidence.
+Q4 still lacks contemporaneous coverage and availability. Keep native
+V1 ranking quarantined. The [Quarantine reconciliation](Q3_Q5_QUARANTINE_RECONCILIATION_V1.md) accounts for 17,081 original
+ML rows by symbol. All remain quarantined. Q5 retains its 13/13
+configuration result pending actual coverage and continuity.
+
 ## 2026-12-30 | Q2-F4-F feasibility decision
 
 **NO-GO for native timing and launch.** The [F4-F decision](Q2_F4F_FEASIBILITY_DECISION_V1.md) found no
