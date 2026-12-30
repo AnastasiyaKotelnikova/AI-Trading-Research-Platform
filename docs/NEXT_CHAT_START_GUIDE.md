@@ -19,7 +19,7 @@ Use the actual branch and Git history for revision identity.
 
 ## Continue the open task
 
-Work offline on Q2. Follow the handoff for the native binding and the
+Follow the handoff for the next offline review. Preserve Q2 and Q3 gates. Use the
 [Q1 timing policy](Q1_OPERATIONAL_TIMING_POLICY_V1.md) for limits.
 Record absent proof explicitly. Keep fixture results separate from operational
 evidence. Reuse the existing verifiers and preserve rejected archives.

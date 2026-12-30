@@ -1,5 +1,12 @@
 # Changelog
 
+## 30 December 2026
+
+- Recorded the Q2 fixture verification, native proof gaps, Q3 date
+  reconciliation and historical source trace in the experiment log.
+- Prepared the Q4 offline handoff. Preserved the original source hashes,
+  operational restrictions and conditional calendar.
+
 ## 29 December 2026
 
 - Reconciled nine documentation files against the roadmap at `b13b863`.

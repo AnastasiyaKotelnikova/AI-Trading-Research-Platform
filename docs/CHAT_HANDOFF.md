@@ -1,18 +1,22 @@
-# Handoff | O7-A native timing
-
-## Starting point
-
-- Reviewed documentation baseline on main at `b13b863`.
-- Prior review recorded at `4338b53`. Q1 implementation at `3867822`.
-- Documentation synchronization at `df93aa9` preceded the roadmap update.
-- Q1 passed 19/19 synthetic tests. No native acceptance credit.
-- Check the actual local HEAD before making further edits.
+# Handoff | O7-A qualification
 
 ## One next action
 
-Compare locally retained artifacts for the native binding below against
-[Q1 V1](Q1_OPERATIONAL_TIMING_POLICY_V1.md) using the existing assurance path.
-Report evidence references and gaps for this binding only.
+Review the Q4 point-in-time implementation exported from `2d1367c`. Verify
+the archive digest and manifest before evaluating the 52 source and reference
+files. The export is recorded in the [experiment log](EXPERIMENT_LOG.md).
+Check dated membership, security identity, availability, sector classification,
+raw execution prices, adjustments and corporate-action quarantine. Distinguish
+fixture coverage from actual source evidence. Preserve all existing controls.
+
+## Earlier gates still open
+
+Q1 passed 19/19 offline at `3867822`. Q2 lacks a matching native proof set.
+Q3 reconciled the calendar, but only one historical source fingerprint was
+located. Preserve both missing references. Resume the search only with new
+evidence. Keep the incomplete 12 November inventory visible at prestart.
+
+## Required Q2 binding
 
 ```text
 cfdb37bb3d3fc8cd747c0a596a33f86461f862a0079036ea23063477cd1420c4
@@ -28,7 +32,7 @@ cfdb37bb3d3fc8cd747c0a596a33f86461f862a0079036ea23063477cd1420c4
 - Previously preserved timestamp and OCSP fixtures support offline testing.
 - No reviewed record establishes independent receipt for this native binding.
 
-## Review criteria
+## Q2 criteria if new evidence becomes available
 
 1. Identify the real capture interval, clock measurements and manifest head.
 2. Match a verified signed response and its conservative upper bound.

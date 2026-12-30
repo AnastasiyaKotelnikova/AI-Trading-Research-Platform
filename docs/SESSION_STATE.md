@@ -1,20 +1,16 @@
-# Session state | 29 December 2026
+# Session state | 30 December 2026
 
-**O7-A · Q2 evidence review open · observation clock stopped at 0/120**
+**O7-A · Q2 and Q3 open · Q4 offline review next · 0/120 observations**
 
-The documentation export covers nine working records and the reference
-roadmap at `b13b86300a112606f766934a1ab01406cca90985`. All ten matched HEAD
-after line-ending normalization. None had staged differences. This describes
-the input snapshot. Check Git for subsequent maintenance commits.
-
-The owner verified local main, GitHub main and both disk copies at this baseline.
-The full backup covered 39,913 files. The 4,133 unrelated working-tree entries
-remain outside this review and require a separate read-only inventory before
-any inclusion decision. Leave `E:\AI-Trading-Research-Evidence` unchanged.
+The documentation baseline at `2d1367c` was verified on local main, GitHub
+main and both disk copies. Check Git for the result of later maintenance.
+The earlier full backup covered 39,913 files. The 4,133 unrelated entries remain
+outside this review pending separate read-only inventory. Keep the evidence
+directory unchanged.
 
 ## Resume
 
-Follow the [Q2 handoff](CHAT_HANDOFF.md). The recovered package is unsigned.
-Actual capture, matching signed time, contemporaneous revocation status and
-independent receipt remain unverified. No observation or operational approval.
-Keep the USD 0 budget and [restrictions](PROJECT_STATUS.md) in force.
+Use the [handoff](CHAT_HANDOFF.md) to review the existing Q4 export. The
+[experiment log](EXPERIMENT_LOG.md) records the timestamp and historical
+source gaps. No new acceptance counts. The clock has not started. Keep the
+USD 0 budget and [operational restrictions](PROJECT_STATUS.md) in force.

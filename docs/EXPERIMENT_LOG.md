@@ -1,5 +1,54 @@
 # Experiment log
 
+## 30 December 2026 | O7-A offline evidence checkpoint
+
+Source revision `2d1367caff0ff1ae87a8a060a5e5c6f3db612f37`. These are
+diagnostics. No new acceptance credit, operational eligibility or observations.
+
+### Q2 | Native proof incomplete
+
+The 37-file export matched its manifest. OpenSSL verified both RFC 3161
+responses against their respective test queries with the supplied CA.
+Neither imprint matches the native binding below. The archived OCSP signature
+verified for the TSA certificate at the historical reference on 20 December
+2026 at 22:03:46 UTC. Production followed the chain timestamp by
+21 h 27 min 39.118 s. It cannot establish status at the required references.
+
+The original package, manifest and unsigned query hashes agreed on both
+disks. The package contains draft metadata. A separate 698-byte JSON was
+identified by size only. The inventory established no matching native signed
+time, contemporaneous OCSP or independent receipt. No external submission.
+
+### Q3 | Calendar and source reconciliation
+
+All 20 payloads matched the Q3 manifest. Reconstructed Option B report digest
+`c26611bcc5d31037c19022cc415d001ab725d332c55c9cb0a7c74073cd1c51f7`
+matched the recorded declaration. All 120 evaluation sessions follow the
+19 December 2026 cutoff. The prestart and first signal windows share 49
+sessions across 51 distinct dates. They contain 34 and 33 dates through the
+cutoff, respectively, including nine and eight inspected November dates.
+Neither includes October. The first eight signal windows include 12 November.
+The first 33 require cutoff review. No skipping or rescheduling is authorized.
+
+The O7 parent `a01d832cc7a0935cb916d5dc0b77c3984638ca14` reproduced
+the PROSPECTIVE_EVALUATION_DESIGN.md digest using CRLF. That inventory
+reported 4,059 symbols on 11 November 2026 and 261 on 12 November. It
+checked date availability without inspecting prices or outcomes. Counts
+alone do not establish later use, independent eligibility or completeness.
+
+The extended local search found no matching pinned version among 19
+MODEL_HISTORY.md and 96 EXPERIMENT_LOG.md Git candidates or the checked
+disk copies. Preserve the O7 record unchanged. These gaps establish neither
+data leakage nor independence. Obtain dated security-level evidence and
+reconfirm development history at launch. Keep October protected.
+
+### Archive references | SHA-256
+
+- Q2: `5f918c15f221d9efe1eaf65a0d085cc34720bf24c8d0c6ac59d9421d81768375`
+- Q3: `27e93f86280ab23cb6251b60cc5de4c512676a707eb0d3041423008bdd6943ee`
+- Q3 trace and Q4 export, owner console digest pending archive review:
+  `7610d81c38f08a179cd8c3a6b8a86f9c045a88c0794f6ce70f9b56cc4e0e7113`
+
 ## 29 December 2026 | Q2 documentary review
 
 **Native qualification remains open.** The export contains documentation.
