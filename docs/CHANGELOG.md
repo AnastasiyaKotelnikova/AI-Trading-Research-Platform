@@ -9,6 +9,9 @@
   operational restrictions and conditional calendar.
 - Recorded the Q5 Windows configuration check after `a79c824`. The
   conditional dates and 13 dependencies matched. Launch remains blocked.
+- Recorded the independent receipt feasibility review and the interaction
+  between Option B overlap checks and daily evidence availability.
+  Existing eligibility rules and configuration remain unchanged.
 
 ## 29 December 2026
 

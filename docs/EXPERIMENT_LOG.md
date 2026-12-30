@@ -1,5 +1,42 @@
 # Experiment log
 
+## 30 December 2026 | Independent receipt and warmup continuity
+
+The public documentation reviewed for timestamp services, TLSNotary and
+owner-managed cloud functions did not establish a USD 0 witness for complete
+receipt by the intended client within Q1 bounds. The documented TLSNotary
+connection time denotes the start. A server-side acknowledgment can precede
+delivery failure. No deployment, external submission or policy change.
+See [connection metadata](https://tlsnotary.github.io/tlsn/tlsn/connection/struct.ConnectionInfo.html)
+and [RFC 3161](https://www.rfc-editor.org/rfc/rfc3161.html).
+
+The pinned Option B prestart window spans 2 November 2026 to 13 January 2027.
+The first inclusive window spans 3 November to 14 January. The 51 distinct
+sessions include 49 common rows. The prior Yahoo review covered only the
+first 34 dates through the cutoff. It reported eight broad dates, one with
+261 files and 25 absent sessions. Coverage for the remaining 16 prestart
+dates cannot be inferred from that review. The 2024 pilot cannot fill them.
+
+An isolated diagnostic evaluated the overlap condition in
+research_option_b_prestart.py and the AVAILABILITY condition in
+research_acquisition_coverage.py on synthetic declarations. The original
+49 shared rows used 13 January 22:00 UTC as availability and receipt.
+A hypothetical new response arrived on 14 January at 22:00 UTC before
+a 22:05 decision. All prior-use labels remained fixed.
+
+| Scenario | Overlap change | Availability conflicts |
+| --- | --- | ---: |
+| Original receipt retained with original rows | No | 0 |
+| Availability replaced with the later receipt time | Yes | 0 |
+| Old availability paired with later receipt | No | 49 |
+
+These two conditions alone cannot establish eligibility. This was neither
+an end-to-end run nor new acceptance credit. The adapters have separate
+input formats. No deployed defect was established. Preserve original bytes,
+source bindings, availability and prior use. Keep later revisions separate.
+Whether current replay can support this composition remains open. No
+backfill, replacement, calendar shift or operational authority follows.
+
 ## 30 December 2026 | Q5 offline configuration check
 
 The Windows prestart command ran after the Q4 documentation commit

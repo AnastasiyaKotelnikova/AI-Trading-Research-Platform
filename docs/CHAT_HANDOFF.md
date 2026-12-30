@@ -2,11 +2,16 @@
 
 ## One next action
 
-Assess whether an independent receipt witness can meet Q2 using the existing
-timing and assurance contracts within USD 0. Use offline materials only.
-The current fixture interfaces cannot authenticate a receipt. Document the
-required evidence and feasibility before proposing any external activity.
-Do not submit the recovered request or reinterpret its future fixture date.
+Trace whether the existing offline storage and replay adapters can retain
+the original receipt and source binding for each of the 49 common rows
+while adding the first signal session. Separate later responses from original
+observations. Review revisions and corporate actions explicitly. Preserve
+the fixture-only guards. No data acquisition or ranking is approved.
+
+The public-documentation review did not establish a qualifying independent
+receipt witness at USD 0. Reopen provider comparison only with evidence
+that binds complete client receipt to the correct response and UTC interval.
+Do not submit the historical query.
 
 The Q5 record check matched 13/13 dependencies and the conditional schedule
 at `a79c824`. Preserve the result unless inputs change. No native qualification
