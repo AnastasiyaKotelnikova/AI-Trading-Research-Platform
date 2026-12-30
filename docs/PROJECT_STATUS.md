@@ -29,7 +29,8 @@ early acceptance. O8 checkpoints at 120, 240 and 480 are separate.
 1. **Q2** — Match native capture, signed time, signer status and independently
    established receipt. The recovered unsigned query cannot meet this requirement.
 2. **Q3** — Calendar reconciled. Verify prior use, holdouts and warmup eligibility.
-   The 12 November record lacks security-level coverage. Two document pins remain unresolved.
+   Backup names matched 37 of 190 repair tags. Security-level coverage for
+   12 November and two document fingerprints remain unresolved.
 3. **Q4** — Offline source review complete. V1 remains quarantined. Native coverage,
    identity, availability, classification and corporate actions remain unverified.
 4. **Q5** — All 13 dependencies and conditional dates matched at `a79c824`.

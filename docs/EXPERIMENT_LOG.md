@@ -1,5 +1,37 @@
 # Experiment log
 
+## 30 December 2026 | Q3 working tree and repair metadata
+
+At `6fed97d5b70dfb352b80e391e6ea640d27fb7981`, Git reported 4,133 entries
+with seven collapsed untracked directories and 9,023 with files expanded.
+The expanded snapshot matched the live path/status list. Equal counts do
+not establish historical identity. There were 731 modified and 8,292
+untracked entries, including 8,918 under data. No inclusion decision was made.
+
+The 4,554 candidate paths included 4,291 price filenames with 4,101
+distinct tags. All 190 tags in Nov 12 repair folders also occurred in
+Nov 11 folders. Three CSV manifests listed 1, 1 and 35 records matching
+sibling names. The universe-refresh JSON yielded no matching price tags.
+The four manifests accounted for 37 tags, leaving 153 unmatched in this
+comparison. No explicit Nov 11 or 12 date field was detected by the parser.
+Referenced file contents and checksums were not verified. The Git path
+scan excluded ignored files. Repair counts cannot be subtracted from the
+261 symbols reported for Nov 12 in the separate availability inventory.
+
+Local reports retained outside Git, in order of inventory, grouping and
+manifest review (SHA-256):
+
+- `8e6772ba1ca81ffd0fd5782264c78ecc43317623ba648102fbf3c652161b25cf`
+- `4f7b34247ebae320ad1703729bd2bc787ce3e66591c9e0b72580d8c7ec648702`
+- `44f110194ffc9da667fbd86f0c2615fb04c7889afbb8b3f1931ee4a4ac3c7a84`
+
+The prior calendar check used b337641 sources after the 6fed97d sync.
+Among Dec 31 through Jan 14 candidates, Jan 14 was the first with no
+October sessions in the preceding 50. Jan 4 required eight and Jan 13
+required one. Both fictional securities retained 49 common declarations
+and rejected later substitutions. Prior use was UNKNOWN by construction.
+No actual Jan 13 capture was demonstrated. Q2–Q5 remain open. No launch.
+
 ## 30 December 2026 | Adjacent SQLite replay in a temporary fixture copy
 
 At `b33764166446049edaa1b6126e1e9dc7f31c8478`, the initial archived

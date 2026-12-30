@@ -2,12 +2,13 @@
 
 ## One next action
 
-Review Jan 13 prestart declarations against the first Jan 14 signal inventory.
-Jan 13 ends the warmup period. It is outside the signal-session list.
-Keep the first receipt for each shared row and treat the Jan 14 response
-as a separate observation. Verify prior use and holdout status independently.
-The isolated Jan 14–15 replay preserved 49 shared rows per asset. It did
-not qualify prestart or change the accepted fixture list. No ranking or collection.
+Locate the original 26 November date-availability inventory or its source
+directory. Include ignored paths in a local filenames-only check. Preserve
+October protection. Do not infer November 12 session coverage or prior use
+from repair dates. Keep local reports, data and unrelated changes out of Git.
+The Jan 13–14 synthetic declaration check retained REVIEW_REQUIRED.
+The earliest October-free candidate reviewed was Jan 14. Start at the
+earliest eligible approved session. No calendar amendment or launch approved.
 
 The public-documentation review did not establish a qualifying independent
 receipt witness at USD 0. Reopen provider comparison only with evidence

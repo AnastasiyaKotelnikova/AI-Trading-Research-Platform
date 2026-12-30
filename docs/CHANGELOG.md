@@ -17,6 +17,9 @@
 - Verified adjacent-window replay in a temporary Jan 14–15 fixture copy.
   The original date restriction and quarantine remain in force.
 
+- Reconciled Git inventory counts and reviewed four November repair manifests.
+  Recorded the conditional calendar comparison and synthetic prestart result.
+
 ## 29 December 2026
 
 - Reconciled nine documentation files against the roadmap at `b13b863`.
