@@ -1,9 +1,43 @@
-# AI Trading Research Platform — Experiment Log
+# Experiment log
 
-<!-- q1-offline-3867822 -->
-## 2026-12-29 - Q1 offline checkpoint
+## 29 December 2026 | Q2 documentary review
 
-### Q1 synthetic timing acceptance
+**Native qualification remains open.** The export contains documentation.
+No signed response or receipt was independently verified in this review.
+No new test or observation credit applies.
+
+| Evidence | Finding from the recorded diagnostics | Qualification consequence |
+| --- | --- | --- |
+| Capture | Sequence 1 declares 4 January 2027 at 22:00 UTC in a fixture. Two copies of the unsigned request passed integrity review. | No actual capture interval. |
+| Provenance | Archived replay rejected at `238c54e`. Session metadata agreed but the chain head and binding differed. | Do not reuse archived proof for the native request. |
+| Local clock | Age 1,080.2159505 s, offset 44.1665 ms, dispersion 1.9349902 s and elapsed difference 9.2702 ms fall within those four Q1 limits. | Local diagnostic only. No authenticated accuracy or contemporaneous capture established. |
+| Signed time | No matching signed response established for the recovered query. | Uncertainty and 60 s deadline cannot be assessed. |
+| Revocation | Offline V2 compatibility was tested separately. | No contemporaneous signer status tied to this capture established. |
+| Receipt | No independent receipt interval established for the same binding. | The 120 s deadline cannot be assessed. |
+
+Missing proof requires rejection under Q1. This document review did not run
+the native verifier. Preserve the original package. No replacement was required.
+
+Original package SHA256:
+4c79464c0932c87e0b9ae62cd9cfd5f4480b313db038678ac4d65bc7ee19bf2b
+
+Native binding SHA256:
+cfdb37bb3d3fc8cd747c0a596a33f86461f862a0079036ea23063477cd1420c4
+
+Unsigned RFC3161 query SHA256:
+1937220f118859f47c13eeac4f773dea022d69cd2d402f196032eb0bf83a0d38
+
+Qualification archive SHA256:
+4a51b47c151f5c2afb3f892d35a2fb668a3963c6a9192af0a14a2105d5c90e17
+
+Fixture commit:
+f1b36a538bb3304b66d3a36d7cf1d951b830e5fa
+
+Archived binding excluded from this comparison
+
+    11a6e1d31b0af7f7b4eea02c2eff2dd0904e1aaa504087edcf39570374942747
+
+## 29 December 2026 | Q1 synthetic acceptance
 
 The Windows run based on `4338b53` evaluated the eight timing limits, invalid
 and missing inputs, binding mismatches, parent checks and authorization boundaries.
@@ -15,37 +49,34 @@ This run provides no native receipt evidence or strategy returns. Keep this coun
 separate from earlier cumulative acceptance totals. See
 [the test design](Q1_OPERATIONAL_TIMING_POLICY_V1.md).
 
+## Interpretation of results
 
-Last Updated:
+- November forward experiment `20261125_203041_213632_682fde0e` closed
+  without economic acceptance. The ML return was −3.918616% over 118 trades.
+  The research model was rejected for promotion. This did not revalidate v33.
+- Option B fixtures produced +0.9141428571% versus +4.8468178571% for SPY
+  and +8.34808% for QQQ. The synthetic economic decision was FAIL.
+- In the limited 2024 pilot, the before-event convention changed membership
+  on one date. Top-five stability could not be assessed. The pilot did not
+  exercise the quarantine gateway or establish operational eligibility.
 
-2026-11-10
+## Historical records by subject
 
-# Purpose
+Expand a section for the evidence, limitations and decisions recorded at that
+time. Counts overlap across checkpoints and must never be added. Old plans,
+sample calendars, configuration descriptions and permissions apply only to
+their original scope. Use [current status](PROJECT_STATUS.md) for decisions.
+Use `git show b13b863:docs/EXPERIMENT_LOG.md` for the exact prior Git text.
 
-This document tracks important engineering experiments, model changes, system improvements, validation tests, and architecture decisions.
 
-Each experiment records:
+<details>
+<summary>EXP-001 through EXP-019 and the November EXP-026 review</summary>
 
-* Date
-* Objective
-* Files changed
-* Dataset/model impact
-* Result
-* Decision
-* Next action
+> Historical record from `b13b863`, lines 46–1029. Instructions, permissions and counts apply only to this checkpoint.
 
-The purpose is to maintain:
+## Experiment History
 
-* reproducibility
-* transparency
-* experiment history
-* controlled development
-
----
-
-# Experiment History
-
-# EXP-001 — Initial Scanner Development
+## EXP-001 — Initial Scanner Development
 
 Date:
 
@@ -72,7 +103,7 @@ Continue expanding into ML prediction and AI research.
 
 ---
 
-# EXP-002 — Historical Feature Dataset Creation
+## EXP-002 — Historical Feature Dataset Creation
 
 Date:
 
@@ -117,7 +148,7 @@ Proceed with ML development.
 
 ---
 
-# EXP-003 — Initial ML Models
+## EXP-003 — Initial ML Models
 
 Date:
 
@@ -150,7 +181,7 @@ Create champion/challenger model system.
 
 ---
 
-# EXP-004 — model_v27 Investigation and Retirement
+## EXP-004 — model_v27 Investigation and Retirement
 
 Date:
 
@@ -197,7 +228,7 @@ High ML metrics do not guarantee useful trading performance.
 
 ---
 
-# EXP-005 — Expanded Dataset Retraining
+## EXP-005 — Expanded Dataset Retraining
 
 Date:
 
@@ -241,7 +272,7 @@ Continue model comparison using realistic metrics.
 
 ---
 
-# EXP-006 — model_v33 Development
+## EXP-006 — model_v33 Development
 
 Historical model-feedback snapshot:
 
@@ -285,7 +316,7 @@ Future champion decisions require validated trading evidence, realistic historic
 
 ---
 
-# EXP-007 — Research Score Normalization V3
+## EXP-007 — Research Score Normalization V3
 
 Date:
 
@@ -328,7 +359,7 @@ Accept Research Ranker V3.
 
 ---
 
-# EXP-008 — Research Score Validation
+## EXP-008 — Research Score Validation
 
 Date:
 
@@ -356,7 +387,7 @@ Accept normalized Research Score system.
 
 ---
 
-# EXP-009 — Two ML Path Architecture Separation
+## EXP-009 — Two ML Path Architecture Separation
 
 Date:
 
@@ -374,7 +405,7 @@ Changes:
 
 Documented:
 
-## Historical ML Path
+### Historical ML Path
 
 Module:
 
@@ -390,7 +421,7 @@ Historical ML probability.
 
 ---
 
-## Scanner ML Path
+### Scanner ML Path
 
 Modules:
 
@@ -418,7 +449,7 @@ Maintain two independent ML paths.
 
 ---
 
-# EXP-010 — AI Final Decision Controller
+## EXP-010 — AI Final Decision Controller
 
 Date:
 
@@ -469,7 +500,7 @@ Accept AI Final Decision Controller.
 
 ---
 
-# EXP-011 — Trade Management Integration
+## EXP-011 — Trade Management Integration
 
 Date:
 
@@ -502,7 +533,7 @@ Accept trade management layer.
 
 ---
 
-# EXP-012 — Trade Intelligence Foundation
+## EXP-012 — Trade Intelligence Foundation
 
 Date:
 
@@ -536,13 +567,13 @@ Decision:
 
 Foundation accepted.
 
-Next:
+At this checkpoint — Next:
 
 Connect feedback into model monitoring and optimization.
 
 ---
 
-# EXP-013 — Risk-Aware AI Pipeline Update
+## EXP-013 — Risk-Aware AI Pipeline Update
 
 Date:
 
@@ -571,7 +602,7 @@ Accept risk-aware decision pipeline.
 
 ---
 
-# EXP-014 — Model Trading Eligibility Control
+## EXP-014 — Model Trading Eligibility Control
 
 Date:
 
@@ -640,7 +671,7 @@ ML classification metrics and real trading evidence must both be considered when
 
 ---
 
-# EXP-015 — model_v27 Permanent Evaluation Exclusion
+## EXP-015 — model_v27 Permanent Evaluation Exclusion
 
 Date:
 
@@ -680,7 +711,7 @@ Keep model_v27 permanently excluded from the active evaluation path.
 
 ---
 
-# EXP-016 — Champion Manager Validation
+## EXP-016 — Champion Manager Validation
 
 Date:
 
@@ -724,7 +755,7 @@ Result confirms that the champion manager is correctly aligned with the current 
 
 ---
 
-# EXP-017 — Model Feedback Loop Validation
+## EXP-017 — Model Feedback Loop Validation
 
 Date:
 
@@ -796,11 +827,11 @@ Decision:
 
 Accept feedback reporting layer.
 
-Next:
+At this checkpoint — Next:
 
 Use validated trading feedback as part of ongoing model monitoring and future retraining decisions.
 
-## November 2026 Verification Note
+### November 2026 Verification Note
 
 The 272 completed trades and associated performance metrics remain preserved as the original August 2026 experiment output.
 
@@ -819,7 +850,7 @@ Do not overwrite the original August results solely because later validation is 
 
 ---
 
-# EXP-018 — Live Trade Monitoring Foundation
+## EXP-018 — Live Trade Monitoring Foundation
 
 Date:
 
@@ -867,13 +898,13 @@ Decision:
 
 Accept live trade monitoring foundation.
 
-Next:
+At this checkpoint — Next:
 
 Continue integrating monitoring results into the feedback and model-performance lifecycle.
 
 ---
 
-# EXP-019 — Daily Pipeline Integration
+## EXP-019 — Daily Pipeline Integration
 
 Date:
 
@@ -927,13 +958,13 @@ Decision:
 
 Accept the current pipeline controller as the execution foundation.
 
-Next:
+At this checkpoint — Next:
 
 Validate the complete end-to-end pipeline and identify any remaining integration gaps before adding additional intelligence.
 
 ---
 
-# EXP-026 — November 2026 Development Resumption and Validation Review
+## EXP-026 — November 2026 Development Resumption and Validation Review
 
 Date:
 
@@ -943,11 +974,11 @@ Status:
 
 Review completed — Integration validation pending
 
-## Objective
+### Objective
 
 Resume development after approximately 2.5 months and identify the next required engineering tasks without duplicating existing functionality.
 
-## Files and Components Reviewed
+### Files and Components Reviewed
 
 - `app/daily_pipeline.py`
 - `app/model_quality_evaluator.py`
@@ -958,14 +989,14 @@ Resume development after approximately 2.5 months and identify the next required
 
 This checkpoint was a repository and development-state review, not a completed end-to-end validation experiment.
 
-## Historical Data Observations
+### Historical Data Observations
 
 - Historical price-cache CSV files observed: 717
 - Cache files modified on November 10: 9
 - Historical data coverage verification remains pending
 - Stock-universe exclusion rules require verification, including LUCY
 
-## Model Governance Observations
+### Model Governance Observations
 
 Current historical research champion:
 
@@ -984,7 +1015,7 @@ The existing model-governance architecture includes:
 
 The unfinished development task concerns model-quality evaluation and champion-management integration in `app/daily_pipeline.py`.
 
-## Trade-History Observations
+### Trade-History Observations
 
 The current research trade-history review identified three OPEN trades:
 
@@ -996,7 +1027,7 @@ Their historical exit outcomes require reconciliation.
 
 Previously generated model-feedback statistics must remain separate from current trade-history observations until the underlying records are verified.
 
-## Result
+### Result
 
 The existing AI Research Engine architecture remains the development foundation.
 
@@ -1008,13 +1039,13 @@ No completed professional backtest or walk-forward validation was established.
 
 No new champion was promoted.
 
-## Decision
+### Decision
 
 Continue with `model_v33` as the current historical research champion while validating model governance and trade-history evidence.
 
 Prioritize stabilization and verification over adding new AI decision components.
 
-## Next Actions
+### Historical · Next Actions
 
 1. Verify historical data coverage and exclusions.
 2. Validate model-quality evaluator and champion-manager integration.
@@ -1027,7 +1058,14 @@ Prioritize stabilization and verification over adding new AI decision components
 
 ---
 
-# Current Model State
+</details>
+
+<details>
+<summary>Early model descriptions and proposed EXP-020 through EXP-025</summary>
+
+> Historical record from `b13b863`, lines 1030–1292. Instructions, permissions and counts apply only to this checkpoint.
+
+## Historical · Current Model State
 
 As of:
 
@@ -1095,7 +1133,7 @@ RETIRED / EXCLUDED
 
 model_v27 is not part of future model-quality evaluation or champion selection.
 
-## November 10, 2026 Model Status Note
+### November 10, 2026 Model Status Note
 
 The August 8 model state above is retained as a historical snapshot.
 
@@ -1112,9 +1150,9 @@ The current priority is to validate existing components and recorded research ev
 
 ---
 
-# Future Experiments
+## Historical · Future Experiments
 
-# EXP-020 — Probability Calibration
+## EXP-020 — Probability Calibration
 
 Status:
 
@@ -1130,7 +1168,7 @@ Predicted probabilities should better match actual success frequency.
 
 ---
 
-# EXP-021 — Walk Forward Validation
+## EXP-021 — Walk Forward Validation
 
 Status:
 
@@ -1146,7 +1184,7 @@ Rolling historical validation.
 
 ---
 
-# EXP-022 — SHAP Explainability
+## EXP-022 — SHAP Explainability
 
 Status:
 
@@ -1158,7 +1196,7 @@ Understand feature contribution and AI reasoning.
 
 ---
 
-# EXP-023 — Professional Backtesting
+## EXP-023 — Professional Backtesting
 
 Status:
 
@@ -1175,7 +1213,7 @@ Add:
 
 ---
 
-# EXP-024 — Automated Model Monitoring
+## EXP-024 — Automated Model Monitoring
 
 Status:
 
@@ -1199,7 +1237,7 @@ Decision criteria should be based on actual trading performance rather than ML c
 
 ---
 
-# EXP-025 — Automated Retraining and Champion Promotion
+## EXP-025 — Automated Retraining and Champion Promotion
 
 Status:
 
@@ -1252,7 +1290,7 @@ Requirements:
 
 ---
 
-# Experiment Rules
+## Experiment Rules
 
 Before accepting improvements:
 
@@ -1269,7 +1307,7 @@ The platform prioritizes:
 
 **realistic research performance over artificially high metrics.**
 
-# Current Development Principle
+## Historical · Current Development Principle
 
 The platform should not select a model solely because it has a high ML classification score.
 
@@ -1288,13 +1326,20 @@ The current active research champion is:
 
 The previously retired model_v27 is excluded from future evaluation.
 
-
 ---
-## 2026-11-25 - First Controlled Corrected-Dataset Experiment
+
+</details>
+
+<details>
+<summary>Corrected dataset, portfolio experiments and baselines</summary>
+
+> Historical record from `b13b863`, lines 1293–1965. Instructions, permissions and counts apply only to this checkpoint.
+
+### 2026-11-25 - First Controlled Corrected-Dataset Experiment
 
 Checkpoint: RESEARCH-EXPERIMENT-20261125_203041_213632_682fde0e
 
-### Experiment identity
+#### Experiment identity
 
 - Run ID: 20261125_203041_213632_682fde0e
 - Milestone: 2 - Model Governance
@@ -1304,7 +1349,7 @@ Checkpoint: RESEARCH-EXPERIMENT-20261125_203041_213632_682fde0e
 - Research only: YES
 - Production promotion: NO
 
-### Dataset and methodology
+#### Dataset and methodology
 
 - Corrected candidate dataset: 3,602,323 rows
 - Eligible observations: 3,524,673
@@ -1317,7 +1362,7 @@ Checkpoint: RESEARCH-EXPERIMENT-20261125_203041_213632_682fde0e
 - One verified VRTS feature correction applied in memory
 - Candidate dataset was not replaced or modified
 
-### Model configuration
+#### Model configuration
 
 Logistic Regression:
 
@@ -1335,7 +1380,7 @@ Random Forest:
 - random_state: 42
 - n_jobs: 2
 
-### Evaluation results
+#### Evaluation results
 
 | Metric | LR validation | RF validation | RF test |
 |---|---:|---:|---:|
@@ -1349,7 +1394,7 @@ Selected model: Random Forest.
 
 Selection criterion: validation F1.
 
-### Independent test confusion matrix
+#### Independent test confusion matrix
 
 - True positives: 23,561
 - False positives: 44,365
@@ -1360,7 +1405,7 @@ Selection criterion: validation F1.
 - Predicted positives: 67,926
 - Actual positives: 30,359
 
-### Artifact acceptance
+#### Artifact acceptance
 
 Directory: data/research/experiments/20261125_203041_213632_682fde0e
 
@@ -1373,7 +1418,7 @@ Directory: data/research/experiments/20261125_203041_213632_682fde0e
 - Historical model metrics SHA-256 comparison: PASS
 - Candidate dataset SHA-256 comparison: PASS
 
-### Limitations
+#### Limitations
 
 - Independent test ROC-AUC is approximately 0.5843.
 - Predictive discrimination is limited.
@@ -1396,7 +1441,7 @@ Directory: data/research/experiments/20261125_203041_213632_682fde0e
 - ROC-AUC was recorded but not independently recomputed
   during artifact acceptance.
 
-### Governance decision
+#### Governance decision
 
 Accept technical experiment execution and artifact acceptance.
 
@@ -1406,17 +1451,16 @@ Do not replace model_v33 or promote the research model.
 
 Do not initiate automatic retraining.
 
-Next objective: probability ranking and calibration
+At this checkpoint — Next objective: probability ranking and calibration
 assessment, followed by realistic portfolio evaluation.
 
 Any threshold selected using observed test results must be
 treated as exploratory and evaluated on fresh unseen data
 before acceptance.
 
-
 ---
 
-## 2026-11-25 - Integrated Historical Portfolio Research
+### 2026-11-25 - Integrated Historical Portfolio Research
 
 Checkpoint: PORTFOLIO-RESEARCH-20261125_203041_213632_682fde0e
 
@@ -1425,7 +1469,7 @@ Research model run:
 
 Roadmap: Phase 4 - Professional Backtesting
 
-### Research context
+#### Research context
 
 - Selected research model: Random Forest.
 - Model selection metric: validation F1.
@@ -1437,7 +1481,7 @@ Roadmap: Phase 4 - Professional Backtesting
 - No additional fitting or model deserialization occurred.
 - No production model or dataset replacement was authorized.
 
-### Portfolio integration
+#### Portfolio integration
 
 Implemented app/research_portfolio_runner.py.
 
@@ -1463,7 +1507,7 @@ Added conservative portfolio scheduling with:
 - Final cash and trade accounting reconciliation.
 - Explicit execution flag; default execution locked.
 
-### Experiment A - Original unrestricted portfolio
+#### Experiment A - Original unrestricted portfolio
 
 Starting capital: $7,000.00.
 Signal dates: 27.
@@ -1511,7 +1555,7 @@ Exit outcomes:
 
 Technical acceptance: PASS.
 
-### Material profit concentration investigation
+#### Material profit concentration investigation
 
 GETY was the largest profit contributor.
 
@@ -1546,7 +1590,7 @@ were not independently established in this checkpoint.
 Thin trading volume and low stock prices were identified
 as material execution realism limitations.
 
-### Experiment B - Liquidity-aware portfolio
+#### Experiment B - Liquidity-aware portfolio
 
 Starting capital: $7,000.00.
 Maximum positions: 5.
@@ -1626,7 +1670,7 @@ Arithmetic profit attribution:
 
 Technical acceptance: PASS.
 
-### Daily equity observations
+#### Daily equity observations
 
 Date,Original_Equity,Liquidity_Aware_Equity
 2026-05-18,6919.2803,7203.7069
@@ -1667,7 +1711,7 @@ liquidity-aware portfolio.
 These equity observations are transcribed from terminal
 output and rounded to four decimal places.
 
-### Governance and limitations
+#### Governance and limitations
 
 Both experiments passed reported portfolio constraints,
 trade accounting and final cash reconciliation.
@@ -1709,10 +1753,9 @@ comparison and subsequent independent validation.
 Production promotion, production retraining, production
 dataset replacement and live trading remain prohibited.
 
-
 ---
 
-## Benchmark and model-independent baseline completion
+### Benchmark and model-independent baseline completion
 
 Checkpoint: `BASELINE-RESEARCH-20261125_203041_213632_682fde0e`
 
@@ -1722,7 +1765,7 @@ Research experiment: `20261125_203041_213632_682fde0e`
 
 Status: TECHNICAL PASS - EXPLORATORY EVALUATION COMPLETE
 
-### Evaluation scope
+#### Evaluation scope
 
 Original benchmark period:
 2026-05-18 through 2026-06-30, 30 trading sessions.
@@ -1755,7 +1798,7 @@ The original benchmark artifacts were preserved.
 The original ML portfolios were not rerun.
 Their verified final cash balances were carried forward.
 
-### Frozen baseline configuration
+#### Frozen baseline configuration
 
 | Parameter | Value |
 |---|---:|
@@ -1774,7 +1817,7 @@ Their verified final cash balances were carried forward.
 | base_seed | 42 |
 | eligible_observations | 66052 |
 
-### Final strategy comparison
+#### Final strategy comparison
 
 | Strategy | Net return |
 |---|---:|
@@ -1788,7 +1831,7 @@ Their verified final cash balances were carried forward.
 | QQQ | +1.8237% |
 | Cash | +0.0000% |
 
-### Common-horizon risk metrics
+#### Common-horizon risk metrics
 
 | Strategy | Final equity | Return | Max drawdown | Annualized volatility | Sharpe |
 |---|---:|---:|---:|---:|---:|
@@ -1798,7 +1841,7 @@ Their verified final cash balances were carried forward.
 | QQQ | $7,127.66 | +1.8237% | -7.0320% | 28.6222% | 0.6526 |
 | Cash | $7,000.00 | +0.0000% | +0.0000% | 0.0000% | N/A |
 
-### Model-independent random baseline summary
+#### Model-independent random baseline summary
 
 - Completed trials: 20.
 - Mean return: +0.7736%.
@@ -1818,7 +1861,7 @@ Their verified final cash balances were carried forward.
 - ML excess over highest-liquidity baseline:
   14.8652 pp.
 
-### Individual random trial results
+#### Individual random trial results
 
 | Trial | Seed | Return | Completed trades | Rejected trades | Max drawdown |
 |---|---:|---:|---:|---:|---:|
@@ -1843,7 +1886,7 @@ Their verified final cash balances were carried forward.
 | Random_19 | 60 | +5.6759% | 37 | 98 | -4.6531% |
 | Random_20 | 61 | +3.9665% | 36 | 99 | -2.8201% |
 
-### Research artifacts
+#### Research artifacts
 
 | Research artifact | Bytes | SHA256 |
 |---|---:|---|
@@ -1855,7 +1898,7 @@ Their verified final cash balances were carried forward.
 All recorded artifact hashes were verified before
 this documentation update.
 
-### Previously completed probability assessment
+#### Previously completed probability assessment
 
 Research Random Forest independent test predictions:
 98,034 observations across 27 signal dates and
@@ -1891,7 +1934,7 @@ Absolute probabilities and probability-based capital
 allocation are not accepted. No threshold is selected
 for production use from the observed test period.
 
-### Governance decision
+#### Governance decision
 
 The exploratory portfolio evaluation stage is technically
 complete.
@@ -1930,7 +1973,7 @@ No production training, model promotion, champion
 replacement, production dataset replacement, or live
 trading is authorized by this checkpoint.
 
-### Next roadmap objective
+#### Historical · Next roadmap objective
 
 Advance directly to walk-forward validation design.
 
@@ -1960,16 +2003,22 @@ material evidence of a defect.
 Do not optimize strategy parameters on the already
 observed historical test period.
 
-
 ---
 
-## Forward feature construction and validation protocol
+</details>
+
+<details>
+<summary>Forward evaluation, benchmark and final economic decision</summary>
+
+> Historical record from `b13b863`, lines 1966–2359. Instructions, permissions and counts apply only to this checkpoint.
+
+### Forward feature construction and validation protocol
 
 Marker: FORWARD-VALIDATION-PROTOCOL-20261125_203041_213632_682fde0e
 
 Date: 2026-11-25
 
-### Verified milestone
+#### Verified milestone
 
 Isolated forward feature construction: COMPLETE / PASS.
 
@@ -1986,14 +2035,14 @@ Isolated forward feature construction: COMPLETE / PASS.
 - Saved artifact verification: PASS.
 - Future labels and future-outcome filters: not applied.
 
-### Monthly coverage
+#### Monthly coverage
 
 - July: 81,183.
 - August: 80,020.
 - September: 80,031.
 - October: 83,839.
 
-### Source quality resolutions
+#### Source quality resolutions
 
 CBIO: 294 nonpositive historical adjusted closing prices.
 Raw OHLC positivity remains mandatory. Adjusted source
@@ -2005,7 +2054,7 @@ GTLS: one inconsistent historical OHLC observation dated
 pre-forward warm-up observations retained. Original
 source prices were not modified.
 
-### Frozen forward validation protocol
+#### Frozen forward validation protocol
 
 Protocol: data/research/forward_validation/forward_validation_protocol.json
 
@@ -2034,13 +2083,13 @@ Historical snapshots are not certified point-in-time.
 Survivorship, corporate actions and execution limitations
 remain unresolved. Production approval is prohibited.
 
-### Governance and next action
+#### Governance and next action
 
 Forward feature construction stage is CLOSED.
 
 Forward validation protocol: FROZEN.
 
-Next action: isolated frozen-model scoring for F1-F3,
+At this checkpoint — Next action: isolated frozen-model scoring for F1-F3,
 using the recorded model artifact and exact feature order.
 October evaluation remains reserved.
 
@@ -2050,8 +2099,7 @@ dataset replacement, production deployment or live trading.
 Milestone 2 governance and Phase 4 professional backtesting
 acceptance remain in progress.
 
-
-## Forward economic evaluation - provisional checkpoint
+### Forward economic evaluation - provisional checkpoint
 
 <!-- FORWARD-ECONOMIC-RESEARCH-20261125_203041_213632_682fde0e -->
 
@@ -2097,7 +2145,7 @@ acceptance remain in progress.
 - Research summary: data/research/forward_validation/f1_f3_economic_summary.json
 - Research summary SHA256: 837aaa57ef2bf6543d2e5b039285b759e4502f33882aa78e436930dfb074f38e
 
-### Governance decision
+#### Governance decision
 
 The observed F1-F3 results do not meet the frozen economic gates.
 The research candidate remains isolated. No strategy parameters
@@ -2106,16 +2154,16 @@ will be adjusted using the observed forward outcomes.
 This checkpoint supersedes earlier descriptions that imply the
 research candidate has demonstrated sufficient economic performance.
 
-Next: complete forward classification assessment, targeted execution
+At this checkpoint — Next: complete forward classification assessment, targeted execution
 and corporate action validation, and matched market benchmarks.
 Keep the reserved October evaluation locked until the F1-F3
 evaluation has been recorded with its remaining limitations.
 
-## Frozen forward classification and market benchmark checkpoint
+### Frozen forward classification and market benchmark checkpoint
 
 <!-- FORWARD-CLASSIFICATION-BENCHMARK-20261125_203041_213632_682fde0e -->
 
-### Research scope
+#### Research scope
 
 - Research experiment: 20261125_203041_213632_682fde0e.
 - Roadmap position: Phase 4 professional backtesting.
@@ -2130,7 +2178,7 @@ evaluation has been recorded with its remaining limitations.
 - Complete ML candidate outcomes: 315.
 - Successful ML candidate outcomes: 101.
 
-### Forward classification findings
+#### Forward classification findings
 
 - Overall ROC-AUC: 0.629495.
 - Liquidity-eligible ROC-AUC: 0.646331.
@@ -2153,7 +2201,7 @@ evaluation has been recorded with its remaining limitations.
 | 2026-08 | 0.639909 | 0.657531 | 0.285714 | 0.193751 | 1.474646 |
 | 2026-09 | 0.673646 | 0.706050 | 0.342857 | 0.152561 | 2.247348 |
 
-### Matched market benchmarks
+#### Matched market benchmarks
 
 | Window | Start | End | ML return | SPY return | QQQ return |
 |---|---|---|---:|---:|---:|
@@ -2178,7 +2226,7 @@ evaluation has been recorded with its remaining limitations.
 - Random baseline median lower bound: -4.610397%.
 - Random baseline median upper bound: -4.147982%.
 
-### Consolidated economic gates
+#### Consolidated economic gates
 
 - positive_aggregate_return: FAIL
 - minimum_two_profitable_windows: FAIL
@@ -2193,7 +2241,7 @@ evaluation has been recorded with its remaining limitations.
 - reserved_october_return: NOT_EVALUATED
 - all_execution_constraints: PENDING_INDEPENDENT_VALIDATION
 
-### Interpretation
+#### Interpretation
 
 The frozen model retained descriptive predictive ranking ability
 during F1-F3. Its ROC-AUC improved relative to the initial
@@ -2212,7 +2260,7 @@ The evidence indicates a disconnect between classification
 success and realized economic performance. It does not yet
 establish the primary causal mechanism.
 
-### Governance decision
+#### Governance decision
 
 - Classification evaluation: COMPLETE.
 - Matched market benchmark evaluation: COMPLETE.
@@ -2224,7 +2272,7 @@ establish the primary causal mechanism.
 - Strategy parameter optimization: NOT AUTHORIZED.
 - October reserved model evaluation: NOT PERFORMED.
 
-### Outstanding limitations
+#### Outstanding limitations
 
 - Portfolio results remain provisional raw-price simulations.
 - Corporate action accounting remains incomplete.
@@ -2240,7 +2288,7 @@ establish the primary causal mechanism.
 - No statistical significance or production readiness established.
 - October remains reserved pending completion of F1-F3 recording.
 
-### Artifact references
+#### Artifact references
 
 - Classification summary: data/research/forward_validation/f1_f3_classification_summary.json
 - Classification SHA256: 8b56ac7671427dacc377cbb3ccdd19f151ac688fc8954adce42f2d8c72d0f780
@@ -2249,14 +2297,13 @@ establish the primary causal mechanism.
 - Benchmark manifest: data/research/forward_validation/f1_f3_market_benchmarks/benchmark_manifest.json
 - Benchmark manifest SHA256: a553bf45b260e71ef07f32abab31b0ce6eb6c26ed5cda099ae801adc6cb4a102
 
-### Next development action
+#### Historical · Next development action
 
 Resolve the remaining material execution-validation requirements
 without repeating completed classification or benchmark evaluations.
 Do not optimize the frozen strategy using observed F1-F3 results.
 
-
-## FINAL-RESEARCH-DISPOSITION-20261125_203041_213632_682fde0e
+### FINAL-RESEARCH-DISPOSITION-20261125_203041_213632_682fde0e
 
 Recorded UTC: 2026-11-26T00:29:08.471675+00:00
 
@@ -2290,7 +2337,7 @@ Final disposition artifact:
 
 SHA256: `90396a011209aacc806c53f0fd45df468c6eec27efba008f8306827e644e0848`
 
-### Final economic results
+#### Final economic results
 
 | Metric | Result |
 |---|---:|
@@ -2316,8 +2363,7 @@ corporate action effects.
 The frozen strategy failed the required economic gates.
 Exploratory ranking evidence does not justify promotion.
 
-
-### Independently reconstructed exit distribution
+#### Independently reconstructed exit distribution
 
 | Exit type | Count |
 |---|---:|
@@ -2332,7 +2378,7 @@ The original experiment is closed. No additional threshold
 optimization, random trials, repeated simulations or October
 evaluation is required to rescue this candidate.
 
-### Outstanding limitations
+#### Outstanding limitations
 
 - Two random-strategy windows remain blocked by missing execution bars.
 - Corporate action accounting is incomplete.
@@ -2355,9 +2401,14 @@ evaluation is required to rescue this candidate.
 - Absolute model probabilities are not accepted as calibrated estimates.
 - Professional backtesting production acceptance remains outstanding.
 
+</details>
 
+<details>
+<summary>Backtesting and portfolio engineering</summary>
 
-## Phase 4 - Backtesting Infrastructure Checkpoint
+> Historical record from `b13b863`, lines 2360–3305. Instructions, permissions and counts apply only to this checkpoint.
+
+### Phase 4 - Backtesting Infrastructure Checkpoint
 
 Checkpoint: PHASE4-BACKTEST-INFRASTRUCTURE-c4dd61d9a6dc
 
@@ -2380,7 +2431,7 @@ The rejected research experiment remains closed.
 October remains reserved.
 No additional fitting, promotion, paper trading or
 live trading is authorized.
-### Engineering acceptance record
+#### Engineering acceptance record
 
 This is an infrastructure engineering checkpoint,
 not a new model experiment.
@@ -2392,8 +2443,7 @@ are claimed.
 The previous research experiment remains rejected
 and closed.
 
-
-## Unified Portfolio Capital Protection Integration - Accepted Checkpoint
+### Unified Portfolio Capital Protection Integration - Accepted Checkpoint
 
 - Checkpoint: UNIFIED-CAPITAL-PROTECTION-06CEAE4C5E7F
 - Recorded: 2026-11-26 02:55:23 UTC
@@ -2406,8 +2456,7 @@ and closed.
 - New unified integration tests: 26/26
 - Cumulative accepted engineering tests: 459
 
-
-### Accepted engineering evidence
+#### Accepted engineering evidence
 
 The 22 unified integration tests verified:
 
@@ -2441,8 +2490,7 @@ No application changes were needed for fixture corrections.
 
 Final cumulative accepted engineering tests: 459.
 
-
-### Operational restrictions
+#### Operational restrictions
 
 Synthetic engineering acceptance is not historical
 data certification or economic model acceptance.
@@ -2460,7 +2508,7 @@ No historical strategy execution, model fitting,
 retraining, champion promotion, production unlock,
 paper trading or live trading was performed.
 
-### Implementation fingerprints
+#### Implementation fingerprints
 
 - app/research_exchange_calendar.py: 14c36f8ba5f1a636d72467c2c78b0179fedfd3ab158bc4f52692f376b3b661c4
 - app/research_backtest_engine.py: f9284f5cc06a785ab18d11466a0b5a4ca32a7897464c0f0e3c73d0cfe0f74f05
@@ -2468,10 +2516,9 @@ paper trading or live trading was performed.
 - tests/test_unified_capital_protection.py: f7ea30c886b5c749e4c7e671d203b5fafb4e9c2b3a088187fe31cc8ecb600b60
 - tests/test_unified_capital_protection_actions.py: 0014d93d7bdadb853fa070a0da4c6f6c93eaa145437606fc8dceb33f3bb5c27b
 
-
 ---
 
-## Portfolio correlation engineering milestone
+### Portfolio correlation engineering milestone
 
 - Status: COMPLETE - ENGINEERING ACCEPTANCE
 - Checkpoint: PORTFOLIO-CORRELATION-ACCEPTANCE-4503C2D2C390
@@ -2480,7 +2527,7 @@ paper trading or live trading was performed.
 - Previous checkpoint: UNIFIED-CAPITAL-PROTECTION-06CEAE4C5E7F
 - Phase 5: Advanced Portfolio Intelligence
 
-### Accepted capabilities
+#### Accepted capabilities
 
 - Point-in-time adjusted-close correlation analysis.
 - Configurable observation window and minimum evidence.
@@ -2498,7 +2545,7 @@ paper trading or live trading was performed.
 - Correlation decisions retained in research reports.
 - Deterministic reporting.
 
-### Provenance correction
+#### Provenance correction
 
 - Missing action provenance previously raised AttributeError.
 - Engine now checks missing provenance before source access.
@@ -2508,7 +2555,7 @@ paper trading or live trading was performed.
 - Only the failed case was rerun after correction.
 - Missing price provenance guard was not independently tested.
 
-### Acceptance evidence
+#### Acceptance evidence
 
 | Layer | Result |
 |---|---|
@@ -2523,7 +2570,7 @@ Unified acceptance combines 22 initially successful tests
 and one successful targeted correction test.
 Cumulative acceptance is not a fresh full-suite regression run.
 
-### Architecture
+#### Architecture
 
 run_research_workflow
   -> run_research_backtest
@@ -2531,7 +2578,7 @@ run_research_workflow
   -> run_portfolio
   -> assess_portfolio_correlation
 
-### Limitations
+#### Limitations
 
 - Unified acceptance uses synthetic fixtures only.
 - Unified behavioral fixture contains one candidate.
@@ -2543,7 +2590,7 @@ run_research_workflow
 - Economic calibration remains outstanding.
 - Correlation gate does not forcibly liquidate existing positions.
 
-### Authorization boundaries
+#### Authorization boundaries
 
 - Historical data certification: NOT GRANTED.
 - Historical strategy execution: NOT AUTHORIZED.
@@ -2553,7 +2600,7 @@ run_research_workflow
 - Paper trading: NOT AUTHORIZED.
 - Live trading: NOT AUTHORIZED.
 
-### Implementation fingerprints
+#### Implementation fingerprints
 
 | File | SHA256 |
 |---|---|
@@ -2566,13 +2613,13 @@ run_research_workflow
 | tests/test_research_portfolio_correlation.py | 5b0322c9a77e3eb24ba29a4b86bd489f8383c98b2c088b1835d2686ceb0f57eb |
 | tests/test_unified_portfolio_correlation.py | c95f2ea5a3314ffa29f3123ee0d57f14ddc5d3d40f606078cebb88afde7ed58b |
 
-### Roadmap continuation
+#### Roadmap continuation
 
 Portfolio correlation engineering is closed.
 Do not repeat accepted diagnostics or tests without
 material evidence of regression.
 
-Next objective: VOLATILITY TARGETING FOUNDATION.
+At this checkpoint — Next objective: VOLATILITY TARGETING FOUNDATION.
 
 Reconcile existing volatility capabilities before implementation.
 Preserve accepted capital protection and correlation behavior.
@@ -2582,7 +2629,7 @@ portfolio intelligence acceptance.
 
 ---
 
-## Volatility Targeting and Portfolio Covariance Acceptance
+### Volatility Targeting and Portfolio Covariance Acceptance
 
 Checkpoint: VOLATILITY-COVARIANCE-ACCEPTANCE-1945E17B697E
 
@@ -2674,7 +2721,7 @@ Live trading: NOT AUTHORIZED.
 The previously rejected economic experiment remains closed.
 The reserved October evaluation period remains protected.
 
-### Engineering acceptance record
+#### Engineering acceptance record
 
 Experiment category:
 Synthetic portfolio risk-control engineering.
@@ -2698,11 +2745,9 @@ performance conclusions are inferred.
 
 Historical economic acceptance remains pending.
 
-
-
 ---
 
-## Advanced Portfolio Optimization Acceptance
+### Advanced Portfolio Optimization Acceptance
 
 Date: 2026-11-25
 
@@ -2712,7 +2757,7 @@ Git base: 4e3d495c23da6bf814831f4b1df8c7074ad7d9d9
 
 Status: ENGINEERING ACCEPTED - SYNTHETIC RESEARCH ONLY
 
-### Acceptance results
+#### Acceptance results
 
 - Constrained optimization foundation: 36/36 PASS.
 - Executable allocation planning: 36/36 PASS.
@@ -2731,7 +2776,7 @@ The cumulative count records accepted engineering tests
 across development milestones. It is not a fresh execution
 of all 845 tests in one regression suite.
 
-### Accepted capabilities
+#### Accepted capabilities
 
 - Bounded discrete mean-variance optimization.
 - Deterministic long-only allocation.
@@ -2754,7 +2799,7 @@ of all 845 tests in one regression suite.
   correlation, individual volatility, portfolio covariance
   and portfolio optimization enabled.
 
-### Limitations and governance
+#### Limitations and governance
 
 Optimization is restricted to synthetic research fixtures.
 
@@ -2808,9 +2853,7 @@ protected.
 
 No Git commit was performed by this milestone.
 
-
-
-### Engineering experiment disposition
+#### Engineering experiment disposition
 
 Experiment:
     Advanced Portfolio Optimization integration.
@@ -2849,8 +2892,7 @@ transaction-cost boundary behavior.
 No economic experiment, model fitting or historical
 strategy execution was performed.
 
-
-### Accepted implementation fingerprints
+#### Accepted implementation fingerprints
 
 - `app/research_portfolio_optimizer.py`: `17070a76369b2be73dbc772db9baf56814ec32cd0172c86763b7c3dec4348523`
 - `tests/test_research_portfolio_optimizer.py`: `138a8594159cd1d6ea68ebc8df821537498845000c8f260e8d7d2c7f0a3ea756`
@@ -2873,10 +2915,9 @@ strategy execution was performed.
 - `data/models/champion_model.pkl`: `85ce7c1d09b856cef35d014094e4be1af1354ed371d2d124fce52117f28250ce`
 - `data/models/model_metrics.csv`: `24b86d0478e25c9c0d739a8fb7417fd0389abe78739c8d50e954ce25a0c5a2d8`
 
-
 ---
 
-## Multi-Strategy Allocation Engineering Acceptance
+### Multi-Strategy Allocation Engineering Acceptance
 
 Checkpoint: `MULTI-STRATEGY-ALLOCATION-ACCEPTANCE-8D75CFEF3C73`
 
@@ -2884,7 +2925,7 @@ Recorded UTC: 2026-11-26T04:54:35+00:00
 
 Verified Git HEAD: `4e3d495c23da6bf814831f4b1df8c7074ad7d9d9`
 
-### Milestone disposition
+#### Milestone disposition
 
 - Multi-strategy allocation foundation: COMPLETE.
 - Chronological scheduler integration: COMPLETE.
@@ -2895,7 +2936,7 @@ Verified Git HEAD: `4e3d495c23da6bf814831f4b1df8c7074ad7d9d9`
 - Newly accepted multi-strategy tests: 108.
 - Cumulative accepted engineering tests: 953.
 
-### Acceptance evidence
+#### Acceptance evidence
 
 | Acceptance layer | Disposition |
 |---|---|
@@ -2918,7 +2959,7 @@ increased from 1000 to 2000. All original assertions,
 application code, portfolio constraints and risk thresholds
 were preserved. The targeted test subsequently passed.
 
-### Accepted architecture
+#### Accepted architecture
 
 The research execution path is:
 
@@ -2952,7 +2993,7 @@ The existing candidate artifact schema remains unchanged.
 Strategy ownership is supplied separately using
 (symbol, signal_date) identities.
 
-### Accepted capabilities
+#### Accepted capabilities
 
 - Explicit per-strategy capital budgets.
 - Strategy-level concentration limits.
@@ -2975,7 +3016,7 @@ Strategy ownership is supplied separately using
 - Synthetic provenance enforcement.
 - Legacy compatibility when allocation is disabled.
 
-### Combined portfolio protection
+#### Combined portfolio protection
 
 The accepted synthetic combined-controls test exercised:
 
@@ -2989,7 +3030,7 @@ The accepted synthetic combined-controls test exercised:
 All six controls remained enabled during the successful
 combined execution. No control was bypassed.
 
-### Engineering limitations
+#### Engineering limitations
 
 - Strategy budgets are externally supplied research inputs,
   not economically validated optimal strategy weights.
@@ -3008,7 +3049,7 @@ combined execution. No control was bypassed.
 - Future supplied budget snapshots can change the input
   fingerprint without changing earlier execution decisions.
 
-### Authorization boundaries
+#### Authorization boundaries
 
 - Historical data certification: NOT GRANTED.
 - Economic acceptance: NOT GRANTED.
@@ -3024,7 +3065,7 @@ The prospective independent evaluation requirement remains
 in force. Existing historical-data certification restrictions
 remain unchanged.
 
-### Development control
+#### Development control
 
 This checkpoint supersedes older multi-strategy implementation
 status entries. It does not supersede existing production,
@@ -3039,7 +3080,7 @@ execution, model fitting, production deployment or trading.
 
 No Git commit is performed by this documentation operation.
 
-### Accepted implementation fingerprints
+#### Accepted implementation fingerprints
 
 - `app/research_multi_strategy_allocation.py`:
   `6b6fe5faea854744c5917c16ae46261997e7e981cbf05f4db46d3c1bc40c231b`
@@ -3082,10 +3123,9 @@ No Git commit is performed by this documentation operation.
 
 Experiment disposition: synthetic engineering acceptance only. No new historical or economic experiment was conducted.
 
-
 ---
 
-## Phase 5 - Advanced Portfolio Intelligence Closure
+### Phase 5 - Advanced Portfolio Intelligence Closure
 
 Checkpoint: `PHASE-5-PORTFOLIO-INTELLIGENCE-CLOSURE-AE369E1966A4`
 
@@ -3095,7 +3135,7 @@ Verified Git HEAD: `4e3d495c23da6bf814831f4b1df8c7074ad7d9d9`
 
 Previous checkpoint: `MULTI-STRATEGY-ALLOCATION-ACCEPTANCE-8D75CFEF3C73`
 
-### Phase disposition
+#### Phase disposition
 
 ADVANCED PORTFOLIO INTELLIGENCE: COMPLETE.
 
@@ -3108,7 +3148,7 @@ across development milestones, not a new full regression run.
 
 No additional tests were executed during phase closure.
 
-### Completed portfolio capabilities
+#### Completed portfolio capabilities
 
 1. Individual and aggregate capital risk protection.
 2. Position, sector and portfolio exposure limits.
@@ -3124,7 +3164,7 @@ No additional tests were executed during phase closure.
 12. Unified research workflow integration.
 13. Reproducible configuration and evidence fingerprints.
 
-### Final requirements reconciliation
+#### Final requirements reconciliation
 
 The final read-only reconciliation verified 348 protected
 files without modifying application code, documentation,
@@ -3151,7 +3191,7 @@ integration requirements within the synthetic scope.
 No redundant risk-budgeting or allocation engine is
 required for this engineering closure.
 
-### Unified portfolio integration
+#### Unified portfolio integration
 
 The accepted research execution path is:
 
@@ -3173,7 +3213,7 @@ portfolio controls:
 All six controls remained enabled during the successful
 combined execution.
 
-### Acceptance boundaries and limitations
+#### Acceptance boundaries and limitations
 
 This phase closure establishes engineering functionality,
 not independent economic effectiveness.
@@ -3206,7 +3246,7 @@ The full suite was not rerun after the isolated fixture
 correction. No application code or risk thresholds were
 changed during that correction.
 
-### Governance and authorization
+#### Governance and authorization
 
 Historical data certification: NOT GRANTED.
 
@@ -3228,7 +3268,7 @@ The previous economically rejected experiment remains
 closed. The reserved October evaluation period remains
 protected.
 
-### Next development direction
+#### Historical · Next development direction
 
 Prepare independent prospective economic evaluation
 according to:
@@ -3251,7 +3291,7 @@ No new historical strategy execution, model fitting,
 production activation or trading is authorized by this
 phase closure.
 
-### Persistence status
+#### Persistence status
 
 The accepted working-tree implementation and documentation
 remain uncommitted. No Git commit or push is performed
@@ -3260,7 +3300,7 @@ by this closure operation.
 External backup verification is not established by this
 operation.
 
-### Accepted implementation manifest
+#### Accepted implementation manifest
 
 Manifest SHA256: `ae369e1966a4803e266582af76eea7986245e63218fd16572e6677df12259b9a`
 
@@ -3301,9 +3341,14 @@ Manifest SHA256: `ae369e1966a4803e266582af76eea7986245e63218fd16572e6677df12259b
 
 Phase closure is an engineering documentation event. No new economic experiment or model fitting occurred.
 
+</details>
 
+<details>
+<summary>Prospective protocol, evidence and benchmarks</summary>
 
-## Prospective preparation engineering acceptance
+> Historical record from `b13b863`, lines 3306–4174. Instructions, permissions and counts apply only to this checkpoint.
+
+### Prospective preparation engineering acceptance
 
 Checkpoint: PROSPECTIVE-PREPARATION-ENGINEERING-D6E2D50C3D5F
 
@@ -3373,7 +3418,7 @@ Governance:
 - Paper trading: NOT AUTHORIZED.
 - Live trading: NOT AUTHORIZED.
 
-Next objective:
+At this checkpoint — Next objective:
 
 Prospective operational readiness and research design approval.
 
@@ -3388,7 +3433,7 @@ its reserved October 2026 evaluation window.
 
 No additional Massive data acquisition is authorized.
 
-### Research experiment disposition
+#### Research experiment disposition
 
 No actual strategy outcomes were generated.
 
@@ -3397,10 +3442,9 @@ No historical experiment was reopened.
 All 96 new prospective acceptance cases used synthetic
 engineering fixtures.
 
-
 ---
 
-## Prospective Execution Integration Acceptance
+### Prospective Execution Integration Acceptance
 
 - Checkpoint: PROSPECTIVE-EXECUTION-INTEGRATION-2F30DE7770D0
 - Recorded UTC: 2026-11-26T18:46:01.111144+00:00
@@ -3412,7 +3456,7 @@ engineering fixtures.
 - Cumulative engineering acceptance: 1103
 - Combined prospective acceptance: 150/150
 
-### Accepted component inventory
+#### Accepted component inventory
 
 | Component | Accepted tests |
 |---|---:|
@@ -3426,7 +3470,7 @@ engineering fixtures.
 These totals represent accumulated accepted component
 results, not a newly executed combined regression suite.
 
-### Accepted implementation
+#### Accepted implementation
 
 - app/research_prospective_execution.py
 - tests/test_research_prospective_execution.py
@@ -3459,7 +3503,7 @@ Accepted behavior includes:
 
 Existing execution infrastructure remains unchanged.
 
-### Engineering limitations
+#### Engineering limitations
 
 Synthetic flat-price fixtures demonstrate technical
 interoperability, not economic profitability.
@@ -3501,7 +3545,7 @@ trusted timestamps remain unestablished.
 Actual configuration, evaluation dates, cost assumptions
 and economic thresholds remain proposed and unfrozen.
 
-### Authorization state
+#### Authorization state
 
 - Monthly market data budget: USD 0.
 - Permitted free sources only.
@@ -3524,7 +3568,7 @@ and economic thresholds remain proposed and unfrozen.
 Reserved October 2026 evaluation data remains protected.
 The previously rejected economic experiment remains closed.
 
-### Next development objective
+#### Historical · Next development objective
 
 PROSPECTIVE STRATEGY SIGNAL GENERATION
 
@@ -3545,8 +3589,7 @@ strategy execution is authorized.
 Do not reopen accepted execution infrastructure or
 repeat completed acceptance suites.
 
-
-### Accepted integration evidence
+#### Accepted integration evidence
 
 Execution adapter: 30/30 tests in 9.590 seconds.
 Unified integration: 24/24 tests in 8.007 seconds.
@@ -3559,7 +3602,7 @@ was performed. No model was fitted or promoted.
 The synthetic transaction-cost loss is expected
 fixture behavior, not an economic research result.
 
-### Accepted artifact fingerprints
+#### Accepted artifact fingerprints
 
 - app/daily_pipeline.py: 12579fa30b1ad64db80856a9fae2047b062daf2134c8ca50d6d7d559304749db
 - app/position_sizing.py: abc0cccfcd174ff08cbebe2bb2d28e1c7eb5ca3a3760f6ecbe63ff843f4dc2e9
@@ -3581,10 +3624,9 @@ fixture behavior, not an economic research result.
 - tests/test_research_prospective_unified.py: a3e9eb71595b6a3b13c45977784a38dde794957722d6d2c8d10b922a00745410
 - tests/test_research_prospective_workflow.py: cd7f8d1cb748ed00af7e3d5674778c85e9d63062bb14791e75b2468095c74677
 
-
 ---
 
-## Prospective Strategy Signal Generation Acceptance
+### Prospective Strategy Signal Generation Acceptance
 
 - Checkpoint: PROSPECTIVE-SIGNAL-GENERATION-54DAA0737F34
 - Recorded UTC: 2026-11-27T18:33:43.338976+00:00
@@ -3602,7 +3644,7 @@ fixture behavior, not an economic research result.
 Acceptance totals are accumulated component results,
 not a newly executed full regression suite.
 
-### Accepted prospective component inventory
+#### Accepted prospective component inventory
 
 | Component | Accepted tests |
 |---|---:|
@@ -3614,7 +3656,7 @@ not a newly executed full regression suite.
 | Strategy signal generation | 40 |
 | Total | 190 |
 
-### Accepted implementation
+#### Accepted implementation
 
 - app/research_prospective_signals.py
 - tests/test_research_prospective_signals.py
@@ -3660,7 +3702,7 @@ conditions, universe validation, chronological isolation,
 future prefix invariance, deterministic ranking, input
 isolation, fingerprinting and evidence chain compatibility.
 
-### Environment recovery
+#### Environment recovery
 
 The correct project is scanner-project.
 The correct interpreter is its own virtual environment.
@@ -3679,7 +3721,7 @@ virtual environment interpreter with exchange_calendars
 All 40 new tests passed. No dependency installation was
 required in the final accepted scanner-project run.
 
-### Limitations and safeguards
+#### Limitations and safeguards
 
 The accepted signal generator is synthetic-only.
 
@@ -3726,7 +3768,7 @@ No economic profitability has been established.
 Reserved October 2026 evaluation data remains protected.
 The previously rejected economic experiment remains closed.
 
-### Next development objective
+#### Historical · Next development objective
 
 OPERATIONAL EVIDENCE CAPTURE ENGINEERING
 
@@ -3744,8 +3786,7 @@ collection is authorized.
 Do not reopen completed signal-generation or execution
 integration milestones.
 
-
-### Accepted signal-generation evidence
+#### Accepted signal-generation evidence
 
 40/40 new tests passed in 12.683 seconds.
 Acceptance exit code: 0.
@@ -3754,7 +3795,7 @@ Protected files verified: 368.
 No real-market strategy experiment was performed.
 No historical execution or model fitting occurred.
 
-### Accepted implementation fingerprints
+#### Accepted implementation fingerprints
 
 - app/daily_pipeline.py: 12579fa30b1ad64db80856a9fae2047b062daf2134c8ca50d6d7d559304749db
 - app/research_prospective_evidence.py: 6a6c301c4865decea17c2b5007757cb5627d5bfbc181d3290f0da88e87fc3d7e
@@ -3769,7 +3810,7 @@ No historical execution or model fitting occurred.
 - docs/PROSPECTIVE_OPERATIONAL_DESIGN_DRAFT.md: a9e297189a909c51e4302b3cfbff10bdba15f31e794555d71223666c52447d46
 - tests/test_research_prospective_signals.py: fd83366d79289a2189527e2402d5a81f83a029a90bb4809ff22b32d662b2fa70
 
-## Permanent milestone: Persistent Evidence Capture
+### Permanent milestone: Persistent Evidence Capture
 
 Date: 2026-11-27
 
@@ -3777,7 +3818,7 @@ Checkpoint: PERSISTENT-EVIDENCE-CAPTURE-5BEAA7739E56
 
 Status: ACCEPTED_SYNTHETIC_ENGINEERING
 
-### Acceptance inventory
+#### Acceptance inventory
 
 | Component | Accepted tests |
 |---|---:|
@@ -3808,7 +3849,7 @@ Protected files verified during integration: 370.
 Persistent evidence capture engineering milestone: 100% complete
 within the accepted synthetic scope.
 
-### Accepted capabilities
+#### Accepted capabilities
 
 - Persistent SQLite storage of synthetic protocol snapshots.
 - Transactional chronological session capture.
@@ -3831,15 +3872,14 @@ within the accepted synthetic scope.
 - Replay verification before unified synthetic execution.
 - Preservation of all authorization safeguards.
 
-### Implementation fingerprints
+#### Implementation fingerprints
 
 - `app/research_prospective_capture.py`: `d73a3ebda643595e2bcabb0c7e3505339944a74645f066ca7945e677619aa77b`
 - `tests/test_research_prospective_capture.py`: `0d23ecee3a6f137d904667c0b0ab259fcff4ce6cdd4ac0e602aa46b1761c2d2e`
 - `app/research_prospective_capture_workflow.py`: `5beaa7739e56281c003e372e1e10c02c40b171dd240549ddc6228934984de225`
 - `tests/test_research_prospective_capture_workflow.py`: `946083fa82e6c8b435d4932b6ef3427db84cafb2ebc965a2c2800cdefd3b8165`
 
-
-### Operational limitations
+#### Operational limitations
 
 The accepted implementation is synthetic research infrastructure,
 not an operationally certified collection or trading system.
@@ -3866,7 +3906,7 @@ not an operationally certified collection or trading system.
 - No actual prospective observation period has been completed.
 - No economic performance claim is established.
 
-### Authorization and governance
+#### Authorization and governance
 
 Monthly data budget: USD 0.
 
@@ -3911,7 +3951,7 @@ Previously rejected economic experiments remain closed.
 Synthetic engineering acceptance does not authorize any
 operational, historical, model-training or trading activity.
 
-### Next roadmap objective
+#### Historical · Next roadmap objective
 
 BENCHMARK METHODOLOGY IMPLEMENTATION
 
@@ -3933,7 +3973,7 @@ necessary data, configuration and execution approvals are granted.
 Do not repeat accepted persistent capture tests or reopen
 this milestone without material evidence of a defect.
 
-### Experiment classification
+#### Experiment classification
 
 Synthetic engineering acceptance only.
 
@@ -3945,14 +3985,13 @@ was performed.
 
 No previously rejected experiment was reopened.
 
-
 ---
 
-## BENCHMARK-METHODOLOGY-CLOSURE-E78DBA8133C8
+### BENCHMARK-METHODOLOGY-CLOSURE-E78DBA8133C8
 
 Date: 2026-11-27
 
-### Experiment record
+#### Experiment record
 
 Experiment:
 Comparable synthetic prospective benchmark execution.
@@ -3973,7 +4012,7 @@ NOT EVALUATED.
 No investment profitability conclusion may be drawn from
 equal-price synthetic execution fixtures.
 
-### Verified acceptance
+#### Verified acceptance
 
 - Benchmark selection foundation: 36/36 PASS.
 - Comparable benchmark execution integration: 24/24 PASS.
@@ -3988,14 +4027,14 @@ equal-price synthetic execution fixtures.
 - No new dependencies.
 - No Git commit performed.
 
-### Accepted implementation
+#### Accepted implementation
 
 - app/research_prospective_benchmarks.py
 - tests/test_research_prospective_benchmarks.py
 - app/research_prospective_benchmark_execution.py
 - tests/test_research_prospective_benchmark_execution.py
 
-### Accepted synthetic capabilities
+#### Accepted synthetic capabilities
 
 - Point-in-time benchmark input validation.
 - Shared eligible universe for liquidity and random ranking.
@@ -4015,7 +4054,7 @@ equal-price synthetic execution fixtures.
 - Read-only persistent store verification.
 - Authorization safeguards.
 
-### Scope and limitations
+#### Scope and limitations
 
 Acceptance is restricted to synthetic engineering behavior.
 
@@ -4041,7 +4080,7 @@ Acceptance is restricted to synthetic engineering behavior.
   anchoring remain outstanding.
 - Full-period prospective performance remains unverified.
 
-### Operational authorization
+#### Operational authorization
 
 - Monthly data budget: USD 0.
 - Provider validation: DEFERRED.
@@ -4058,7 +4097,7 @@ Acceptance is restricted to synthetic engineering behavior.
 - Live trading: NOT AUTHORIZED.
 - Authorization gates A-G remain closed.
 
-### Accepted implementation fingerprints
+#### Accepted implementation fingerprints
 
 app/research_prospective_benchmarks.py:
 217213b9c18a370e041d53d31ae02217b76ab82608d9647d7994a49f164c6ec4
@@ -4074,7 +4113,7 @@ tests/test_research_prospective_benchmark_execution.py:
 
 ---
 
-## Prospective Evaluation Reporting Closure
+### Prospective Evaluation Reporting Closure
 
 Date: 2026-11-27
 
@@ -4082,7 +4121,7 @@ Checkpoint: PROSPECTIVE-REPORTING-CLOSURE-78B4227A4749
 
 Status: TECHNICALLY_ACCEPTED_SYNTHETIC_ONLY
 
-### Acceptance
+#### Acceptance
 
 - Economic assessment foundation: 20/20 PASS.
 - Evaluation report components: 16/16 PASS.
@@ -4091,7 +4130,7 @@ Status: TECHNICALLY_ACCEPTED_SYNTHETIC_ONLY
 - Cumulative accepted engineering tests: 1297.
 - Prospective reporting technical implementation complete.
 
-### Accepted modules
+#### Accepted modules
 
 - app/research_prospective_economic_assessment.py
 - app/research_prospective_evaluation_report.py
@@ -4099,12 +4138,12 @@ Status: TECHNICALLY_ACCEPTED_SYNTHETIC_ONLY
 - tests/test_research_prospective_evaluation_report.py
 - tests/test_research_prospective_report_integration.py
 
-### Public interfaces
+#### Public interfaces
 
 - assess_economic_thresholds(...)
 - run_prospective_evaluation_report(...)
 
-### Accepted capabilities
+#### Accepted capabilities
 
 - Unified synthetic portfolio reporting.
 - Dollar-based net profit and loss.
@@ -4124,7 +4163,7 @@ Status: TECHNICALLY_ACCEPTED_SYNTHETIC_ONLY
 - Incorrect evidence-head rejection.
 - Closed authorization gates.
 
-### Limitations
+#### Limitations
 
 - End-to-end acceptance uses a single-symbol synthetic fixture.
 - Execution prices are flat synthetic prices.
@@ -4143,7 +4182,7 @@ Status: TECHNICALLY_ACCEPTED_SYNTHETIC_ONLY
 - External provider certification remains outstanding.
 - Trusted timestamps and immutable anchoring remain outstanding.
 
-### Operational restrictions
+#### Operational restrictions
 
 - Historical data certification: NOT GRANTED.
 - Operational configuration freeze: NOT GRANTED.
@@ -4158,7 +4197,7 @@ Status: TECHNICALLY_ACCEPTED_SYNTHETIC_ONLY
 - All operational gates A-G remain closed.
 - Provider budget remains USD 0.
 
-### Development continuation
+#### Development continuation
 
 Prospective evaluation reporting is technically closed.
 
@@ -4168,11 +4207,16 @@ reporting components without material evidence of a defect.
 
 Do not repeat accepted tests solely for documentation closure.
 
-
-
 ---
 
-## Phase 6 - Advanced Model Monitoring Closure
+</details>
+
+<details>
+<summary>Monitoring, synthetic paper trading and display</summary>
+
+> Historical record from `b13b863`, lines 4175–4702. Instructions, permissions and counts apply only to this checkpoint.
+
+### Phase 6 - Advanced Model Monitoring Closure
 
 Date: 2026-11-28
 
@@ -4181,7 +4225,7 @@ Checkpoint: `PHASE-6-MONITORING-CLOSURE-717B11C2527A`
 Git HEAD:
 `4e3d495c23da6bf814831f4b1df8c7074ad7d9d9`
 
-### Milestone disposition
+#### Milestone disposition
 
 Phase 6 synthetic engineering implementation and
 behavioral acceptance: COMPLETE.
@@ -4192,7 +4236,7 @@ This closure supersedes earlier Phase 6 implementation
 status descriptions. It does not supersede existing
 governance restrictions or grant operational approval.
 
-### Accepted engineering results
+#### Accepted engineering results
 
 | Component | Accepted tests |
 |---|---:|
@@ -4224,7 +4268,7 @@ Dashboard preview fingerprint: PASS.
 Preview SHA-256:
 `3E793C09B15F4F59B3E78D08FB9944E0A6C1CDFC286431490E298FE7A3C7AEF1`
 
-### Accepted monitoring capabilities
+#### Accepted monitoring capabilities
 
 - Empirical KS-distance feature and prediction drift.
 - Missingness and minimum evidence safeguards.
@@ -4241,7 +4285,7 @@ Preview SHA-256:
 - Deterministic report fingerprints.
 - End-to-end synthetic monitoring interoperability.
 
-### Integrated scenarios
+#### Integrated scenarios
 
 1. Healthy monitoring.
 2. Distribution drift without performance deterioration.
@@ -4254,7 +4298,7 @@ Preview SHA-256:
 9. Manual rollback candidate review.
 10. Inferior challenger rejection.
 
-### Accepted source fingerprints
+#### Accepted source fingerprints
 
 - `app/research_model_drift.py`: `7935e8b53e31841f2611c326a815cb20ebb431310a89ea6611a9c310c38fed8f`
 - `tests/test_research_model_drift.py`: `cccdcedf44d3f0df6ea15252e5557cef036c97bc442910e816828eed05db80a1`
@@ -4270,7 +4314,7 @@ Preview SHA-256:
 - `tests/test_research_model_monitoring_dashboard.py`: `489ef1bdc8eaf8bd3b1e447c65ccff6ab866a8798ed5fbd16ec49b76370b0c89`
 - `tests/test_research_model_monitoring_integration.py`: `717b11c2527aa5ce5ac1aa8457d1bfee2b63b5e7b427a5bb356b792d6bab8032`
 
-### Operational limitations
+#### Operational limitations
 
 - All acceptance evidence is synthetic.
 - Actual champion predictive health remains unverified.
@@ -4294,7 +4338,7 @@ Preview SHA-256:
   accepted synthetic implementation.
 - No real-world economic acceptance has been established.
 
-### Governance restrictions
+#### Governance restrictions
 
 All operational authorization gates remain closed.
 
@@ -4313,7 +4357,7 @@ External provider validation remains deferred.
 
 Approved external data budget: USD 0.
 
-### Next roadmap objective
+#### Historical · Next roadmap objective
 
 Reconcile Phase 7 paper trading architecture and readiness
 requirements against the current repository and project
@@ -4330,8 +4374,7 @@ evidence of a defect.
 
 Do not repeat accepted tests solely for documentation closure.
 
-
-### Experiment disposition
+#### Experiment disposition
 
 Integrated synthetic monitoring experiment accepted.
 
@@ -4341,11 +4384,9 @@ components and the HTML dashboard.
 No real model fitting, historical trading experiment,
 economic validation or production execution occurred.
 
-
-
 ---
 
-## Phase 7 synthetic paper trading engineering closure
+### Phase 7 synthetic paper trading engineering closure
 
 - Checkpoint: `PHASE-7-PAPER-TRADING-CLOSURE-1CBF7E2FB53D`
 - Recorded UTC: 2026-11-29T04:25:57.074850+00:00
@@ -4362,7 +4403,7 @@ economic validation or production execution occurred.
 - Live trading authorization: NOT GRANTED
 - Economic acceptance: NOT ESTABLISHED
 
-### Accepted Phase 7 test evidence
+#### Accepted Phase 7 test evidence
 
 | Component | Accepted tests |
 |---|---:|
@@ -4381,7 +4422,7 @@ The cumulative count records accepted engineering tests
 from successive development milestones. It is not a new
 full-repository regression run or an economic certification.
 
-### Accepted implementation
+#### Accepted implementation
 
 - app/research_paper_orders.py
 - app/research_paper_execution.py
@@ -4393,7 +4434,7 @@ full-repository regression run or an economic certification.
 - app/research_paper_dashboard.py
 - tests/test_research_paper_integration.py
 
-### End-to-end financial acceptance
+#### End-to-end financial acceptance
 
 Synthetic round-trip fixture:
 
@@ -4416,7 +4457,7 @@ Synthetic round-trip fixture:
 These are synthetic accounting results, not observed
 market returns or evidence of strategy profitability.
 
-### Safety boundary
+#### Safety boundary
 
 All actual execution and model modification gates remain
 closed. No authorization is granted for:
@@ -4432,7 +4473,7 @@ closed. No authorization is granted for:
 The gateway is an application-level allowlist and
 authorization boundary, not a process-level sandbox.
 
-### Remaining limitations
+#### Remaining limitations
 
 - Synthetic caller-supplied prices, timestamps and liquidity.
 - No authenticated market-data or broker provenance.
@@ -4466,7 +4507,7 @@ authorization boundary, not a process-level sandbox.
 - Real-world economic and operational readiness remain
   unestablished.
 
-### Next development checkpoint
+#### Historical · Next development checkpoint
 
 Phase 7 synthetic engineering is closed.
 
@@ -4484,8 +4525,7 @@ without explicit authorization.
 Prioritize completion of the remaining necessary project
 objectives rather than adding unrelated infrastructure.
 
-
-### Final integration evidence
+#### Final integration evidence
 
 Accepted scenarios:
 
@@ -4519,8 +4559,7 @@ Dashboard preview fixture:
 - Open positions: 1
 - Pending orders: 1
 
-
-### Accepted source fingerprints
+#### Accepted source fingerprints
 
 - `app/research_paper_orders.py`: `3d1689dddfeab481b2fb41673fd2da73644636099c45ceeb9f8d13025155da30`
 - `tests/test_research_paper_orders.py`: `193aa766d32fd1de4570c535ccfa113e5c1ccc3b8f2caca2ff1f4a11da5cca90`
@@ -4547,10 +4586,9 @@ Current capital acceptance test baseline (not independently compared with its hi
 
 - `tests/test_research_paper_capital.py`: `89f72729c41be7fb5e6380d8fbb96881e1d7e0e4211dda58cd738bd357c97ea6`
 
-
 ---
 
-## Phase 9 Dashboard Engineering Closure
+### Phase 9 Dashboard Engineering Closure
 
 Checkpoint: PHASE-9-DASHBOARD-CLOSURE-F1A87D125E69
 
@@ -4562,7 +4600,7 @@ This checkpoint supersedes earlier Phase 9 progress
 statements. Operational and economic authorization
 boundaries remain unchanged.
 
-### Accepted milestones
+#### Accepted milestones
 
 - 9.1 Dashboard integration contract: COMPLETE.
 - 9.2 Unified report aggregation: COMPLETE.
@@ -4571,7 +4609,7 @@ boundaries remain unchanged.
 - 9.5 Integrated engineering acceptance and actual
   archive compatibility: COMPLETE.
 
-### Acceptance evidence
+#### Acceptance evidence
 
 - Cumulative accepted engineering tests: 1869.
 - Phase 9 acceptance tests: 114/114.
@@ -4590,7 +4628,7 @@ boundaries remain unchanged.
 - Authorization boundary: PASS.
 - Visual inspection: PENDING.
 
-### Dashboard source inventory
+#### Dashboard source inventory
 
 1. Market scanner.
 2. AI research.
@@ -4601,7 +4639,7 @@ boundaries remain unchanged.
 7. Data quality.
 8. Model governance.
 
-### Actual local archive evidence
+#### Actual local archive evidence
 
 Market scanner:
 data/history/2026-11-10_16-20_integrated_results.csv
@@ -4624,7 +4662,7 @@ SHA256:
 Actual local dashboard HTML SHA256:
 b17c825ed64fe3d3c8968a9637881c991480716ecccb4c873219bc83a568b7d2
 
-### Permanent local launcher
+#### Permanent local launcher
 
 From the project environment:
 
@@ -4633,7 +4671,7 @@ From the project environment:
 The launcher generates a temporary static HTML file
 and prints its local browser opening command.
 
-### Evidence and safety limitations
+#### Evidence and safety limitations
 
 - Archived CSV artifacts are uncertified.
 - File modification time is not a verified market
@@ -4662,7 +4700,7 @@ and prints its local browser opening command.
 - Economic acceptance is NOT established.
 - Operational readiness is NOT established.
 
-### Authorization disposition
+#### Authorization disposition
 
 - Network collection: NOT AUTHORIZED.
 - Additional model fitting: NOT AUTHORIZED.
@@ -4672,7 +4710,7 @@ and prints its local browser opening command.
 - Operational paper trading: NOT AUTHORIZED.
 - Live trading: NOT AUTHORIZED.
 
-### Roadmap transition
+#### Roadmap transition
 
 Phase 9 dashboard engineering is COMPLETE.
 
@@ -4692,21 +4730,26 @@ evidence of a defect. Do not add unrelated research
 modules or repeat accepted test suites merely to
 increase cumulative test counts.
 
-
-### Document-specific disposition
+#### Document-specific disposition
 
 Phase 9 engineering acceptance recorded without economic acceptance or model fitting.
 
-
 ---
 
-# Final Local Engineering Closure
+</details>
+
+<details>
+<summary>Local engineering closure, operating limits and provider qualification</summary>
+
+> Historical record from `b13b863`, lines 4703–4999. Instructions, permissions and counts apply only to this checkpoint.
+
+## Final Local Engineering Closure
 
 Checkpoint: LOCAL-ENGINEERING-CLOSURE-32A4D17EFFD9
 
 Date: 2026-11-29
 
-## Final engineering disposition
+### Final engineering disposition
 
 CURRENT LOCAL ENGINEERING ROADMAP: COMPLETE
 
@@ -4722,7 +4765,7 @@ This closure is not an operational trading
 authorization or an economic profitability
 certification.
 
-## Final acceptance baseline
+### Final acceptance baseline
 
 - Cumulative accepted engineering tests: 1869.
 - Phase 6 monitoring acceptance: 186/186.
@@ -4739,7 +4782,7 @@ certification.
 The cumulative test count is historical acceptance
 evidence, not a newly executed complete test suite.
 
-## Final roadmap disposition
+### Final roadmap disposition
 
 Phase 1 - Data infrastructure:
 ENGINEERING ACCEPTED.
@@ -4778,7 +4821,7 @@ All nine phases included in the current local
 engineering scope have reached their documented
 engineering disposition.
 
-## Backup acceptance evidence
+### Backup acceptance evidence
 
 Backup completed on 2026-11-29.
 
@@ -4804,7 +4847,7 @@ separately to the verified backup.
 The complete backup is not rehashed during this
 documentation-only closure.
 
-## Source-control disposition
+### Source-control disposition
 
 Recorded Git HEAD:
 
@@ -4836,7 +4879,7 @@ GitHub synchronization remains outstanding.
 The recorded Git HEAD does not contain or certify
 all accepted local engineering changes.
 
-## Approved local operating command
+### Approved local operating command
 
 From the existing project environment:
 
@@ -4850,7 +4893,7 @@ a browser-opening command.
 
 It does not run the production daily pipeline.
 
-## Permanent handoff reference
+### Permanent handoff reference
 
     docs/FINAL_ENGINEERING_HANDOFF.md
 
@@ -4860,7 +4903,7 @@ supersede earlier project-position statements.
 Historical engineering and experimental records
 remain preserved.
 
-## Outstanding operational limitations
+### Outstanding operational limitations
 
 - Economic acceptance: NOT ESTABLISHED.
 - Operational readiness: NOT ESTABLISHED.
@@ -4890,7 +4933,7 @@ Previously documented synthetic execution,
 persistence, gateway, provenance and governance
 limitations remain applicable.
 
-## Final authorization boundary
+### Final authorization boundary
 
 No authorization is granted for:
 
@@ -4904,7 +4947,7 @@ No authorization is granted for:
 - Live trading.
 - Cloud deployment.
 
-## Future development policy
+### Historical · Future development policy
 
 The current local engineering development cycle
 is closed.
@@ -4925,13 +4968,11 @@ trading or real-capital deployment.
 There is no automatically authorized next
 development step.
 
-
-
 ---
 
-# OPERATIONAL-STATUS-2026-12-02
+## OPERATIONAL-STATUS-2026-12-02
 
-## Operational assessments through 2026-12-02
+### Operational assessments through 2026-12-02
 
 O1: Offline archive assessment completed with restrictions.
 O2: Prospective readiness assessment completed.
@@ -4948,7 +4989,7 @@ Economic decision: NOT_EVALUABLE.
 
 Detailed results: OPERATIONAL_RESEARCH_CONTRACT.md.
 
-## O4 Provider Qualification Closure - 2026-12-19
+### O4 Provider Qualification Closure - 2026-12-19
 
 Checkpoint: O4-CLOSURE-20261219
 
@@ -4982,7 +5023,7 @@ Qualification scripts:
 Detailed decision:
 docs/ALPACA_PROVIDER_QUALIFICATION.md
 
-Current roadmap position:
+At this checkpoint — Current roadmap position:
 O5-A - Provider Integration.
 
 Authorized boundary:
@@ -4996,8 +5037,14 @@ Full-universe coverage, independent price accuracy,
 reverse splits, ticker continuity and account-specific
 retention permissions remain uncertified.
 
+</details>
 
-## O5-B - Data Integrity Closure (2026-12-19)
+<details>
+<summary>O5 integration and regression</summary>
+
+> Historical record from `b13b863`, lines 5000–5334. Instructions, permissions and counts apply only to this checkpoint.
+
+### O5-B - Data Integrity Closure (2026-12-19)
 
 Checkpoint: O5-B-CLOSURE-20261219
 Status: COMPLETE - Offline synthetic engineering acceptance.
@@ -5027,13 +5074,13 @@ Restrictions:
 - No production deployment, model training, champion replacement,
   reserved evaluation data modification or trading authorized.
 
-Next segment: O5-C - Research Universe.
+At this checkpoint — Next segment: O5-C - Research Universe.
 Objective: Point-in-time stock eligibility.
 
 GitHub push deferred.
 This checkpoint supersedes earlier operational status entries.
 
-## O5-C - Research Universe - 2026-12-19
+### O5-C - Research Universe - 2026-12-19
 
 Status: COMPLETE within offline synthetic acceptance scope.
 
@@ -5088,15 +5135,14 @@ Protection boundaries:
 - No paper or live trading.
 - GitHub push deferred.
 
-Next segment:
+At this checkpoint — Next segment:
 O5-D - Signal Integration.
 
 Implement the approved model-independent momentum
 and trend-confirmation signal logic using accepted
 research universe eligibility and existing infrastructure.
 
-
-## O5-D - Signal Integration Acceptance
+### O5-D - Signal Integration Acceptance
 
 Date: 2026-12-19.
 Parent Git checkpoint: a6b8e46.
@@ -5136,9 +5182,9 @@ No actual market observations collected.
 No model training or champion replacement.
 No paper or live trading.
 
-Next: O5-E - Realistic simulated trade execution.
+At this checkpoint — Next: O5-E - Realistic simulated trade execution.
 
-## 2026-12-19 - O5-E synthetic acceptance
+### 2026-12-19 - O5-E synthetic acceptance
 
 Objective: realistic simulated trade execution.
 
@@ -5160,7 +5206,7 @@ corrected without modifying the execution implementation.
 No historical backtest or economic evaluation performed.
 No economic acceptance established.
 
-## 2026-12-19 - O5-F synthetic acceptance
+### 2026-12-19 - O5-F synthetic acceptance
 
 Objective: persistent evidence and supplied-anchor verification.
 
@@ -5187,7 +5233,7 @@ training, operational collection or trading performed.
 
 Trusted external anchoring remains unestablished.
 
-## 2026-12-19 - O5-G synthetic acceptance
+### 2026-12-19 - O5-G synthetic acceptance
 
 Objective: comparable synthetic benchmark integration.
 
@@ -5217,7 +5263,7 @@ remain subject to configuration approval.
 No empirical profitability claims established.
 No historical backtest or operational execution performed.
 
-## 2026-12-19 - O5-H synthetic engineering acceptance
+### 2026-12-19 - O5-H synthetic engineering acceptance
 
 Parent Git checkpoint: dd7dd2f.
 
@@ -5254,7 +5300,7 @@ trade accounting contract retained.
 No empirical profitability evaluation was performed.
 No operational authorization was granted.
 
-## 2026-12-19 - O5-I synthetic dashboard acceptance
+### 2026-12-19 - O5-I synthetic dashboard acceptance
 
 Parent Git checkpoint: 1a7c83e.
 
@@ -5287,7 +5333,7 @@ by the user. Detailed screenshot inspection was not performed.
 Synthetic engineering acceptance only.
 No empirical profitability claim or operational authorization.
 
-## 2026-12-19 - O5-J consolidated integration acceptance
+### 2026-12-19 - O5-J consolidated integration acceptance
 
 Tested Git checkpoint: 06a0984.
 
@@ -5330,9 +5376,16 @@ O5 operational research integration has passed synthetic
 engineering acceptance. This does not establish empirical
 profitability, real-data readiness or operational authorization.
 
-Next phase: O6 - Research Configuration Freeze.
+At this checkpoint — Next phase: O6 - Research Configuration Freeze.
 
-## 2026-12-19 - O6-A configuration acceptance
+</details>
+
+<details>
+<summary>O6 approvals, original evaluation calendar and freeze</summary>
+
+> Historical record from `b13b863`, lines 5335–5647. Instructions, permissions and counts apply only to this checkpoint.
+
+### 2026-12-19 - O6-A configuration acceptance
 
 Parent Git checkpoint: 537b562.
 
@@ -5363,7 +5416,7 @@ assumptions only. O6-C cost configuration remains pending.
 No portfolio simulation or empirical economic assessment
 performed. No operational authorization granted.
 
-## 2026-12-19 - O6-B economic configuration acceptance
+### 2026-12-19 - O6-B economic configuration acceptance
 
 Parent Git checkpoint: eed1a07.
 
@@ -5400,8 +5453,7 @@ before O6-E formal experiment approval.
 No empirical economic evaluation performed.
 No economic or operational acceptance authorized.
 
-
-## O6-C - Cost and benchmark configuration
+### O6-C - Cost and benchmark configuration
 
 Date: 2026-12-19.
 
@@ -5436,8 +5488,7 @@ Regulatory fee schedule and empirical calibration remain
 unresolved. Final evaluation boundaries and actual approved
 portfolio configuration integration remain outstanding.
 
-
-## O6-D - Fixed evaluation calendar acceptance
+### O6-D - Fixed evaluation calendar acceptance
 
 Date: 2026-12-19.
 
@@ -5483,8 +5534,7 @@ No historical backtesting or operational execution occurred.
 The observation clock remains stopped.
 Economic acceptance remains unestablished.
 
-
-## O6-E - Configuration binding and fixed-window integration
+### O6-E - Configuration binding and fixed-window integration
 
 Date: 2026-12-19.
 
@@ -5533,8 +5583,7 @@ performance readiness has not been established.
 The observation clock remains stopped.
 No market data, model training or trading was performed.
 
-
-## O6-E - Bound economic assessment acceptance
+### O6-E - Bound economic assessment acceptance
 
 Date: 2026-12-19.
 Parent Git checkpoint: e6bc6bf.
@@ -5566,8 +5615,7 @@ No empirical profitability claim.
 No operational economic acceptance.
 No configuration freeze or operational authorization.
 
-
-## 2026-12-19 ? O6-E Fidelity execution-cost implementation
+### 2026-12-19 ? O6-E Fidelity execution-cost implementation
 
 Status: Synthetic implementation and targeted test execution accepted.
 
@@ -5605,10 +5653,10 @@ Limitations and remaining gates:
   model promotion, paper trading or live trading authorized.
 - GitHub push and USB backup remain deferred.
 
-Next action: Review the remaining O6 configuration-freeze
+At this checkpoint — Next action: Review the remaining O6 configuration-freeze
 requirements against the permanent development plan.
 
-## 2026-12-19 - Phase O6 completion
+### 2026-12-19 - Phase O6 completion
 
 O6-A through O6-E: COMPLETE.
 
@@ -5645,7 +5693,14 @@ Training, promotion, paper trading and live trading: NOT AUTHORIZED.
 
 GitHub push and USB backup remain deferred.
 
-## 2026-12-19 - O7-A timestamp evidence integration
+</details>
+
+<details>
+<summary>O7 evidence, quarantine, monitoring and assessment</summary>
+
+> Historical record from `b13b863`, lines 5648–6168. Instructions, permissions and counts apply only to this checkpoint.
+
+### 2026-12-19 - O7-A timestamp evidence integration
 
 Status: OFFLINE SYNTHETIC INTEGRATION ACCEPTED.
 
@@ -5677,7 +5732,7 @@ training, promotion, paper trading or live trading authorized.
 Observation clock: NOT STARTED.
 GitHub push and USB backup remain deferred.
 
-## 2026-12-19 - O7-A synthetic preflight capture integration
+### 2026-12-19 - O7-A synthetic preflight capture integration
 
 Status: COMPLETE - OFFLINE SYNTHETIC ENGINEERING
 
@@ -5715,10 +5770,10 @@ Operational authorization remains closed.
 Economic acceptance remains unestablished.
 Observation clock has not started.
 
-Next: Reconcile remaining O7-A operational readiness
+At this checkpoint — Next: Reconcile remaining O7-A operational readiness
 requirements against permanent project documentation.
 
-## 2026-12-19 - O7-A synthetic source-field binding
+### 2026-12-19 - O7-A synthetic source-field binding
 
 Status: COMPLETE - OFFLINE SYNTHETIC ENGINEERING
 
@@ -5761,10 +5816,10 @@ Operational authorization remains closed.
 Economic acceptance remains unestablished.
 Observation clock has not started.
 
-Next: O7-A cross-session security identity continuity
+At this checkpoint — Next: O7-A cross-session security identity continuity
 and preservation of historical security identities.
 
-## 2026-12-19 - O7-A security identity continuity
+### 2026-12-19 - O7-A security identity continuity
 
 Status: COMPLETE - OFFLINE SYNTHETIC ENGINEERING
 
@@ -5804,11 +5859,11 @@ Economic acceptance remains unestablished.
 Operational authorization remains closed.
 Observation clock has not started.
 
-Next: O7-A point-in-time adjustment-factor provenance.
+At this checkpoint — Next: O7-A point-in-time adjustment-factor provenance.
 Preserve raw execution prices and prevent future
 corporate-action information from entering past signals.
 
-## O7-A ADJUSTMENT PROVENANCE ACCEPTANCE 2026-12-19
+### O7-A ADJUSTMENT PROVENANCE ACCEPTANCE 2026-12-19
 
 Status: SYNTHETIC IMPLEMENTATION AND TARGETED ACCEPTANCE COMPLETE.
 
@@ -5867,7 +5922,7 @@ Protected state:
 - No execution authorization.
 - Observation clock NOT STARTED.
 
-Next:
+At this checkpoint — Next:
 Advance to the next unresolved O7-A operational data
 contract requirement identified in the authoritative
 O7 data contract review and segmented development plan.
@@ -5875,7 +5930,7 @@ O7 data contract review and segmented development plan.
 Do not reopen accepted synthetic adjustment tests without
 material evidence of a defect or a changed requirement.
 
-## AUTONOMOUS-SAFETY-GOVERNANCE-2026-12-19
+### AUTONOMOUS-SAFETY-GOVERNANCE-2026-12-19
 
 Activity: Safety requirements and roadmap integration.
 
@@ -5899,8 +5954,7 @@ No frozen research configuration changes.
 Remaining work: Targeted implementation and independent acceptance
 at the applicable existing operational milestones.
 
-
-## SAFETY-A-ACCEPTANCE-2026-12-19
+### SAFETY-A-ACCEPTANCE-2026-12-19
 
 Status: Synthetic execution safety implementation accepted.
 
@@ -5938,13 +5992,13 @@ Limitations:
 
 No operational safety certification is granted.
 
-Next: Safety B - Existing model lifecycle protections,
+At this checkpoint — Next: Safety B - Existing model lifecycle protections,
 including drift monitoring, promotion authorization and rollback.
 
 O7-A remains paused. Frozen configuration and champion protected.
 Observation clock NOT STARTED.
 
-## SAFETY-B-ACCEPTANCE-2026-12-19
+### SAFETY-B-ACCEPTANCE-2026-12-19
 
 Status: Synthetic model lifecycle safety accepted.
 
@@ -5985,11 +6039,11 @@ Limitations:
 - Lifecycle anchors do not authenticate administrative authority.
 - Operational security and independent safety enforcement pending.
 
-Next: Safety C.
+At this checkpoint — Next: Safety C.
 O7-A remains paused.
 Observation clock NOT STARTED.
 
-## Safety C/D - final synthetic safety integration
+### Safety C/D - final synthetic safety integration
 
 Targeted acceptance: 86/86 tests passed (58 controller and 28 reconciliation).
 New tests: 11. Existing controller and reconciliation acceptance repeated only
@@ -5999,21 +6053,21 @@ tampering, missing store, policy binding, cancellation and exit, failed halt
 persistence, lifecycle suspension, invalid lifecycle evidence and rollback review.
 Synthetic fixture only; no actual model rollback or trading.
 
-## O7-A dated universe and sector provenance [O7-A DATED SOURCE BINDING 2026-12-19]
+### O7-A dated universe and sector provenance [O7-A DATED SOURCE BINDING 2026-12-19]
 
 18 new synthetic tests passed, including strict capture/replay and atomic
 rejection. 28 previously accepted adjustment capture tests passed as targeted
 regression for the changed shared capture path. Distinct O7-A acceptance grows
 from 136 to 154. No production, provider, economic or model evaluation performed.
 
-## O7-A FF12 reference mapping [O7-A APPROVED FF12 MAPPING 2026-12-19]
+### O7-A FF12 reference mapping [O7-A APPROVED FF12 MAPPING 2026-12-19]
 
 Owner approved the classification policy. Official reference definition verified
 against reviewed mapping fingerprint, frozen configuration verified, 11 new
 targeted mapping and source normalization tests passed. No prior suites repeated.
 Distinct O7-A acceptance: 165/165. No prospective session or economic evaluation.
 
-## O7-A source availability and reconciliation [2026-12-19 CHECKPOINT]
+### O7-A source availability and reconciliation [2026-12-19 CHECKPOINT]
 
 Limited actual read-only probe: 7/7 requests, three providers available,
 6564 of 7053 directory NYSE/NASDAQ candidate pairs matched (93.1 percent),
@@ -6024,15 +6078,15 @@ accepted suite repeated; frozen configuration verified.
 
 Pre-existing scanner metadata string parsing changes were preserved in a separate scoped commit before reconciliation.
 
-## 2026-12-19 - O7-A qualified external timestamp chain binding
+### 2026-12-19 - O7-A qualified external timestamp chain binding
 
 Fresh FreeTSA request on synthetic chain: certificate/CRL, nonce, digest, exact signer, request-window sanity, wrong-digest rejection, nonce substitution rejection and deterministic replay all passed. Signed UTC: 2026-12-20T00:36:06.882000+00:00. Original diagnostic archive SHA-256: b6f8456ccaeb80ac2bb6559df2f39a31136a33ffbfecb4d9b576907f7d2d7aff. Offline acceptance: 9 new tests and 1 changed-path compatibility regression passed. Distinct O7-A targeted acceptance: 188/188 PASS. No additional external requests. No economic observations were created.
 
-## 2026-12-19 - O7-A original-byte acquisition ingress
+### 2026-12-19 - O7-A original-byte acquisition ingress
 
 Actual-format synthetic acquisition ingress acceptance: 10/10 new tests passed; distinct O7-A acceptance 198/198 PASS. Tests cover roster preservation, complete raw receipts and replay, missing observations, all-category action handling, request/page mismatches, chronology, duplicate JSON, tampering, rolling global request budget and closed authorization gates. No previously accepted suites repeated; no network requests, actual observations, production changes, training or trading.
 
-## O7-A bounded real-data rehearsal - 2026-12-19
+### O7-A bounded real-data rehearsal - 2026-12-19
 Bounded real-data diagnostic completed with partial coverage.
 
 Market batches: 134/134 validated.
@@ -6045,12 +6099,11 @@ See docs/O7_DATA_CONTRACT_REVIEW.md for evidence.
 Operational readiness remains pending.
 Observation clock remains stopped.
 
-## 2026-12-19 - O7-A bounded SEC compression ingress
+### 2026-12-19 - O7-A bounded SEC compression ingress
 
 Measured SEC probe (3 issuers): 71,288 wire bytes / 516,804 decoded bytes, 86.21% reduction; no bulk archive downloaded. Offline compressed-evidence acceptance 7/7 PASS; distinct O7-A 205/205. Prior suites not repeated. Existing O6 fingerprints verified; no further network, collection, strategy execution or training.
 
-
-## O7-A Quarantine Engineering Acceptance - 296/296
+### O7-A Quarantine Engineering Acceptance - 296/296
 
 Offline synthetic quarantine engineering accepted.
 
@@ -6070,8 +6123,7 @@ docs/O7_A_QUARANTINE_ACCEPTANCE.md
 
 Offline quarantine engineering acceptance complete. Operational readiness remains blocked.
 
-
-## O7-B Offline Monitoring Acceptance - 318/318
+### O7-B Offline Monitoring Acceptance - 318/318
 
 O7-B offline collection monitoring engineering accepted.
 
@@ -6091,13 +6143,13 @@ docs/O7_B_COLLECTION_MONITORING_ACCEPTANCE.md
 O7-A operational launch and O7-B actual collection
 monitoring remain deferred.
 
-Next: O7-C offline interim assessment preparation,
+At this checkpoint — Next: O7-C offline interim assessment preparation,
 without claiming actual observation completion.
 
 Experiment scope: synthetic engineering acceptance.
 No historical or prospective economic experiment executed.
 
-## O7-C offline interim quality review
+### O7-C offline interim quality review
 
 Parent fdd1d50. Targeted synthetic acceptance 15/15 PASS. Cumulative O7 engineering 333/333.
 research_interim_review.review_interim uses O7-B replay at 2027-03-31, session 60.
@@ -6108,7 +6160,7 @@ Portfolio drawdown, costs and comparisons remain unavailable pending verified
 interim valuations. O7-C operational review remains pending. No early stopping,
 optimization, extension, collection or execution authorized. Observation clock stopped.
 
-## O7-D offline extended coverage review
+### O7-D offline extended coverage review
 
 Parent 4546428. Targeted synthetic acceptance 12/12 PASS. Cumulative O7 engineering 345/345.
 research_extended_review.review_extended uses O7-B replay through 2027-06-25.
@@ -6120,7 +6172,7 @@ Synthetic and quarantined records confer zero economic credit. No actual O7-D
 observation, portfolio assessment, operational collection, extension or execution
 is authorized by this check. The observation clock remains stopped.
 
-## O7-E offline economic evidence review
+### O7-E offline economic evidence review
 
 Parent 4f41d86. Targeted synthetic acceptance 18/18 PASS. Cumulative O7 engineering 363/363.
 research_economic_evidence.assess_reconciled is an optional fixture-only entry
@@ -6134,7 +6186,7 @@ assessors. A complete real-store positive integration is still unverified.
 No collection, strategy execution, training, trading or economic acceptance.
 Observation clock stopped.
 
-## O7-F synthetic statistical integration review
+### O7-F synthetic statistical integration review
 
 Parent 607f144. Targeted synthetic acceptance 2/2 PASS. Cumulative O7 engineering 365/365.
 tests/test_research_statistical_path.py checks the base and provisional Fidelity
@@ -6148,7 +6200,7 @@ certify capture-time quarantine, market data, actual costs or profitability.
 No operational observation, collection, training or trading authorized.
 Observation clock stopped. O7-G decision rules remain subject to review.
 
-## O7-G Offline Decision Reconciliation
+### O7-G Offline Decision Reconciliation
 
 Offline decision-policy reconciliation completed at parent
 checkpoint 1094a59.
@@ -6166,7 +6218,14 @@ The observation clock has not started.
 Independent assessment remains required.
 All operational restrictions remain in force.
 
-## O8-A Champion Provenance Reconciliation
+</details>
+
+<details>
+<summary>O8 provenance, dataset and statistical policy versions</summary>
+
+> Historical record from `b13b863`, lines 6169–6476. Instructions, permissions and counts apply only to this checkpoint.
+
+### O8-A Champion Provenance Reconciliation
 
 The protected model_v33 artifact and registry passed
 fingerprint verification.
@@ -6195,7 +6254,7 @@ O7 engineering acceptance remains 365/365.
 Prospective economic validation remains outstanding.
 No operational authorization is granted.
 
-## O8-B synthetic label reconciliation
+### O8-B synthetic label reconciliation
 
 Parent dc224df. Targeted synthetic checks 31/31 passed. O8-B remains open.
 The two historical builders require both fifth-close return above 3 percent
@@ -6223,7 +6282,7 @@ Universe provenance, independent calendars, historical label isolation and
 selection bias remain unresolved. Preserve reserved October and model_v33.
 Training, evaluation, trading and operational collection remain unauthorized.
 
-## O8-B feature consistency audit
+### O8-B feature consistency audit
 
 Parent d4ece78. All 17 new offline characterization tests passed.
 O8-B targeted checks to date total 48 including 31 prior label checks.
@@ -6254,7 +6313,7 @@ O8-B remains open for input provenance, missing-value handling,
 universe eligibility and historical isolation. No feature formula changes,
 dataset approval, model fitting, deployment or operational authorization.
 
-## O8-B offline input eligibility
+### O8-B offline input eligibility
 
 Parent 44149a9. New synthetic checks 32/32 passed. O8 cumulative 80/80.
 The offline review compares pre-ranking and post-ranking model inputs by
@@ -6281,7 +6340,7 @@ The review has no production call site. No operational, predictive or
 training authorization. Preserve model_v33 and reserved evaluation data.
 O8-B remains open for dataset eligibility and historical isolation.
 
-## O8-B Dataset Eligibility Assessment
+### O8-B Dataset Eligibility Assessment
 
 Offline dataset eligibility and leakage assessment completed.
 
@@ -6308,7 +6367,7 @@ reserved evaluation data and protected working sources.
 No operational authorization is granted.
 The observation clock remains stopped.
 
-## O8-C offline chronological design review
+### O8-C offline chronological design review
 
 Parent 1e1ded0. New synthetic design checks 34/34 passed.
 Cumulative O8 engineering checks 114/114. Combined O7 and O8 total 479/479.
@@ -6320,7 +6379,7 @@ approved analysis rules, dataset eligibility and O7 validation remain open.
 O8-D stays blocked. Preserve reserved October 2026, the untracked preflight,
 model_v33 and all existing operational restrictions.
 
-## O8-C draft champion comparison
+### O8-C draft champion comparison
 
 At parent cc56fdb, 29 new isolated synthetic checks passed.
 Cumulative engineering checks reached 143 for O8 and 508 across O7 and O8.
@@ -6333,7 +6392,7 @@ sample adequacy, decision margin and risk rules before design approval.
 O8-D remains blocked. No model access, training, collection, trading,
 deployment or observation start is authorized.
 
-## O8-C draft predictive diagnostics
+### O8-C draft predictive diagnostics
 
 At parent 6861f3c, 24 new offline synthetic checks passed.
 Cumulative O8 engineering checks reached 167 and combined O7/O8 reached 532.
@@ -6343,7 +6402,7 @@ Next review independent holdout evidence, adequacy, decision margins and
 risk rules. The design is a draft. Historical dataset approval remains
 withheld. No O8-D access, training, deployment, trading or observation start.
 
-## O8-C approved offline policy v1
+### O8-C approved offline policy v1
 
 Parent e5d4856. Owner approval covers offline implementation, synthetic
 checks, documentation and scoped Git closure. All 36 new checks passed.
@@ -6355,8 +6414,7 @@ power and adequacy review, dated freeze and separate evaluation authorization.
 Preserve model_v33, reserved data and all operating restrictions.
 No observation start, training, promotion, collection, trading or deployment.
 
-
-## O8-D Offline Evaluation Policy Amendment
+### O8-D Offline Evaluation Policy Amendment
 
 Synthetic engineering acceptance completed.
 The original alternating return fixture produced a degenerate
@@ -6392,8 +6450,7 @@ docs/O8_D_VALIDATION_POLICY_V2.json
 Detailed acceptance and limitations:
 docs/O8_D_POLICY_ACCEPTANCE.md
 
-
-## O8-D Version 3 Calibrated Statistical Policy
+### O8-D Version 3 Calibrated Statistical Policy
 
 Independent simulation confirmed the 99.50% studentized
 candidate under the prespecified simultaneous Monte Carlo
@@ -6432,8 +6489,7 @@ docs/O8_D_VALIDATION_POLICY_V3.json
 Calibration evidence and engineering acceptance:
 docs/O8_D_STATISTICAL_CALIBRATION_ACCEPTANCE.md
 
-
-## 2026-12-20 - O8-D bounded exchange calendar
+### 2026-12-20 - O8-D bounded exchange calendar
 
 Offline bounded XNYS calendar engineering: ACCEPTED.
 
@@ -6452,8 +6508,7 @@ Offline bounded XNYS calendar engineering: ACCEPTED.
 - Observation clock: NOT STARTED.
 - Operational authorization: NO.
 
-
-## 2026-12-20 - O8-D V3 calendar binding
+### 2026-12-20 - O8-D V3 calendar binding
 
 Offline calendar-binding integration: ACCEPTED.
 
@@ -6473,12 +6528,18 @@ Offline calendar-binding integration: ACCEPTED.
 - Observation clock: NOT STARTED.
 - Operational authorization: NO.
 
+</details>
 
-## 2026-12-20 - Official calendar and timestamp trust review
+<details>
+<summary>FreeTSA, clock and revocation trust</summary>
+
+> Historical record from `b13b863`, lines 6477–6761. Instructions, permissions and counts apply only to this checkpoint.
+
+### 2026-12-20 - Official calendar and timestamp trust review
 
 Public-documentation research completed within owner authorization.
 
-### NYSE verification
+#### NYSE verification
 
 - Official reference interval: 2027-01-04 through 2028-11-28.
 - Independently constructed calendar reference reconciled locally.
@@ -6500,7 +6561,7 @@ It overlaps the documented O7 evaluation interval.
 Actual evaluation calendars require reconfirmation before launch.
 Unexpected exchange closures remain outside this verification.
 
-### FreeTSA trust assessment
+#### FreeTSA trust assessment
 
 Official service policy updated 2026-12-16:
 
@@ -6522,7 +6583,7 @@ https://www.freetsa.org/freetsa_cps.html
 Source links and review date are recorded; immutable external
 publication snapshots were not established.
 
-### Disposition
+#### Disposition
 
 - Engineering acceptance remains 664/664 PASS.
 - Calendar reference reconciliation: 1440/1440 PASS.
@@ -6532,8 +6593,7 @@ publication snapshots were not established.
 - Observation clock: NOT STARTED.
 - Operational authorization: NO.
 
-
-## 2026-12-20 - O7-A conditional FreeTSA trust policy
+### 2026-12-20 - O7-A conditional FreeTSA trust policy
 
 Offline trust policy specification accepted.
 
@@ -6564,8 +6624,7 @@ Configuration frozen: NO.
 Observation clock: NOT STARTED.
 Operational authorization: NO.
 
-
-## 2026-12-20 - O7-A signed timestamp accuracy
+### 2026-12-20 - O7-A signed timestamp accuracy
 
 Offline signed timestamp accuracy integration accepted.
 
@@ -6593,8 +6652,7 @@ Operational trust accepted: NO.
 Observation clock: NOT STARTED.
 Operational authorization: NO.
 
-
-## 2026-12-20 - O7-A CRL freshness verification
+### 2026-12-20 - O7-A CRL freshness verification
 
 Offline CRL freshness verification accepted.
 
@@ -6620,8 +6678,7 @@ Operational trust accepted: NO.
 Observation clock: NOT STARTED.
 Operational authorization: NO.
 
-
-## 2026-12-20 - O7-A offline OCSP verification
+### 2026-12-20 - O7-A offline OCSP verification
 
 Offline OCSP verification accepted.
 
@@ -6652,8 +6709,7 @@ Operational trust accepted: NO.
 Observation clock: NOT STARTED.
 Operational authorization: NO.
 
-
-## 2026-12-20 - O7-A integrated timestamp trust review
+### 2026-12-20 - O7-A integrated timestamp trust review
 
 Offline timestamp trust integration accepted.
 
@@ -6685,8 +6741,7 @@ No operational trust verdict has been issued.
 Observation clock: NOT STARTED.
 Operational authorization: NO.
 
-
-## 2026-12-20 - O7-A FreeTSA OCSP Version 2
+### 2026-12-20 - O7-A FreeTSA OCSP Version 2
 
 Provider-specific OCSP compatibility amendment accepted.
 
@@ -6726,8 +6781,7 @@ Operational trust accepted: NO.
 Observation clock: NOT STARTED.
 Operational authorization: NO.
 
-
-## 2026-12-20 - O7-A Version 2 capture trust integration
+### 2026-12-20 - O7-A Version 2 capture trust integration
 
 Offline Version 2 capture trust integration accepted.
 
@@ -6758,26 +6812,29 @@ Configuration frozen for prospective launch: NO.
 Observation clock: NOT STARTED.
 Operational authorization: NO.
 
+</details>
 
-## O8-E through O8-G | Offline synthetic review
+<details>
+<summary>O8–O11 offline controls and Scanner Desk</summary>
+
+> Historical record from `b13b863`, lines 6762–6898. Instructions, permissions and counts apply only to this checkpoint.
+
+### O8-E through O8-G | Offline synthetic review
 
 O8-E registration 16/16, O8-F descriptive comparison 19/19 and O8-G fixture governance 20/20 passed. Cumulative O7-O8 engineering and specification checks 828/828. No training, promotion or rollback. Operational authorization remains NO. Observation clock not started.
 Parent a8ca032. Earlier acceptance counts carried forward. O8-G uses synthetic checkpoint bytes and declared monitoring summaries. No real model, monitoring run or predictive superiority verified.
 
-
-## O9 offline preparation | A-C, E and F
+### O9 offline preparation | A-C, E and F
 
 25 targeted synthetic checks passed across two local runs (13 earlier, 12 on retry). O9-D prohibited. O7 and O8 remain open for operational evaluation. No operational acceptance or observation start. See O9_OFFLINE_SAFETY.md.
 Parent 7dc33d0. Prior 828 O7-O8 checks carried forward separately. Initial pending-cap fixture hit the duplicate-symbol guard. The corrected case uses two distinct synthetic symbols and verifies atomic rejection. No earlier passes repeated.
 
-
-## O10-A through O10-G | Manual synthetic rehearsal
+### O10-A through O10-G | Manual synthetic rehearsal
 
 27 new offline checks passed. Previous reported count 853 carried forward, total 880. No scheduler enabled. O9-D and unattended execution remain blocked. See O10_OFFLINE_AUTOMATION.md.
 Parent 113f248. Manual fixture acceptance only. No prior suites repeated. Provider and model monitoring inputs are synthetic.
 
-
-## 2026-12-20 - O7-A evidence assurance offline acceptance
+### 2026-12-20 - O7-A evidence assurance offline acceptance
 
 Synthetic engineering acceptance: policy 20/20, capture interface 9/9, native rejection 1/1. Affected regression: 71 passed and 5 subtests passed. No economic experiment or actual training performed.
 
@@ -6794,7 +6851,7 @@ Observation clock: NOT STARTED.
 Budget: USD 0.
 Existing operational restrictions remain in force.
 
-## 2026-12-20 - O11 offline readiness acceptance
+### 2026-12-20 - O11 offline readiness acceptance
 
 Checkpoint identifier: O11-OFFLINE-READINESS-20261220.
 
@@ -6836,12 +6893,11 @@ Next position: outstanding operational qualification requirements.
 Do not reopen accepted offline components without a verified defect
 or a new documented acceptance requirement.
 
-
-## Scanner Desk V4 integration
+### Scanner Desk V4 integration
 
 Synthetic dashboard regression reproduces the V4 Windows HTML digest. No economic experiment was run. See docs/SCANNER_DESK.md. Observation remains off and trading remains disabled.
 
-## Scanner Desk offline closure - 644d4b7
+### Scanner Desk offline closure - 644d4b7
 
 Native Windows dashboard acceptance passed 8/8 sections. Explicit rejection checks passed 13/13. Pre-commit and post-commit overview fingerprints matched. No actual economic experiment or model training occurred.
 
@@ -6874,7 +6930,7 @@ Model training and promotion: NOT AUTHORIZED.
 Paper and live trading: NOT AUTHORIZED.
 Budget: USD 0.
 
-### Recorded acceptance fingerprints
+#### Recorded acceptance fingerprints
 
 Overview HTML SHA256
 
@@ -6884,7 +6940,7 @@ Economic report fingerprint
 
     a1a6f9a02be22d3865f0865d436715121afe1b97a17154536c5f600242e46bed
 
-### Remaining calendar review
+#### Remaining calendar review
 
 The planned January 4, 2027 evaluation start includes
 eight October 2026 sessions in the preceding 50-session
@@ -6896,35 +6952,42 @@ This is a calendar observation only. No operational start
 date is approved or changed by this documentation.
 Other historical exclusions remain subject to review.
 
-## Option B v1 conditional calendar
+</details>
+
+<details>
+<summary>Option B calendar, simulator and economic results</summary>
+
+> Historical record from `b13b863`, lines 6899–6996. Instructions, permissions and counts apply only to this checkpoint.
+
+### Option B v1 conditional calendar
 
 XNYS 2027-01-14 through 2027-07-08. Interim 2027-04-12.
 Minimum 57/60 and 114/120. Original O6 freeze and examples preserved.
 See docs/O6_D_OPTION_B_V1.json. No observation or trading authorized.
 
-## 2026-12-24 - Option B synthetic history replay
+### 2026-12-24 - Option B synthetic history replay
 
 Explicit Option B capture and replay passed targeted synthetic checks.
 See docs/O6_D_OPTION_B_V1.md. Observation and trading remain disabled.
 
-## Option B synthetic configuration binding v1
+### Option B synthetic configuration binding v1
 
 Scanner Desk verifies the 120-session synthetic binding. Operational qualification remains open.
 Observation off. No collection or trading authorized.
 
-## Option B Fidelity synthetic portfolio adapter v1
+### Option B Fidelity synthetic portfolio adapter v1
 
 Synthetic engineering acceptance passed 4 execution scenarios, 11 configuration rejection cases and 6 fee tampering cases.
 Reference: docs/O6_D_OPTION_B_V1.md
 Synthetic scope only. Operational authorization disabled.
 
-## Option B evidence-bound synthetic pipeline v1
+### Option B evidence-bound synthetic pipeline v1
 
 Synthetic 120-session pipeline passed engineering acceptance across four cost scenarios and twenty random seeds per scenario. Synthetic economic rule decision FAIL.
 Reference: docs/OPTION_B_SYNTHETIC_PIPELINE.md
 Operational authorization disabled.
 
-## Option B economic dashboard closure - 5350438
+### Option B economic dashboard closure - 5350438
 
 Accepted implementation checkpoint:
 5350438920e92a06c7178c75c0b4e26f48e2c6ff
@@ -6994,7 +7057,14 @@ Budget: USD 0.
 This entry supersedes earlier pending dashboard integration
 statements without altering historical acceptance records.
 
-## O7-A archived capture compatibility - 238c54e
+</details>
+
+<details>
+<summary>Archived replay, restricted research and pilot integration</summary>
+
+> Historical record from `b13b863`, lines 6997–7168. Instructions, permissions and counts apply only to this checkpoint.
+
+### O7-A archived capture compatibility - 238c54e
 
 Review date: 2026-12-26.
 Diagnostic execution: PASS, 1 test, 4.67 seconds.
@@ -7033,11 +7103,11 @@ Observation clock: NOT STARTED.
 Market collection, training and trading: DISABLED.
 Budget: USD 0.
 
-## 2026-12-26 - Restricted Level 1 and Scanner Desk consolidation
+### 2026-12-26 - Restricted Level 1 and Scanner Desk consolidation
 
 Baseline e58914763f408b166b071f3e31bc74e2cbb689bd.
 
-### Completed offline engineering
+#### Completed offline engineering
 
 - f93d703 - Restricted Level 1 policy, 17/17.
 - e8ffb97 - Historical cutoff reconciliation, 12/12.
@@ -7050,7 +7120,7 @@ Baseline e58914763f408b166b071f3e31bc74e2cbb689bd.
 Five targeted synthetic suites passed 85/85 in total.
 These counts are separate from earlier cumulative acceptance records.
 
-### Dashboard integrity
+#### Dashboard integrity
 
 Scanner Desk integration and offline rendering passed.
 Restricted Level 1, engineering acceptance, O11 safeguards,
@@ -7063,7 +7133,7 @@ The saved Windows HTML contained 320 CRLF endings.
 LF normalization reproduced the accepted snapshot exactly.
 The accepted economic report was not regenerated.
 
-### Evidence and historical controls
+#### Evidence and historical controls
 
 The original unsubmitted timestamp request package was recovered.
 Local and USB evidence copies passed fingerprint verification.
@@ -7078,7 +7148,7 @@ All 51 distinct dates are represented in synthetic continuity checks.
 Actual historical independence remains unverified.
 November 12 inventory and launch reconfirmation remain outstanding.
 
-### Restricted research policy
+#### Restricted research policy
 
 Personal non-commercial research and prospective economic
 evaluation may seek separate Level 1 operational approval.
@@ -7088,7 +7158,7 @@ Audit remains mandatory before champion promotion,
 operational paper trading, production automation or live trading.
 Level 2 requirements and O11 safeguards remain unchanged.
 
-### Remaining qualification requirements
+#### Remaining qualification requirements
 
 - Confirm provider retention evidence and permitted scope.
 - Verify actual historical independence and holdout exclusions.
@@ -7101,7 +7171,7 @@ Level 2 requirements and O11 safeguards remain unchanged.
 - Complete operational technical acceptance.
 - Obtain separate explicit operational authorization.
 
-### Current disposition
+#### Historical · Current disposition
 
 Option B conditional period 2027-01-14 through 2027-07-08.
 Original O6 freeze and champion protections preserved.
@@ -7117,8 +7187,7 @@ authorized by this closure. Budget USD 0.
 Preserve unrelated local application and test edits.
 Refresh the incremental USB backup after documentation closure.
 
-
-## 2026-12-28 - O7-A restricted research integration
+### 2026-12-28 - O7-A restricted research integration
 
 Engineering checkpoint 5c4aae509ffd87bb9c9d8d61d9e15adf4f3bd9e0.
 
@@ -7137,42 +7206,45 @@ Original freeze and champion preserved. Option B January 14 through July 8, 2027
 
 No observation, market-data collection, training, promotion, deployment, paper trading or live trading authorized. Budget USD 0.
 
-
-## O9-K | Offline integration closed
+### O9-K | Offline integration closed
 
 O9-J passed 20/20 tests. All 13 resumed reports matched the uninterrupted synthetic control. No economic acceptance.
 O9-D remains prohibited. Operations remain blocked. See [O9-K](O9_K_FINAL_CLOSURE.md).
 
-
-## O7-A | Alpaca offline integration
+### O7-A | Alpaca offline integration
 
 Separate synthetic checks covered receipt binding, rollback, history gaps, adjustments and ranking. No economic or operational credit.
 See [offline integration record](O7_A_OFFLINE_INTEGRATION.md).
 
-
-## O7-A | Historical evidence snapshot
+### O7-A | Historical evidence snapshot
 
 Windows logs record 16 timing self-checks, 18 classification tests and 9 Desk checks. No native observations.
 See [consolidated closure](O7_A_CONSOLIDATED_CLOSURE.md).
 
-## Scanner Desk | Offline UI acceptance (2026-12-29)
+### Scanner Desk | Offline UI acceptance (2026-12-29)
 
 Windows evidence at dfbc1e1 covers 6/6 explanations, 9/9 loss scenarios and 216 unaffected layout checks. A separate 9/9 focused review resolved the three initial-row findings.
 See [Scanner Desk acceptance](SCANNER_DESK.md).
 
-## O7-A | 2024 Alpaca pilot (2026-12-29)
+### O7-A | 2024 Alpaca pilot (2026-12-29)
 
 Windows pilot recorded 1,008 bars, 16 in-year cash dividends and the NVDA split after SPY reconciliation. No strategy outcome was measured.
 V1 remains quarantined. Observation is off. See [pilot record](O7_A_NATIVE_PILOT_2024.md).
 
+</details>
 
-## O7-A Limited Pilot Sensitivity Closure
+<details>
+<summary>2024 pilot sensitivity and split stress</summary>
+
+> Historical record from `b13b863`, lines 7169–7274. Instructions, permissions and counts apply only to this checkpoint.
+
+### O7-A Limited Pilot Sensitivity Closure
 
 Recorded: 2026-12-29
 Source checkpoint: 63ff488
 Accepted quarantine checkpoint: cb80531
 
-### Scope
+#### Scope
 
 Offline mathematical sensitivity analysis of retained
 2024 Alpaca pilot evidence.
@@ -7186,7 +7258,7 @@ Offline mathematical sensitivity analysis of retained
 - Before excludes same-day processing.
 - Ex-date adjustment is the comparison baseline.
 
-### Indicator impact
+#### Indicator impact
 
 Indicator | Through changed | Before changed
 --- | ---: | ---:
@@ -7202,7 +7274,7 @@ Ordinary maximum absolute indicator deviations:
 - Momentum20: 33.86120 bp.
 - SMA20: 31.98912 bp.
 
-### Mathematical signal impact
+#### Mathematical signal impact
 
 Metric | Through | Before
 --- | ---: | ---:
@@ -7224,7 +7296,7 @@ Before split stress:
 - Mathematical eligibility lost: 1.
 - Mathematical classification agreement: 608/609.
 
-### Quarantine assessment
+#### Quarantine assessment
 
 The existing corporate-action quarantine architecture
 addresses the identified unresolved corporate-action risk.
@@ -7240,7 +7312,7 @@ Verified operational eligibility: 0.
 Operational ranking: OFF.
 Top 5 stability: NOT ASSESSABLE.
 
-### Disposition
+#### Disposition
 
 Limited offline sensitivity diagnostic: COMPLETE.
 
@@ -7272,7 +7344,14 @@ Existing restrictions and downstream blockers remain
 in force. This diagnostic closure does not authorize O11
 or the start of prospective observation.
 
-## O7-A Qualification Review Closure - 2026-12-29
+</details>
+
+<details>
+<summary>Qualification review before Q1, including evidence recovery</summary>
+
+> Historical record from `b13b863`, lines 7275–7405. Instructions, permissions and counts apply only to this checkpoint.
+
+### O7-A Qualification Review Closure - 2026-12-29
 
 Source checkpoint: e368520.
 Qualification review completed; operational qualification remains open.
@@ -7295,7 +7374,7 @@ Qualification review completed; operational qualification remains open.
 - No operational launch or observation authorization.
 - Budget USD 0.
 
-### Original native evidence recovery
+#### Original native evidence recovery
 
 Original package SHA256:
 4c79464c0932c87e0b9ae62cd9cfd5f4480b313db038678ac4d65bc7ee19bf2b
@@ -7320,7 +7399,7 @@ ZIP integrity, manifest, query and draft metadata passed.
 No external submission or signed timestamp established.
 The future synthetic capture declaration is not actual capture evidence.
 
-### Windows clock diagnostic
+#### Windows clock diagnostic
 
 Diagnostic: LOCAL_SYNC_REPORTED.
 Source: time.windows.com,0x9.
@@ -7335,7 +7414,7 @@ Local diagnostic PASS only.
 Absolute accuracy, independent receipt and operational clock
 qualification are not established.
 
-### Owner development-history reconfirmation
+#### Owner development-history reconfirmation
 
 On 2026-12-29 the owner confirmed all five statements:
 
@@ -7350,7 +7429,7 @@ Owner attestation only. Not independent historical verification.
 Actual history independence and holdout exclusion remain open.
 The declaration must be reconfirmed at launch.
 
-### Point-in-time and prestart review
+#### Point-in-time and prestart review
 
 Existing universe interfaces include security and session evidence,
 eligibility evaluation, universe construction, SEC SIC/FF12
@@ -7368,7 +7447,7 @@ Synthetic continuity review spans 51 distinct sessions and
 49 common rows. November 12 inventory remains incomplete.
 No actual prestart evidence accepted.
 
-### Timestamp trust policy review
+#### Timestamp trust policy review
 
 FreeTSA V2 policy fingerprint:
 b7b83c3ede6c2b4759002bb04446f9817140dc3e3906497945d2172c0571d2bf
@@ -7383,7 +7462,7 @@ The historical replay age is not an operational submission deadline.
 No operational deadline established by the reviewed policy.
 No independent receipt, actual revocation or operational trust certified.
 
-### Remaining blockers
+#### Remaining blockers
 
 - Actual historical independence and holdout exclusion.
 - Actual point-in-time data qualification.
@@ -7403,3 +7482,5 @@ Frozen configuration unchanged.
 Existing acceptance tests not repeated.
 No new acceptance count added.
 Budget USD 0.
+
+</details>

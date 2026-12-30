@@ -1,21 +1,3 @@
-﻿# AI Trading Research Platform
-
-<!-- q1-offline-3867822 -->
-## 2026-12-29 - Q1 offline checkpoint
-
-### Progress against the original sequence
-
-O4 ended with conditional provider acceptance. O5 integration and the O6 freeze
-are in place. The active milestone remains O7-A. The [Q1 to Q6 steps](ROADMAP.md)
-are preparation for that milestone. Q1 offline checks are complete.
-
-O7-B monitoring and O8 to O11 offline components were prepared ahead of their
-operational milestones. Preserve the original decision sequence. Actual observations,
-economic assessment, model comparison, operational paper trials and readiness
-decisions each require their own evidence. No observation has started.
-
-Earlier entries below describe previous checkpoints. The update above takes precedence for current progress.
-
 # Segmented Development Plan
 
 Version: 1.0
@@ -62,22 +44,23 @@ not rebuilding completed engineering infrastructure.
 
 ## 3. Operational Roadmap
 
-| Phase | Objective | Status at plan creation |
-|---|---|---|
+| Phase | Decision or deliverable | Position on 29 December 2026 |
+| --- | --- | --- |
 | O1 | Market-data diagnostics | Complete with restrictions |
-| O2 | Economic validation readiness | Assessment complete |
+| O2 | Economic readiness assessment | Assessment complete |
 | O3 | Operational research contract | Approved |
-| O4 | Market-data provider qualification | Current phase |
-| O5 | Operational research integration | Pending |
-| O6 | Research configuration freeze | Complete (conditional research design) |
-| O7 | Prospective economic validation | Pending |
-| O8 | AI/ML champion revalidation | Pending |
-| O9 | Controlled paper trading | Pending |
-| O10 | Operational automation | Pending |
-| O11 | Live trading readiness | Deferred; separate authorization |
+| O4 | Provider | Conditional acceptance. Existing personal use and retention confirmed. |
+| O5 | Integration | A–H offline, I dashboard and J consolidated acceptance recorded |
+| O6 | Experiment design | Frozen for conditional research |
+| O7 | Prospective evaluation | O7-A open. Monitoring and assessment prepared offline. |
+| O8 | Champion | Offline methods prepared. Independent comparison outstanding. |
+| O9 | Paper trading | Synthetic integration through O9-K. O9-D prohibited. |
+| O10 | Automation | Manual rehearsal complete. Unattended operation closed. |
+| O11 | Readiness | Offline review complete. Live operation closed. |
 
-The current recorded development position in the supplied planning baseline is O4.3.1.
-Verify the latest repository checkpoint before treating that position as current.
+The following segments describe objectives and completion criteria.
+The [roadmap](ROADMAP.md) controls sequencing. Offline implementation can
+precede an operational milestone without satisfying its gate.
 
 ## 4. Phase O4 — Market-Data Provider Qualification
 
@@ -144,7 +127,10 @@ Objective: Determine whether the strategy demonstrates credible economic value
 using previously unseen market observations.
 
 Segments:
-- O7-A: Authorized prospective observation launch.
+- O7-A: Qualify inputs and seek separate launch approval.
+  Q1 timing policy passed offline. Q2 examines native timestamps, OCSP and
+  independent receipt. Q3 checks history, Q4 data integrity and Q5 Option B
+  prestart conditions. Q6 requires an explicit Restricted Level 1 decision.
 - O7-B: Collection monitoring and evidence integrity.
 - O7-C: 60-session interim quality and risk assessment.
 - O7-D: Extended observation through 120 trading sessions.
@@ -153,7 +139,7 @@ Segments:
 - O7-G: Economic decision: accept, reject or inconclusive.
 
 Completion gate:
-The predefined evaluation protocol is completed and independently assessed.
+Complete the predefined evaluation protocol and obtain an independent assessment.
 
 Rules:
 - No early stopping because results look favorable.
@@ -361,19 +347,18 @@ Qualification scripts:
 Detailed decision:
 docs/ALPACA_PROVIDER_QUALIFICATION.md
 
-Current roadmap position:
-O5-A - Provider Integration.
+Subsequent milestone: O5 integration completed offline.
 
-Authorized boundary:
-Offline integration preparation only.
+Scope of the provider decision: offline integration.
 Persistent market-data collection remains gated.
 No production deployment, model training, champion
 replacement, reserved evaluation data modification,
 paper trading or live trading.
 
 Full-universe coverage, independent price accuracy,
-reverse splits, ticker continuity and account-specific
-retention permissions remain uncertified.
+reverse splits and ticker continuity require separate evidence.
+[Owner confirmation](ALPACA_OWNER_CONFIRMATION.md) covers personal use and
+local retention as of 29 December 2026.
 
 
 ## AUTONOMOUS-SAFETY-GOVERNANCE-2026-12-19
@@ -424,5 +409,7 @@ Use DEVELOPMENT_RULES.md as the authoritative safety policy.
 Do not create duplicate modules or repeat accepted test suites
 without material evidence or a new acceptance requirement.
 
-Current O7-A work remains unchanged.
+Restricted Level 1 audit deferral applies only to personal research and
+prospective evaluation. Independent audit remains mandatory before promotion,
+operational paper trials, production automation or live trading.
 No operational authorization is granted by this update.
