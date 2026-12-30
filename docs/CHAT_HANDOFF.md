@@ -1,5 +1,14 @@
 # Handoff | O7-A and conditional Option B
 
+## 2026-12-30 | Q2-F4-F feasibility decision
+
+**Current handoff.** The [F4-F decision](Q2_F4F_FEASIBILITY_DECISION_V1.md) closes the offline study.
+Keep the original F3 implementation and all gates. Pause further timing
+iterations with unchanged inputs. Reopen the relevant gap if evidence
+supports actual client event order or a defensible rate and placement bound.
+Do not acquire evidence or submit a historical query. Native work and
+operations each require separate approval. Observation 0/120.
+
 ## 2026-12-30 | Q2-F3 offline acceptance
 
 **Current instructions following `132ba74`.** The owner approved [Q1 V2](Q1_OPERATIONAL_TIMING_POLICY_V2.md)

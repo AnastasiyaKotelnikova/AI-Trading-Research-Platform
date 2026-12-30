@@ -1,5 +1,16 @@
 # AI Trading Research Platform roadmap
 
+## 2026-12-30 | Q2-F4-F feasibility decision
+
+| Work | Disposition |
+| --- | --- |
+| Q2-F4-A through F | Offline comparison complete. See the [F4-F decision](Q2_F4F_FEASIBILITY_DECISION_V1.md). |
+| Q2 native evidence | Blocked pending new evidence and separate authorization. |
+| Q3 through Q5 | Open. Preserve history, integrity and prestart requirements. |
+| Q6 | Unapproved. No launch or observations. |
+
+The earlier F3 milestone remains valid. No schedule change or backfill.
+
 ## 2026-12-30 | Q2-F3 offline acceptance
 
 | Milestone | State | Remaining condition |

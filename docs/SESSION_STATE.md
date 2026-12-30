@@ -1,5 +1,11 @@
 # Session state | 30 December 2026
 
+## 2026-12-30 | Q2-F4-F feasibility decision
+
+**Offline F4 review complete. Native Q2 blocked.** Read the [F4-F decision](Q2_F4F_FEASIBILITY_DECISION_V1.md).
+Q3 through Q5 remain open. Q6 is unapproved. No observation, backfill,
+calendar change or launch. Budget USD 0. Preserve all frozen inputs.
+
 ## 2026-12-30 | Q2-F3 offline acceptance
 
 **Current state at `132ba74` · launch blocked · 0/120 · USD 0.**

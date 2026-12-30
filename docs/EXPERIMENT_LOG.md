@@ -8019,3 +8019,15 @@ The explicit personal noncommercial Level 1 profile reports
 `independent_receipt_time_verified=false`. The synthetic bound supplies no
 independent UTC assurance. Q2 through Q5 remain open. Q6 remains unapproved.
 No observations counted. Budget USD 0.
+
+## 2026-12-30 | Q2-F4-F feasibility decision
+
+The [F4-F decision](Q2_F4F_FEASIBILITY_DECISION_V1.md) consolidates five offline studies at
+`0245c039d2e75eea7f5dd1a6e922dc791bd8ae6d`. Each report retains its separate arithmetic
+results. No simulations are counted as new project acceptance or observations.
+
+A requires justified rate and event bounds. B and C describe clock behavior
+and precision. D can check consistency but cannot bound short excursions.
+E avoids a rate estimate only with verified event order. The existing
+records establish no complete native proof set at USD 0.
+No new measurements or requests. Independent receipt remains unverified.

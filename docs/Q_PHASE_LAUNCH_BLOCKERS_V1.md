@@ -1,5 +1,14 @@
 # Q-Phase Consolidated Launch Blockers V1
 
+## 2026-12-30 | Q2-F4-F feasibility decision
+
+The [F4-F decision](Q2_F4F_FEASIBILITY_DECISION_V1.md) closes the offline comparison. The native
+block remains. Require real capture and complete client receipt on the
+same binding, justified UTC bounds, continuous clock evidence and fresh
+signer verification. Direct brackets still lack causal evidence. The
+existing clock and cryptographic controls remain unchanged. No acquisition
+or operational approval. Launch blocked at 0/120.
+
 ## 2026-12-30 | Q2-F3 offline acceptance
 
 **Q2 remains blocked.** Owner approval for the offline [Q1 V2](Q1_OPERATIONAL_TIMING_POLICY_V2.md) implementation

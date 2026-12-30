@@ -1,5 +1,12 @@
 # Project status | 30 December 2026
 
+## 2026-12-30 | Q2-F4-F feasibility decision
+
+**NO-GO for native timing and launch.** The [F4-F decision](Q2_F4F_FEASIBILITY_DECISION_V1.md) found no
+qualified USD 0 route in the available evidence. F3 remains fixture-only.
+Local receipt is limited assurance. Independent receipt remains unverified.
+Q2 through Q5 stay open. Q6 is unapproved. Observation 0/120.
+
 ## 2026-12-30 | Q2-F3 offline acceptance
 
 **Launch blocked · 0/120 · USD 0.** The owner approved [Q1 V2](Q1_OPERATIONAL_TIMING_POLICY_V2.md)

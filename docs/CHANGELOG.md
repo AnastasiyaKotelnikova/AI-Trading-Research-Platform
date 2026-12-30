@@ -147,3 +147,8 @@ The owner approved the restricted receipt proposal at `8ba6187` for offline
 implementation. Commit `132ba74` added [Q1 V2](Q1_OPERATIONAL_TIMING_POLICY_V2.md), the local receipt validator,
 the timing adapter and targeted tests. Q1 V1 and Level 2 remain unchanged.
 Q2 native qualification and launch remain blocked.
+
+## 2026-12-30 | Q2-F4-F feasibility decision
+
+Closed the Q2-F4-A through F offline study. The [F4-F decision](Q2_F4F_FEASIBILITY_DECISION_V1.md)
+retains the native block. No implementation, policy or operational change.
