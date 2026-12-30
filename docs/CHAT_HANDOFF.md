@@ -2,9 +2,15 @@
 
 ## One next action
 
-Review Q5 prestart evidence offline. Check the 13 pinned Option B dependencies
-against committed JSON and local copies. Use the recorded result if already
-available. An intact configuration cannot establish actual launch readiness.
+Assess whether an independent receipt witness can meet Q2 using the existing
+timing and assurance contracts within USD 0. Use offline materials only.
+The current fixture interfaces cannot authenticate a receipt. Document the
+required evidence and feasibility before proposing any external activity.
+Do not submit the recovered request or reinterpret its future fixture date.
+
+The Q5 record check matched 13/13 dependencies and the conditional schedule
+at `a79c824`. Preserve the result unless inputs change. No native qualification
+or approval followed. Do not advance to Q6 on configuration checks alone.
 
 The Q4 source review identified a coverage gap and an intentionally blocked
 native V1 path. See [experiment log](EXPERIMENT_LOG.md). Keep the quarantine

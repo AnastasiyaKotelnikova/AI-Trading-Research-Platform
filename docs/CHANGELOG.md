@@ -7,6 +7,8 @@
 - Audited the Q4 export and documented the historical coverage gap, native
   quarantine and remaining Q5 prestart checks. Preserved the original source hashes,
   operational restrictions and conditional calendar.
+- Recorded the Q5 Windows configuration check after `a79c824`. The
+  conditional dates and 13 dependencies matched. Launch remains blocked.
 
 ## 29 December 2026
 

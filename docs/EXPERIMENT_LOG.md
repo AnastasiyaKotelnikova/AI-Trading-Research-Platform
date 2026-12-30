@@ -1,5 +1,29 @@
 # Experiment log
 
+## 30 December 2026 | Q5 offline configuration check
+
+The Windows prestart command ran after the Q4 documentation commit
+`a79c82499b86021734c6d3a92c022f9d79991a88`. The owner supplied the
+successful console output. All 52 Q4 export references matched the earlier
+committed baseline during maintenance. Local main, GitHub main and both
+backup repositories subsequently matched the Q4 commit.
+
+- Option B record and embedded calendar fingerprints matched. All 13 pinned
+  JSON dependencies matched. The check compared working files, index and
+  committed copies, normalizing line endings.
+- O6 values remained USD 7,000, five positions, 5% stop, 10% target and
+  ten sessions. The freeze remained in force.
+- The stored sequence contains 50 warmup and 120 evaluation sessions.
+  Conditional start: 14 January 2027. Interim: 12 April. End: 8 July.
+  Observation, operational authorization, collection and extension flags were false.
+
+**Disposition: configuration consistent, Q5 open.** The check did not
+authenticate native timestamps, establish independence, qualify securities
+or verify actual prestart rows. The final warmup session on 13 January 2027
+was still in the future. Reconcile actual rows and prior-use declarations
+only under the applicable permissions. No observation credit, backfill,
+calendar change, added test count or Q6 authorization follows.
+
 ## 30 December 2026 | Q4 point-in-time data review
 
 Verified the Q3 trace and all 52 exported files against the manifest at
