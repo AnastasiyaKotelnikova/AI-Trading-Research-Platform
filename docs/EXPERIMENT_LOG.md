@@ -1,5 +1,35 @@
 # Experiment log
 
+## 30 December 2026 | Q3 November date coverage and repair comparison
+
+Source checkpoint `787da45d107f59f09bd8bc560c32310a5d741e1d`.
+The date-only scan of 4,211 local price files matched the 26 November
+inventory for all nine inspected sessions from Nov 2 through Nov 12.
+Of these files, 4,108 contained at least one target date and 103 had none.
+No file was excluded and no duplicate target date was detected.
+Nov 11 had 4,059 filename tags and Nov 12 had 261. Counts alone cannot
+establish identical historical membership, provider identity or prior use.
+
+| Backup group | Files | Nov 12 in backup | Nov 12 in current files with matching tags |
+| --- | ---: | ---: | ---: |
+| Nov 11 folder | 4,101 | 0 | 151 |
+| Nov 12 retry | 153 | 0 | 151 |
+| Nov 12 merge | 37 | 0 | 0 |
+
+Groups overlap. The 151 current retry tags are also in the Nov 11 folder.
+The other 110 current Nov 12 tags are outside both the 190 repair tags
+and the Nov 11 set. No backup parse or duplicate cases were excluded.
+All 37 merge copies matched the manifest byte sizes and SHA-256 digests.
+Those checks apply only to the merge copies. The comparison cannot date
+an update or establish which process supplied, inspected or used a row.
+
+Local SHA-256 references, current inventory then backup comparison:
+
+- `c1fa7bd339a13162f5874661a35e8aba0bffc8c953ae7871580d665aeaaf2655`
+- `3eda94f7876c93e470a32ab23f4f34f6461b44d970047d131f8a2e72875dd373`
+
+No prices or outcomes were evaluated. Q3 remains open. No launch or backfill.
+
 ## 30 December 2026 | Q3 working tree and repair metadata
 
 At `6fed97d5b70dfb352b80e391e6ea640d27fb7981`, Git reported 4,133 entries

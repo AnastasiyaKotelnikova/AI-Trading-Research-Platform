@@ -2,10 +2,12 @@
 
 ## One next action
 
-Locate the original 26 November date-availability inventory or its source
-directory. Include ignored paths in a local filenames-only check. Preserve
-October protection. Do not infer November 12 session coverage or prior use
-from repair dates. Keep local reports, data and unrelated changes out of Git.
+Seek dated processing or usage records for the Nov 12 cohort. The 151
+retry tags and 110 tags outside the inspected backup sets require distinct
+source tracing. Keep prior use unknown unless supported by records.
+Do not infer first availability from folder dates or current date counts.
+Do not repeat the CSV scan unless inputs change. Keep local reports outside
+Git and preserve October and November restrictions.
 The Jan 13–14 synthetic declaration check retained REVIEW_REQUIRED.
 The earliest October-free candidate reviewed was Jan 14. Start at the
 earliest eligible approved session. No calendar amendment or launch approved.

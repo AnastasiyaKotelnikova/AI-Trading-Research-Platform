@@ -20,6 +20,9 @@
 - Reconciled Git inventory counts and reviewed four November repair manifests.
   Recorded the conditional calendar comparison and synthetic prestart result.
 
+- Matched the nine November date counts and compared 4,291 backup files.
+  Historical membership, prior use and eligibility remain unverified.
+
 ## 29 December 2026
 
 - Reconciled nine documentation files against the roadmap at `b13b863`.
