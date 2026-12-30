@@ -1,5 +1,37 @@
 # Experiment log
 
+## 30 December 2026 | Q3 candidate and protocol references
+
+Source checkpoint `d4e1878ab5f3d0771f11b1785e72db7bd0aee52f`.
+The candidate had 3,602,323 rows and 3,902 symbols. Predictions from
+isolated experiment `20261125_203041_213632_682fde0e` had 98,034 rows
+and 3,899 symbols. Both scans reported zero invalid date or symbol rows,
+zero duplicate target pairs and no direct Nov 2–12 target dates.
+This does not exclude future label dependencies, other prior use or
+different historical inputs. The closed research run is distinct from model_v33.
+
+The working train_model.py matched the governance SHA-256 exactly. The
+Git revision did not match, including tested line-ending variants.
+Preserve both. A source hash alone cannot identify executed code.
+
+The protocol, benchmark manifest and final disposition matched their
+recorded digests. The benchmark period extended through Oct 7. The
+manifest reports no evaluation of October-originated signals. The final
+disposition records holdout preservation and no reserved October evaluation.
+These declarations do not establish independent verification of every input.
+
+Protocol results_sha256 vs results.json: MATCH.
+Execution protocol_sha256 vs protocol: MATCH (reverse reference only).
+Additional exact digest values in the protocol among the candidate,
+prediction and execution files: none.
+
+Local report SHA-256 values, candidate then metadata:
+
+- `7c2067af46d47aa1516ba020af16aad7b6cee567054d2f19f065bbe87a3c066f`
+- `0808ae73eb2254458330dbd77e3263a04adf5f7690a37bfad45a6b0f47e222fb`
+
+Q3 remains open. No eligibility, observation or launch approval.
+
 ## 30 December 2026 | Q3 feature and ML source review
 
 At `63a812e7b50337c10fc7a3afd1d98f05ab6f43c3`, the first console run

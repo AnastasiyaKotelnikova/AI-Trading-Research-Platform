@@ -26,6 +26,9 @@
 - Traced the working trainer's candidate input and documented the limits
   of the November feature, ML dataset and trade metadata checks.
 
+- Reviewed the Nov 25 candidate, prediction dates and experiment references.
+  Distinguished the F3 benchmark end from October signal evaluation.
+
 ## 29 December 2026
 
 - Reconciled nine documentation files against the roadmap at `b13b863`.

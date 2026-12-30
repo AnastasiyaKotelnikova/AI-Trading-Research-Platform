@@ -2,11 +2,11 @@
 
 ## One next action
 
-Review the candidate date inventory and the Nov 25 isolated experiment
-separately from model_v33. Check any retained dataset and run fingerprints
-before attributing a run. A row date alone cannot exclude future label
-dependencies. Preserve the working changes. Do not execute the trainer.
-Keep local reports outside Git. See the experiment log for inspected inputs.
+Check the experiment log for metadata link results. Investigate any
+mismatch before relying on a reference. Seek retained label endpoint
+dates and dated usage records for the November cohort. Keep prior use
+unknown where records are absent. Preserve the governance-matched working
+trainer and its distinct Git revision. No refitting or October evaluation.
 The Jan 13–14 synthetic declaration check retained REVIEW_REQUIRED.
 The earliest October-free candidate reviewed was Jan 14. Start at the
 earliest eligible approved session. No calendar amendment or launch approved.

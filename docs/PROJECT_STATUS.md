@@ -31,8 +31,9 @@ early acceptance. O8 checkpoints at 120, 240 and 480 are separate.
 2. **Q3** — Calendar reconciled. Verify prior use, holdouts and warmup eligibility.
    All nine daily counts matched the November inventory. The 261 current
    Nov 12 tags lack independent evidence of historical membership and use.
-   Two document fingerprints remain unresolved. The working trainer refers
-   to a separate candidate dataset. Historical execution remains unverified.
+   Two document fingerprints remain unresolved. The working trainer matches the
+   governance hash. Candidate and prediction files contained no direct target
+   dates. Label dependencies and historical use remain unverified.
 3. **Q4** — Offline source review complete. V1 remains quarantined. Native coverage,
    identity, availability, classification and corporate actions remain unverified.
 4. **Q5** — All 13 dependencies and conditional dates matched at `a79c824`.
