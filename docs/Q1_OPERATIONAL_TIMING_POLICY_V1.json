@@ -1,0 +1,21 @@
+{
+  "schema": "Q1_OPERATIONAL_TIMING_POLICY_V1",
+  "scope": "OFFLINE_SYNTHETIC_ONLY",
+  "restricted_level_1_sha256": "9fdd8b7481406b5eb20c2c5b898abaa922fe86153035f2ca6b3c30539c0ace77",
+  "limits": {
+    "sync_age_ns": 1800000000000,
+    "absolute_phase_offset_ns": 100000000,
+    "root_dispersion_ns": 2000000000,
+    "elapsed_difference_ns": 50000000,
+    "conservative_uncertainty_ms": 1000,
+    "capture_to_signed_upper_ns": 60000000000,
+    "capture_to_receipt_upper_ns": 120000000000,
+    "ocsp_age_seconds": 60
+  },
+  "invalid_or_missing": "REJECT",
+  "failed_qualification": "QUARANTINE",
+  "late_auto_acceptance": false,
+  "independent_receipt_required": true,
+  "operational_authorization": false,
+  "budget_usd": 0
+}
