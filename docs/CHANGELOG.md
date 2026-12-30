@@ -89,3 +89,13 @@
 See the [experiment log](EXPERIMENT_LOG.md) for measured results and the
 [architecture](ARCHITECTURE.md) for implementation history. Retrieve the full
 earlier changelog with `git show b13b863:docs/CHANGELOG.md`.
+
+## 2026-12-30 | Q3 targeted historical provenance review
+
+- Added Q3_HISTORICAL_PROVENANCE_REVIEW_V1.md.
+- Completed retained label and historical provenance review.
+- Confirmed grouped five- and twenty-observation dependencies.
+- Recorded November research reconstruction evidence.
+- Confirmed current and November 11 trade database byte identity.
+- Q3 qualification remains OPEN / BLOCKED.
+- No source, model, configuration or calendar changes.

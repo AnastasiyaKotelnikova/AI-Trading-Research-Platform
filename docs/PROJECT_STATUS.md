@@ -56,3 +56,26 @@ broker connections, paper trading or live trading. Protect all evidence and
 frozen records. Git and backup maintenance confer no research authorization.
 
 [Roadmap](ROADMAP.md) · [Decisions](AI_PROJECT_MEMORY.md) · [Evidence](EXPERIMENT_LOG.md) · [Handoff](CHAT_HANDOFF.md)
+
+## 2026-12-30 | Q3 historical provenance disposition
+
+Targeted offline review: COMPLETE.
+Q3 qualification: OPEN / BLOCKED.
+
+See docs/Q3_HISTORICAL_PROVENANCE_REVIEW_V1.md.
+
+Historical label endpoints, complete prior-use
+provenance, November 12 historical membership
+and per-security warmup eligibility remain unresolved.
+
+Documented November research reconstruction
+must be considered in prior-use declarations.
+
+No eligibility approval, calendar amendment,
+backfill or automatic rescheduling.
+
+Q2, Q4, Q5 and Q6 requirements remain unchanged.
+
+Operational authorization: NO.
+Observation: 0/120.
+Budget: USD 0.

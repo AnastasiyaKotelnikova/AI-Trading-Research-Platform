@@ -7803,3 +7803,36 @@ No new acceptance count added.
 Budget USD 0.
 
 </details>
+
+## 30 December 2026 | Q3 targeted provenance disposition
+
+Source checkpoint b5622ef57b1be7a2e48e46bf9fd7c1c438deacb6.
+
+Permanent assessment:
+docs/Q3_HISTORICAL_PROVENANCE_REVIEW_V1.md
+
+Assessment SHA256:
+8fef1a332af2f7c0538ac6abedd586db81f8c83e9ded39d8e1d76c4d1a12a25a
+
+The retained label inventory located seven datasets
+and twenty-five metadata candidates.
+
+The targeted review exported seven metadata files.
+The working builder computes grouped five- and
+twenty-observation forward dependencies before
+required-column filtering.
+
+The retained reconstruction manifest documents
+research processing covering November dates.
+
+Current and November 11 backup trade database
+SHA256 values matched.
+
+Actual historical label endpoints, complete prior-use
+provenance and per-security warmup eligibility
+remain unverified.
+
+Targeted offline review COMPLETE.
+Q3 qualification OPEN / BLOCKED.
+
+No training, evaluation, collection or launch.

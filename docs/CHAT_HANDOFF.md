@@ -77,3 +77,31 @@ Observation remains at 0/120. Restricted Level 1 approval is outstanding.
 - [Current gates](PROJECT_STATUS.md)
 - [Conditional calendar and roadmap](ROADMAP.md)
 - [Historical handoff](https://github.com/AnastasiyaKotelnikova/AI-Trading-Research-Platform/blob/b13b863/docs/CHAT_HANDOFF.md)
+
+## 2026-12-30 | Q3 review handoff
+
+Read docs/Q3_HISTORICAL_PROVENANCE_REVIEW_V1.md
+before undertaking further Q3 work.
+
+Targeted offline review is complete.
+Qualification remains OPEN / BLOCKED.
+
+Do not repeat completed historical inventories.
+Reopen historical investigation only when
+materially new evidence becomes available.
+
+Retain unresolved label endpoints, prior-use
+provenance and November 12 membership as unknown.
+
+Review outstanding Q4 and Q5 requirements
+without repeating their accepted offline work.
+
+Q2 remains blocked on native evidence qualification.
+Q6 remains a separate owner decision.
+
+No calendar amendment, backfill, model fitting,
+external submission, collection or trading.
+
+Operational authorization: NO.
+Observation: 0/120.
+Budget: USD 0.
