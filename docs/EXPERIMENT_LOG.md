@@ -1,5 +1,42 @@
 # Experiment log
 
+## 30 December 2026 | Q3 feature and ML source review
+
+At `63a812e7b50337c10fc7a3afd1d98f05ab6f43c3`, the first console run
+reported no direct row dates for the nine inspected Nov 2–12 sessions
+across 4,093 feature files. It stopped at the dataset size guard before
+writing a report. The streaming retry skipped features and found no such
+dates in historical_ml_dataset.csv or historical_ml_dataset_updated.csv.
+
+The working features.py, historical_ml_builder.py and train_model.py
+differed structurally from the commit. The committed trainer referenced
+historical_ml_dataset.csv and split on May 15. The working trainer referred
+to historical_ml_dataset_candidate.csv and specified these 2026 filters:
+
+| Partition | Direct date filter |
+| --- | --- |
+| Training | Through Mar 31 |
+| Validation | Apr 9 through May 7 |
+| Test | From May 15 |
+
+The working code contains a fit call on training inputs. Static inspection
+does not prove execution, model identity or the dataset version used.
+
+The separate ml_training_dataset.csv matched the ordered 20-column trade
+schema and lacked a supported date field. Multiple writers are possible.
+trade_database.csv contained 1,156 scan-date rows across the nine sessions,
+with zero Nov 12 matches to the 261 tags. There were 16,408 unresolved
+test dates. No target dates appeared among the 22,372 parsed test dates
+or the 1,020 parsed historical_trade_database.csv test dates. Scan dates
+are not training records. Label horizons and prior use remain unresolved.
+
+Local SHA-256 references for the resume and lineage reports:
+
+- `654704839df10ee626730ef4f9972e362305e89cebc67150497d7a2dc74b5a92`
+- `4077735e2098ae9f437fa8c10af5d104016ff6c0e3dacd5f079346300a2a2d44`
+
+No training, model replacement or launch. Q3 remains open.
+
 ## 30 December 2026 | Q3 November date coverage and repair comparison
 
 Source checkpoint `787da45d107f59f09bd8bc560c32310a5d741e1d`.

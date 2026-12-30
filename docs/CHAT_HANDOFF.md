@@ -2,12 +2,11 @@
 
 ## One next action
 
-Seek dated processing or usage records for the Nov 12 cohort. The 151
-retry tags and 110 tags outside the inspected backup sets require distinct
-source tracing. Keep prior use unknown unless supported by records.
-Do not infer first availability from folder dates or current date counts.
-Do not repeat the CSV scan unless inputs change. Keep local reports outside
-Git and preserve October and November restrictions.
+Review the candidate date inventory and the Nov 25 isolated experiment
+separately from model_v33. Check any retained dataset and run fingerprints
+before attributing a run. A row date alone cannot exclude future label
+dependencies. Preserve the working changes. Do not execute the trainer.
+Keep local reports outside Git. See the experiment log for inspected inputs.
 The Jan 13–14 synthetic declaration check retained REVIEW_REQUIRED.
 The earliest October-free candidate reviewed was Jan 14. Start at the
 earliest eligible approved session. No calendar amendment or launch approved.
