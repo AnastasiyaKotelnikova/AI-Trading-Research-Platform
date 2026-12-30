@@ -1,5 +1,34 @@
 # Experiment log
 
+## 30 December 2026 | Q4 point-in-time data review
+
+Verified the Q3 trace and all 52 exported files against the manifest at
+`2d1367c` (20 application modules, 20 test files and 12 project records).
+The subsequent `74745a6` checkpoint updated six documentation files.
+This is a static review against section 12 of the operational research
+contract. No suite was rerun and no live provider evidence was acquired.
+
+| Gate | Reviewed behavior | Outstanding evidence |
+| --- | --- | --- |
+| Universe and identity | Coverage checks roster agreement, pagination and complete daily rows. Identity replay checks dated mappings. | Complete contemporaneous membership, ticker continuity and preserved delistings. |
+| Classification | Dated review binds SEC bytes to CIK, asset, exchange and symbol. SIC changes require review even within one FF12 sector. | Independently timed historical documents for every applicable security and session. |
+| Prices and availability | The raw window checks response hashes and withholds partial batches. Daily review compares availability to receipt and decision times. | Verified receipt, original raw prices and revision history as known at decision time. |
+| Corporate actions | Adjustment validation requires timely coverage and reconciles factors. Missing events cannot be inferred from empty pages. | Complete dated event ledger, including splits and dividends, and supported adjustment provenance. |
+| Ranking | V1 passes coverage_verified=False and returns no eligible symbols. The gateway clears the ranking inputs. V2 positive ranking is restricted to clean fictional fixtures. | Approved native evidence and verified eligibility before any ranking. Keep V1 closed. |
+
+The [prior inventory](O7_A_CONSOLIDATED_CLOSURE.md) reported 0 of 4,211
+Yahoo files complete across 34 required dates through the cutoff. Only
+261 files covered 12 November 2026. The 25 absent sessions from 13 November
+through 18 December affect 33 rolling windows. This is a coverage finding
+separate from the Q3 cutoff review. Do not add the counts. The inventory
+does not determine Alpaca availability. No raw archive was rescanned.
+
+The [2024 pilot](O7_A_NATIVE_PILOT_2024.md) supersedes the earlier paused
+status. The SPY boundary diagnostic was resolved. The retained review flag
+and V1 restrictions remain. The pilot supplies no Option B observations.
+Personal use and retention permission remain recorded. No new provider
+request, external submission, strategy change or operational approval.
+
 ## 30 December 2026 | O7-A offline evidence checkpoint
 
 Source revision `2d1367caff0ff1ae87a8a060a5e5c6f3db612f37`. These are
@@ -46,7 +75,7 @@ reconfirm development history at launch. Keep October protected.
 
 - Q2: `5f918c15f221d9efe1eaf65a0d085cc34720bf24c8d0c6ac59d9421d81768375`
 - Q3: `27e93f86280ab23cb6251b60cc5de4c512676a707eb0d3041423008bdd6943ee`
-- Q3 trace and Q4 export, owner console digest pending archive review:
+- Q3 trace and Q4 export, verified archive digest:
   `7610d81c38f08a179cd8c3a6b8a86f9c045a88c0794f6ce70f9b56cc4e0e7113`
 
 ## 29 December 2026 | Q2 documentary review

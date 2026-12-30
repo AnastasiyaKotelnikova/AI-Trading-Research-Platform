@@ -1,16 +1,14 @@
 # Session state | 30 December 2026
 
-**O7-A · Q2 and Q3 open · Q4 offline review next · 0/120 observations**
+**O7-A · Q2–Q4 qualification open · Q5 offline prestart review · 0/120**
 
-The documentation baseline at `2d1367c` was verified on local main, GitHub
-main and both disk copies. Check Git for the result of later maintenance.
-The earlier full backup covered 39,913 files. The 4,133 unrelated entries remain
-outside this review pending separate read-only inventory. Keep the evidence
-directory unchanged.
+Local main, GitHub main and both disk repositories were verified at
+`74745a6` after the Q2/Q3 checkpoint. Consult Git for later revisions.
+Only documentation was synchronized. Preserve the 4,133 unrelated entries
+pending a separate inventory and leave evidence storage unchanged.
 
 ## Resume
 
-Use the [handoff](CHAT_HANDOFF.md) to review the existing Q4 export. The
-[experiment log](EXPERIMENT_LOG.md) records the timestamp and historical
-source gaps. No new acceptance counts. The clock has not started. Keep the
-USD 0 budget and [operational restrictions](PROJECT_STATUS.md) in force.
+Check the [handoff](CHAT_HANDOFF.md) and the [Q4 findings](EXPERIMENT_LOG.md).
+Reconcile the Option B prestart records locally. Preserve the USD 0 budget,
+all [restrictions](PROJECT_STATUS.md) and the stopped observation clock.

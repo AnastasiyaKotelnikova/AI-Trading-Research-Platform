@@ -1,6 +1,6 @@
 # Project status | 30 December 2026
 
-**O7-A open · Q2 and Q3 unresolved · Q4 offline review next · 0/120 observations · USD 0**
+**O7-A open · Q2–Q4 unresolved · Q5 offline prestart review · 0/120 observations · USD 0**
 
 The observation clock has not started. The strategy has no verified prospective
 return after costs. Whether model_v33 improves on momentum remains unknown.
@@ -30,7 +30,8 @@ early acceptance. O8 checkpoints at 120, 240 and 480 are separate.
    established receipt. The recovered unsigned query cannot meet this requirement.
 2. **Q3** — Calendar reconciled. Verify prior use, holdouts and warmup eligibility.
    The 12 November record lacks security-level coverage. Two document pins remain unresolved.
-3. **Q4** — Source export prepared. Review identity, availability, classification and corporate actions.
+3. **Q4** — Offline source review complete. V1 remains quarantined. Native coverage,
+   identity, availability, classification and corporate actions remain unverified.
 4. **Q5** — Verify actual prestart continuity, the freeze, scope and calendar.
    Reconfirm history at launch. Resolve the 12 November inventory gap.
 5. **Q6** — Obtain a separate Restricted Level 1 decision.

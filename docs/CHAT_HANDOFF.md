@@ -1,13 +1,20 @@
-# Handoff | O7-A qualification
+# Handoff | O7-A and conditional Option B
 
 ## One next action
 
-Review the Q4 point-in-time implementation exported from `2d1367c`. Verify
-the archive digest and manifest before evaluating the 52 source and reference
-files. The export is recorded in the [experiment log](EXPERIMENT_LOG.md).
-Check dated membership, security identity, availability, sector classification,
-raw execution prices, adjustments and corporate-action quarantine. Distinguish
-fixture coverage from actual source evidence. Preserve all existing controls.
+Review Q5 prestart evidence offline. Check the 13 pinned Option B dependencies
+against committed JSON and local copies. Use the recorded result if already
+available. An intact configuration cannot establish actual launch readiness.
+
+The Q4 source review identified a coverage gap and an intentionally blocked
+native V1 path. See [experiment log](EXPERIMENT_LOG.md). Keep the quarantine
+and require original source evidence, dated identity, sector, event coverage,
+adjustments and availability. The 2024 pilot cannot supply the missing dates.
+
+The prestart and first inclusive windows share 49 of 51 distinct dates.
+Preserve the 12 November issue and reconcile prior-use declarations per
+security. No backfill or automatic rescheduling. A missed start requires
+a new prospective calendar and approval. Q6 is a separate owner decision.
 
 ## Earlier gates still open
 
