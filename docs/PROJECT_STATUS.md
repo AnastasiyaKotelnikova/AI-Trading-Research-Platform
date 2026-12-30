@@ -158,3 +158,31 @@ Operational authorization: NO.
 Observation: 0/120.
 Launch: BLOCKED.
 Budget: USD 0.
+
+## 2026-12-30 | Q2 restricted evidence feasibility
+
+Q2-F1 feasibility review: COMPLETE.
+Q2-F2 formal proposal: PREPARED.
+
+Reference:
+docs/Q1_RESTRICTED_RESEARCH_EVIDENCE_POLICY_V2_PROPOSAL.md
+
+The proposed local receipt alternative is conditionally
+feasible but remains NOT APPROVED and NOT ACTIVE.
+
+Q1 V1 remains the governing timing policy.
+Independent receipt remains mandatory under Q1 V1.
+
+Windows functional verification remains PASS.
+Three recorded numerical clock measurements fall within
+Q1 limits; full native timing qualification is not established.
+
+No assurance downgrade or policy amendment is authorized.
+Level 2 requirements remain unchanged.
+
+Q2-Q5 qualification: OPEN / BLOCKED.
+Q6 operational approval: NOT GRANTED.
+Operational authorization: NO.
+Observation: 0/120.
+Launch: BLOCKED.
+Budget: USD 0.

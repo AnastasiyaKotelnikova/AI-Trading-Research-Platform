@@ -196,3 +196,42 @@ collection, training or trading are authorized.
 Q2-Q5 remain OPEN / BLOCKED.
 Q6 remains NOT APPROVED.
 Observation: 0/120.
+
+## 2026-12-30 | Restricted receipt policy proposal
+
+Q2-F1 feasibility analysis and Q2-F2 proposal preparation
+are complete.
+
+Read the proposal:
+docs/Q1_RESTRICTED_RESEARCH_EVIDENCE_POLICY_V2_PROPOSAL.md
+
+The owner authorized proposal preparation only.
+
+Q1 V1 requires independent receipt even for restricted
+personal research qualification. The existing Q1 review
+is synthetic only and cannot verify native receipt.
+
+The proposal evaluates local receipt evidence as an
+explicitly limited-assurance alternative.
+
+No existing policy amendment or implementation change
+has been authorized.
+
+Next: owner decision on the proposed policy and,
+if separately authorized, scoped offline implementation.
+
+Preserve all Level 2 requirements, cryptographic and
+revocation verification, timing limits, historical
+independence, point-in-time integrity, O6 freeze,
+protected champion, holdouts, economics and statistics.
+
+Do not repeat completed acceptance suites.
+
+Native evidence acquisition requires separate approval.
+No external submissions, market collection, training,
+promotion, automation, broker access or trading.
+
+Q2-Q5 qualification remains OPEN / BLOCKED.
+Q6 remains NOT APPROVED.
+Observation: 0/120.
+Budget: USD 0.

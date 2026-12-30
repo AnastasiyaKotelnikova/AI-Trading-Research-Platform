@@ -98,3 +98,25 @@ and revocation requirements.
 Operational authorization: NO.
 Observation: 0/120.
 Budget: USD 0.
+
+## 2026-12-30 | Q1 V2 proposal decision pending
+
+Q2-F1 and Q2-F2 offline preparation complete.
+
+Read:
+docs/Q1_RESTRICTED_RESEARCH_EVIDENCE_POLICY_V2_PROPOSAL.md
+
+Next: explicit owner decision on the proposed policy.
+
+Do not implement, activate or amend any existing policy
+without separate authorization.
+
+Do not repeat completed Windows, archive or receipt
+requirement reviews without materially new evidence.
+
+Q1 V1 remains in force.
+Q2 native qualification remains OPEN / BLOCKED.
+
+Operational authorization: NO.
+Observation: 0/120.
+Budget: USD 0.

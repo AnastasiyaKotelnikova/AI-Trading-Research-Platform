@@ -180,3 +180,39 @@ applicable native evidence and capture-time
 qualification remain unresolved.
 
 Q2 remains OPEN / BLOCKED.
+
+## Q2 feasibility and proposed policy update
+
+Date: 2026-12-30.
+
+Q2-F1 feasibility review: COMPLETE.
+Q2-F2 formal proposal preparation: COMPLETE.
+
+Reference:
+Q1_RESTRICTED_RESEARCH_EVIDENCE_POLICY_V2_PROPOSAL.md
+
+Q1 V1 remains governing and requires independent receipt.
+
+The proposed local receipt alternative is restricted
+to personal noncommercial research and is NOT APPROVED
+and NOT ACTIVE.
+
+The proposal preserves all eight timing limits and
+existing Level 2 requirements.
+
+Outstanding decision:
+Explicit owner approval or rejection of the proposal.
+
+Outstanding technical qualification:
+Justified clock uncertainty, matching native timestamp,
+contemporaneous revocation, applicable receipt evidence
+and unified native verification.
+
+The proposal does not resolve Q3-Q5 prerequisites.
+No calendar change, backfill or automatic extension.
+
+Q2 remains OPEN / BLOCKED.
+Operational authorization: NO.
+Observation: 0/120.
+Launch: BLOCKED.
+Budget: USD 0.

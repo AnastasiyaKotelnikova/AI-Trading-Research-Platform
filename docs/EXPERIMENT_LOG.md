@@ -7931,3 +7931,69 @@ Native Q2 qualification: OPEN / BLOCKED.
 
 No system settings changed.
 No repeated acceptance tests.
+
+## 30 December 2026 | Q2-F1 and Q2-F2
+
+Source checkpoint:
+6d02ea0d1068e6c8305ab333030d50f308a34f02
+
+Completed static feasibility and receipt requirement reviews.
+
+Reviewed exports:
+
+- Q2_Native_Feasibility_6d02ea0.txt
+- Q2_Receipt_Requirement_6d02ea0.txt
+
+Findings:
+
+- Q1 V1 explicitly requires independent receipt.
+- Q1 V1 is bound to the Restricted Level 1 policy.
+- External audit deferral does not waive independent receipt.
+- Existing Q1 review accepts synthetic fixtures only.
+- Synthetic success does not establish actual clock accuracy,
+  independent receipt, eligibility or operational authorization.
+
+Recorded Windows measurements versus Q1 limits:
+
+- Sync age: 243.488858 / 1800 seconds.
+- Absolute phase offset: 75.8349 / 100 milliseconds.
+- Root dispersion: 181.76 / 2000 milliseconds.
+
+All three available numerical comparisons are within limits.
+This is not full Q1 acceptance or native clock qualification.
+
+No qualifying free independent receipt mechanism has been
+established. This does not prove that none exists.
+
+The owner authorized offline feasibility analysis and
+preparation of a proposed limited-assurance policy only.
+
+Proposal:
+docs/Q1_RESTRICTED_RESEARCH_EVIDENCE_POLICY_V2_PROPOSAL.md
+
+Proposal SHA256:
+ff492c0b6ef220319ddd5922b91760eaa52b0617f0c3ba21be6d309e19005649
+
+Proposed alternative: locally recorded receipt evidence
+for restricted personal noncommercial research only.
+
+Independent receipt must remain explicitly unverified.
+All eight timing limits and existing Level 2 requirements
+are preserved in the proposal.
+
+Native feasibility remains conditional on justified clock
+uncertainty, matching cryptographic evidence, timely
+revocation evidence and successful native integration.
+
+No new acceptance tests executed.
+No cumulative acceptance count adjustment.
+No external requests.
+No existing policy or implementation changes.
+
+Q2-F1 feasibility review: COMPLETE.
+Q2-F2 proposal preparation: COMPLETE.
+Proposal approval: NOT GRANTED.
+Native qualification: OPEN / BLOCKED.
+Operational authorization: NO.
+Observation: 0/120.
+Budget: USD 0.

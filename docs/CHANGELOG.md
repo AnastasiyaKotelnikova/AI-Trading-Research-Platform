@@ -129,3 +129,14 @@ earlier changelog with `git show b13b863:docs/CHANGELOG.md`.
 - Latest synchronization error: 0.
 - No Windows configuration changes required at present.
 - Native timing qualification remains OPEN / BLOCKED.
+
+## 2026-12-30 | Q2 feasibility and proposed Q1 V2
+
+- Completed targeted independent receipt requirement review.
+- Confirmed Q1 V1 requires independent receipt for
+  restricted personal research qualification.
+- Confirmed existing timing implementation is synthetic only.
+- Compared three available Windows measurements with Q1 limits.
+- Prepared a separate limited-assurance policy proposal.
+- Existing policies and implementation remain unchanged.
+- Proposal is NOT APPROVED and NOT ACTIVE.
