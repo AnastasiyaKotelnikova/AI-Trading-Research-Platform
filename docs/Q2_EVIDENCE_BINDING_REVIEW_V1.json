@@ -1,0 +1,43 @@
+{
+  "archive_sha256": {
+    "CHAIN_BINDING_PROOF.zip": "56611f2206bd5d98389315ce5d7f7b4d991c90544221ac2525997320d66d3dde",
+    "OCSP_QUALIFICATION_PROOF.zip": "73c7c06dcb47ce4f543ec43ece0418ddb18fcf3a65b6443cac9089ac3061fe43",
+    "SYNTHETIC_PROOF.zip": "4a51b47c151f5c2afb3f892d35a2fb668a3963c6a9192af0a14a2105d5c90e17"
+  },
+  "blockers": [
+    "Independent receipt witness not qualified",
+    "Contemporaneous OCSP evidence not established",
+    "Unified native evidence binding not established"
+  ],
+  "budget_usd": 0,
+  "capture_schema": "O7A_SYNTHETIC_CHAIN_V1",
+  "certificate_status_at_reference_verified": true,
+  "checks": {
+    "ca_certificate_matches": true,
+    "certificate_archive_matches": true,
+    "ocsp_inventory_matches": true,
+    "ocsp_response_matches": true,
+    "tsa_certificate_matches": true,
+    "tsa_requests_identical": false,
+    "tsa_responses_identical": false
+  },
+  "contemporaneous_revocation_verified": false,
+  "current_revocation_certified": false,
+  "independent_receipt_verified": false,
+  "native_qualification_established": false,
+  "observation_clock_started": false,
+  "observation_sessions": 0,
+  "ocsp_maximum_age_seconds": 60,
+  "ocsp_reference_utc": "2026-12-20T22:03:46Z",
+  "operational_authorization": false,
+  "preserved_ocsp_qualification_passed": true,
+  "q2": "OPEN",
+  "request_nonce_binding_established": false,
+  "schema": "Q2_EVIDENCE_BINDING_REVIEW_V1",
+  "scope": "OFFLINE_ARCHIVE_BINDING_REVIEW_ONLY",
+  "signature_revalidation_performed": false,
+  "signed_expiry_established": false,
+  "source_checkpoint": "616f6a92ebbf2295e45e59cf4ec3e092780728be",
+  "synthetic_capture_utc": "2027-01-04T22:00:00+00:00",
+  "temporal_gap_seconds": 1295774.0
+}
