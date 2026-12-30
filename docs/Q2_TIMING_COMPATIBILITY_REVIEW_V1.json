@@ -1,0 +1,85 @@
+{
+  "scope": "Offline timing intersection. No signature revalidation, independent receipt or native qualification.",
+  "source_hashes": {
+    "app/research_timestamp_binding.py": "eec2386866f06669c3315f456a98f5ecf661f0fd32d7161814175cb275de2817",
+    "app/research_timestamp_verification.py": "eec051cdbcf8acdd7f53c92e22e0cd55582206731084ae1e3f2f692a787dff01",
+    "app/research_prospective_protocol.py": "855f6e2dfd7cab40d4ac793baaecea5c6b2fd46b1ef567ecb238af0122ab6c74",
+    "docs/Q1_OPERATIONAL_TIMING_POLICY_V1.json": "7241e49a9b5fc441cf5dee877d4e76d5eccfc400693be158674dae213fe14f91",
+    "docs/O7_FREETSA_TRUST_POLICY_V1.json": "f6bcc7ef3401e5c7d737c38dee3612307223091bbae9021648bdeb0adfed1e63",
+    "docs/O7_FREETSA_TRUST_POLICY_V2.json": "83d90b64c7feb289ecc9ce8f382b3b465dc981878708f995371e0cab05bbc340",
+    "tests/fixtures/o7_freetsa/SYNTHETIC_PROOF.zip": "4a51b47c151f5c2afb3f892d35a2fb668a3963c6a9192af0a14a2105d5c90e17",
+    "tests/fixtures/o7_freetsa/OCSP_QUALIFICATION_PROOF.zip": "73c7c06dcb47ce4f543ec43ece0418ddb18fcf3a65b6443cac9089ac3061fe43"
+  },
+  "certificate_der_sha256": {
+    "tsa.crt": "32e841a95cc1164101ffde41298ef2fc75c1c4372ef095e88a6bbd47dfb191fc",
+    "ca.pem": "a6379e7cecc05faa3cbf076013d745e327bbbaa38c0b9af22469d4701d18aabc"
+  },
+  "certificate_reference": "https://www.freetsa.org/freetsa.html",
+  "uncertainty_ms": 501,
+  "ocsp_interval_utc": [
+    "2026-12-20T22:03:46+00:00",
+    "2026-12-20T22:04:46+00:00"
+  ],
+  "synthetic_cases": {
+    "inside": {
+      "receipt_offsets_us": [
+        100000,
+        59999999
+      ],
+      "rounded_reference_utc": [
+        "2026-12-20T22:03:46Z",
+        "2026-12-20T22:04:46Z"
+      ],
+      "ocsp_time_predicate_only": true
+    },
+    "edge": {
+      "receipt_offsets_us": [
+        0,
+        60000000
+      ],
+      "rounded_reference_utc": [
+        "2026-12-20T22:03:46Z",
+        "2026-12-20T22:04:46Z"
+      ],
+      "ocsp_time_predicate_only": true
+    },
+    "early_1us": {
+      "receipt_offsets_us": [
+        -1,
+        1000000
+      ],
+      "rounded_reference_utc": [
+        "2026-12-20T22:03:45Z",
+        "2026-12-20T22:03:47Z"
+      ],
+      "ocsp_time_predicate_only": false
+    },
+    "late_1us": {
+      "receipt_offsets_us": [
+        100000,
+        60000001
+      ],
+      "rounded_reference_utc": [
+        "2026-12-20T22:03:46Z",
+        "2026-12-20T22:04:47Z"
+      ],
+      "ocsp_time_predicate_only": false
+    },
+    "wide": {
+      "receipt_offsets_us": [
+        -10000000,
+        90000000
+      ],
+      "rounded_reference_utc": [
+        "2026-12-20T22:03:36Z",
+        "2026-12-20T22:05:16Z"
+      ],
+      "ocsp_time_predicate_only": false
+    }
+  },
+  "independent_receipt_verified": false,
+  "operational_authorization": false,
+  "observation_clock_started": false,
+  "q2": "OPEN",
+  "source_checkpoint": "29b1017738dd83baaccc2540a0be725169272cd1"
+}
