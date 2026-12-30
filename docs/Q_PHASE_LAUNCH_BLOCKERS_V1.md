@@ -35,7 +35,7 @@ Outstanding:
 - Applicable contemporaneous revocation evidence.
 - Trusted capture interval and clock evidence.
 - Applicable independent receipt and anchoring evidence.
-- Windows automatic synchronization verification.
+- Windows automatic synchronization: FUNCTIONAL PASS (2026-12-30).
 
 Preserve the approved assurance distinctions.
 No automatic downgrade or late acceptance.
@@ -163,3 +163,20 @@ Operational authorization: NO
 Observation: 0/120
 Launch: BLOCKED
 Budget: USD 0
+
+## Local clock functional verification update
+
+Windows automatic synchronization is functionally
+verified as of December 30, 2026.
+
+Reference:
+Q2_WINDOWS_CLOCK_FUNCTIONAL_REVIEW_V1.md
+
+The local functional configuration issue does not
+currently require corrective system changes.
+
+Independent UTC accuracy, authenticated timing,
+applicable native evidence and capture-time
+qualification remain unresolved.
+
+Q2 remains OPEN / BLOCKED.

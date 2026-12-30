@@ -121,3 +121,11 @@ earlier changelog with `git show b13b863:docs/CHANGELOG.md`.
 - Q2-Q5 remain OPEN / BLOCKED.
 - Q6 remains NOT APPROVED.
 - No source, model, configuration or calendar changes.
+
+## 2026-12-30 | Windows clock functional verification
+
+- Recorded Q2_WINDOWS_CLOCK_FUNCTIONAL_REVIEW_V1.md.
+- Automatic Windows synchronization functionally verified.
+- Latest synchronization error: 0.
+- No Windows configuration changes required at present.
+- Native timing qualification remains OPEN / BLOCKED.
