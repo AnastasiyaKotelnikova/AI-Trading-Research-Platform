@@ -1,5 +1,17 @@
 # Project status | 30 December 2026
 
+## 2026-12-30 | Q2-F3 offline acceptance
+
+**Launch blocked · 0/120 · USD 0.** The owner approved [Q1 V2](Q1_OPERATIONAL_TIMING_POLICY_V2.md)
+for offline implementation. At `132ba74`, 19 targeted tests passed across
+two runs plus 10 subtests. Earlier pending decision entries are historical.
+
+Local receipt offers limited assurance only for explicit restricted personal
+noncommercial Level 1 research. Independent receipt remains unverified.
+All eight limits, Level 2, cryptographic and revocation checks remain in force.
+Q2 through Q5 remain open. Q6 has no operational approval.
+
+
 **O7-A open · Q5 configuration matched · launch blocked · 0/120 observations · USD 0**
 
 The observation clock has not started. The strategy has no verified prospective
@@ -159,7 +171,7 @@ Observation: 0/120.
 Launch: BLOCKED.
 Budget: USD 0.
 
-## 2026-12-30 | Q2 restricted evidence feasibility
+## Historical F2 record | 2026-12-30 | Q2 restricted evidence feasibility
 
 Q2-F1 feasibility review: COMPLETE.
 Q2-F2 formal proposal: PREPARED.

@@ -1,5 +1,18 @@
 # AI Trading Research Platform roadmap
 
+## 2026-12-30 | Q2-F3 offline acceptance
+
+| Milestone | State | Remaining condition |
+| --- | --- | --- |
+| Q2-F3 restricted [Q1 V2](Q1_OPERATIONAL_TIMING_POLICY_V2.md) | Offline implementation complete at `132ba74` | Retain 19 passing tests and 10 subtests as synthetic evidence |
+| Q2-F4 native evidence | Blocked | Justify clock uncertainty and obtain separate approval before acquisition |
+| Q3 through Q5 | Open | Resolve history, data integrity and prestart requirements |
+| Q6 | Unapproved | Separate owner decision after substantive gates |
+
+The F2 proposal decision is complete for offline work. No launch, backfill
+or calendar change. Observation 0/120. Budget USD 0.
+
+
 **29 December 2026 | O7-A in progress | Q2 next | 0 of 120 sessions**
 
 The offline timing policy passed all 19 synthetic tests. The next decision is

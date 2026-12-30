@@ -1,5 +1,15 @@
 # Session state | 30 December 2026
 
+## 2026-12-30 | Q2-F3 offline acceptance
+
+**Current state at `132ba74` · launch blocked · 0/120 · USD 0.**
+
+The owner approved [Q1 V2](Q1_OPERATIONAL_TIMING_POLICY_V2.md) for offline implementation. The pending F2
+decision below is historical. F3 passed 19 tests and 10 subtests.
+See [handoff](CHAT_HANDOFF.md) for remaining conditions. No F4 acquisition
+or Q6 authorization. Keep all evidence and frozen inputs unchanged.
+
+
 **O7-A · Q3 historical inventory · launch blocked · 0/120**
 
 ML source findings reached local main, GitHub main and both disk
@@ -99,7 +109,7 @@ Operational authorization: NO.
 Observation: 0/120.
 Budget: USD 0.
 
-## 2026-12-30 | Q1 V2 proposal decision pending
+## Historical F2 record | 2026-12-30 | Q1 V2 proposal decision pending
 
 Q2-F1 and Q2-F2 offline preparation complete.
 

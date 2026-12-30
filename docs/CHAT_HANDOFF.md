@@ -1,5 +1,22 @@
 # Handoff | O7-A and conditional Option B
 
+## 2026-12-30 | Q2-F3 offline acceptance
+
+**Current instructions following `132ba74`.** The owner approved [Q1 V2](Q1_OPERATIONAL_TIMING_POLICY_V2.md)
+for F3 offline work. Earlier requests to decide the proposal are historical.
+Retain the two Windows acceptance results in [the log](EXPERIMENT_LOG.md).
+
+The unresolved technical question is how to bound local UTC uncertainty
+across capture and complete receipt, including sampling, conversion and
+clock discontinuities. Windows synchronization and synthetic bounds alone
+cannot establish this. Keep F4 blocked pending a defensible method and
+separate permission. Do not submit the historical query or acquire evidence.
+
+Preserve O6, model_v33, trainer, holdouts, historical independence,
+point-in-time controls, economic and statistical rules and calendar.
+No collection, training, promotion, automation or trading. Q6 remains separate.
+
+
 ## One next action
 
 Check the experiment log for metadata link results. Investigate any
@@ -197,7 +214,7 @@ Q2-Q5 remain OPEN / BLOCKED.
 Q6 remains NOT APPROVED.
 Observation: 0/120.
 
-## 2026-12-30 | Restricted receipt policy proposal
+## Historical F2 record | 2026-12-30 | Restricted receipt policy proposal
 
 Q2-F1 feasibility analysis and Q2-F2 proposal preparation
 are complete.

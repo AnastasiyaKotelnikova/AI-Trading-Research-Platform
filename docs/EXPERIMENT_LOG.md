@@ -7997,3 +7997,25 @@ Native qualification: OPEN / BLOCKED.
 Operational authorization: NO.
 Observation: 0/120.
 Budget: USD 0.
+
+## 2026-12-30 | Q2-F3 offline acceptance
+
+The owner approved the proposal recorded at `8ba61875043d743dfc0bbbf09bdce1ae4564776d`
+after the earlier F2 review. Implementation checkpoint `132ba74e32e873f0c7bcafb51c20c9997e4008dc`.
+
+The Windows console recorded two separate runs.
+
+| Suite | Passed | Evidence exercised |
+| --- | ---: | --- |
+| Local receipt | 6/6 | Complete response, scope, deadline and mutations, including 10 passing subtests |
+| Timing adapter | 12/12 | Eight inclusive limits, failure propagation, replay and parent checks with simulated assurance |
+| OCSP integration | 1/1 | Locally signed OCSP fixture, synthetic TSA metadata and truncated response rejection |
+
+Total 19/19 tests. Subtests are reported separately. The combined adapter and
+OCSP run took 1.57 seconds. Failure injection tests exercise error handling.
+They provide no fresh RFC3161 signature, signer or native clock evidence.
+
+The explicit personal noncommercial Level 1 profile reports
+`independent_receipt_time_verified=false`. The synthetic bound supplies no
+independent UTC assurance. Q2 through Q5 remain open. Q6 remains unapproved.
+No observations counted. Budget USD 0.

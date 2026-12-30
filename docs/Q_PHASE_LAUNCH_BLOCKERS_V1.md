@@ -1,5 +1,21 @@
 # Q-Phase Consolidated Launch Blockers V1
 
+## 2026-12-30 | Q2-F3 offline acceptance
+
+**Q2 remains blocked.** Owner approval for the offline [Q1 V2](Q1_OPERATIONAL_TIMING_POLICY_V2.md) implementation
+resolves the F2 decision item below. Acceptance at `132ba74` covers fixtures only.
+
+- Require justified clock uncertainty and continuity across capture and complete receipt.
+- Require matching capture, full request and reply, verified RFC3161 token and
+  contemporaneous signer status at every required OCSP endpoint.
+- Preserve independent receipt for V1 and Level 2. No automatic downgrade,
+  retrospective acceptance or reliance on host timestamps alone.
+- F4 acquisition and native qualification require separate approval. Q3 history,
+  Q4 point-in-time integrity and Q5 prestart remain open. Q6 is unapproved.
+
+Launch blocked. Observation 0/120. Budget USD 0.
+
+
 Date: 2026-12-30
 
 Source checkpoint:
@@ -181,7 +197,7 @@ qualification remain unresolved.
 
 Q2 remains OPEN / BLOCKED.
 
-## Q2 feasibility and proposed policy update
+## Historical F2 record | Q2 feasibility and proposed policy update
 
 Date: 2026-12-30.
 

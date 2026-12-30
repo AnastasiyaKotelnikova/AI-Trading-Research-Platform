@@ -140,3 +140,10 @@ earlier changelog with `git show b13b863:docs/CHANGELOG.md`.
 - Prepared a separate limited-assurance policy proposal.
 - Existing policies and implementation remain unchanged.
 - Proposal is NOT APPROVED and NOT ACTIVE.
+
+## 2026-12-30 | Q2-F3 offline acceptance
+
+The owner approved the restricted receipt proposal at `8ba6187` for offline
+implementation. Commit `132ba74` added [Q1 V2](Q1_OPERATIONAL_TIMING_POLICY_V2.md), the local receipt validator,
+the timing adapter and targeted tests. Q1 V1 and Level 2 remain unchanged.
+Q2 native qualification and launch remain blocked.
