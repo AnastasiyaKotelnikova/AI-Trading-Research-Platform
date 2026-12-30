@@ -7836,3 +7836,39 @@ Targeted offline review COMPLETE.
 Q3 qualification OPEN / BLOCKED.
 
 No training, evaluation, collection or launch.
+
+## 30 December 2026 | Q4 permanent qualification assessment
+
+Source checkpoint:
+3c31b2e7710a26c4dbd54ff215d6c7f34d3c683b
+
+Permanent assessment:
+docs/Q4_POINT_IN_TIME_QUALIFICATION_REVIEW_V1.md
+
+Assessment SHA256:
+cf1c65e72569d26cab87d6718fac4b3cd8e0e708151d68b0cf4d5b2418455043
+
+Recovered previous Q4 records from a79c824 and 74745a6.
+
+The prior static review verified 52 exported files:
+20 application modules, 20 test files and 12 project records.
+
+The retained Yahoo inventory reported zero of 4211
+files complete across 34 required historical dates.
+
+Twenty-five absent sessions affected 33 rolling windows.
+These findings do not determine Alpaca availability.
+
+Native universe membership, security identity,
+classification, price availability, corporate actions
+and adjustment provenance remain unverified.
+
+Native V1 ranking remains quarantined.
+
+The 2024 pilot supplies zero Option B observations.
+
+Available offline review COMPLETE.
+Q4 qualification OPEN / BLOCKED.
+
+No raw archive rescan, repeated acceptance suite,
+new provider request or operational approval.

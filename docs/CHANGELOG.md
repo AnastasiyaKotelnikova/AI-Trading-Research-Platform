@@ -99,3 +99,13 @@ earlier changelog with `git show b13b863:docs/CHANGELOG.md`.
 - Confirmed current and November 11 trade database byte identity.
 - Q3 qualification remains OPEN / BLOCKED.
 - No source, model, configuration or calendar changes.
+
+## 2026-12-30 | Q4 point-in-time qualification disposition
+
+- Added Q4_POINT_IN_TIME_QUALIFICATION_REVIEW_V1.md.
+- Consolidated the previously verified Q4 source review.
+- Recorded outstanding native qualification requirements.
+- Preserved historical coverage findings and native V1 quarantine.
+- Q4 offline review COMPLETE.
+- Q4 qualification OPEN / BLOCKED.
+- No source, model, configuration or calendar changes.
