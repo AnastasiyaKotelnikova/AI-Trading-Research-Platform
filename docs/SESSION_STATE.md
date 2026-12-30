@@ -1,5 +1,19 @@
 # AI Trading Research Platform - Session State
 
+<!-- q1-offline-3867822 -->
+## 2026-12-29 - Q1 offline checkpoint
+
+### Active milestone
+
+O7-A qualification remains open. The last verified implementation is `3867822`
+with Q1 synthetic acceptance at 19/19. Next review the available timestamp,
+OCSP and independent receipt evidence for Q2. Observation has not started.
+Preserve the USD 0 budget and all operational restrictions. For the remaining
+steps see [the roadmap](ROADMAP.md).
+
+Earlier entries below describe previous checkpoints. The update above takes precedence for current progress.
+
+
 Last updated: 2026-12-19.
 
 ## Current position

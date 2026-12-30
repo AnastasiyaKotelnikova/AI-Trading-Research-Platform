@@ -1,4 +1,21 @@
 ﻿# AI Trading Research Platform
+
+<!-- q1-offline-3867822 -->
+## 2026-12-29 - Q1 offline checkpoint
+
+### Progress against the original sequence
+
+O4 ended with conditional provider acceptance. O5 integration and the O6 freeze
+are in place. The active milestone remains O7-A. The [Q1 to Q6 steps](ROADMAP.md)
+are preparation for that milestone. Q1 offline checks are complete.
+
+O7-B monitoring and O8 to O11 offline components were prepared ahead of their
+operational milestones. Preserve the original decision sequence. Actual observations,
+economic assessment, model comparison, operational paper trials and readiness
+decisions each require their own evidence. No observation has started.
+
+Earlier entries below describe previous checkpoints. The update above takes precedence for current progress.
+
 # Segmented Development Plan
 
 Version: 1.0

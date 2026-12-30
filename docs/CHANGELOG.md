@@ -1,5 +1,17 @@
 # AI Trading Research Platform — Changelog
 
+<!-- q1-offline-3867822 -->
+## 2026-12-29 - Q1 offline checkpoint
+
+### Q1 timing review added
+
+- Added the [timing policy](Q1_OPERATIONAL_TIMING_POLICY_V1.md), its JSON limits,
+  the offline Python adapter and two test modules in `3867822` after `4338b53`.
+- Verified all five committed files and passed 19 targeted synthetic tests.
+- Preserved O6 settings, the model, the Windows clock configuration and trading controls.
+  Native qualification remains open.
+
+
 
 Repository:
 

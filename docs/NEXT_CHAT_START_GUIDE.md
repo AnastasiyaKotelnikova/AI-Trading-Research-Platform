@@ -1,5 +1,20 @@
 # AI Trading Research Platform — Next Chat Start Guide
 
+<!-- q1-offline-3867822 -->
+## 2026-12-29 - Q1 offline checkpoint
+
+### Resume after Q1
+
+Read [session state](SESSION_STATE.md), [the handoff](CHAT_HANDOFF.md) and
+[project status](PROJECT_STATUS.md) first. Compare local Git history and working
+tree with the documented Q1 implementation `3867822`. Later documentation
+commits may follow it. Use the [Q1 limits](Q1_OPERATIONAL_TIMING_POLICY_V1.md)
+when examining Q2 evidence gaps. Do not repeat the accepted Q1 suite by default.
+The next review is offline. No new external submission or collection is approved.
+
+Earlier entries below describe previous checkpoints. The update above takes precedence for current progress.
+
+
 Repository:
 
 AI-Trading-Research-Platform

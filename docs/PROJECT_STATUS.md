@@ -1,5 +1,26 @@
 # AI Trading Research Platform — Project Status
 
+<!-- q1-offline-3867822 -->
+## 2026-12-29 - Q1 offline checkpoint
+
+### Progress through Q1
+
+| Area | Verified progress | Still open |
+| --- | --- | --- |
+| O4 to O6 | Conditional Alpaca qualification, offline integration and configuration freeze | Operational data eligibility |
+| O7 | Collection monitoring implemented offline | O7-A qualification and all 120 initial sessions |
+| O8 | Validation methodology implemented | Prospective comparison of model_v33 with the non-ML strategy |
+| O9 to O11 | Offline paper trading, automation and readiness preparation | Operational trials, independent audit and separate approvals |
+| Q1 | 19 of 19 synthetic checks passed at `3867822` | Native timing and independent receipt |
+
+No prospective profitability conclusion is available. Observation is at **0/120**.
+The January 14, 2027 start remains conditional on qualification and separate owner approval.
+Budget USD 0. Collection, training, promotion, production automation, broker access
+and paper or live trading remain disabled. Continue with [Q2 in the roadmap](ROADMAP.md).
+
+Earlier entries below describe previous checkpoints. The update above takes precedence for current progress.
+
+
 Repository:
 
 AI-Trading-Research-Platform

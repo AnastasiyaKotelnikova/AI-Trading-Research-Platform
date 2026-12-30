@@ -1,5 +1,27 @@
 # AI Trading Research Platform — Roadmap
 
+<!-- q1-offline-3867822 -->
+## 2026-12-29 - Q1 offline checkpoint
+
+### Remaining qualification work before O7 observation
+
+| Step | Outcome required | State |
+| --- | --- | --- |
+| Q1 | Versioned offline timing criteria and integration | 19/19 passed |
+| Q2 | Qualify signed timestamps, OCSP and independent receipt evidence | Next |
+| Q3 | Resolve historical independence and holdout evidence | Open |
+| Q4 | Confirm point-in-time data eligibility | Open |
+| Q5 | Complete Option B prestart checks | Open |
+| Q6 | Obtain separate restricted Level 1 operational approval | Pending |
+
+Then collect the authorized prospective sample. The initial target is 120 trading
+sessions. O8 model evaluation requires eligible observations. O9 to O11 offline
+work does not authorize paper trading, automation or live trading.
+See [project status](PROJECT_STATUS.md).
+
+Earlier entries below describe previous checkpoints. The update above takes precedence for current progress.
+
+
 Last Updated:
 
 2026-11-10

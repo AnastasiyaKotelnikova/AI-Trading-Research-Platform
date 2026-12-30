@@ -1,5 +1,22 @@
 # AI Trading Research Platform — Architecture & Development Update
 
+<!-- q1-offline-3867822 -->
+## 2026-12-29 - Q1 offline checkpoint
+
+### Restricted research timing review
+
+`app.research_q1_timing_v1.review` accepts anchored synthetic measurements and the
+existing clock fixture. The clock review delegates to restricted Level 1 and the
+V2 timestamp and revocation checks. Q1 replays the assurance review and matches
+its fingerprint before reading the signed time window and OCSP references.
+
+The adapter measures both deadlines from manifest capture to the conservative
+upper endpoints. Invalid evidence yields `REJECT`. Valid evidence outside the
+limits yields `QUARANTINE`. A `SYNTHETIC_TIMING_PASS` carries no ranking credit,
+eligibility or execution authority. The adapter has no scheduler or submission path.
+See the [versioned policy](Q1_OPERATIONAL_TIMING_POLICY_V1.md).
+
+
 **Last Updated:**
 
 2026-11-10

@@ -1,5 +1,21 @@
 # AI Trading Research Platform - Chat Handoff
 
+<!-- q1-offline-3867822 -->
+## 2026-12-29 - Q1 offline checkpoint
+
+### Next task for Q2
+
+Compare the available local evidence from the review recorded at `4338b53`
+with the [Q1 policy](Q1_OPERATIONAL_TIMING_POLICY_V1.md) implemented in `3867822`.
+Identify the capture, signed timestamp, receipt interval and OCSP proof for
+the same binding. Record any missing or inconsistent anchors. Keep independent
+receipt separate from proof of signing. Do not submit requests, backfill
+observations or relax the timing limits. No operational approval is in effect.
+See [current status](PROJECT_STATUS.md).
+
+Earlier entries below describe previous checkpoints. The update above takes precedence for current progress.
+
+
 Date: 2026-12-19.
 
 ## Verified development position

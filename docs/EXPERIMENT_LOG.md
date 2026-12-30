@@ -1,5 +1,21 @@
 # AI Trading Research Platform — Experiment Log
 
+<!-- q1-offline-3867822 -->
+## 2026-12-29 - Q1 offline checkpoint
+
+### Q1 synthetic timing acceptance
+
+The Windows run based on `4338b53` evaluated the eight timing limits, invalid
+and missing inputs, binding mismatches, parent checks and authorization boundaries.
+The isolated run completed **19/19 in 1.78 seconds**, comprising 17 unit tests
+and two integration tests using existing synthetic V2 fixtures. The unit tests
+substituted assurance and policy loading. The resulting commit was `3867822`.
+
+This run provides no native receipt evidence or strategy returns. Keep this count
+separate from earlier cumulative acceptance totals. See
+[the test design](Q1_OPERATIONAL_TIMING_POLICY_V1.md).
+
+
 Last Updated:
 
 2026-11-10

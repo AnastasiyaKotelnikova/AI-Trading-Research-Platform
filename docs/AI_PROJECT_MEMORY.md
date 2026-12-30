@@ -1,5 +1,22 @@
 # AI Trading Research Platform — Project Memory
 
+<!-- q1-offline-3867822 -->
+## 2026-12-29 - Q1 offline checkpoint
+
+### Decisions to carry forward
+
+Keep the O6 freeze, protected dates, point-in-time universe and corporate-action
+quarantine intact. The approved Q1 timing policy adds an offline check for restricted
+personal research. A synthetic pass establishes neither independent receipt nor
+operational eligibility. The current champion remains model_v33. No promotion or
+retraining took place during Q1. The observation count remains zero.
+
+Use [project status](PROJECT_STATUS.md) for the current qualification stage and
+[the timing policy](Q1_OPERATIONAL_TIMING_POLICY_V1.md) for the exact limits.
+
+Earlier entries below describe previous checkpoints. The update above takes precedence for current progress.
+
+
 **Last Updated:** 2026-11-10
 
 ---
