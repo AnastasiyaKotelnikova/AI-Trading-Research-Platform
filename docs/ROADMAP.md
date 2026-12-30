@@ -12,13 +12,13 @@ and the incremental value of model_v33 remain unknown.
 | Step | Status | Evidence or decision needed |
 | --- | --- | --- |
 | Q1. Timing policy | **Complete offline** | [Policy V1](Q1_OPERATIONAL_TIMING_POLICY_V1.md) integrated at `3867822`. All five committed files verified. |
-| Q2. Native timing | **Next** | Match the capture, signed timestamp, OCSP evidence and independent receipt to the same binding. Document any gaps. |
-| Q3. Historical independence | Open | Confirm development history, holdout exclusions and the eligibility of indicator initialization data. |
-| Q4. Point-in-time integrity | Open | Confirm identity, availability and corporate-action treatment for each applicable security and session. |
-| Q5. Option B prestart | Pending | Recheck the conditional calendar, data permissions, configuration freeze and remaining technical prerequisites. |
-| Q6. Restricted Level 1 | Pending | Record a separate owner decision before any prospective collection. |
+| Q2. Native timing | **Offline reviewed / blocked** | Match the capture, signed timestamp, OCSP evidence and independent receipt to the same binding. Document any gaps. |
+| Q3. Historical independence | **Offline reviewed / blocked** | Confirm development history, holdout exclusions and the eligibility of indicator initialization data. |
+| Q4. Point-in-time integrity | **Offline reviewed / blocked** | Confirm identity, availability and corporate-action treatment for each applicable security and session. |
+| Q5. Option B prestart | **Offline reviewed / blocked** | Recheck the conditional calendar, data permissions, configuration freeze and remaining technical prerequisites. |
+| Q6. Restricted Level 1 | **Not approved** | Record a separate owner decision before any prospective collection. |
 
-**Next work for Q2.** Review existing local evidence offline. A signed timestamp
+**Q2 evidence reopening conditions.** Review existing local evidence offline. A signed timestamp
 alone cannot establish independent receipt. If evidence is missing, record the
 gap. No external submissions, late acceptance or backfill are approved.
 
@@ -54,3 +54,19 @@ The independent audit requirements for later activities remain in force.
 - [Previous roadmap preserved at df93aa9](https://github.com/AnastasiyaKotelnikova/AI-Trading-Research-Platform/blob/df93aa950e395e133dee5157535fe44adab09306/docs/ROADMAP.md)
 
 For the previous version offline, run `git show df93aa9:docs/ROADMAP.md`.
+
+## 2026-12-30 | Consolidated qualification review
+
+Available Q1-Q5 offline reviews are complete.
+
+See [consolidated launch blockers](Q_PHASE_LAUNCH_BLOCKERS_V1.md).
+
+Q2-Q5 remain open and blocked.
+Q6 remains not approved.
+
+Resume affected qualification work only when
+materially new evidence or an approved requirement
+change justifies it.
+
+No operational authorization or calendar amendment.
+Observation: 0/120. Budget: USD 0.

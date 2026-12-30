@@ -109,3 +109,15 @@ earlier changelog with `git show b13b863:docs/CHANGELOG.md`.
 - Q4 offline review COMPLETE.
 - Q4 qualification OPEN / BLOCKED.
 - No source, model, configuration or calendar changes.
+
+## 2026-12-30 | Q5 and consolidated launch blockers
+
+- Added Q5_PRESTART_QUALIFICATION_REVIEW_V1.md.
+- Added Q_PHASE_LAUNCH_BLOCKERS_V1.md.
+- Consolidated Q1-Q5 offline review dispositions.
+- Preserved the previous 13/13 configuration verification.
+- Recorded remaining native qualification requirements.
+- Updated the roadmap without changing approved requirements.
+- Q2-Q5 remain OPEN / BLOCKED.
+- Q6 remains NOT APPROVED.
+- No source, model, configuration or calendar changes.
