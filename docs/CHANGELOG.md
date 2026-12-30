@@ -12,6 +12,8 @@
 - Recorded the independent receipt feasibility review and the interaction
   between Option B overlap checks and daily evidence availability.
   Existing eligibility rules and configuration remain unchanged.
+- Recorded the SQLite overlap and replay checks at `09bd8dc`. The full
+  adjacent-window path and independent receipt remain open.
 
 ## 29 December 2026
 

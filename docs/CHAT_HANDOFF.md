@@ -2,11 +2,12 @@
 
 ## One next action
 
-Trace whether the existing offline storage and replay adapters can retain
-the original receipt and source binding for each of the 49 common rows
-while adding the first signal session. Separate later responses from original
-observations. Review revisions and corporate actions explicitly. Preserve
-the fixture-only guards. No data acquisition or ranking is approved.
+The isolated Jan 13–14 merge preserved 49 shared rows per asset. The
+canonical Jan 14–Mar 4 replay verified 17 per asset. See the experiment log.
+Next, review how an adjacent-window fixture could exercise the complete
+adapter path while preserving the existing canonical fixture restrictions.
+Check source-specific availability, prior use, revisions and corporate actions.
+Do not attach earlier availability to a later response. No ranking or collection.
 
 The public-documentation review did not establish a qualifying independent
 receipt witness at USD 0. Reopen provider comparison only with evidence

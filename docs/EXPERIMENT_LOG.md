@@ -1,5 +1,33 @@
 # Experiment log
 
+## 30 December 2026 | SQLite continuity and original response replay
+
+Windows offline diagnostics at `09bd8dc28d6852abdc82822c4a317e9b542d88f6`.
+Dates below are fictional sessions in 2027. Both checks used SIMA and SIMB.
+
+| Scope | Window ends | Rows added | Shared rows | Unique rows |
+| --- | --- | --- | --- | --- |
+| In-memory schema and merge | Jan 13, Jan 14 | 100 + 2 | 98 | 102 |
+| Canonical flat fixtures, append and replay | Jan 14, Mar 4 | 100 + 66 | 34 | 166 |
+
+The isolated check used the committed table definitions and merge function.
+Its diagnostic detected altered receipts, missing or changed originals,
+incorrect first-day references and row changes. Merge rejected price and
+symbol conflicts. The canonical provider does not support Jan 13.
+
+The initial replay snapshot omitted OPERATIONAL_RESEARCH_CONTRACT.md.
+The retry included the exact Git blob after verifying its protected hash.
+The window adapter replayed both bindings. The diagnostic matched stored
+rows to original bytes, page hashes and recorded receipt times. It detected
+a later first-day substitution in a copy of the reconstructed index.
+The report stayed outside Git. Its SHA-256 was
+`11844e9b5cf0384df126bf5d6cb8196132dd64d62d493c8cbb4b6eaf6d576f4b`.
+
+These checks establish synthetic provenance within their respective scopes.
+They do not establish independent receipt, corporate-action handling or
+end-to-end adjacent-window eligibility. V1 remains quarantined. Q2–Q5
+remain open, Q6 has no approval and observation remains at 0/120.
+
 ## 30 December 2026 | Independent receipt and warmup continuity
 
 The public documentation reviewed for timestamp services, TLSNotary and
