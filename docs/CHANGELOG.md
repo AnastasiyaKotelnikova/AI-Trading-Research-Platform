@@ -14,6 +14,8 @@
   Existing eligibility rules and configuration remain unchanged.
 - Recorded the SQLite overlap and replay checks at `09bd8dc`. The full
   adjacent-window path and independent receipt remain open.
+- Verified adjacent-window replay in a temporary Jan 14–15 fixture copy.
+  The original date restriction and quarantine remain in force.
 
 ## 29 December 2026
 

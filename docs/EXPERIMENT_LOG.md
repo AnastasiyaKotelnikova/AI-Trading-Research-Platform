@@ -1,5 +1,26 @@
 # Experiment log
 
+## 30 December 2026 | Adjacent SQLite replay in a temporary fixture copy
+
+At `b33764166446049edaa1b6126e1e9dc7f31c8478`, the initial archived
+contract failed its byte check. The retry used the exact Git blob and
+verified its protected SHA-256. The original adapter rejected Jan 15
+without changing the database. Its allowed days remain Jan 14 and Mar 4.
+
+A temporary provider copy used Jan 14 and Jan 15, 2027. Separate copies
+of the history and window stores imported that provider through isolated
+module names. Both synthetic SIMA and SIMB windows contained 50 sessions.
+The first append added 100 rows. A conflicting revision was rejected
+without a database change. The flat second window added two rows.
+Replay preserved 98 shared rows, 102 unique rows and the original
+first-day references. Both source responses retained distinct receipt
+times and page hashes. V1 stayed quarantined.
+
+Local JSON report SHA-256
+`507738c8c14e8c4fa0e6234c58b358c97fcc28e03d5884ef25ac6cea6bb58d24`.
+No independent receipt, corporate-action clearance, Jan 13 prestart
+qualification or operational authorization follows. Observation stays at 0/120.
+
 ## 30 December 2026 | SQLite continuity and original response replay
 
 Windows offline diagnostics at `09bd8dc28d6852abdc82822c4a317e9b542d88f6`.

@@ -2,12 +2,12 @@
 
 ## One next action
 
-The isolated Jan 13–14 merge preserved 49 shared rows per asset. The
-canonical Jan 14–Mar 4 replay verified 17 per asset. See the experiment log.
-Next, review how an adjacent-window fixture could exercise the complete
-adapter path while preserving the existing canonical fixture restrictions.
-Check source-specific availability, prior use, revisions and corporate actions.
-Do not attach earlier availability to a later response. No ranking or collection.
+Review Jan 13 prestart declarations against the first Jan 14 signal inventory.
+Jan 13 ends the warmup period. It is outside the signal-session list.
+Keep the first receipt for each shared row and treat the Jan 14 response
+as a separate observation. Verify prior use and holdout status independently.
+The isolated Jan 14–15 replay preserved 49 shared rows per asset. It did
+not qualify prestart or change the accepted fixture list. No ranking or collection.
 
 The public-documentation review did not establish a qualifying independent
 receipt witness at USD 0. Reopen provider comparison only with evidence
