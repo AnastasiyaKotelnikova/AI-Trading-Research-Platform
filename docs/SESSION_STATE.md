@@ -201,3 +201,9 @@ Detailed record: docs/Q2_C6_CALENDAR_CLOSURE_V1.md.
 Implementation checkpoint fa04f6a. D2B-4 passed 19/19. Full capture coverage and the direct SQLite-to-assessment path remain unverified. Remote synchronization is pending.
 
 [Offline acceptance record](Q2_D2_OPTION_B_V2_CLOSURE.md)
+
+## Future-Only O7
+
+Recorded 26 targeted synthetic passes for Future-Only O7. The earlier 99 passes are separate. Q2 remains blocked. No operational dates or acquisition approved. Observation 0/120.
+
+[Q3-Q5 applicability](Q3_Q5_FUTURE_ONLY_O7_V1.md)
