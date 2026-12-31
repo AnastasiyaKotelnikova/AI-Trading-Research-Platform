@@ -207,3 +207,9 @@ Implementation checkpoint fa04f6a. D2B-4 passed 19/19. Full capture coverage and
 Recorded 26 targeted synthetic passes for Future-Only O7. The earlier 99 passes are separate. Q2 remains blocked. No operational dates or acquisition approved. Observation 0/120.
 
 [Q3-Q5 applicability](Q3_Q5_FUTURE_ONLY_O7_V1.md)
+
+## 2026-12-31 | Q2 timing diagnostic
+
+[Single synthetic run](Q2_FREETSA_SYNTHETIC_DIAGNOSTIC_V1.md) passed signature and local point checks.
+Root dispersion exceeded 2 s during the run. A later reading below 2 s cannot qualify it.
+Q2 remains OPEN. No retry or operational authorization. Observation 0/120.
