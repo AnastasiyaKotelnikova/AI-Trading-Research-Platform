@@ -8105,3 +8105,9 @@ readiness, actual label quality, independent evidence
 qualification or permission to start observations.
 
 Detailed record: docs/Q2_C6_CALENDAR_CLOSURE_V1.md.
+
+## Q2-D2 Option B V2
+
+Q2-D2 recorded 78 targeted passes. D2B-3D used two captured sessions and 118 gaps. D2B-4 confirmed the economic coverage veto with a separate fixture.
+
+[Offline acceptance record](Q2_D2_OPTION_B_V2_CLOSURE.md)

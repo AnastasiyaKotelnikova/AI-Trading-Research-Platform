@@ -209,3 +209,9 @@ readiness, actual label quality, independent evidence
 qualification or permission to start observations.
 
 Detailed record: docs/Q2_C6_CALENDAR_CLOSURE_V1.md.
+
+## Q2-D2 Option B V2
+
+Eight commits from 9702b57 through fa04f6a added seven modules, eight test files and eight technical notes. Existing frozen records were preserved.
+
+[Offline acceptance record](Q2_D2_OPTION_B_V2_CLOSURE.md)

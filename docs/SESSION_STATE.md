@@ -195,3 +195,9 @@ readiness, actual label quality, independent evidence
 qualification or permission to start observations.
 
 Detailed record: docs/Q2_C6_CALENDAR_CLOSURE_V1.md.
+
+## Q2-D2 Option B V2
+
+Implementation checkpoint fa04f6a. D2B-4 passed 19/19. Full capture coverage and the direct SQLite-to-assessment path remain unverified. Remote synchronization is pending.
+
+[Offline acceptance record](Q2_D2_OPTION_B_V2_CLOSURE.md)

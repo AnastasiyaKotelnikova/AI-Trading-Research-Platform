@@ -464,3 +464,9 @@ readiness, actual label quality, independent evidence
 qualification or permission to start observations.
 
 Detailed record: docs/Q2_C6_CALENDAR_CLOSURE_V1.md.
+
+## Q2-D2 Option B V2
+
+Q2-D2A through D2B-4 completed their targeted synthetic checks. O7 completion and shared O8 warmup qualification remain unverified.
+
+[Offline acceptance record](Q2_D2_OPTION_B_V2_CLOSURE.md)

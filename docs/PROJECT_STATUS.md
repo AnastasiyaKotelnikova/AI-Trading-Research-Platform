@@ -267,3 +267,9 @@ readiness, actual label quality, independent evidence
 qualification or permission to start observations.
 
 Detailed record: docs/Q2_C6_CALENDAR_CLOSURE_V1.md.
+
+## Q2-D2 Option B V2
+
+Q2 calendar and Option B V2 suites total 99 recorded passes. Q2 remains blocked. Observation is 0/120 and trading is disabled.
+
+[Offline acceptance record](Q2_D2_OPTION_B_V2_CLOSURE.md)

@@ -4221,3 +4221,9 @@ readiness, actual label quality, independent evidence
 qualification or permission to start observations.
 
 Detailed record: docs/Q2_C6_CALENDAR_CLOSURE_V1.md.
+
+## Q2-D2 Option B V2
+
+The V2 execution adapter binds replay and security history to Fidelity portfolios. The assessment adapter consumes separately anchored execution results.
+
+[Offline acceptance record](Q2_D2_OPTION_B_V2_CLOSURE.md)

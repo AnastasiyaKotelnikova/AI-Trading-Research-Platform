@@ -158,3 +158,9 @@ readiness, actual label quality, independent evidence
 qualification or permission to start observations.
 
 Detailed record: docs/Q2_C6_CALENDAR_CLOSURE_V1.md.
+
+## Q2-D2 Option B V2
+
+The offline Option B V2 adapters are available. Native timing, historical independence, point-in-time integrity and prestart qualification remain open.
+
+[Offline acceptance record](Q2_D2_OPTION_B_V2_CLOSURE.md)
