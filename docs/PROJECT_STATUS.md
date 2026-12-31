@@ -285,3 +285,9 @@ Future-Only O7 applicability approved for offline work. Q3-Q5 remain open. Histo
 [Single synthetic run](Q2_FREETSA_SYNTHETIC_DIAGNOSTIC_V1.md) passed signature and local point checks.
 Root dispersion exceeded 2 s during the run. A later reading below 2 s cannot qualify it.
 Q2 remains OPEN. No retry or operational authorization. Observation 0/120.
+
+## Future-Only O7 timing V1
+
+Restricted timing amendment accepted offline. Q2 remains open. Local receipt and absolute UTC lack independent verification.
+
+[Restricted timing V1](Q2_FUTURE_ONLY_O7_TIMING_V1.md)

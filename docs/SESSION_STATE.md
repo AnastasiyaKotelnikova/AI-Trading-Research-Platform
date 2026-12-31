@@ -213,3 +213,9 @@ Recorded 26 targeted synthetic passes for Future-Only O7. The earlier 99 passes 
 [Single synthetic run](Q2_FREETSA_SYNTHETIC_DIAGNOSTIC_V1.md) passed signature and local point checks.
 Root dispersion exceeded 2 s during the run. A later reading below 2 s cannot qualify it.
 Q2 remains OPEN. No retry or operational authorization. Observation 0/120.
+
+## Future-Only O7 timing V1
+
+16 targeted synthetic timing tests passed. TSA metadata and OCSP responses simulated. No native approval or observation credit.
+
+[Restricted timing V1](Q2_FUTURE_ONLY_O7_TIMING_V1.md)
