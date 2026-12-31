@@ -291,3 +291,9 @@ Q2 remains OPEN. No retry or operational authorization. Observation 0/120.
 Restricted timing amendment accepted offline. Q2 remains open. Local receipt and absolute UTC lack independent verification.
 
 [Restricted timing V1](Q2_FUTURE_ONLY_O7_TIMING_V1.md)
+
+## Q4 Evidence Binding V2
+
+Option B V2 now replays a derived synthetic view linked to O7 timing and the full source chain. Native evidence and ranking remain unqualified. Q2-Q5 open.
+
+[Q4 binding and limitations](Q4_EVIDENCE_BINDING_V2.md)

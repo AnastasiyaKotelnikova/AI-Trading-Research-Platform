@@ -219,3 +219,9 @@ Q2 remains OPEN. No retry or operational authorization. Observation 0/120.
 16 targeted synthetic timing tests passed. TSA metadata and OCSP responses simulated. No native approval or observation credit.
 
 [Restricted timing V1](Q2_FUTURE_ONLY_O7_TIMING_V1.md)
+
+## Q4 Evidence Binding V2
+
+18 targeted synthetic tests passed. One captured fixture and 119 gaps. Coverage failed as required. No native timing credit, collection, observation or trading. USD 0.
+
+[Q4 binding and limitations](Q4_EVIDENCE_BINDING_V2.md)
