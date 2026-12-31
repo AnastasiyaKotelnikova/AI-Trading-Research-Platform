@@ -413,3 +413,54 @@ Restricted Level 1 audit deferral applies only to personal research and
 prospective evaluation. Independent audit remains mandatory before promotion,
 operational paper trials, production automation or live trading.
 No operational authorization is granted by this update.
+
+
+## Q2-C6 Independent Calendar Offline Closure V1
+
+Status: OFFLINE CALENDAR COMPONENTS ACCEPTED.
+Overall Q2 launch blocker remains OPEN.
+
+Architecture:
+- Independent O7 model-free evaluation calendar.
+- O7 warmup: 50 sessions; evaluation: 120 sessions.
+- O8 minimum warmup: 252 sessions.
+- O8 checkpoints: 120, 240 and 480 sessions.
+- Separate O7 and O8 evaluation windows.
+- Five-session label-horizon calendar arithmetic.
+- Versioned calendar dependency and consumer adapters.
+- Six parent identities bound by integrity checks.
+- Historical configurations and evidence preserved.
+
+Recorded synthetic acceptance:
+- Q2-C3: 4/4 PASS.
+- Q2-C4A: 4/4 PASS.
+- Q2-C4B: 7/7 PASS.
+- Q2-C5: 6/6 PASS.
+- Cumulative: 21/21 PASS.
+- Existing acceptance tests not repeated during closure.
+
+Accepted checkpoints:
+- Calendar feasibility: d7397a5.
+- Calendar candidate: 73632a9.
+- Dependency binding: 101fe31.
+- Consumer adapters: c6827ea.
+- Integrated acceptance: 35ad570.
+
+Remaining restrictions:
+- Actual execution integration: NOT VERIFIED.
+- Actual O7 completion: NOT VERIFIED.
+- Shared warmup eligibility and independence: NOT QUALIFIED.
+- Operational calendar dates: NOT APPROVED.
+- Restricted Level 1: UNQUALIFIED.
+- Operational authorization: NO.
+- Observation: 0/120.
+- O11 launch: BLOCKED.
+- Trading: DISABLED.
+- Remote synchronization: PENDING.
+- Budget: USD 0.
+
+Offline synthetic acceptance does not establish operational
+readiness, actual label quality, independent evidence
+qualification or permission to start observations.
+
+Detailed record: docs/Q2_C6_CALENDAR_CLOSURE_V1.md.
