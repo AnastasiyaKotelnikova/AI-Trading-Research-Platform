@@ -297,3 +297,9 @@ Restricted timing amendment accepted offline. Q2 remains open. Local receipt and
 Option B V2 now replays a derived synthetic view linked to O7 timing and the full source chain. Native evidence and ranking remain unqualified. Q2-Q5 open.
 
 [Q4 binding and limitations](Q4_EVIDENCE_BINDING_V2.md)
+
+## Alpaca to Q4 offline V1
+
+Alpaca-format synthetic acquisition now feeds the first Q4 decision through O7 timing and Option B V2. Native V1 stays quarantined. Q2-Q5 remain open.
+
+[Alpaca Q4 scope and limits](Q4_ALPACA_BINDING_V1.md)

@@ -225,3 +225,9 @@ Q2 remains OPEN. No retry or operational authorization. Observation 0/120.
 18 targeted synthetic tests passed. One captured fixture and 119 gaps. Coverage failed as required. No native timing credit, collection, observation or trading. USD 0.
 
 [Q4 binding and limitations](Q4_EVIDENCE_BINDING_V2.md)
+
+## Alpaca to Q4 offline V1
+
+16 new offline checks passed. Two anchored 50-session fixtures, 49 shared rows per security, one synthetic capture and 119 gaps. No observation or launch credit. USD 0.
+
+[Alpaca Q4 scope and limits](Q4_ALPACA_BINDING_V1.md)
