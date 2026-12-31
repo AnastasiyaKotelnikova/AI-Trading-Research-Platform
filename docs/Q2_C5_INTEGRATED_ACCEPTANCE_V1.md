@@ -1,0 +1,3 @@
+# Q2-C5 integrated synthetic calendar acceptance V1
+Parent checkpoint: c6827ea2a90c406d4035d89aa7142a2bffd7db19.
+Six new tests check cross-layer anchors, independent evaluation windows, shared warmup inventory, checkpoint and five-session label arithmetic, nested substitution rejection, candidate substitution rejection, and closed authorization gates. Results pending local execution. The dates are synthetic candidates only. Label arithmetic is not actual label validation; calendar adapters are not execution integration. No independent exchange verification, actual O7 completion, shared warmup qualification, operational approval, collection, model access or trading is established. Existing frozen files remain unchanged. Budget USD 0.
