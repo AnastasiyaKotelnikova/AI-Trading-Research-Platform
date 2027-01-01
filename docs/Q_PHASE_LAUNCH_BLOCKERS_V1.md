@@ -260,3 +260,11 @@ Operational authorization: NO.
 Observation: 0/120.
 Launch: BLOCKED.
 Budget: USD 0.
+
+## 2027-01-01 | Q2 synthetic diagnostic V2
+
+Q2 remains OPEN / BLOCKED. V2 passed 8/8 diagnostic controls. Native O7
+decision binding and applicable timing and receipt evidence remain unverified.
+Q3-Q5 unchanged. Q6 unapproved. No launch or retrospective credit.
+
+[Q2 V2 diagnostic record](Q2_DIAGNOSTIC_V2_ACCEPTANCE.md)

@@ -243,3 +243,11 @@ Offline Q2/Q4 proof handoff V1 accepted in 10 targeted synthetic cases. Positive
 Q2 separate diagnostic V1 accepted offline in 15 targeted tests. Host time brackets a new synthetic SQLite write. Positive external verification is simulated. No research calendar change, fresh external proof, observation credit or operational approval. Q2-Q5 open. USD 0.
 
 [Diagnostic scope and limits](Q2_DIAGNOSTIC_V1.md)
+
+## 2027-01-01 | Q2 synthetic diagnostic V2
+
+OCSP before fresh SQLite capture passed the synthetic diagnostic. Duplicate
+invocation blocked. Preserve both reservations and evidence directories.
+Do not repeat. Next offline work is Q3 provenance review. No launch credit.
+
+[Q2 V2 diagnostic record](Q2_DIAGNOSTIC_V2_ACCEPTANCE.md)
