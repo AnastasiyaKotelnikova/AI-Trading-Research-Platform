@@ -303,3 +303,9 @@ Option B V2 now replays a derived synthetic view linked to O7 timing and the ful
 Alpaca-format synthetic acquisition now feeds the first Q4 decision through O7 timing and Option B V2. Native V1 stays quarantined. Q2-Q5 remain open.
 
 [Alpaca Q4 scope and limits](Q4_ALPACA_BINDING_V1.md)
+
+## Q2 and Q4 proof replay V1
+
+Offline Q2/Q4 proof handoff V1 accepted in 10 targeted synthetic cases. Positive routing uses simulated trust boundaries. Real archived signature and rejection tests provide no new session credit. Native qualification pending. Q2-Q5 open, 0/120, USD 0.
+
+[Q2 proof scope and limits](Q2_Q4_PROOF_V1.md)

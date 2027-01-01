@@ -231,3 +231,9 @@ Q2 remains OPEN. No retry or operational authorization. Observation 0/120.
 16 new offline checks passed. Two anchored 50-session fixtures, 49 shared rows per security, one synthetic capture and 119 gaps. No observation or launch credit. USD 0.
 
 [Alpaca Q4 scope and limits](Q4_ALPACA_BINDING_V1.md)
+
+## Q2 and Q4 proof replay V1
+
+Offline Q2/Q4 proof handoff V1 accepted in 10 targeted synthetic cases. Positive routing uses simulated trust boundaries. Real archived signature and rejection tests provide no new session credit. Native qualification pending. Q2-Q5 open, 0/120, USD 0.
+
+[Q2 proof scope and limits](Q2_Q4_PROOF_V1.md)
