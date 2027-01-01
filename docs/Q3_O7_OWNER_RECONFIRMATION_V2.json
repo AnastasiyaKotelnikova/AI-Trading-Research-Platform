@@ -1,0 +1,14 @@
+{
+  "schema": "Q3_O7_OWNER_RECONFIRMATION_V2",
+  "source": "Owner statement in project conversation",
+  "as_of_date": "2026-12-31",
+  "recorded_date": "2027-01-01",
+  "development_observation_cutoff": "2026-12-19",
+  "prior_record": "O7_A_OPTION_B_OWNER_ATTESTATION_V1.json",
+  "owner_statement": "I confirm that since my December 26, 2026 attestation, no actual market observations dated after December 19, 2026 have been used directly or indirectly for model development, training, selection, strategy research, validation, backtesting, outcome inspection or forward-label construction.",
+  "scope": "OWNER_DECLARATION_ONLY",
+  "launch_reconfirmation_required": true,
+  "historical_independence_verified": false,
+  "complete_historical_inventory_verified": false,
+  "operational_authorization": false
+}

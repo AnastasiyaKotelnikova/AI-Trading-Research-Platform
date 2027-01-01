@@ -323,3 +323,10 @@ retained (31 and 35 files). First attempt remains incomplete. Q2-Q5 open.
 No operational authorization. Observation 0/120. Trading disabled. USD 0.
 
 [Q2 V2 diagnostic record](Q2_DIAGNOSTIC_V2_ACCEPTANCE.md)
+
+## 2027-01-01 | Future-Only O7 dependency review
+
+[Q3-Q5 review](Q3_Q5_OFFLINE_REVIEW_V1.md) records the December 31 owner
+reconfirmation. No actual source excluded. The reviewed Alpaca path covers
+a fictional first signal. Actual evidence and later-session routing remain open.
+Q2-Q5 open. Q6 unapproved. No observation or trading. USD 0.
