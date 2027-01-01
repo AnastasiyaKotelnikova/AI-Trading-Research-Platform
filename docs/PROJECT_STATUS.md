@@ -309,3 +309,9 @@ Alpaca-format synthetic acquisition now feeds the first Q4 decision through O7 t
 Offline Q2/Q4 proof handoff V1 accepted in 10 targeted synthetic cases. Positive routing uses simulated trust boundaries. Real archived signature and rejection tests provide no new session credit. Native qualification pending. Q2-Q5 open, 0/120, USD 0.
 
 [Q2 proof scope and limits](Q2_Q4_PROOF_V1.md)
+
+## Q2 separate diagnostic V1
+
+Q2 separate diagnostic V1 accepted offline in 15 targeted tests. Host time brackets a new synthetic SQLite write. Positive external verification is simulated. No research calendar change, fresh external proof, observation credit or operational approval. Q2-Q5 open. USD 0.
+
+[Diagnostic scope and limits](Q2_DIAGNOSTIC_V1.md)
