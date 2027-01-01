@@ -336,3 +336,9 @@ Q2-Q5 open. Q6 unapproved. No observation or trading. USD 0.
 Rolling synthetic acquisition V2 binds subsequent Alpaca-format windows to Q4, O7 timing and Option B V2. V1 quarantine remains. No native qualification or launch.
 
 [Alpaca Q4 scope and limits](Q4_ALPACA_ROLLING_V2.md)
+
+## O7 consolidated offline workflow V1
+
+Offline workflow V1 reconciles synthetic roster, ticker, action and adjustment evidence. Missing decisions stay missing. Changes remain under review. Q2-Q5 open. Q6 unapproved.
+
+[Workflow and readiness](O7_WORKFLOW_V1.md)

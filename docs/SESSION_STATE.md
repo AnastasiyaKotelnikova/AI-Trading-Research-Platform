@@ -264,3 +264,9 @@ Q2-Q5 open. Q6 unapproved. No observation or trading. USD 0.
 13 targeted synthetic cases passed. Captures 1, 2 and 4 with 117 explicit gaps. Coverage failed as required. Q2-Q5 open. Q6 unapproved. 0/120. USD 0.
 
 [Alpaca Q4 scope and limits](Q4_ALPACA_ROLLING_V2.md)
+
+## O7 consolidated offline workflow V1
+
+15 targeted cases passed. First decision missing, second replayed, third held for a rename and split. No operational release, no historical exclusion. 0/120. Trading disabled. USD 0.
+
+[Workflow and readiness](O7_WORKFLOW_V1.md)
