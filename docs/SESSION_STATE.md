@@ -258,3 +258,9 @@ Do not repeat. Next offline work is Q3 provenance review. No launch credit.
 reconfirmation. No actual source excluded. The reviewed Alpaca path covers
 a fictional first signal. Actual evidence and later-session routing remain open.
 Q2-Q5 open. Q6 unapproved. No observation or trading. USD 0.
+
+## Rolling Alpaca to Q4 V2
+
+13 targeted synthetic cases passed. Captures 1, 2 and 4 with 117 explicit gaps. Coverage failed as required. Q2-Q5 open. Q6 unapproved. 0/120. USD 0.
+
+[Alpaca Q4 scope and limits](Q4_ALPACA_ROLLING_V2.md)

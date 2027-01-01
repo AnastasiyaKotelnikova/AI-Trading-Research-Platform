@@ -330,3 +330,9 @@ No operational authorization. Observation 0/120. Trading disabled. USD 0.
 reconfirmation. No actual source excluded. The reviewed Alpaca path covers
 a fictional first signal. Actual evidence and later-session routing remain open.
 Q2-Q5 open. Q6 unapproved. No observation or trading. USD 0.
+
+## Rolling Alpaca to Q4 V2
+
+Rolling synthetic acquisition V2 binds subsequent Alpaca-format windows to Q4, O7 timing and Option B V2. V1 quarantine remains. No native qualification or launch.
+
+[Alpaca Q4 scope and limits](Q4_ALPACA_ROLLING_V2.md)
